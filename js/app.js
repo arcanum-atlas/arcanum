@@ -839,7 +839,7 @@ function renderCrono(){
   for (const e of D.cro){
     while (ei + 1 < eras.length && e[0] >= eras[ei + 1][0]){ ei++; h += `<div class="era-h">${eras[ei][1]}</div>`; }
     const ps = e[2].map(id => IDX.p[id]).filter(Boolean), l = e[3] && IDX.l[e[3]];
-    h += `<div class="ev"><div class="yr${e[0] < 0 ? " bc" : ""}">${e[0] < 0 ? -e[0] + "<small style='font-size:11px'> a.C.</small>" : e[0]}</div><div class="bd"><p>${esc(e[1])}</p>
+    h += `<div class="ev"><div class="yr${e[0] < 0 ? " bc" : ""}">${e[0] < 0 ? -e[0] + "<small style='font-size:12px'> a.C.</small>" : e[0]}</div><div class="bd"><p>${esc(e[1])}</p>
       ${ps.length || l ? `<div class="chips">${ps.map(p => `<button data-go="p:${p.id}"><i style="background:${IDX.c[p.corr[0]].c}"></i>${esc(p.n)}</button>`).join("")}${l ? `<button data-go="l:${l.id}"><i style="background:${D.lug.cats[l.cat].c};border-radius:0;transform:rotate(45deg)"></i>${esc(l.n)}</button>` : ""}</div>` : ""}</div></div>`;
   }
   $("#cronoIn").innerHTML = h;
