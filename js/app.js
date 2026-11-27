@@ -593,19 +593,22 @@ const RENDER = {
       <h3>Cómo usarlo</h3><p><strong>Mapa</strong>: lugares de interés y lugares de nacimiento. <strong>Red</strong>: maestros, discípulos, influencias y rupturas; activa el eje temporal para ordenar por época. <strong>Cronología</strong>: hitos desde Pitágoras hasta hoy. Activa <strong>Época</strong> en el mapa para ver qué figuras vivían en un año concreto. Consulta los <strong>arcanos del tarot</strong>, la <strong>biblioteca</strong> de textos clave y la <strong>tabla de correspondencias</strong>. Busca con <strong>/</strong> y guarda lo que te interese en el <strong>cuaderno</strong>, que puedes exportar en Markdown.</p>
       <h3>Búsqueda en tiempo real</h3><p>Consulta en vivo Wikipedia (español e inglés), Wikidata, Internet Archive (libros y textos escaneados), Open Library, artículos académicos (Crossref) y, de forma opcional, noticias recientes vía GDELT. Las fichas de figuras cargan su resumen e imagen desde Wikipedia en el momento.</p>
       <h3>Fuentes</h3><p>Cada ficha termina con sus <strong>fuentes</strong>: estudios académicos de referencia, fuentes primarias cuando las hay y el artículo de Wikipedia que se consulta en vivo. El panel <strong>Bibliografía</strong> reúne todas las referencias, con enlaces a WorldCat y Google Libros y la lista de fichas que cita cada una. Los vínculos y los hitos remiten a las fichas de sus figuras.</p>
+      <h3>Escuchar</h3><p>Cada ficha y cada comparación se pueden <strong>escuchar</strong> con el botón del altavoz. Se leen con las voces en español del dispositivo, sin enviar nada fuera. El reproductor permite pausar, saltar de sección, cambiar la velocidad y la voz. El botón <strong>Aa</strong> agranda la letra de las fichas.</p>
       <h3>Criterio</h3><p>ARCANUM describe creencias, no las afirma. Cada teoría lleva su estado según la investigación actual (consenso, debatido, refutado o sin resolver). Las coordenadas de algunos lugares son aproximadas.</p>
-      <h3>Atajos</h3><p><strong>/</strong> buscar · <strong>1 2 3</strong> cambiar de vista · <strong>← →</strong> pasar arcanos · <strong>Esc</strong> cerrar</p>
+      <h3>Atajos</h3><p><strong>/</strong> buscar · <strong>1 2 3</strong> cambiar de vista · <strong>← →</strong> pasar arcanos · <strong>L</strong> escuchar la ficha · <strong>Esc</strong> cerrar</p>
       <p style="margin-top:16px;color:var(--txt-faint)">Cartografía: Natural Earth (dominio público). Imágenes y resúmenes: Wikipedia, CC BY-SA. Código abierto.</p></div>`;
   }
 };
 
 /* ═══════════════ FICHAS ═══════════════ */
 function open(k, id, fly){
+  if (VOZ.src === "ds") vozStop();
   S.sel = {k, id}; dirty = true;
   const B = $("#dsB"); $("#dossier").hidden = false; B.scrollTop = 0;
   ({p:dsPersona, l:dsLugar, s:dsSimbolo, t:dsTeoria, w:dsWeb, a:dsTarot, x:dsTexto, f:dsSefira}[k])(id, B);
   const fh = fuentesHTML(k, id), acts = B.querySelector(".ds-acts");
   if (fh) acts ? acts.insertAdjacentHTML("beforebegin", fh) : B.insertAdjacentHTML("beforeend", fh);
+  if (canVoz && acts) acts.insertAdjacentHTML("afterbegin", `<button class="btn vzbtn" data-voz="ds">${IC_VOZ}<span>ESCUCHAR</span></button>`);
   const AV = $("#arbolV"); if (AV){ AV.classList.add("ds"); if (!AV.hidden) drawArbol(); }
   if (k !== "w") history.replaceState(null, "", "#" + k + "=" + id);
   if (fly){
@@ -616,12 +619,13 @@ function open(k, id, fly){
   if (S.panel === "biblioteca") document.querySelectorAll("#xlist .item").forEach(b => b.classList.toggle("on", k === "x" && b.dataset.id === id));
   if (S.panel === "figuras") document.querySelectorAll("#plist .item").forEach(b => b.classList.toggle("on", k === "p" && b.dataset.id === id));
 }
-function closeDs(){ $("#dossier").hidden = true; S.sel = null; dirty = true; const AV = $("#arbolV"); if (AV){ AV.classList.remove("ds"); if (!AV.hidden) drawArbol(); } history.replaceState(null, "", location.pathname + location.search); }
+function closeDs(){ if (VOZ.src === "ds") vozStop(); $("#dossier").hidden = true; S.sel = null; dirty = true; const AV = $("#arbolV"); if (AV){ AV.classList.remove("ds"); if (!AV.hidden) drawArbol(); } history.replaceState(null, "", location.pathname + location.search); }
 const sec = (t, h) => h ? `<div class="ds-sec"><h4>${t}</h4>${h}</div>` : "";
 const saveBtn = (k, id, t, u) => `<button class="btn${inNb(k, id) ? " saved" : ""}" data-save='${esc(JSON.stringify({k, id, t, u}))}'>${inNb(k, id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"}</button>`;
 function bindDs(B){
   B.onclick = e => {
-    const b = e.target.closest("[data-go],[data-save],[data-web],[data-fly],[data-gored],[data-arbol],[data-cmp],[data-biblio]"); if (!b) return;
+    const b = e.target.closest("[data-go],[data-save],[data-web],[data-fly],[data-gored],[data-arbol],[data-cmp],[data-biblio],[data-voz]"); if (!b) return;
+    if (b.dataset.voz){ vozRead("ds", $("#dsB h2")?.textContent || "Ficha"); return; }
     if (b.dataset.biblio){ togglePanel("biblio", true); return; }
     if (b.dataset.cmp){ const id = b.dataset.cmp; openCmp(id, S.cb !== id ? S.cb : S.ca !== id ? S.ca : [...nbrs(id)][0]); return; }
     if (b.dataset.arbol){ openArbol(); return; }
@@ -874,8 +878,9 @@ function openCmp(a, b){
   $("#csw").onclick = () => openCmp(S.cb, S.ca);
   renderCmp();
 }
-function closeCmp(){ $("#cmpV").hidden = true; if (location.hash.startsWith("#c=")) history.replaceState(null, "", location.pathname + location.search); }
+function closeCmp(){ if (VOZ.src === "cmp") vozStop(); $("#cmpV").hidden = true; if (location.hash.startsWith("#c=")) history.replaceState(null, "", location.pathname + location.search); }
 function renderCmp(){
+  if (VOZ.src === "cmp") vozStop();
   const A = IDX.p[S.ca], B = IDX.p[S.cb], now = new Date().getFullYear();
   const end = p => p.y1 ?? (p.y0 != null && p.y0 > now - 110 ? now : null);
   // vidas
@@ -919,7 +924,7 @@ function renderCmp(){
     two("OBRAS", p => ul(p.obras)) +
     two("VÍNCULOS", p => `<p>${nbrs(p.id).size} figuras vinculadas</p>`) +
     two("FUENTES", p => `<ul class="refs">${refsFor("p", p.id).map(refHTML).join("")}</ul><p class="fnote"><a href="${wikiURL(p.wiki)}" target="_blank" rel="noopener">Wikipedia · ${esc(p.wiki)} ↗</a></p>`) +
-    `<div class="ds-acts" style="padding:16px 0 30px"><button class="btn pri" data-web="${esc(A.n)} ${esc(B.n)}">INVESTIGAR AMBAS EN LA WEB</button><button class="btn" id="cmpNb">${inNb("m", A.id + "|" + B.id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"}</button></div>`;
+    `<div class="ds-acts" style="padding:16px 0 30px">${canVoz ? `<button class="btn vzbtn" data-voz="cmp">${IC_VOZ}<span>ESCUCHAR</span></button>` : ""}<button class="btn pri" data-web="${esc(A.n)} ${esc(B.n)}">INVESTIGAR AMBAS EN LA WEB</button><button class="btn" id="cmpNb">${inNb("m", A.id + "|" + B.id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"}</button></div>`;
 }
 
 
@@ -1008,6 +1013,167 @@ function renderBiblio(){
     const [k, id] = b.dataset.cit.split(":");
     if (k === "panel") togglePanel(id, true); else if (k === "arbol") openArbol(); else open(k, id, true);
   };
+}
+
+
+/* ═══════════════ LECTOR DE VOZ ═══════════════ */
+const canVoz = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+const VOZ = {q:[], i:0, src:null, title:"", paused:false, tok:0, el:null,
+  rate:+localStorage.getItem("arcanum.vrate") || 1, voice:localStorage.getItem("arcanum.voice") || ""};
+const RATES = [0.8, 1, 1.2, 1.4, 1.7];
+const IC_PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>';
+const IC_PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg>';
+const IC_VOZ = '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
+function vozVoices(){ return canVoz ? speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)) : []; }
+function vozPick(){
+  const vs = vozVoices();
+  return vs.find(v => v.name === VOZ.voice) || vs.find(v => /es-ES/i.test(v.lang) && /natural|online|google|neural/i.test(v.name)) ||
+    vs.find(v => /es-ES/i.test(v.lang)) || vs.find(v => /natural|online|google|neural/i.test(v.name)) || vs[0] || null;
+}
+const vozClean = t => t.replace(/[↗✓◆★✕֐-׿☀-⛿✀-➿]|[\u{1F300}-\u{1FAFF}]/gu, "").replace(/\.(\s*\.)+/g, ".").replace(/\s*·\s*/g, ", ").replace(/\s*→\s*/g, " hacia ").replace(/\s*↔\s*/g, " y ")
+  .replace(/\bc\.\s(?=\d)/g, "hacia ").replace(/\ba\.\s?C\./g, "antes de Cristo").replace(/\bd\.\s?C\./g, "después de Cristo")
+  .replace(/\bs\.\s(?=[XVI])/g, "siglo ").replace(/\s+/g, " ").replace(/\s+([.,;:])/g, "$1").trim();
+function vozSplit(t){
+  const out = [];
+  (vozClean(t).match(/[^.!?;:]+[.!?;:]*["»”)]*\s*/g) || []).forEach(s => {
+    s = s.trim(); if (!s) return;
+    while (s.length > 240){ let k = s.lastIndexOf(", ", 220); if (k < 60) k = s.lastIndexOf(" ", 220); out.push(s.slice(0, k + 1).trim()); s = s.slice(k + 1).trim(); }
+    const L = out[out.length - 1];
+    if (L && L.length + s.length < 160 && !/[.!?]$/.test(L)) out[out.length - 1] = L + " " + s; else out.push(s);
+  });
+  return out;
+}
+const cap = s => s ? s.charAt(0) + s.slice(1).toLowerCase() : s;
+function vozTxt(el, drop){
+  const c = el.cloneNode(true);
+  if (drop) c.querySelectorAll(drop).forEach(e => e.remove());
+  c.querySelectorAll("br").forEach(b => b.replaceWith(". "));
+  c.querySelectorAll("li,p,tr,dd").forEach(e => e.append(". "));
+  c.querySelectorAll(".chip,td,th,dt").forEach(e => e.append(", "));
+  return c.textContent.replace(/(\d)\s*[–-]\s*(\d)/g, "$1 a $2").replace(/,\s*\./g, ".").replace(/,\s*$/, ".");
+}
+function vozFromSecs(secs, add){
+  secs.forEach(s => {
+    const h = (s.querySelector("h4")?.textContent || "").replace(/\s*·\s*\d+$/, "").trim();
+    if (/^(FUENTES|WIKIPEDIA)/.test(h)) return;
+    let body = vozTxt(s, "h4,.link,button,.refs,.fnote,.cm-who");
+    const links = [...s.querySelectorAll(".link")];
+    if (links.length){
+      const crono = links.filter(l => l.querySelector("span:not(.k)"));
+      if (crono.length) body += " " + crono.map(l => l.querySelector("b").textContent + ": " + l.querySelector("span:not(.k)").textContent + ".").join(" ");
+      else { const ns = links.map(l => l.querySelector("b")?.textContent).filter(Boolean); body += " " + ns.slice(0, 8).join(", ") + (ns.length > 8 ? `, y ${ns.length - 8} más.` : "."); }
+    }
+    if (body.trim()) add(s, cap(h) + ". " + body);
+  });
+}
+function vozBuild(src){
+  const out = [], add = (el, t) => vozSplit(t).forEach(x => out.push({t:x, el}));
+  if (src === "ds"){
+    const B = $("#dsB"), hero = B.querySelector(".ds-hero");
+    if (hero){ const h2 = hero.querySelector("h2")?.textContent || ""; add(hero, h2 + ". " + [...hero.querySelectorAll(".ds-tag,.inf-tag")].map(e => cap(e.textContent.trim())).join(". ") + ". " + [...hero.querySelectorAll(".sub")].map(e => vozTxt(e)).join(". ")); }
+    vozFromSecs([...B.querySelectorAll(".ds-sec")], add);
+    const len = out.reduce((n, c) => n + c.t.length, 0), live = B.querySelector("#dsLive");
+    if (live && len < 500 && !live.querySelector(".spin")){ const c = live.cloneNode(true); c.querySelectorAll(".src,a,button").forEach(e => e.remove()); if (c.textContent.trim()) add(live.closest(".ds-sec") || live, "Según Wikipedia. " + c.textContent); }
+  } else if (src === "cmp"){
+    const C = $("#cmpB");
+    C.querySelectorAll(".cm-hero").forEach(h => add(h, h.querySelector("h2").textContent + ". " + [...h.querySelectorAll(".sub")].map(e => vozTxt(e)).join(". ")));
+    vozFromSecs([...C.querySelectorAll(".cm-row")], add);
+    C.querySelectorAll(".cm-two").forEach(t => {
+      const h = t.querySelector("h4").textContent; if (/FUENTES/.test(h)) return;
+      t.querySelectorAll(".cm-c").forEach((c, i) => { const k = c.cloneNode(true); const who = k.querySelector(".cm-who")?.textContent || ""; add(c, (i === 0 ? cap(h) + ". " : "") + who + ". " + vozTxt(k, ".cm-who,.refs,.fnote")); });
+    });
+  }
+  return out;
+}
+function vozHL(el){
+  if (VOZ.el === el) return;
+  VOZ.el?.classList.remove("vread"); VOZ.el = el;
+  if (el && el.isConnected){ el.classList.add("vread"); el.scrollIntoView({block:"nearest", behavior:"smooth"}); }
+}
+function vozRead(src, title){
+  if (!canVoz) return;
+  if (VOZ.src === src && VOZ.q.length && VOZ.title === title){ vozToggle(); return; }
+  vozStop(true);
+  const q = vozBuild(src); if (!q.length) return;
+  Object.assign(VOZ, {q, i:0, src, title, paused:false});
+  $("#voz").hidden = false; document.body.classList.add("voz-on");
+  vozSay();
+}
+function vozSay(){
+  const tok = ++VOZ.tok; speechSynthesis.cancel();
+  const c = VOZ.q[VOZ.i]; if (!c){ vozStop(); return; }
+  vozHL(c.el);
+  const u = new SpeechSynthesisUtterance(c.t), v = vozPick();
+  u.lang = v ? v.lang : "es-ES"; if (v) u.voice = v; u.rate = VOZ.rate;
+  u.onend = () => { if (tok !== VOZ.tok || VOZ.paused) return; VOZ.i++; vozSay(); };
+  u.onerror = e => { if (tok !== VOZ.tok || /interrupted|canceled/.test(e.error)) return; VOZ.i++; setTimeout(() => tok === VOZ.tok && vozSay(), 60); };
+  VOZ.u = u;
+  setTimeout(() => { if (tok === VOZ.tok) speechSynthesis.speak(u); }, 30);
+  vozUI();
+}
+function vozToggle(){
+  if (!VOZ.q.length) return;
+  VOZ.paused = !VOZ.paused;
+  if (VOZ.paused){ VOZ.tok++; speechSynthesis.cancel(); vozUI(); } else vozSay();
+}
+function vozJump(d){
+  if (!VOZ.q.length) return;
+  const el = VOZ.q[VOZ.i]?.el; let i = VOZ.i;
+  if (d > 0){ while (i < VOZ.q.length && VOZ.q[i].el === el) i++; }
+  else { while (i > 0 && VOZ.q[i - 1].el === el) i--; if (VOZ.i - i < 2 && i > 0){ i--; const pe = VOZ.q[i].el; while (i > 0 && VOZ.q[i - 1].el === pe) i--; } }
+  VOZ.i = Math.max(0, i); VOZ.paused = false; vozSay();
+}
+function vozStop(keepBar){
+  VOZ.tok++; if (canVoz) speechSynthesis.cancel();
+  vozHL(null); VOZ.q = []; VOZ.i = 0; VOZ.src = null; VOZ.title = ""; VOZ.paused = false;
+  if (!keepBar && $("#voz")){ $("#voz").hidden = true; document.body.classList.remove("voz-on"); }
+  vozUI();
+}
+function vozUI(){
+  const on = VOZ.q.length > 0, playing = on && !VOZ.paused;
+  document.querySelectorAll("[data-voz]").forEach(b => { const me = VOZ.src === b.dataset.voz && on; b.classList.toggle("on", me && playing); b.setAttribute("aria-pressed", me && playing ? "true" : "false"); const sp = b.querySelector("span"); if (sp) sp.textContent = me ? (playing ? "PAUSAR" : "REANUDAR") : "ESCUCHAR"; });
+  if (!$("#voz")) return;
+  $("#vzP").innerHTML = playing ? IC_PAUSE : IC_PLAY; $("#vzP").setAttribute("aria-label", playing ? "Pausar" : "Reanudar");
+  $("#vzT").textContent = VOZ.title || "";
+  $("#vzN").textContent = on ? `${Math.min(VOZ.i + 1, VOZ.q.length)} / ${VOZ.q.length}` : "";
+  $("#vzBar").style.width = on ? (VOZ.i / VOZ.q.length * 100) + "%" : "0";
+  $("#vzR").textContent = String(VOZ.rate).replace(".", ",") + "×";
+}
+function vozFillVoices(){
+  const sel = $("#vzV"); if (!sel) return;
+  const vs = vozVoices(), cur = vozPick();
+  sel.innerHTML = vs.length ? vs.map(v => `<option value="${esc(v.name)}"${cur && v.name === cur.name ? " selected" : ""}>${esc(v.name.replace(/Microsoft |Google |\s*\(.*\)|Online|Natural/g, " ").replace(/\s+/g, " ").trim() || v.name)} · ${esc(v.lang)}</option>`).join("") : `<option>Voz del sistema</option>`;
+}
+function initVoz(){
+  if (!canVoz) return;
+  $("#dsX").insertAdjacentHTML("beforebegin", `<div class="ph-a"><button class="x tz" id="dsZ" aria-label="Cambiar el tamaño de letra" title="Tamaño de letra">Aa</button><button class="x vz" data-voz="ds" id="dsVoz" aria-label="Escuchar la ficha" title="Escuchar la ficha (L)">${IC_VOZ}</button></div>`);
+  $("#dsX").previousElementSibling.appendChild($("#dsX"));
+  document.getElementById("app").insertAdjacentHTML("beforeend", `<div class="voz" id="voz" hidden role="region" aria-label="Lector de voz">
+    <div class="vz-bar"><i id="vzBar"></i></div>
+    <div class="vz-in">
+      <button class="vz-b" id="vzPrev" aria-label="Sección anterior" title="Sección anterior"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z" fill="currentColor"/></svg></button>
+      <button class="vz-b pri" id="vzP" aria-label="Pausar">${IC_PAUSE}</button>
+      <button class="vz-b" id="vzNext" aria-label="Sección siguiente" title="Sección siguiente"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor"/></svg></button>
+      <div class="vz-t"><span>ESCUCHANDO</span><b id="vzT"></b></div>
+      <span class="vz-n" id="vzN"></span>
+      <button class="vz-b vz-r" id="vzR" title="Velocidad">1×</button>
+      <select id="vzV" aria-label="Voz"></select>
+      <button class="vz-b" id="vzX" aria-label="Detener la lectura" title="Detener">✕</button>
+    </div></div>`);
+  vozFillVoices(); speechSynthesis.onvoiceschanged = vozFillVoices;
+  $("#vzP").onclick = vozToggle;
+  $("#vzPrev").onclick = () => vozJump(-1);
+  $("#vzNext").onclick = () => vozJump(1);
+  $("#vzX").onclick = () => vozStop();
+  $("#vzR").onclick = () => { VOZ.rate = RATES[(RATES.indexOf(VOZ.rate) + 1) % RATES.length] || 1; localStorage.setItem("arcanum.vrate", VOZ.rate); if (VOZ.q.length && !VOZ.paused) vozSay(); else vozUI(); };
+  $("#vzV").onchange = e => { VOZ.voice = e.target.value; localStorage.setItem("arcanum.voice", VOZ.voice); if (VOZ.q.length && !VOZ.paused) vozSay(); };
+  $("#dsVoz").onclick = () => vozRead("ds", $("#dsB h2")?.textContent || "Ficha");
+  const ZS = [1, 1.12, 1.25, 0.92]; let z = +localStorage.getItem("arcanum.dz") || 1;
+  const setZ = () => { $("#dsB").style.setProperty("--dz", z); $("#dsZ").classList.toggle("on", z !== 1); };
+  setZ();
+  $("#dsZ").onclick = () => { z = ZS[(ZS.indexOf(z) + 1) % ZS.length] || 1; localStorage.setItem("arcanum.dz", z); setZ(); };
+  window.addEventListener("beforeunload", () => speechSynthesis.cancel());
+  vozUI();
 }
 
 /* ═══════════════ CORRESPONDENCIAS ═══════════════ */
@@ -1287,13 +1453,15 @@ function gpick(i){
 function bindUI(){
   $("#views").onclick = e => { const b = e.target.closest("button"); if (b) setView(b.dataset.v); };
   $("#panelX").onclick = closePanel;
+  initVoz();
   $("#dsX").onclick = closeDs;
   $("#salaX").onclick = closeSala;
   if ($("#cmpV")){
     $("#cmpX").onclick = closeCmp;
     $("#cmpB").onclick = e => {
-      const b = e.target.closest("[data-go],[data-fly2],[data-ruta],[data-web],#cmpNb"); if (!b) return;
+      const b = e.target.closest("[data-go],[data-fly2],[data-ruta],[data-web],[data-voz],#cmpNb"); if (!b) return;
       const A = IDX.p[S.ca], B = IDX.p[S.cb];
+      if (b.dataset.voz){ vozRead("cmp", A.n + " y " + B.n); return; }
       if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id); }
       if (b.dataset.fly2){ closeCmp(); setView("mapa"); const d = km(A.lg, B.lg); flyTo((A.lg.lon + B.lg.lon) / 2, (A.lg.lat + B.lg.lat) / 2, d < 400 ? 9 : d < 1500 ? 5 : d < 5000 ? 2.6 : 1.3); S.sel = {k:"p", id:A.id}; dirty = true; }
       if (b.dataset.ruta){ S.ra = A.id; S.rb = B.id; closeCmp(); togglePanel("conexiones", true); }
@@ -1330,6 +1498,7 @@ function bindUI(){
     if (e.key === "1") setView("mapa");
     if (e.key === "2") setView("red");
     if (e.key === "3") setView("crono");
+    if ((e.key === "l" || e.key === "L") && !e.ctrlKey && !e.metaKey && canVoz){ if (!$("#dossier").hidden) vozRead("ds", $("#dsB h2")?.textContent || "Ficha"); else if ($("#cmpV")?.hidden === false) $("#cmpB [data-voz]")?.click(); }
     if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && S.sel?.k === "a" && !$("#dossier").hidden){ const i = D.tar.findIndex(a => a.id === S.sel.id) + (e.key === "ArrowRight" ? 1 : -1); if (D.tar[i]) open("a", D.tar[i].id); }
     if (e.key === "Escape"){ if (!$("#dossier").hidden && ($("#arbolV")?.hidden === false || $("#cmpV")?.hidden === false)) closeDs(); else if ($("#cmpV")?.hidden === false) closeCmp(); else if ($("#arbolV")?.hidden === false) closeArbol(); else if (!$("#sala").hidden) closeSala(); else if (!$("#dossier").hidden) closeDs(); else closePanel(); }
   });

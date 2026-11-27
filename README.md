@@ -24,6 +24,7 @@
 - **Tabla de correspondencias**: los planetas con su metal, día, sefirá, arcángel, color y arcano; los cuatro elementos y el zodiaco, enlazados con sus símbolos y cartas.
 - **Filtro de época** en el mapa: elige un año y muestra solo las figuras que vivían entonces.
 - **Búsqueda web en tiempo real** en Wikipedia (ES/EN), Wikidata, Internet Archive (textos escaneados), Open Library, Crossref (artículos académicos) y GDELT (noticias, opcional).
+- **Escuchar**: cada ficha y cada comparación se pueden oír con las voces en español del dispositivo (Web Speech API, sin servicios externos). El reproductor resalta la sección que se lee y permite pausar, saltar de sección, cambiar la velocidad y la voz. Atajo: **L**. El botón **Aa** agranda la letra de las fichas.
 - **Cuaderno de investigación**: guarda fichas y resultados con notas propias y expórtalos a Markdown. Se conserva en el navegador.
 - Enlaces directos a cualquier ficha (`#p=crowley`, `#l=cefalu`, `#s=pentagrama`, `#t=voynich`, `#a=loco`, `#x=zohar`, `#f=tiphareth`, `#c=dee,kelley`), atajos de teclado (`/`, `1 2 3`, `Esc`), diseño adaptable a móvil e instalación como app (PWA).
 
