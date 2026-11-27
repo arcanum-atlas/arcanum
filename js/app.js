@@ -13,7 +13,7 @@ const S = {
   view:"mapa", panel:null, sel:null,
   cats:new Set(), births:true,
   gcorr:new Set(), gtypes:new Set(), timeAxis:false,
-  pfilter:new Set(), pq:"", psort:"crono", year:null, xq:"",
+  pfilter:new Set(), pq:"", psort:"crono", year:null, xq:"", ra:"pitagoras", rb:"crowley", racad:false, route:null,
   nb: JSON.parse(localStorage.getItem("arcanum.nb") || "[]"),
   hover:null
 };
@@ -274,14 +274,16 @@ function drawGraph(){
     });
   }
   const focus = S.hover?.k === "p" ? S.hover.id : (S.sel?.k === "p" ? S.sel.id : null);
-  const nb = focus ? neighbors(focus) : null;
+  const R = S.route, useR = !!R && !S.hover, rset = R && new Set(R);
+  const onRoute = e => R.some((id, i) => i < R.length - 1 && ((e.a.id === id && e.b.id === R[i + 1]) || (e.b.id === id && e.a.id === R[i + 1])));
+  const nb = useR ? rset : focus ? neighbors(focus) : null;
   const es = gEdges();
   for (const e of es){
-    const on = nb && (e.a.id === focus || e.b.id === focus);
+    const on = nb && (useR ? onRoute(e) : (e.a.id === focus || e.b.id === focus));
     const [x1, y1] = gS(e.a.x, e.a.y), [x2, y2] = gS(e.b.x, e.b.y);
     ctx.strokeStyle = D.vin.tipos[e.t].c;
     ctx.globalAlpha = nb ? (on ? .95 : .06) : .38;
-    ctx.lineWidth = on ? 2 : 1.1;
+    ctx.lineWidth = on ? (useR ? 3.5 : 2) : 1.1;
     if (e.t === "rival") ctx.setLineDash([5, 4]);
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     ctx.setLineDash([]);
@@ -311,7 +313,7 @@ function drawGraph(){
       ctx.drawImage(im, x - im.width * s / 2, y - im.height * s / 2.6, im.width * s, im.height * s);
       ctx.restore();
     }
-    ctx.lineWidth = (focus === n.id) ? 3 : 1.8; ctx.strokeStyle = c;
+    ctx.lineWidth = (focus === n.id || (useR && rset.has(n.id))) ? 3 : 1.8; ctx.strokeStyle = useR && rset.has(n.id) ? "#f3d58c" : c;
     ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
     if (G.k > 1.05 || n.deg >= 4 || focus === n.id || (nb && nb.has(n.id))){
       ctx.font = (focus === n.id ? "600 16px" : "600 14px") + " 'Cormorant Garamond', serif";
@@ -436,7 +438,7 @@ function legend(){
     h = `<button class="lg${S.year != null ? " on" : ""}" data-a="year">ÉPOCA</button>` + (S.year != null ? `<input type="range" id="yrR" min="-600" max="2000" step="10" value="${S.year}" aria-label="Año"><b class="yrv" id="yrV">${yr(S.year)}</b>` : "") + h;
     info = S.year != null ? yearInfo() : "ARRASTRA · RUEDA PARA ACERCAR · TOCA UN PUNTO";
   } else if (S.view === "red"){
-    h = `<button class="lg${S.timeAxis ? " on" : ""}" data-a="time">EJE TEMPORAL</button>` +
+    h = (S.route ? `<button class="lg on" data-a="ruta">CONEXIÓN: ${esc(IDX.p[S.route[0]].n)} → ${esc(IDX.p[S.route.at(-1)].n)} ✕</button>` : "") + `<button class="lg${S.timeAxis ? " on" : ""}" data-a="time">EJE TEMPORAL</button>` +
       (S.gcorr.size ? `<button class="lg on" data-a="all">${esc([...S.gcorr].map(k => IDX.c[k].n).join(", "))} ✕</button>` : "") +
       Object.entries(D.vin.tipos).map(([k, c]) => `<button class="lg${S.gtypes.has(k) ? " on" : ""}" data-t="${k}"><i class="ln" style="background:${c.c}"></i>${esc(c.n)}</button>`).join("");
     info = "ARRASTRA LOS NODOS · → DIRECCIÓN DE LA INFLUENCIA";
@@ -452,6 +454,7 @@ const ICON = {
   simbolos:'<path d="M12 3l2.6 6.3 6.9.5-5.3 4.4 1.7 6.6L12 17.3 6.1 20.8l1.7-6.6L2.5 9.8l6.9-.5z"/>',
   teorias:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
   arbol:'<circle cx="12" cy="3.5" r="1.8"/><circle cx="7" cy="7" r="1.8"/><circle cx="17" cy="7" r="1.8"/><circle cx="7" cy="13" r="1.8"/><circle cx="17" cy="13" r="1.8"/><circle cx="12" cy="16" r="1.8"/><circle cx="12" cy="20.5" r="1.8"/><path d="M12 5.3v9M8.6 7h6.8M8.6 13h6.8M8.4 8.2l2.4 6.6M15.6 8.2l-2.4 6.6M7 8.8v2.4M17 8.8v2.4M12 17.8v.9"/>',
+  conexiones:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="11" r="2"/><path d="M7.1 7.4l3.3 2.4M13.5 12.4l3.7 3.9"/>',
   tarot:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M12 8l2 4-2 4-2-4z"/>',
   biblioteca:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16 5l3.5-1 3 15.5-3.5 1z"/>',
   corresp:'<path d="M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v14M15 5v14"/>',
@@ -459,7 +462,7 @@ const ICON = {
   cuaderno:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 12h6"/>',
   acerca:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
 };
-const SECC = [["figuras","FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["acerca","ACERCA DE ARCANUM"]];
+const SECC = [["figuras","FIGURAS"],["conexiones","CONEXIONES ENTRE FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["acerca","ACERCA DE ARCANUM"]];
 function buildRail(){
   $("#rail").innerHTML = SECC.map(s => s ? `<button data-p="${s[0]}" data-tip="${s[1]}" aria-label="${s[1]}"><svg viewBox="0 0 24 24">${ICON[s[0]]}</svg>${s[0] === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
   $("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) togglePanel(b.dataset.p); });
@@ -565,6 +568,7 @@ const RENDER = {
     $("#xlist").onclick = e => { const b = e.target.closest(".item"); if (b) open("x", b.dataset.id); };
   },
   corresp(){ renderCorresp(); },
+  conexiones(){ renderRuta(); },
   web(){ renderWeb(); },
   cuaderno(){ renderNb(); },
   acerca(){
@@ -776,6 +780,59 @@ function dsSefira(id, B){
   bindDs(B);
 }
 
+
+/* ═══════════════ CONEXIONES ENTRE FIGURAS ═══════════════ */
+function ruta(a, b, acad){
+  if (a === b) return [a];
+  const adj = {};
+  D.vin.v.forEach(([x, y, t, n]) => {
+    if (!acad && t === "estudia") return;
+    (adj[x] = adj[x] || []).push(y); (adj[y] = adj[y] || []).push(x);
+  });
+  const prev = {[a]:null}, q = [a];
+  while (q.length){
+    const u = q.shift();
+    for (const v of adj[u] || []) if (!(v in prev)){ prev[v] = u; if (v === b){ const r = [b]; let k = b; while (prev[k] != null){ k = prev[k]; r.unshift(k); } return r; } q.push(v); }
+  }
+  return null;
+}
+const linkOf = (x, y) => D.vin.v.find(v => (v[0] === x && v[1] === y) || (v[0] === y && v[1] === x));
+function relTxt(v, from){
+  const [a, , t] = v, fw = a === from;
+  return ({maestro: fw ? "fue maestro de" : "fue discípulo de", influencia: fw ? "influyó en" : "recibió la influencia de", traduce: fw ? "fue traducido o editado por" : "tradujo o editó a", estudia: fw ? "fue estudiado por" : "estudió a"})[t] || D.vin.tipos[t].n.toLowerCase() + " con";
+}
+function renderRuta(){
+  const ps = [...D.per].sort((x, y) => x.n.localeCompare(y.n, "es"));
+  const opt = sel => ps.map(p => `<option value="${p.id}"${p.id === sel ? " selected" : ""}>${esc(p.n)}</option>`).join("");
+  $("#panelB").innerHTML = `<p class="hint">Elige dos figuras y ARCANUM busca la cadena más corta de vínculos documentados que las une.</p>
+    <div class="fld rsel"><label>DESDE<select id="ra">${opt(S.ra)}</select></label><button class="btn" id="rsw" aria-label="Intercambiar">⇅</button><label>HASTA<select id="rb">${opt(S.rb)}</select></label></div>
+    <button class="toggle${S.racad ? " on" : ""}" id="racad"><span class="sw"><i></i></span><span class="nm">Incluir estudios académicos</span></button>
+    <div class="chips"><button id="rrnd">SORPRÉNDEME</button>${S.route ? '<button id="rclr">QUITAR DE LA RED</button>' : ""}</div>
+    <div id="rres"></div>`;
+  const go = () => {
+    S.ra = $("#ra").value; S.rb = $("#rb").value;
+    const r = ruta(S.ra, S.rb, S.racad), box = $("#rres");
+    if (!r){ box.innerHTML = `<p class="hint err">No hay ninguna cadena de vínculos entre estas dos figuras${S.racad ? "" : ". Prueba a incluir los estudios académicos"}.</p>`; return; }
+    if (r.length === 1){ box.innerHTML = `<p class="hint">Es la misma figura.</p>`; return; }
+    box.innerHTML = `<div class="grp"><span>${r.length - 1} ${r.length === 2 ? "PASO" : "PASOS"} · ${r.length} FIGURAS</span></div><div class="ruta">` +
+      r.map((id, i) => { const p = IDX.p[id];
+        const node = `<button class="item rn" data-go="p:${id}"><span class="av">${avatar(p)}</span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.a)} · ${esc(p.rol)}</span></span></button>`;
+        if (i === r.length - 1) return node;
+        const v = linkOf(id, r[i + 1]);
+        return node + `<div class="rl" style="--c:${D.vin.tipos[v[2]].c}"><b>${esc(relTxt(v, id))}</b><span>${esc(v[3])}</span></div>`;
+      }).join("") + `</div><div class="ds-acts" style="padding:12px 13px"><button class="btn pri" id="rred">VER EN LA RED</button><button class="btn" id="rnb">GUARDAR EN CUADERNO</button></div>`;
+    $("#rred").onclick = () => { S.route = r; S.gcorr.clear(); Object.keys(D.vin.tipos).forEach(k => S.gtypes.add(k)); setView("red"); reheat(.5); centerNode(r[Math.floor(r.length / 2)]); renderRuta(); };
+    $("#rnb").onclick = e => { const t = r.map(id => IDX.p[id].n).join(" → "); if (!inNb("r", r.join(">"))) nbToggle({k:"r", id:r.join(">"), t}); e.target.textContent = "✓ EN EL CUADERNO"; e.target.classList.add("saved"); };
+  };
+  $("#ra").onchange = $("#rb").onchange = go;
+  $("#rsw").onclick = () => { [S.ra, S.rb] = [S.rb, S.ra]; renderRuta(); };
+  $("#racad").onclick = () => { S.racad = !S.racad; renderRuta(); };
+  $("#rrnd").onclick = () => { const pick = () => D.per[Math.floor(Math.random() * D.per.length)].id; let a, b, r; for (let i = 0; i < 40; i++){ a = pick(); b = pick(); r = ruta(a, b, S.racad); if (r && r.length > 3) break; } S.ra = a; S.rb = b; renderRuta(); };
+  if (S.route) $("#rclr").onclick = () => { S.route = null; dirty = true; renderRuta(); };
+  $("#rres").onclick = e => { const b = e.target.closest("[data-go]"); if (b) open("p", b.dataset.go.slice(2), true); };
+  go();
+}
+
 /* ═══════════════ CORRESPONDENCIAS ═══════════════ */
 const PLAN = [
   ["saturno","Saturno","Plomo","Sábado","Binah","Tzaphkiel","Negro"],
@@ -963,7 +1020,7 @@ function nbToggle(o){
   if (i >= 0) S.nb.splice(i, 1); else S.nb.unshift({...o, note:"", ts:Date.now()});
   nbSave(); if (S.panel === "cuaderno") renderNb();
 }
-const KN = {p:"FIGURA", l:"LUGAR", s:"SÍMBOLO", t:"TEORÍA", c:"CORRIENTE", w:"WEB", a:"ARCANO", x:"TEXTO", f:"SEFIRÁ"};
+const KN = {p:"FIGURA", l:"LUGAR", s:"SÍMBOLO", t:"TEORÍA", c:"CORRIENTE", w:"WEB", a:"ARCANO", x:"TEXTO", f:"SEFIRÁ", r:"CONEXIÓN"};
 function renderNb(){
   const B = $("#panelB");
   B.innerHTML = `<p class="hint">Guarda figuras, lugares, símbolos, teorías, arcanos, textos y resultados web, y añade tus notas. Se conserva en este navegador.</p>
@@ -972,7 +1029,7 @@ function renderNb(){
       : `<p class="hint" style="padding-top:20px">El cuaderno está vacío. Usa «Guardar en cuaderno» en cualquier ficha.</p>`);
   B.onclick = e => {
     const t = e.target;
-    if (t.dataset.i){ const n = S.nb[+t.dataset.i]; if (n.k === "c") togglePanel("corrientes", true); else open(n.k, n.id, true); }
+    if (t.dataset.i){ const n = S.nb[+t.dataset.i]; if (n.k === "c") togglePanel("corrientes", true); else if (n.k === "r"){ const ids = n.id.split(">"); S.ra = ids[0]; S.rb = ids.at(-1); togglePanel("conexiones", true); } else open(n.k, n.id, true); }
     if (t.dataset.del){ S.nb.splice(+t.dataset.del, 1); nbSave(); renderNb(); }
     if (t.id === "nbExp") exportNb();
     if (t.id === "nbClr" && confirm("¿Vaciar el cuaderno? Se borrarán todas las notas.")){ S.nb = []; nbSave(); renderNb(); }
@@ -982,7 +1039,7 @@ function renderNb(){
 function exportNb(){
   const base = location.origin + location.pathname;
   const md = `# Cuaderno ARCANUM\n\n_Exportado el ${new Date().toLocaleString("es")}_\n\n` + S.nb.map(n => {
-    const url = n.k === "w" ? n.u : `${base}#${n.k}=${n.id}`;
+    const url = n.k === "w" ? n.u : n.k === "r" ? base : `${base}#${n.k}=${n.id}`;
     return `## ${n.t}\n\n*${KN[n.k]}* · [enlace](${url})\n\n${n.note || ""}\n`;
   }).join("\n");
   const a = document.createElement("a");
@@ -1091,6 +1148,7 @@ function bindUI(){
   $("#legend").onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.a === "time"){ S.timeAxis = !S.timeAxis; reheat(1); }
+    if (b.dataset.a === "ruta"){ S.route = null; if (S.panel === "conexiones") renderRuta(); }
     if (b.dataset.a === "year"){ S.year = S.year == null ? 1600 : null; S.births = true; }
     if (b.dataset.a === "all"){ S.gcorr.clear(); reheat(.8); }
     if (b.dataset.t){ const t = b.dataset.t; S.gtypes.has(t) ? S.gtypes.delete(t) : S.gtypes.add(t); reheat(.4); }

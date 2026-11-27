@@ -112,6 +112,24 @@ window.SIMBOLOS = [
   hist:"Primera mención en el Liber medicinalis de Sereno Samónico (s. II–III) como remedio contra la fiebre."},
  {id:"sigilo",n:"Sigilo (método de Spare)",corr:["caos","thel"],svg:`<path d="M30 20 L30 80 L70 80 M30 50 L62 22 M48 36 L76 60 L56 72"/>`+C(30,20,3,1)+C(76,60,3,1)+`<path d="M38 88 Q50 80 62 88"/>`,
   sig:"Se escribe un deseo, se tachan las letras repetidas y se combinan las restantes en un signo abstracto. Se carga en estado de gnosis y se olvida, para que actúe desde el inconsciente.",
-  hist:"Método de Austin Osman Spare (The Book of Pleasure, 1913), base de la magia del caos de los años setenta."}
+  hist:"Método de Austin Osman Spare (The Book of Pleasure, 1913), base de la magia del caos de los años setenta."},
+ {id:"wedjat",n:"Ojo de Horus · Udyat",corr:["herm","thel"],svg:`<path d="M10 32 Q50 8 90 30"/><path d="M14 48 Q50 20 86 48 Q50 64 14 48Z"/>`+C(50,46,9,1)+`<path d="M46 57 L42 84"/><path d="M58 58 Q64 80 78 80 Q88 78 84 70 Q80 64 74 70"/>`,
+  sig:"El ojo que Horus perdió luchando con Set y que Thot le devolvió sano. Significa protección, curación, integridad restaurada y poder real. Sus partes servían como signos para fracciones de medida.",
+  hist:"Amuleto omnipresente en el Egipto antiguo, desde el Reino Antiguo. Crowley llamó Eón de Horus a la era que, según él, empezó en 1904, y el ojo reaparece en el simbolismo thelemita."},
+ {id:"triqueta",n:"Triqueta",corr:["wicca"],svg:C(50,54,24)+`<path d="M50 54 A26 26 0 0 1 50 14 A26 26 0 0 1 50 54Z"/><path d="M50 54 A26 26 0 0 1 15.4 74 A26 26 0 0 1 50 54Z"/><path d="M50 54 A26 26 0 0 1 84.6 74 A26 26 0 0 1 50 54Z"/>`,
+  sig:"Tres arcos entrelazados en un solo trazo: unidad de lo triple. Se ha leído como la Trinidad cristiana y, en el neopaganismo, como la Triple Diosa o la unión de mente, cuerpo y espíritu.",
+  hist:"Aparece en piedras rúnicas y en manuscritos insulares como el Libro de Kells (c. 800). Su asociación con un paganismo celta es moderna; la Wicca y el neopaganismo la adoptaron en el siglo XX."},
+ {id:"lemniscata",n:"Lemniscata · Infinito",corr:["gd","herm"],svg:`<path d="M50 50 C62 28 90 28 90 50 C90 72 62 72 50 50 C38 28 10 28 10 50 C10 72 38 72 50 50Z"/>`,
+  sig:"El ocho tumbado: lo eterno, el flujo sin principio ni fin, el equilibrio entre dos polos. En el tarot flota sobre la cabeza del Mago y de la Fuerza como signo de dominio espiritual.",
+  hist:"Introducido en matemáticas por John Wallis en 1655. El tarot Rider-Waite-Smith (1909) lo colocó sobre el Mago y la Fuerza, y desde entonces es un emblema esotérico habitual."},
+ {id:"cuadratura",n:"Cuadratura del círculo",corr:["alq","rosa"],svg:C(50,52,42)+poly([[20.3,22.3],[79.7,22.3],[79.7,81.7],[20.3,81.7]])+poly([[50,22.3],[79.7,81.7],[20.3,81.7]])+C(50,62,13),
+  sig:"Hacer de dos uno: del hombre y la mujer saca un círculo, de este un cuadrado, del cuadrado un triángulo y de él otro círculo, y tendrás la piedra. Es la reconciliación de lo divino (círculo) y lo material (cuadrado).",
+  hist:"Emblema XXI de la Atalanta Fugiens de Michael Maier (1617), que ilustra una máxima alquímica atribuida al Rosarium philosophorum. Jung lo usó como ejemplo de mandala de la totalidad."},
+ {id:"tripletau",n:"Triple tau",corr:["mason"],svg:C(50,52,44)+poly([[50,12],[88,74],[12,74]])+`<path d="M30 34 H70 M50 34 V52 M34 52 V66 M66 52 V66 M34 59 H66"/>`,
+  sig:"Una T sobre una H, o tres taus unidas por la base. Se interpreta como Templum Hierosolymae (el templo de Jerusalén), como la clave de un tesoro escondido o como la unión de la trinidad divina.",
+  hist:"Emblema del grado masónico del Arco Real, documentado desde el siglo XVIII. En la joya del grado aparece dentro de un triángulo y un círculo."},
+ {id:"ishtar",n:"Estrella de Ishtar",corr:["astro"],svg:poly(Array.from({length:16}, (_, i) => { const a = (-90 + i * 22.5) * Math.PI / 180, r = i % 2 ? 15 : 42; return [+(50 + r * Math.cos(a)).toFixed(2), +(50 + r * Math.sin(a)).toFixed(2)]; }))+C(50,50,8,1),
+  sig:"Estrella de ocho puntas de Ishtar (Inanna), diosa del amor y la guerra identificada con el planeta Venus. Representa la estrella de la mañana y de la tarde.",
+  hist:"Aparece en kudurrus y sellos babilonios desde el II milenio a.C., junto al creciente de Sin y el disco solar de Shamash: la tríada astral de la que deriva la astrología occidental."}
 ];
 })();
