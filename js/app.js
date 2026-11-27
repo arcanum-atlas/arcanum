@@ -454,6 +454,7 @@ const ICON = {
   simbolos:'<path d="M12 3l2.6 6.3 6.9.5-5.3 4.4 1.7 6.6L12 17.3 6.1 20.8l1.7-6.6L2.5 9.8l6.9-.5z"/>',
   teorias:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
   arbol:'<circle cx="12" cy="3.5" r="1.8"/><circle cx="7" cy="7" r="1.8"/><circle cx="17" cy="7" r="1.8"/><circle cx="7" cy="13" r="1.8"/><circle cx="17" cy="13" r="1.8"/><circle cx="12" cy="16" r="1.8"/><circle cx="12" cy="20.5" r="1.8"/><path d="M12 5.3v9M8.6 7h6.8M8.6 13h6.8M8.4 8.2l2.4 6.6M15.6 8.2l-2.4 6.6M7 8.8v2.4M17 8.8v2.4M12 17.8v.9"/>',
+  influyentes:'<path d="M4 18h16l-1.5-9-4.5 4-2-7-2 7-4.5-4z"/><path d="M4 21h16"/>',
   comparar:'<rect x="3" y="4" width="7.5" height="16"/><rect x="13.5" y="4" width="7.5" height="16"/><path d="M5.5 8h2.5M5.5 11h2.5M16 8h2.5M16 11h2.5"/>',
   conexiones:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="11" r="2"/><path d="M7.1 7.4l3.3 2.4M13.5 12.4l3.7 3.9"/>',
   tarot:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M12 8l2 4-2 4-2-4z"/>',
@@ -464,7 +465,7 @@ const ICON = {
   cuaderno:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 12h6"/>',
   acerca:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
 };
-const SECC = [["figuras","FIGURAS"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
+const SECC = [["figuras","FIGURAS"],["influyentes","PERSONAS INFLUYENTES"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
 function buildRail(){
   $("#rail").innerHTML = SECC.map(s => s ? `<button data-p="${s[0]}" data-tip="${s[1]}" aria-label="${s[1]}"><svg viewBox="0 0 24 24">${ICON[s[0]]}</svg>${s[0] === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
   $("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) togglePanel(b.dataset.p); });
@@ -574,6 +575,14 @@ const RENDER = {
     $("#xlist").onclick = e => { const b = e.target.closest(".item"); if (b) open("x", b.dataset.id); };
   },
   corresp(){ renderCorresp(); },
+  influyentes(){
+    const AMB = ["Política", "Ciencia", "Literatura", "Arte", "Música", "Cine", "Religión"];
+    const ps = D.per.filter(p => p.inf);
+    $("#panelB").innerHTML = `<p class="hint">Personas influyentes fuera del ocultismo (gobernantes, científicos, escritores, artistas, músicos y cineastas) que practicaron, estudiaron o tomaron estas ideas en serio. Cada ficha explica hasta dónde llegó su implicación y cita sus fuentes.</p>` +
+      AMB.map(a => { const xs = ps.filter(p => p.inf === a).sort((x, y) => (x.y0 ?? 0) - (y.y0 ?? 0)); return xs.length ? `<div class="grp"><span>${a.toUpperCase()} · ${xs.length}</span></div>` + xs.map(p =>
+        `<button class="item" data-id="${p.id}"><span class="av">${avatar(p)}</span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.a)} · ${esc(p.rol)}</span></span><span class="dot" style="background:${IDX.c[p.corr[0]].c}"></span></button>`).join("") : ""; }).join("");
+    $("#panelB").onclick = e => { const b = e.target.closest(".item"); if (b) open("p", b.dataset.id, true); };
+  },
   conexiones(){ renderRuta(); },
   web(){ renderWeb(); },
   cuaderno(){ renderNb(); },
@@ -632,7 +641,7 @@ function dsPersona(id, B){
   const ev = D.cro.filter(e => e[2].includes(id));
   const txs = D.tex.filter(x => x.p.includes(id));
   B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg">${THUMB[id] ? "" : esc(p.n[0])}</div><div class="ds-t">
-      <div class="ds-tag">${esc(p.rol.toUpperCase())}</div><h2>${esc(p.n)}</h2>
+      <div class="ds-tag">${esc(p.rol.toUpperCase())}</div>${p.inf ? `<span class="inf-tag">INFLUYENTE · ${esc(p.inf.toUpperCase())}</span>` : ""}<h2>${esc(p.n)}</h2>
       <div class="sub">${esc(p.a)}<br>Nace en <button class="link" style="display:inline;border:0;padding:0;width:auto;color:var(--au-hi)" data-fly="${p.lg.lon},${p.lg.lat}">${esc(p.lg.n)}</button></div></div></div>` +
     sec("CORRIENTES", `<div class="chips">${p.corr.map(c => `<span class="chip"><i style="background:${IDX.c[c].c}"></i>${esc(IDX.c[c].n)}</span>`).join("")}</div>`) +
     sec("SEMBLANZA", `<p>${esc(p.res)}</p>`) +
@@ -889,7 +898,7 @@ function renderCmp(){
   const pl = p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`;
   const row = (t, h) => h ? `<div class="cm-row"><h4>${t}</h4><div>${h}</div></div>` : "";
   const hero = p => `<div class="cm-hero"><div class="ds-img" style="${THUMB[p.id] ? `background-image:url('${esc(THUMB[p.id])}')` : ""}">${THUMB[p.id] ? "" : esc(p.n[0])}</div><div>
-      <div class="ds-tag">${esc(p.rol.toUpperCase())}</div><h2>${esc(p.n)}</h2><div class="sub">${esc(p.a)} · ${esc(p.lg.n)}</div>
+      <div class="ds-tag">${esc(p.rol.toUpperCase())}</div>${p.inf ? `<span class="inf-tag">INFLUYENTE · ${esc(p.inf.toUpperCase())}</span>` : ""}<h2>${esc(p.n)}</h2><div class="sub">${esc(p.a)} · ${esc(p.lg.n)}</div>
       <div class="chips">${p.corr.map(chip).join("")}</div><button class="btn" data-go="p:${p.id}">ABRIR FICHA</button></div></div>`;
   const two = (t, f) => `<div class="cm-two"><h4>${t}</h4>${[A, B].map(p => `<div class="cm-c"><span class="cm-who">${esc(p.n)}</span>${f(p)}</div>`).join("")}</div>`;
   const ul = xs => xs.length ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="hint" style="padding:0">—</p>`;
@@ -1096,6 +1105,7 @@ async function loadThumbs(){
     }catch(e){ console.warn("miniaturas", e); }
   }
   if (S.panel === "figuras") RENDER.figuras();
+  if (S.panel === "influyentes") RENDER.influyentes();
   if ($("#cmpV")?.hidden === false) renderCmp();
 }
 

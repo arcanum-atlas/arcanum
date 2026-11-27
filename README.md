@@ -8,13 +8,14 @@
 
 ## Qué incluye
 
-- **87 figuras**, de Pitágoras, Hermes Trismegisto y Simón el Mago a Aleister Crowley, Blavatsky, Jung, Gardner o Doreen Valiente. Cada ficha trae semblanza, creencias, obras, personas vinculadas, lugares, teorías relacionadas y cronología, más el resumen y el retrato que carga **en vivo** desde Wikipedia.
-- **Red de vínculos**, con 125 relaciones entre maestros y discípulos, influencias, traducciones, colaboraciones, rupturas y estudios académicos. Es un grafo de fuerzas que se puede arrastrar, con filtros por tipo de vínculo y por corriente, y un **eje temporal** que ordena a las figuras por época.
-- **Mapa de lugares de interés**: 66 lugares entre santuarios antiguos, sedes de órdenes, residencias, rituales, bibliotecas y enigmas, desde Alejandría y Eleusis hasta Boleskine, Cefalù, Adyar, Pasadena o el Valle de Elqui. También muestra el lugar de nacimiento de cada figura.
+- **114 figuras**, de Pitágoras, Hermes Trismegisto y Simón el Mago a Aleister Crowley, Blavatsky, Jung, Gardner o Doreen Valiente. Cada ficha trae semblanza, creencias, obras, personas vinculadas, lugares, teorías relacionadas y cronología, más el resumen y el retrato que carga **en vivo** desde Wikipedia.
+- **Personas influyentes**: 33 figuras de fuera del ocultismo que practicaron o tomaron en serio estas ideas, agrupadas por ámbito. En política, Mackenzie King, Mary Todd Lincoln y la astróloga de los Reagan; en ciencia, Newton, Wallace, Crookes, Jung y Pauli. En literatura y arte, Conan Doyle, Pessoa, Breton, Alan Moore, Blake, Kandinski, Mondrian, Hilma af Klint, Leonora Carrington y Remedios Varo. En música y cine, Skriabin, Jimmy Page, Bowie, Raul Seixas, Kenneth Anger y Jodorowsky.
+- **Red de vínculos**, con 157 relaciones entre maestros y discípulos, influencias, traducciones, colaboraciones, rupturas y estudios académicos. Es un grafo de fuerzas que se puede arrastrar, con filtros por tipo de vínculo y por corriente, y un **eje temporal** que ordena a las figuras por época.
+- **Mapa de lugares de interés**: 69 lugares entre santuarios antiguos, sedes de órdenes, residencias, rituales, bibliotecas y enigmas, desde Alejandría y Eleusis hasta Boleskine, Cefalù, Adyar, Pasadena o el Valle de Elqui. También muestra el lugar de nacimiento de cada figura.
 - **20 corrientes** (hermetismo, gnosticismo, cábala, alquimia, rosacrucismo, teosofía, Golden Dawn, Thelema, Wicca, magia del caos…) con sus creencias centrales y textos fundamentales.
 - **Sala de símbolos**: 39 signos dibujados en SVG (pentagrama, Árbol de la Vida, Mónada de Dee, eneagrama, ouroboros, signos planetarios y alquímicos…) con su significado y su historia.
 - **16 teorías y debates**, cada uno con su estado según la investigación actual (consenso, debatido, refutado o sin resolver): prisca theologia, tesis de Yates, Mahatmas, Priorato de Sión, manuscrito Voynich, origen del tarot…
-- **Cronología** de 71 hitos desde el siglo VI a.C.
+- **Cronología** de 84 hitos desde el siglo VI a.C.
 - **Comparar figuras**: dos figuras lado a lado con sus años en común, la distancia entre sus lugares de nacimiento, las corrientes compartidas, su relación o la cadena que las une, las figuras, lugares, teorías y textos comunes, y sus creencias y obras enfrentadas.
 - **Conexiones entre figuras**: elige dos figuras y ARCANUM encuentra la cadena más corta de vínculos que las une, la explica paso a paso y la resalta en la red.
 - **Árbol de la Vida interactivo**: las diez sefirot y Daath, con los 22 senderos dibujados a partir de los arcanos. Se pueden etiquetar con letras hebreas, arcanos, astros o números de sendero. Cada sefirá tiene su ficha con nombre divino, arcángel, coro, esfera, color, cartas menores y senderos.
