@@ -1,0 +1,62 @@
+# ARCANUM
+
+**Atlas de investigación del ocultismo.** Un visor a pantalla completa para estudiar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó. Es proyecto hermano de [NEREO](https://github.com/simonrovi-web/nereo).
+
+🜍 **App en vivo:** https://simonrovi-web.github.io/arcanum/
+
+---
+
+## Qué incluye
+
+- **57 figuras**, de Pitágoras y Hermes Trismegisto a Aleister Crowley, Blavatsky, Jung o Gardner. Cada ficha trae semblanza, creencias, obras, personas vinculadas, lugares, teorías relacionadas y cronología, más el resumen y el retrato que carga **en vivo** desde Wikipedia.
+- **Red de vínculos**, con 79 relaciones entre maestros y discípulos, influencias, traducciones, colaboraciones, rupturas y estudios académicos. Es un grafo de fuerzas que se puede arrastrar, con filtros por tipo de vínculo y por corriente, y un **eje temporal** que ordena a las figuras por época.
+- **Mapa de lugares de interés**: 51 lugares entre santuarios antiguos, sedes de órdenes, residencias, rituales, bibliotecas y enigmas, desde Alejandría y Eleusis hasta Boleskine, Cefalù, Adyar o el Valle de Elqui. También muestra el lugar de nacimiento de cada figura.
+- **20 corrientes** (hermetismo, gnosticismo, cábala, alquimia, rosacrucismo, teosofía, Golden Dawn, Thelema, Wicca, magia del caos…) con sus creencias centrales y textos fundamentales.
+- **Sala de símbolos**: 33 signos dibujados en SVG (pentagrama, Árbol de la Vida, Mónada de Dee, eneagrama, ouroboros, signos planetarios y alquímicos…) con su significado y su historia.
+- **16 teorías y debates**, cada uno con su estado según la investigación actual (consenso, debatido, refutado o sin resolver): prisca theologia, tesis de Yates, Mahatmas, Priorato de Sión, manuscrito Voynich, origen del tarot…
+- **Cronología** de 53 hitos desde el siglo VI a.C.
+- **Búsqueda web en tiempo real** en Wikipedia (ES/EN), Wikidata, Internet Archive (textos escaneados), Open Library, Crossref (artículos académicos) y GDELT (noticias, opcional).
+- **Cuaderno de investigación**: guarda fichas y resultados con notas propias y expórtalos a Markdown. Se conserva en el navegador.
+- Enlaces directos a cualquier ficha (`#p=crowley`, `#l=cefalu`, `#s=pentagrama`, `#t=voynich`), atajos de teclado (`/`, `1 2 3`, `Esc`), diseño adaptable a móvil e instalación como app (PWA).
+
+## Criterio
+
+ARCANUM **describe creencias, no las afirma**. Las afirmaciones de linaje y antigüedad de cada tradición se contrastan con lo que dice la historiografía. Algunas coordenadas son aproximadas, como el New Forest o el Valle de Elqui.
+
+## Uso local
+
+Es un sitio estático, sin dependencias ni compilación:
+
+```bash
+python -m http.server 8000
+# abrir http://localhost:8000
+```
+
+## Estructura
+
+```
+index.html            interfaz
+css/app.css           sistema visual
+js/app.js             mapa, red, fichas, búsqueda web y cuaderno
+js/simbolos.js        símbolos en SVG con significado e historia
+data/personas.json    figuras
+data/vinculos.json    relaciones entre figuras
+data/lugares.json     lugares de interés
+data/corrientes.json  corrientes y creencias
+data/teorias.json     teorías y debates
+data/cronologia.json  hitos
+data/world.json       costas, lagos y fronteras (Natural Earth)
+```
+
+Para añadir una figura o un lugar basta con editar el JSON correspondiente.
+
+## Fuentes
+
+- Cartografía: [Natural Earth](https://www.naturalearthdata.com), dominio público.
+- Resúmenes e imágenes en vivo: Wikipedia / Wikimedia Commons (CC BY-SA).
+- Búsqueda: APIs públicas de Wikipedia, Wikidata, Internet Archive, Open Library, Crossref y GDELT.
+- Bibliografía de referencia citada en cada teoría.
+
+---
+
+Un proyecto de **NOVA AUDIOVISUAL**.

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARCANUM — Atlas de investigación del ocultismo</title>
+<meta name="description" content="Atlas interactivo para investigar el ocultismo occidental: figuras, corrientes, creencias, lugares en el mapa, red de vínculos, símbolos, teorías y búsqueda en la web en tiempo real.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07060a">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARCANUM">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="boot" id="boot"><div>
+  <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="30"/><path d="M50 6 L88 72 H12Z"/><path d="M50 94 L12 28 H88Z" opacity=".5"/></svg>
+  <p id="bootLog">ABRIENDO EL ARCHIVO…</p>
+</div></div>
+
+<div id="app">
+  <canvas id="stage" aria-label="Mapa y red de vínculos"></canvas>
+  <div class="fx-grain"></div>
+  <div class="fx-vignette"></div>
+
+  <header class="hud">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" stroke-width="1" opacity=".6"/>
+        <path d="M20 4 L34 28 H6Z" stroke-width="1.2"/>
+        <circle cx="20" cy="20" r="5.5" stroke-width="1.2"/>
+        <circle cx="20" cy="20" r="1.6" fill="currentColor" stroke="none"/>
+        <path d="M20 28 V37 M15 32 H25" stroke-width="1.1"/>
+      </svg>
+      <div><h1>ARCANUM</h1><p>ATLAS DE LO OCULTO</p></div>
+    </div>
+    <nav class="views" id="views">
+      <button data-v="mapa" class="on">MAPA</button>
+      <button data-v="red">RED</button>
+      <button data-v="crono">CRONOLOGÍA</button>
+    </nav>
+    <div class="gsearch">
+      <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+      <input id="gq" type="search" placeholder="Buscar figura, lugar, símbolo… o en la web" autocomplete="off" aria-label="Buscar">
+      <kbd>/</kbd>
+      <div class="gres" id="gres" hidden></div>
+    </div>
+    <div class="mets">
+      <div class="met"><b id="mFig">0</b><span>FIGURAS</span></div>
+      <div class="met"><b id="mLug">0</b><span>LUGARES</span></div>
+      <div class="met"><b id="mVin">0</b><span>VÍNCULOS</span></div>
+      <div class="met"><b id="mSim">0</b><span>SÍMBOLOS</span></div>
+      <div class="met"><b id="mTeo">0</b><span>TEORÍAS</span></div>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Secciones"></nav>
+
+  <section class="panel" id="panel" hidden>
+    <header class="ph"><h2 id="panelT"></h2><button class="x" id="panelX" aria-label="Cerrar">✕</button></header>
+    <div class="pb" id="panelB"></div>
+  </section>
+
+  <aside class="dossier" id="dossier" hidden>
+    <header class="ph"><h2 id="dsT">FICHA</h2><button class="x" id="dsX" aria-label="Cerrar ficha">✕</button></header>
+    <div class="pb" id="dsB"></div>
+  </aside>
+
+  <section class="crono" id="crono" hidden><div class="crono-in" id="cronoIn"></div></section>
+
+  <section class="sala" id="sala" hidden>
+    <div class="sala-h">
+      <h2>Sala de símbolos</h2>
+      <p>Signos de la tradición esotérica con su significado y su historia. Toca uno para abrir su ficha.</p>
+      <div class="chips" id="salaF"></div>
+      <button class="x" id="salaX" aria-label="Cerrar sala">✕</button>
+    </div>
+    <div class="sala-grid" id="salaG"></div>
+  </section>
+
+  <div class="tip" id="tip" hidden></div>
+
+  <footer class="status">
+    <span id="stMode"><b>MAPA</b></span>
+    <span id="stInfo"></span>
+    <span class="sp"></span>
+    <div class="legend" id="legend"></div>
+  </footer>
+</div>
+
+<script src="js/simbolos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

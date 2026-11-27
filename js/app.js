@@ -1,0 +1,918 @@
+/* ═══════════════ ARCANUM · núcleo ═══════════════ */
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const yr = y => y == null ? "?" : y < 0 ? `${-y} a.C.` : String(y);
+
+const D = {};                // datos
+const IDX = {p:{}, l:{}, c:{}, s:{}, t:{}};
+const THUMB = {};            // id persona → url miniatura
+const IMG = {};              // id persona → Image cargada
+const S = {
+  view:"mapa", panel:null, sel:null,
+  cats:new Set(), births:true,
+  gcorr:new Set(), gtypes:new Set(), timeAxis:false,
+  pfilter:new Set(), pq:"", psort:"crono",
+  nb: JSON.parse(localStorage.getItem("arcanum.nb") || "[]"),
+  hover:null
+};
+
+/* ───────────── arranque ───────────── */
+async function boot(){
+  const log = t => $("#bootLog").textContent = t;
+  try{
+    log("CARGANDO CARTOGRAFÍA…");
+    const get = n => fetch("data/" + n + ".json").then(r => { if (!r.ok) throw new Error(n); return r.json(); });
+    const [world, per, vin, lug, cor, teo, cro] = await Promise.all(
+      ["world","personas","vinculos","lugares","corrientes","teorias","cronologia"].map(get));
+    D.per = per; D.vin = vin; D.lug = lug; D.cor = cor; D.teo = teo; D.cro = cro; D.sim = window.SIMBOLOS;
+    per.forEach(p => IDX.p[p.id] = p);
+    lug.l.forEach(l => IDX.l[l.id] = l);
+    cor.forEach(c => IDX.c[c.id] = c);
+    D.sim.forEach(s => IDX.s[s.id] = s);
+    teo.t.forEach(t => IDX.t[t.id] = t);
+    Object.keys(lug.cats).forEach(k => S.cats.add(k));
+    Object.keys(vin.tipos).forEach(k => S.gtypes.add(k));
+    log("TRAZANDO COSTAS…");
+    prepWorld(world);
+    buildGraph();
+    $("#mFig").textContent = per.length;
+    $("#mLug").textContent = lug.l.length;
+    $("#mVin").textContent = vin.v.length;
+    $("#mSim").textContent = D.sim.length;
+    $("#mTeo").textContent = teo.t.length;
+    buildRail(); bindUI(); resize();
+    setView("mapa");
+    $("#boot").classList.add("out");
+    setTimeout(() => $("#boot").remove(), 600);
+    loadThumbs();
+    fromHash();
+  }catch(e){
+    console.error(e);
+    log("NO SE PUDO ABRIR EL ARCHIVO · " + e.message);
+  }
+}
+
+/* ───────────── lienzo ───────────── */
+const cv = $("#stage"), ctx = cv.getContext("2d");
+let W = 0, H = 0, DPR = 1, dirty = true;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * DPR; cv.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  dirty = true;
+}
+window.addEventListener("resize", resize);
+function loop(){
+  if (S.view === "red") { if (G.alpha > 0.002 || G.drag) { tick(); dirty = true; } }
+  if (M.fly) { stepFly(); dirty = true; }
+  if (dirty) { dirty = false; draw(); }
+  requestAnimationFrame(loop);
+}
+function draw(){
+  ctx.clearRect(0, 0, W, H);
+  if (S.view === "mapa") drawMap();
+  else if (S.view === "red") drawGraph();
+}
+
+/* ═══════════════ MAPA ═══════════════ */
+const M = {cx:0.53, cy:0.36, z:3.2, fly:null};
+let LAND = [], LAKES = [], BORD = [];
+const mx = lon => (lon + 180) / 360;
+const my = lat => { const f = Math.max(-85, Math.min(85, lat)) * Math.PI / 180; return (1 - Math.log(Math.tan(Math.PI/4 + f/2)) / Math.PI) / 2; };
+function prepWorld(w){
+  const pk = arr => arr.map(r => { const a = new Float32Array(r.length * 2); r.forEach((p, i) => { a[i*2] = mx(p[0]); a[i*2+1] = my(p[1]); }); return a; });
+  LAND = pk(w.land); LAKES = pk(w.lakes || []); BORD = pk(w.borders || []);
+  M.cx = mx(14); M.cy = my(41);
+}
+const msc = () => Math.max(W, 600) * M.z;
+const toS = (X, Y) => [W/2 + (X - M.cx) * msc(), H/2 + (Y - M.cy) * msc()];
+const toW = (sx, sy) => [M.cx + (sx - W/2) / msc(), M.cy + (sy - H/2) / msc()];
+function clampMap(){
+  M.z = Math.max(0.9, Math.min(60, M.z));
+  M.cx = Math.max(0, Math.min(1, M.cx));
+  M.cy = Math.max(0.05, Math.min(0.95, M.cy));
+}
+function polys(list, close){
+  const k = msc(), ox = W/2 - M.cx * k, oy = H/2 - M.cy * k;
+  ctx.beginPath();
+  for (const a of list){
+    ctx.moveTo(a[0]*k + ox, a[1]*k + oy);
+    for (let i = 2; i < a.length; i += 2) ctx.lineTo(a[i]*k + ox, a[i+1]*k + oy);
+    if (close) ctx.closePath();
+  }
+}
+function mapPlaces(){ return D.lug.l.filter(l => S.cats.has(l.cat)); }
+function mapPeople(){ return S.births ? D.per : []; }
+function drawMap(){
+  // fondo
+  const g = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W, H) * .7);
+  g.addColorStop(0, "#100d16"); g.addColorStop(1, "#060509");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // retícula
+  ctx.strokeStyle = "rgba(217,178,92,.06)"; ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let lon = -180; lon <= 180; lon += 15){ const [x] = toS(mx(lon), 0); ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+  for (let lat = -75; lat <= 75; lat += 15){ const [, y] = toS(0, my(lat)); ctx.moveTo(0, y); ctx.lineTo(W, y); }
+  ctx.stroke();
+  // tierra
+  polys(LAND, true);
+  ctx.fillStyle = "#17131d"; ctx.fill();
+  ctx.strokeStyle = "rgba(217,178,92,.38)"; ctx.lineWidth = .8; ctx.stroke();
+  polys(LAKES, true); ctx.fillStyle = "#0a090e"; ctx.fill();
+  ctx.strokeStyle = "rgba(217,178,92,.2)"; ctx.stroke();
+  polys(BORD, false); ctx.strokeStyle = "rgba(217,178,92,.11)"; ctx.setLineDash([2, 3]); ctx.stroke(); ctx.setLineDash([]);
+
+  const sel = S.sel;
+  // vínculos geográficos de la figura seleccionada
+  if (sel && sel.k === "p"){
+    const p = IDX.p[sel.id];
+    const [x0, y0] = toS(mx(p.lg.lon), my(p.lg.lat));
+    ctx.lineWidth = 1;
+    D.lug.l.filter(l => l.p.includes(p.id)).forEach(l => {
+      const [x1, y1] = toS(mx(l.lon), my(l.lat));
+      ctx.strokeStyle = "rgba(243,213,140,.55)"; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0+x1)/2, Math.min(y0, y1) - 30, x1, y1); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+  }
+  if (sel && sel.k === "l"){
+    const l = IDX.l[sel.id];
+    const [x1, y1] = toS(mx(l.lon), my(l.lat));
+    l.p.forEach(pid => { const p = IDX.p[pid]; if (!p) return;
+      const [x0, y0] = toS(mx(p.lg.lon), my(p.lg.lat));
+      ctx.strokeStyle = "rgba(243,213,140,.5)"; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0+x1)/2, Math.min(y0, y1) - 30, x1, y1); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+  }
+
+  const boxes = [];
+  const fits = (x, y, w) => { const b = [x - 2, y - 13, x + w + 2, y + 5]; if (boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false; boxes.push(b); return true; };
+  const labels = [];
+  // figuras (lugar de nacimiento)
+  ctx.font = "500 11px 'IBM Plex Mono', monospace";
+  for (const p of mapPeople()){
+    const [x, y] = toS(mx(p.lg.lon), my(p.lg.lat));
+    if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
+    const on = (sel && sel.k === "p" && sel.id === p.id) || (S.hover && S.hover.k === "p" && S.hover.id === p.id);
+    const c = IDX.c[p.corr[0]]?.c || "#aaa";
+    ctx.beginPath(); ctx.arc(x, y, on ? 5.5 : 3.4, 0, 7);
+    ctx.fillStyle = "#07060a"; ctx.fill();
+    ctx.strokeStyle = c; ctx.lineWidth = on ? 2 : 1.4; ctx.stroke();
+    if (M.z > 7 || on) labels.push({x:x + 8, y:y + 4, t:p.n, on, pr:on ? 3 : 0, f:"500 11px 'IBM Plex Mono', monospace"});
+  }
+  // lugares
+  ctx.font = "600 15px 'Cormorant Garamond', serif";
+  for (const l of mapPlaces()){
+    const [x, y] = toS(mx(l.lon), my(l.lat));
+    if (x < -30 || y < -30 || x > W + 30 || y > H + 30) continue;
+    const on = (sel && sel.k === "l" && sel.id === l.id) || (S.hover && S.hover.k === "l" && S.hover.id === l.id);
+    const c = D.lug.cats[l.cat].c, r = on ? 8 : 5.5;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = c; ctx.globalAlpha = on ? 1 : .9; ctx.fillRect(-r/2, -r/2, r, r);
+    ctx.globalAlpha = 1; ctx.strokeStyle = "#07060a"; ctx.lineWidth = 1; ctx.strokeRect(-r/2, -r/2, r, r);
+    if (on){ ctx.strokeStyle = c; ctx.strokeRect(-r, -r, r*2, r*2); }
+    ctx.restore();
+    if (M.z > 4.5 || on) labels.push({x:x + 10, y:y + 5, t:l.n, on, pr:on ? 3 : 1, f:"600 15px 'Cormorant Garamond', serif"});
+  }
+  labels.sort((a, b) => b.pr - a.pr);
+  ctx.lineWidth = 3; ctx.strokeStyle = "rgba(7,6,10,.85)";
+  for (const lb of labels){
+    ctx.font = lb.f;
+    if (!fits(lb.x, lb.y, ctx.measureText(lb.t).width) && !lb.on) continue;
+    ctx.fillStyle = lb.on ? "#f3d58c" : "rgba(233,223,200,.88)";
+    ctx.strokeText(lb.t, lb.x, lb.y); ctx.fillText(lb.t, lb.x, lb.y);
+  }
+}
+function pickMap(sx, sy){
+  let best = null, bd = 14 * 14;
+  for (const l of mapPlaces()){
+    const [x, y] = toS(mx(l.lon), my(l.lat)); const d = (x-sx)**2 + (y-sy)**2;
+    if (d < bd){ bd = d; best = {k:"l", id:l.id}; }
+  }
+  for (const p of mapPeople()){
+    const [x, y] = toS(mx(p.lg.lon), my(p.lg.lat)); const d = (x-sx)**2 + (y-sy)**2;
+    if (d < bd * .7){ bd = d; best = {k:"p", id:p.id}; }
+  }
+  return best;
+}
+function flyTo(lon, lat, z){
+  M.fly = {x0:M.cx, y0:M.cy, z0:M.z, x1:mx(lon), y1:my(lat), z1:z ?? Math.max(M.z, 8), t0:performance.now()};
+}
+function stepFly(){
+  const f = M.fly; f.t = Math.min(1, (performance.now() - f.t0) / 1100);
+  const e = f.t < .5 ? 2*f.t*f.t : 1 - (-2*f.t + 2)**2 / 2;
+  M.cx = f.x0 + (f.x1 - f.x0) * e; M.cy = f.y0 + (f.y1 - f.y0) * e;
+  M.z = Math.exp(Math.log(f.z0) + (Math.log(f.z1) - Math.log(f.z0)) * e);
+  if (f.t >= 1) M.fly = null;
+}
+
+/* ═══════════════ RED DE VÍNCULOS ═══════════════ */
+const G = {nodes:[], edges:[], k:.75, x:0, y:0, alpha:1, drag:null};
+const timeT = y => { if (y == null) y = -800; return y < 1400 ? (y + 800) / 2200 * .28 : .28 + (y - 1400) / 620 * .72; };
+function buildGraph(){
+  const deg = {};
+  D.vin.v.forEach(([a, b]) => { deg[a] = (deg[a] || 0) + 1; deg[b] = (deg[b] || 0) + 1; });
+  G.nodes = D.per.map(p => ({id:p.id, p, x:(timeT(p.y0) - .5) * 900 + (Math.random() - .5) * 60, y:(Math.random() - .5) * 500, vx:0, vy:0, r:6 + Math.sqrt(deg[p.id] || 0) * 3.2, deg:deg[p.id] || 0}));
+  G.byId = {}; G.nodes.forEach(n => G.byId[n.id] = n);
+  G.edges = D.vin.v.map(([a, b, t, note]) => ({a:G.byId[a], b:G.byId[b], t, note})).filter(e => e.a && e.b);
+}
+function gVisible(n){ return !S.gcorr.size || n.p.corr.some(c => S.gcorr.has(c)); }
+function gEdges(){ return G.edges.filter(e => S.gtypes.has(e.t) && gVisible(e.a) && gVisible(e.b)); }
+function tick(){
+  const ns = G.nodes.filter(gVisible), es = gEdges(), a = G.alpha;
+  for (let i = 0; i < ns.length; i++){
+    const u = ns[i];
+    for (let j = i + 1; j < ns.length; j++){
+      const v = ns[j]; let dx = v.x - u.x, dy = v.y - u.y, d2 = dx*dx + dy*dy + .01;
+      if (d2 > 250000) continue;
+      const d = Math.sqrt(d2), mn = u.r + v.r + 46;
+      const f = (5200 / d2 + (d < mn ? (mn - d) * .5 : 0)) * a;
+      dx /= d; dy /= d; u.vx -= dx*f; u.vy -= dy*f; v.vx += dx*f; v.vy += dy*f;
+    }
+  }
+  for (const e of es){
+    const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx*dx + dy*dy) + .01;
+    const f = (d - 125) * .03 * a; e.a.vx += dx/d*f; e.a.vy += dy/d*f; e.b.vx -= dx/d*f; e.b.vy -= dy/d*f;
+  }
+  for (const n of ns){
+    if (S.timeAxis){ n.vx += ((timeT(n.p.y0) - .5) * 1400 - n.x) * .08 * a; }
+    else n.vx -= n.x * .004 * a;
+    n.vy -= n.y * .004 * a;
+    if (G.drag && G.drag.n === n) { n.vx = n.vy = 0; continue; }
+    n.vx *= .6; n.vy *= .6; n.x += n.vx; n.y += n.vy;
+  }
+  G.alpha *= .985;
+}
+function reheat(v = .7){ G.alpha = Math.max(G.alpha, v); }
+const gS = (x, y) => [W/2 + (x + G.x) * G.k, H/2 + (y + G.y) * G.k];
+const gW = (sx, sy) => [(sx - W/2) / G.k - G.x, (sy - H/2) / G.k - G.y];
+function neighbors(id){
+  const s = new Set([id]);
+  gEdges().forEach(e => { if (e.a.id === id) s.add(e.b.id); if (e.b.id === id) s.add(e.a.id); });
+  return s;
+}
+function drawGraph(){
+  const g = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W, H) * .7);
+  g.addColorStop(0, "#110e18"); g.addColorStop(1, "#060509");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // eje temporal
+  if (S.timeAxis){
+    ctx.font = "500 10px 'IBM Plex Mono', monospace"; ctx.fillStyle = "rgba(217,178,92,.5)"; ctx.strokeStyle = "rgba(217,178,92,.1)";
+    [-500, 0, 500, 1000, 1400, 1500, 1600, 1700, 1800, 1900, 2000].forEach(y => {
+      const [sx] = gS((timeT(y) - .5) * 1400, 0);
+      ctx.beginPath(); ctx.moveTo(sx, 70); ctx.lineTo(sx, H - 40); ctx.stroke();
+      ctx.fillText(yr(y), sx + 4, 76);
+    });
+  }
+  const focus = S.hover?.k === "p" ? S.hover.id : (S.sel?.k === "p" ? S.sel.id : null);
+  const nb = focus ? neighbors(focus) : null;
+  const es = gEdges();
+  for (const e of es){
+    const on = nb && (e.a.id === focus || e.b.id === focus);
+    const [x1, y1] = gS(e.a.x, e.a.y), [x2, y2] = gS(e.b.x, e.b.y);
+    ctx.strokeStyle = D.vin.tipos[e.t].c;
+    ctx.globalAlpha = nb ? (on ? .95 : .06) : .38;
+    ctx.lineWidth = on ? 2 : 1.1;
+    if (e.t === "rival") ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.setLineDash([]);
+    if (e.t === "maestro" || e.t === "influencia" || e.t === "traduce"){
+      const ang = Math.atan2(y2 - y1, x2 - x1), rr = e.b.r * G.k + 3;
+      const ax = x2 - Math.cos(ang) * rr, ay = y2 - Math.sin(ang) * rr;
+      ctx.fillStyle = D.vin.tipos[e.t].c;
+      ctx.beginPath(); ctx.moveTo(ax, ay);
+      ctx.lineTo(ax - Math.cos(ang - .4) * 7, ay - Math.sin(ang - .4) * 7);
+      ctx.lineTo(ax - Math.cos(ang + .4) * 7, ay - Math.sin(ang + .4) * 7); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+  ctx.textAlign = "center";
+  for (const n of G.nodes){
+    if (!gVisible(n)) continue;
+    const [x, y] = gS(n.x, n.y), r = n.r * Math.max(.6, Math.min(G.k, 1.8));
+    if (x < -60 || y < -60 || x > W + 60 || y > H + 60) continue;
+    const dim = nb && !nb.has(n.id);
+    const c = IDX.c[n.p.corr[0]]?.c || "#aaa";
+    ctx.globalAlpha = dim ? .18 : 1;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = "#0e0b13"; ctx.fill();
+    const im = IMG[n.id];
+    if (im && r > 7){
+      ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - 1.5, 0, 7); ctx.clip();
+      const s = Math.max((r*2) / im.width, (r*2) / im.height);
+      ctx.drawImage(im, x - im.width * s / 2, y - im.height * s / 2.6, im.width * s, im.height * s);
+      ctx.restore();
+    }
+    ctx.lineWidth = (focus === n.id) ? 3 : 1.8; ctx.strokeStyle = c;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
+    if (G.k > 1.05 || n.deg >= 4 || focus === n.id || (nb && nb.has(n.id))){
+      ctx.font = (focus === n.id ? "600 16px" : "600 14px") + " 'Cormorant Garamond', serif";
+      ctx.lineWidth = 3; ctx.strokeStyle = "rgba(7,6,10,.9)";
+      ctx.strokeText(n.p.n, x, y + r + 14);
+      ctx.fillStyle = focus === n.id ? "#f3d58c" : "rgba(233,223,200,.9)";
+      ctx.fillText(n.p.n, x, y + r + 14);
+    }
+  }
+  ctx.globalAlpha = 1; ctx.textAlign = "left";
+}
+function pickGraph(sx, sy){
+  let best = null, bd = Infinity;
+  for (const n of G.nodes){
+    if (!gVisible(n)) continue;
+    const [x, y] = gS(n.x, n.y), r = n.r * Math.max(.6, Math.min(G.k, 1.8)) + 4;
+    const d = (x-sx)**2 + (y-sy)**2;
+    if (d < r*r && d < bd){ bd = d; best = n; }
+  }
+  return best;
+}
+function centerNode(id){
+  const n = G.byId[id]; if (!n) return;
+  const sx = G.x, sy = G.y, tx = -n.x, ty = -n.y; let t = 0;
+  const go = () => { t = Math.min(1, t + .06); const e = 1 - (1 - t) ** 3; G.x = sx + (tx - sx) * e; G.y = sy + (ty - sy) * e; dirty = true; if (t < 1) requestAnimationFrame(go); };
+  go();
+}
+
+/* ───────────── interacción en el lienzo ───────────── */
+const ptrs = new Map(); let pan = null, moved = false, pinch = null;
+cv.addEventListener("pointerdown", e => {
+  cv.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId, [e.offsetX, e.offsetY]); moved = false;
+  if (ptrs.size === 2){ const [a, b] = [...ptrs.values()]; pinch = {d:Math.hypot(a[0]-b[0], a[1]-b[1]), z:S.view === "mapa" ? M.z : G.k}; pan = null; return; }
+  if (S.view === "red"){
+    const n = pickGraph(e.offsetX, e.offsetY);
+    if (n){ G.drag = {n}; reheat(.3); return; }
+  }
+  pan = {x:e.offsetX, y:e.offsetY, cx:M.cx, cy:M.cy, gx:G.x, gy:G.y};
+  cv.classList.add("drag"); M.fly = null;
+});
+cv.addEventListener("pointermove", e => {
+  const x = e.offsetX, y = e.offsetY;
+  if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [x, y]);
+  if (pinch && ptrs.size === 2){
+    const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0]-b[0], a[1]-b[1]);
+    if (S.view === "mapa"){ M.z = pinch.z * d / pinch.d; clampMap(); } else G.k = Math.max(.25, Math.min(4, pinch.z * d / pinch.d));
+    dirty = true; return;
+  }
+  if (G.drag){ const [wx, wy] = gW(x, y); G.drag.n.x = wx; G.drag.n.y = wy; moved = true; reheat(.25); return; }
+  if (pan){
+    const dx = x - pan.x, dy = y - pan.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    if (S.view === "mapa"){ M.cx = pan.cx - dx / msc(); M.cy = pan.cy - dy / msc(); clampMap(); }
+    else { G.x = pan.gx + dx / G.k; G.y = pan.gy + dy / G.k; }
+    dirty = true; return;
+  }
+  hover(x, y);
+});
+const endPtr = e => {
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinch = null;
+  const wasDrag = G.drag; G.drag = null;
+  if (!moved && e.type === "pointerup"){
+    if (S.view === "mapa"){ const h = pickMap(e.offsetX, e.offsetY); if (h) open(h.k, h.id); }
+    else if (S.view === "red"){ const n = wasDrag?.n || pickGraph(e.offsetX, e.offsetY); if (n) open("p", n.id); }
+  }
+  pan = null; cv.classList.remove("drag");
+};
+cv.addEventListener("pointerup", endPtr);
+cv.addEventListener("pointercancel", endPtr);
+cv.addEventListener("pointerleave", () => { if (!pan) { S.hover = null; $("#tip").hidden = true; dirty = true; } });
+cv.addEventListener("wheel", e => {
+  e.preventDefault();
+  const f = Math.exp(-e.deltaY * .0015);
+  if (S.view === "mapa"){
+    const [wx, wy] = toW(e.offsetX, e.offsetY);
+    M.z *= f; clampMap(); M.fly = null;
+    const [nx, ny] = toW(e.offsetX, e.offsetY); M.cx += wx - nx; M.cy += wy - ny; clampMap();
+  } else {
+    const [wx, wy] = gW(e.offsetX, e.offsetY);
+    G.k = Math.max(.25, Math.min(4, G.k * f));
+    const [nx, ny] = gW(e.offsetX, e.offsetY); G.x += nx - wx; G.y += ny - wy;
+  }
+  dirty = true;
+}, {passive:false});
+function hover(x, y){
+  let h = null, html = "";
+  if (S.view === "mapa"){
+    h = pickMap(x, y);
+    if (h?.k === "l"){ const l = IDX.l[h.id]; html = `<b>${esc(l.n)}</b><span>${esc(D.lug.cats[l.cat].n)} · ${esc(l.pais)} · ${esc(l.era)}</span>`; }
+    if (h?.k === "p"){ const p = IDX.p[h.id]; html = `<b>${esc(p.n)}</b><span>Nace en ${esc(p.lg.n)} · ${esc(p.a)}</span>`; }
+  } else if (S.view === "red"){
+    const n = pickGraph(x, y);
+    if (n){ h = {k:"p", id:n.id}; html = `<b>${esc(n.p.n)}</b><span>${esc(n.p.a)} · ${esc(n.p.rol)} · ${n.deg} vínculos</span>`; }
+  }
+  const same = (h?.id === S.hover?.id && h?.k === S.hover?.k);
+  S.hover = h;
+  const tip = $("#tip");
+  if (h){ tip.innerHTML = html; tip.hidden = false; tip.style.left = Math.min(x + 16, W - 290) + "px"; tip.style.top = (y + 16) + "px"; }
+  else tip.hidden = true;
+  cv.classList.toggle("hov", !!h);
+  if (!same) dirty = true;
+}
+
+/* ═══════════════ VISTAS ═══════════════ */
+function setView(v){
+  S.view = v;
+  document.querySelectorAll("#views button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $("#crono").hidden = v !== "crono";
+  cv.style.visibility = v === "crono" ? "hidden" : "visible";
+  $("#stMode").innerHTML = `<b>${{mapa:"MAPA", red:"RED DE VÍNCULOS", crono:"CRONOLOGÍA"}[v]}</b>`;
+  if (v === "red") reheat(.9);
+  if (v === "crono") renderCrono();
+  legend(); dirty = true;
+}
+function legend(){
+  let h = "", info = "";
+  if (S.view === "mapa"){
+    h = Object.entries(D.lug.cats).map(([k, c]) => `<span><i style="background:${c.c}"></i>${esc(c.n)}</span>`).join("") + `<span><i style="border:1.5px solid var(--au);border-radius:50%;transform:none"></i>Nacimiento</span>`;
+    info = "ARRASTRA · RUEDA PARA ACERCAR · TOCA UN PUNTO";
+  } else if (S.view === "red"){
+    h = `<button class="lg${S.timeAxis ? " on" : ""}" data-a="time">EJE TEMPORAL</button>` +
+      (S.gcorr.size ? `<button class="lg on" data-a="all">${esc([...S.gcorr].map(k => IDX.c[k].n).join(", "))} ✕</button>` : "") +
+      Object.entries(D.vin.tipos).map(([k, c]) => `<button class="lg${S.gtypes.has(k) ? " on" : ""}" data-t="${k}"><i class="ln" style="background:${c.c}"></i>${esc(c.n)}</button>`).join("");
+    info = "ARRASTRA LOS NODOS · → DIRECCIÓN DE LA INFLUENCIA";
+  } else info = `${D.cro.length} ACONTECIMIENTOS`;
+  $("#legend").innerHTML = h; $("#stInfo").textContent = info;
+}
+
+/* ═══════════════ RAÍL Y PANELES ═══════════════ */
+const ICON = {
+  figuras:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/>',
+  lugares:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  corrientes:'<path d="M4 6c4 0 4 4 8 4s4-4 8-4M4 12c4 0 4 4 8 4s4-4 8-4M4 18c4 0 4 3 8 3s4-3 8-3"/>',
+  simbolos:'<path d="M12 3l2.6 6.3 6.9.5-5.3 4.4 1.7 6.6L12 17.3 6.1 20.8l1.7-6.6L2.5 9.8l6.9-.5z"/>',
+  teorias:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+  web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  cuaderno:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 12h6"/>',
+  acerca:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
+};
+const SECC = [["figuras","FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["teorias","TEORÍAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["acerca","ACERCA DE ARCANUM"]];
+function buildRail(){
+  $("#rail").innerHTML = SECC.map(s => s ? `<button data-p="${s[0]}" data-tip="${s[1]}" aria-label="${s[1]}"><svg viewBox="0 0 24 24">${ICON[s[0]]}</svg>${s[0] === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
+  $("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) togglePanel(b.dataset.p); });
+  nbBadge();
+}
+function togglePanel(p, force){
+  if (p === "simbolos"){ openSala(); return; }
+  if (S.panel === p && !force){ closePanel(); return; }
+  S.panel = p;
+  document.querySelectorAll("#rail button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  const t = SECC.find(s => s && s[0] === p)[1];
+  $("#panelT").textContent = t; $("#panel").hidden = false;
+  RENDER[p]();
+}
+function closePanel(){ S.panel = null; $("#panel").hidden = true; document.querySelectorAll("#rail button").forEach(b => b.classList.remove("on")); }
+const corrChip = (id, on, attr = "data-c") => { const c = IDX.c[id]; return c ? `<button class="${on ? "on" : ""}" ${attr}="${id}"><i style="background:${c.c}"></i>${esc(c.n)}</button>` : ""; };
+const avatar = p => THUMB[p.id] ? `<img src="${esc(THUMB[p.id])}" alt="" loading="lazy">` : esc(p.n[0]);
+
+const RENDER = {
+  figuras(){
+    const B = $("#panelB");
+    B.innerHTML = `<div class="fld"><input id="pq" type="search" placeholder="Filtrar figuras…" value="${esc(S.pq)}"></div>
+      <div class="grp"><span>CORRIENTE</span><button class="btn" id="psort" style="padding:2px 7px">${S.psort === "crono" ? "ORDEN: CRONOLÓGICO" : "ORDEN: A–Z"}</button></div>
+      <div class="chips" id="pchips">${D.cor.map(c => corrChip(c.id, S.pfilter.has(c.id))).join("")}</div>
+      <div id="plist"></div>`;
+    const list = () => {
+      const q = norm(S.pq);
+      let ps = D.per.filter(p => (!S.pfilter.size || p.corr.some(c => S.pfilter.has(c))) && (!q || norm(p.n + " " + p.rol + " " + p.lg.n).includes(q)));
+      ps.sort(S.psort === "crono" ? (a, b) => (a.y0 ?? -9999) - (b.y0 ?? -9999) : (a, b) => a.n.localeCompare(b.n, "es"));
+      $("#plist").innerHTML = `<div class="grp"><span>${ps.length} FIGURAS</span></div>` + ps.map(p =>
+        `<button class="item${S.sel?.k === "p" && S.sel.id === p.id ? " on" : ""}" data-id="${p.id}"><span class="av">${avatar(p)}</span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.a)} · ${esc(p.rol)}</span></span><span class="dot" style="background:${IDX.c[p.corr[0]].c}"></span></button>`).join("");
+    };
+    list();
+    $("#pq").oninput = e => { S.pq = e.target.value; list(); };
+    $("#psort").onclick = () => { S.psort = S.psort === "crono" ? "az" : "crono"; RENDER.figuras(); };
+    $("#pchips").onclick = e => { const b = e.target.closest("button"); if (!b) return; const c = b.dataset.c; S.pfilter.has(c) ? S.pfilter.delete(c) : S.pfilter.add(c); b.classList.toggle("on"); list(); };
+    $("#plist").onclick = e => { const b = e.target.closest(".item"); if (b) open("p", b.dataset.id, true); };
+  },
+  lugares(){
+    const B = $("#panelB"), cnt = {};
+    D.lug.l.forEach(l => cnt[l.cat] = (cnt[l.cat] || 0) + 1);
+    B.innerHTML = `<div class="grp"><span>CAPAS DEL MAPA</span></div>` +
+      Object.entries(D.lug.cats).map(([k, c]) => `<button class="toggle${S.cats.has(k) ? " on" : ""}" data-cat="${k}"><span class="sw"><i></i></span><span class="c" style="background:${c.c}"></span><span class="nm">${esc(c.n)}</span><span class="ct">${cnt[k] || 0}</span></button>`).join("") +
+      `<button class="toggle${S.births ? " on" : ""}" data-cat="_births"><span class="sw"><i></i></span><span class="c" style="border:1.5px solid var(--au);border-radius:50%;transform:none"></span><span class="nm">Lugar de nacimiento de las figuras</span><span class="ct">${D.per.length}</span></button>
+      <div class="fld"><input id="lq" type="search" placeholder="Filtrar lugares o países…"></div><div id="llist"></div>`;
+    const list = (q = "") => {
+      q = norm(q);
+      const ls = D.lug.l.filter(l => !q || norm(l.n + " " + l.pais + " " + l.res).includes(q)).sort((a, b) => a.pais.localeCompare(b.pais, "es") || a.n.localeCompare(b.n, "es"));
+      let last = "";
+      $("#llist").innerHTML = ls.map(l => { const h = l.pais !== last ? `<div class="grp"><span>${esc(l.pais.toUpperCase())}</span></div>` : ""; last = l.pais;
+        return h + `<button class="item" data-id="${l.id}"><span class="dot" style="background:${D.lug.cats[l.cat].c}"></span><span class="tx"><b>${esc(l.n)}</b><span>${esc(D.lug.cats[l.cat].n)} · ${esc(l.era)}</span></span></button>`; }).join("");
+    };
+    list();
+    $("#lq").oninput = e => list(e.target.value);
+    B.querySelectorAll(".toggle").forEach(t => t.onclick = () => {
+      const k = t.dataset.cat;
+      if (k === "_births") S.births = !S.births; else S.cats.has(k) ? S.cats.delete(k) : S.cats.add(k);
+      t.classList.toggle("on"); dirty = true;
+    });
+    $("#llist").onclick = e => { const b = e.target.closest(".item"); if (b) open("l", b.dataset.id, true); };
+  },
+  corrientes(){
+    $("#panelB").innerHTML = `<p class="hint">Cada corriente con sus creencias centrales según sus propios textos. Describir una creencia no implica afirmarla.</p>` +
+      D.cor.map(c => {
+        const n = D.per.filter(p => p.corr.includes(c.id)).length;
+        return `<div class="corr"><h3><i style="background:${c.c}"></i>${esc(c.n)}</h3><div class="era">${esc(c.era)} · ${n} FIGURAS</div><p>${esc(c.res)}</p>
+        <ul>${c.cree.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p style="margin-top:7px;font-size:11px;color:var(--txt-faint)">Textos: ${c.textos.map(esc).join(" · ")}</p>
+        <div class="acts"><button class="btn" data-red="${c.id}">VER EN LA RED</button><button class="btn" data-fig="${c.id}">FIGURAS</button><button class="btn" data-web="${esc(c.n)}">BUSCAR EN LA WEB</button><button class="btn${inNb("c", c.id) ? " saved" : ""}" data-save="${c.id}">${inNb("c", c.id) ? "GUARDADO" : "GUARDAR"}</button></div></div>`;
+      }).join("");
+    $("#panelB").onclick = e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.red){ S.gcorr = new Set([b.dataset.red]); setView("red"); reheat(1); }
+      if (b.dataset.fig){ S.pfilter = new Set([b.dataset.fig]); togglePanel("figuras", true); }
+      if (b.dataset.web){ webSearch(b.dataset.web); }
+      if (b.dataset.save){ const c = IDX.c[b.dataset.save]; nbToggle({k:"c", id:c.id, t:c.n}); RENDER.corrientes(); }
+    };
+  },
+  teorias(){
+    const st = D.teo.estados;
+    $("#panelB").innerHTML = `<p class="hint">Hipótesis, leyendas y debates del campo, con lo que dice hoy la investigación.</p>
+      <div class="chips">${Object.entries(st).map(([k, s]) => `<span class="chip"><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join("")}</div>` +
+      D.teo.t.map(t => `<div class="teo" data-id="${t.id}"><span class="st" style="color:${st[t.st].c};border-color:${st[t.st].c}">${esc(st[t.st].n.toUpperCase())}</span><h3>${esc(t.n)}</h3><p>${esc(t.tesis)}</p></div>`).join("");
+    $("#panelB").onclick = e => { const d = e.target.closest(".teo"); if (d) open("t", d.dataset.id); };
+  },
+  web(){ renderWeb(); },
+  cuaderno(){ renderNb(); },
+  acerca(){
+    $("#panelB").innerHTML = `<div class="about">
+      <h3>Qué es</h3><p><strong>ARCANUM</strong> es un atlas para investigar la historia del ocultismo y el esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó.</p>
+      <h3>Cómo usarlo</h3><p><strong>Mapa</strong>: lugares de interés y lugares de nacimiento. <strong>Red</strong>: maestros, discípulos, influencias y rupturas; activa el eje temporal para ordenar por época. <strong>Cronología</strong>: hitos desde Pitágoras hasta hoy. Busca con <strong>/</strong> y guarda lo que te interese en el <strong>cuaderno</strong>, que puedes exportar en Markdown.</p>
+      <h3>Búsqueda en tiempo real</h3><p>Consulta en vivo Wikipedia (español e inglés), Wikidata, Internet Archive (libros y textos escaneados), Open Library, artículos académicos (Crossref) y, de forma opcional, noticias recientes vía GDELT. Las fichas de figuras cargan su resumen e imagen desde Wikipedia en el momento.</p>
+      <h3>Criterio</h3><p>ARCANUM describe creencias, no las afirma. Cada teoría lleva su estado según la investigación actual (consenso, debatido, refutado o sin resolver). Las coordenadas de algunos lugares son aproximadas.</p>
+      <h3>Atajos</h3><p><strong>/</strong> buscar · <strong>1 2 3</strong> cambiar de vista · <strong>Esc</strong> cerrar</p>
+      <p style="margin-top:16px;color:var(--txt-faint)">Cartografía: Natural Earth (dominio público). Imágenes y resúmenes: Wikipedia, CC BY-SA. Código abierto.</p></div>`;
+  }
+};
+
+/* ═══════════════ FICHAS ═══════════════ */
+function open(k, id, fly){
+  S.sel = {k, id}; dirty = true;
+  const B = $("#dsB"); $("#dossier").hidden = false; B.scrollTop = 0;
+  ({p:dsPersona, l:dsLugar, s:dsSimbolo, t:dsTeoria, w:dsWeb}[k])(id, B);
+  if (k !== "w") history.replaceState(null, "", "#" + k + "=" + id);
+  if (fly){
+    if (k === "p" && S.view === "mapa") flyTo(IDX.p[id].lg.lon, IDX.p[id].lg.lat);
+    if (k === "p" && S.view === "red") centerNode(id);
+    if (k === "l"){ if (S.view !== "mapa") setView("mapa"); flyTo(IDX.l[id].lon, IDX.l[id].lat); }
+  }
+  if (S.panel === "figuras") document.querySelectorAll("#plist .item").forEach(b => b.classList.toggle("on", k === "p" && b.dataset.id === id));
+}
+function closeDs(){ $("#dossier").hidden = true; S.sel = null; dirty = true; history.replaceState(null, "", location.pathname + location.search); }
+const sec = (t, h) => h ? `<div class="ds-sec"><h4>${t}</h4>${h}</div>` : "";
+const saveBtn = (k, id, t, u) => `<button class="btn${inNb(k, id) ? " saved" : ""}" data-save='${esc(JSON.stringify({k, id, t, u}))}'>${inNb(k, id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"}</button>`;
+function bindDs(B){
+  B.onclick = e => {
+    const b = e.target.closest("[data-go],[data-save],[data-web],[data-fly],[data-gored]"); if (!b) return;
+    if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id, true); }
+    if (b.dataset.save){ const o = JSON.parse(b.dataset.save); nbToggle(o); const on = inNb(o.k, o.id); b.classList.toggle("saved", on); b.textContent = on ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"; }
+    if (b.dataset.web){ webSearch(b.dataset.web); }
+    if (b.dataset.fly){ const [lon, lat] = b.dataset.fly.split(",").map(Number); if (S.view !== "mapa") setView("mapa"); flyTo(lon, lat); }
+    if (b.dataset.gored){ S.gcorr.clear(); setView("red"); centerNode(b.dataset.gored); }
+  };
+}
+function dsPersona(id, B){
+  const p = IDX.p[id];
+  $("#dsT").textContent = "FIGURA";
+  const links = D.vin.v.filter(v => v[0] === id || v[1] === id);
+  const places = D.lug.l.filter(l => l.p.includes(id));
+  const teos = D.teo.t.filter(t => t.p.includes(id));
+  const ev = D.cro.filter(e => e[2].includes(id));
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg">${THUMB[id] ? "" : esc(p.n[0])}</div><div class="ds-t">
+      <div class="ds-tag">${esc(p.rol.toUpperCase())}</div><h2>${esc(p.n)}</h2>
+      <div class="sub">${esc(p.a)}<br>Nace en <button class="link" style="display:inline;border:0;padding:0;width:auto;color:var(--au-hi)" data-fly="${p.lg.lon},${p.lg.lat}">${esc(p.lg.n)}</button></div></div></div>` +
+    sec("CORRIENTES", `<div class="chips">${p.corr.map(c => `<span class="chip"><i style="background:${IDX.c[c].c}"></i>${esc(IDX.c[c].n)}</span>`).join("")}</div>`) +
+    sec("SEMBLANZA", `<p>${esc(p.res)}</p>`) +
+    sec("CREENCIAS Y DOCTRINAS", `<ul>${p.cree.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`) +
+    sec("OBRAS", `<ul>${p.obras.map(x => `<li><i>${esc(x)}</i></li>`).join("")}</ul>`) +
+    sec(`PERSONAS VINCULADAS · ${links.length}`, links.map(([a, b, t, note]) => {
+      const o = IDX.p[a === id ? b : a], dir = t === "maestro" ? (a === id ? "discípulo" : "maestro") : t === "influencia" ? (a === id ? "influyó en" : "influido por") : t === "traduce" ? (a === id ? "traducido por" : "tradujo a") : D.vin.tipos[t].n.toLowerCase();
+      return `<button class="link" data-go="p:${o.id}" title="${esc(note)}"><span class="k" style="background:${D.vin.tipos[t].c}"></span><b>${esc(o.n)}</b><i>${esc(dir)} · ${esc(note)}</i></button>`;
+    }).join("")) +
+    sec("LUGARES DE INTERÉS", places.map(l => `<button class="link" data-go="l:${l.id}"><span class="k" style="background:${D.lug.cats[l.cat].c}"></span><b>${esc(l.n)}</b><i>${esc(l.pais)}</i></button>`).join("")) +
+    sec("TEORÍAS Y DEBATES", teos.map(t => `<button class="link" data-go="t:${t.id}"><span class="k" style="background:${D.teo.estados[t.st].c}"></span><b>${esc(t.n)}</b><i>${esc(D.teo.estados[t.st].n)}</i></button>`).join("")) +
+    sec("CRONOLOGÍA", ev.map(e => `<div class="link"><b style="color:var(--au);width:70px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")) +
+    sec("WIKIPEDIA · EN VIVO", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
+    `<div class="ds-acts"><button class="btn pri" data-web="${esc(p.n)}">INVESTIGAR EN LA WEB</button><button class="btn" data-gored="${id}">VER EN LA RED</button>${saveBtn("p", id, p.n)}</div>`;
+  bindDs(B);
+  if (THUMB[id]) $("#dsImg").style.backgroundImage = `url("${THUMB[id]}")`;
+  wikiInto(p.wiki, "#dsLive", "#dsImg", id);
+}
+function dsLugar(id, B){
+  const l = IDX.l[id], c = D.lug.cats[l.cat];
+  $("#dsT").textContent = "LUGAR";
+  const ev = D.cro.filter(e => e[3] === id);
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img" style="font-size:30px;color:${c.c}">◆</div><div class="ds-t">
+      <div class="ds-tag" style="color:${c.c}">${esc(c.n.toUpperCase())}</div><h2>${esc(l.n)}</h2>
+      <div class="sub">${esc(l.pais)} · ${esc(l.era)}<br>${l.lat.toFixed(3)}°, ${l.lon.toFixed(3)}°</div></div></div>` +
+    sec("DESCRIPCIÓN", `<p>${esc(l.res)}</p>`) +
+    sec("CORRIENTES", `<div class="chips">${l.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
+    sec("FIGURAS VINCULADAS", l.p.map(pid => IDX.p[pid]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
+    sec("ACONTECIMIENTOS", ev.map(e => `<div class="link"><b style="color:var(--au);width:70px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")) +
+    `<div class="ds-acts"><button class="btn pri" data-fly="${l.lon},${l.lat}">VER EN EL MAPA</button><button class="btn" data-web="${esc(l.n)}">BUSCAR EN LA WEB</button>
+     <a class="btn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=15/${l.lat}/${l.lon}">OPENSTREETMAP ↗</a>${saveBtn("l", id, l.n)}</div>`;
+  bindDs(B);
+}
+function svgSym(s, cls = ""){ return `<svg class="sg ${s.cls || ""} ${cls}" viewBox="0 0 100 100" aria-hidden="true">${s.svg}</svg>`; }
+function dsSimbolo(id, B){
+  const s = IDX.s[id];
+  $("#dsT").textContent = "SÍMBOLO";
+  const rel = D.sim.filter(o => o.id !== id && o.corr.some(c => s.corr.includes(c))).slice(0, 8);
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img sym">${svgSym(s)}</div><div class="ds-t"><div class="ds-tag">SÍMBOLO</div><h2>${esc(s.n)}</h2></div></div>` +
+    sec("SIGNIFICADO", `<p>${esc(s.sig)}</p>`) +
+    sec("HISTORIA", `<p>${esc(s.hist)}</p>`) +
+    sec("TRADICIONES", `<div class="chips">${s.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
+    sec("SÍMBOLOS EMPARENTADOS", rel.map(o => `<button class="link" data-go="s:${o.id}"><b>${esc(o.n)}</b></button>`).join("")) +
+    `<div class="ds-acts"><button class="btn pri" data-web="${esc(s.n.split("·")[0].trim())} símbolo">BUSCAR EN LA WEB</button>${saveBtn("s", id, s.n)}</div>`;
+  bindDs(B);
+}
+function dsTeoria(id, B){
+  const t = IDX.t[id], st = D.teo.estados[t.st];
+  $("#dsT").textContent = "TEORÍA";
+  B.innerHTML = `<div class="ds-hero" style="display:block"><span class="st" style="color:${st.c};border-color:${st.c}">${esc(st.n.toUpperCase())}</span>
+      <div class="ds-t"><h2 style="margin-top:9px">${esc(t.n)}</h2></div></div>` +
+    sec("LA TESIS", `<p>${esc(t.tesis)}</p>`) +
+    sec("QUÉ DICE LA INVESTIGACIÓN", `<p>${esc(t.prueba)}</p>`) +
+    sec("FIGURAS IMPLICADAS", t.p.map(pid => IDX.p[pid]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
+    sec("PARA LEER MÁS", `<ul>${t.lee.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`) +
+    `<div class="ds-acts"><button class="btn pri" data-web="${esc(t.n.replace(/[¿?()]/g, ""))}">BUSCAR EN LA WEB</button>${saveBtn("t", id, t.n)}</div>`;
+  bindDs(B);
+}
+function dsWeb(key, B){
+  const [lang, ...rest] = key.split(":"), title = rest.join(":");
+  $("#dsT").textContent = "WIKIPEDIA · " + lang.toUpperCase();
+  const url = `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg">W</div><div class="ds-t"><div class="ds-tag" style="color:var(--cy)">RESULTADO WEB</div><h2>${esc(title)}</h2></div></div>` +
+    sec("RESUMEN · EN VIVO", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
+    `<div class="ds-acts"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">ABRIR ARTÍCULO ↗</a><button class="btn" data-web="${esc(title)}">BUSCAR MÁS FUENTES</button>${saveBtn("w", key, title, url)}</div>`;
+  bindDs(B);
+  wikiInto(title, "#dsLive", "#dsImg", null, lang);
+}
+
+/* ═══════════════ WIKIPEDIA ═══════════════ */
+const WCACHE = new Map();
+async function wikiSummary(title, lang = "es"){
+  const key = lang + ":" + title;
+  if (WCACHE.has(key)) return WCACHE.get(key);
+  const pr = (async () => {
+    const u = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, "_"))}?redirect=true`;
+    let r = await fetch(u);
+    if (r.status === 404){
+      const s = await (await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(title)}&srlimit=1&format=json&origin=*`)).json();
+      const t = s?.query?.search?.[0]?.title; if (!t) return null;
+      r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, "_"))}`);
+    }
+    if (!r.ok) return null;
+    return r.json();
+  })().catch(() => null);
+  WCACHE.set(key, pr);
+  return pr;
+}
+async function wikiInto(title, sel, imgSel, pid, lang = "es"){
+  const box = $(sel); if (!box) return;
+  const target = S.sel;
+  const j = await wikiSummary(title, lang);
+  if (S.sel !== target || !$(sel)) return;
+  if (!j || !j.extract){ box.innerHTML = `Sin resumen disponible. <a href="https://${lang}.wikipedia.org/w/index.php?search=${encodeURIComponent(title)}" target="_blank" rel="noopener">Buscar en Wikipedia ↗</a>`; return; }
+  box.innerHTML = `${esc(j.extract)}<a class="src" href="${esc(j.content_urls?.desktop?.page || "#")}" target="_blank" rel="noopener">WIKIPEDIA · ${esc(j.title)} ↗</a>`;
+  const img = j.thumbnail?.source;
+  if (img && $(imgSel)){ $(imgSel).style.backgroundImage = `url("${img}")`; $(imgSel).textContent = ""; if (pid && !THUMB[pid]) THUMB[pid] = img; }
+}
+async function loadThumbs(){
+  const titles = D.per.map(p => p.wiki);
+  for (let i = 0; i < titles.length; i += 45){
+    const chunk = titles.slice(i, i + 45);
+    try{
+      const u = `https://es.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(chunk.join("|"))}&prop=pageimages&piprop=thumbnail&pithumbsize=160&redirects=1&format=json&origin=*`;
+      const j = await (await fetch(u)).json();
+      const map = {};
+      (j.query.normalized || []).forEach(n => map[n.to] = n.from);
+      (j.query.redirects || []).forEach(n => map[n.to] = map[n.from] || n.from);
+      Object.values(j.query.pages || {}).forEach(pg => {
+        if (!pg.thumbnail) return;
+        const orig = map[pg.title] || pg.title;
+        D.per.filter(p => p.wiki === orig || p.wiki === pg.title).forEach(p => {
+          THUMB[p.id] = pg.thumbnail.source;
+          const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => { IMG[p.id] = im; dirty = true; }; im.src = pg.thumbnail.source;
+        });
+      });
+    }catch(e){ console.warn("miniaturas", e); }
+  }
+  if (S.panel === "figuras") RENDER.figuras();
+}
+
+/* ═══════════════ BÚSQUEDA WEB EN TIEMPO REAL ═══════════════ */
+const SRC = {
+  wes:{n:"Wikipedia ES", on:true},
+  wen:{n:"Wikipedia EN", on:true},
+  wd:{n:"Wikidata", on:false},
+  ia:{n:"Internet Archive", on:true},
+  ol:{n:"Open Library", on:true},
+  cr:{n:"Artículos académicos", on:true},
+  news:{n:"Noticias (GDELT)", on:false}
+};
+let WQ = "", WRES = {}, WSEQ = 0;
+const stripSnip = h => esc(String(h || "").replace(/<span class="searchmatch">/g, "\u0001").replace(/<\/span>/g, "\u0002").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&#039;/g, "'")).replace(/\u0001/g, "<em>").replace(/\u0002/g, "</em>");
+const J = async u => { let r; try { r = await fetch(u); } catch(e){ throw new Error("el servicio no responde o está saturado; reintenta en unos segundos"); } if (!r.ok) throw new Error(r.status === 429 ? "límite de consultas, prueba en un minuto" : "HTTP " + r.status); return r.json(); };
+const FETCH = {
+  async wes(q){ return wikiSearch("es", q); },
+  async wen(q){ return wikiSearch("en", q); },
+  async wd(q){
+    const j = await J(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=es&uselang=es&limit=8&format=json&origin=*`);
+    return (j.search || []).map(s => ({t:s.label, d:esc(s.description || ""), u:s.concepturi, m:s.id}));
+  },
+  async ia(q){
+    const j = await J(`https://archive.org/advancedsearch.php?q=${encodeURIComponent("(" + q + ") AND mediatype:(texts)")}&fl[]=identifier&fl[]=title&fl[]=year&fl[]=creator&rows=8&output=json`);
+    return (j.response?.docs || []).map(d => ({t:Array.isArray(d.title) ? d.title[0] : d.title, d:esc([].concat(d.creator || []).slice(0, 2).join(", ")), u:"https://archive.org/details/" + d.identifier, m:d.year || ""}));
+  },
+  async ol(q){
+    const j = await J(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=8&fields=key,title,author_name,first_publish_year`);
+    return (j.docs || []).map(d => ({t:d.title, d:esc((d.author_name || []).slice(0, 2).join(", ")), u:"https://openlibrary.org" + d.key, m:d.first_publish_year || ""}));
+  },
+  async cr(q){
+    const j = await J(`https://api.crossref.org/works?query=${encodeURIComponent(q)}&rows=8&select=title,author,issued,DOI,container-title`);
+    return (j.message?.items || []).filter(w => w.title?.[0]).map(w => ({t:w.title[0], d:esc([(w.author || []).slice(0, 2).map(a => [a.given, a.family].filter(Boolean).join(" ")).join(", "), w["container-title"]?.[0]].filter(Boolean).join(" · ")), u:"https://doi.org/" + w.DOI, m:w.issued?.["date-parts"]?.[0]?.[0] || ""}));
+  },
+  async news(q){
+    const j = await J(`https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent('"' + q + '"')}&mode=artlist&maxrecords=10&format=json&sort=datedesc`);
+    return (j.articles || []).map(a => ({t:a.title, d:esc(a.domain), u:a.url, m:a.seendate ? a.seendate.slice(0, 4) + "-" + a.seendate.slice(4, 6) + "-" + a.seendate.slice(6, 8) : ""}));
+  }
+};
+async function wikiSearch(lang, q){
+  const j = await J(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=8&format=json&origin=*`);
+  return (j.query?.search || []).map(s => ({t:s.title, d:stripSnip(s.snippet), u:`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(s.title.replace(/ /g, "_"))}`, wiki:lang + ":" + s.title}));
+}
+function webSearch(q){
+  WQ = q; WRES = {};
+  if (S.panel !== "web") togglePanel("web", true); else renderWeb();
+  runWeb();
+}
+async function runWeb(){
+  const q = WQ.trim(); if (!q) return;
+  const seq = ++WSEQ;
+  Object.entries(SRC).filter(([, s]) => s.on).forEach(([k]) => {
+    WRES[k] = {loading:true};
+    FETCH[k](q).then(r => { if (seq === WSEQ){ WRES[k] = {r}; renderWebRes(); } })
+      .catch(e => { if (seq === WSEQ){ WRES[k] = {e:e.message || "error de red"}; renderWebRes(); } });
+  });
+  renderWebRes();
+}
+function renderWeb(){
+  $("#panelB").innerHTML = `<div class="fld"><input id="wq" type="search" placeholder="Ej.: Crowley, alquimia, Golden Dawn…" value="${esc(WQ)}"></div>
+    <div class="chips" id="wsrc">${Object.entries(SRC).map(([k, s]) => `<button class="${s.on ? "on" : ""}" data-s="${k}">${esc(s.n)}</button>`).join("")}</div>
+    <p class="hint">Consulta en vivo fuentes abiertas. Los resultados de Wikipedia se abren dentro de ARCANUM; el resto en una pestaña nueva.</p>
+    <div id="wres" class="wres"></div>`;
+  const inp = $("#wq");
+  inp.onkeydown = e => { if (e.key === "Enter"){ WQ = inp.value; runWeb(); } };
+  $("#wsrc").onclick = e => { const b = e.target.closest("button"); if (!b) return; SRC[b.dataset.s].on = !SRC[b.dataset.s].on; b.classList.toggle("on"); if (WQ) runWeb(); };
+  $("#wres").onclick = e => { const a = e.target.closest("[data-wiki]"); if (a){ e.preventDefault(); open("w", a.dataset.wiki); } };
+  if (!WQ) setTimeout(() => inp.focus(), 50);
+  renderWebRes();
+}
+function renderWebRes(){
+  const box = $("#wres"); if (!box) return;
+  if (!WQ){ box.innerHTML = `<div class="grp"><span>SUGERENCIAS</span></div><div class="chips">${["Hermetismo","Tabla de Esmeralda","Golden Dawn","Thelema","Nag Hammadi","Sefirot","Grimorio","Tarot de Marsella","Rosacruz","Teosofía"].map(s => `<button data-sug="${s}">${s}</button>`).join("")}</div>`;
+    box.querySelectorAll("[data-sug]").forEach(b => b.onclick = () => webSearch(b.dataset.sug)); return; }
+  box.innerHTML = Object.entries(SRC).filter(([k, s]) => s.on && WRES[k]).map(([k, s]) => {
+    const R = WRES[k];
+    const head = `<div class="wsrc">${esc(s.n.toUpperCase())}<span>${R.loading ? '<span class="spin"></span>' : R.e ? "" : (R.r.length + " RESULTADOS")}</span></div>`;
+    if (R.loading) return head;
+    if (R.e) return head + `<p class="hint err">No disponible: ${esc(R.e)}</p>`;
+    if (!R.r.length) return head + `<p class="hint">Sin resultados.</p>`;
+    return head + R.r.map(x => `<a class="wr" href="${esc(x.u)}" target="_blank" rel="noopener"${x.wiki ? ` data-wiki="${esc(x.wiki)}"` : ""}><b>${esc(x.t)}</b>${x.d ? `<span>${x.d}</span>` : ""}${x.m ? `<small>${esc(x.m)}</small>` : ""}</a>`).join("");
+  }).join("");
+}
+
+/* ═══════════════ CUADERNO ═══════════════ */
+const inNb = (k, id) => S.nb.some(n => n.k === k && n.id === id);
+function nbSave(){ localStorage.setItem("arcanum.nb", JSON.stringify(S.nb)); nbBadge(); }
+function nbBadge(){ const b = $("#nbBadge"); if (!b) return; b.textContent = S.nb.length; b.hidden = !S.nb.length; }
+function nbToggle(o){
+  const i = S.nb.findIndex(n => n.k === o.k && n.id === o.id);
+  if (i >= 0) S.nb.splice(i, 1); else S.nb.unshift({...o, note:"", ts:Date.now()});
+  nbSave(); if (S.panel === "cuaderno") renderNb();
+}
+const KN = {p:"FIGURA", l:"LUGAR", s:"SÍMBOLO", t:"TEORÍA", c:"CORRIENTE", w:"WEB"};
+function renderNb(){
+  const B = $("#panelB");
+  B.innerHTML = `<p class="hint">Guarda figuras, lugares, símbolos, teorías y resultados web, y añade tus notas. Se conserva en este navegador.</p>
+    <div class="chips"><button id="nbExp">EXPORTAR MARKDOWN</button>${S.nb.length ? '<button id="nbClr">VACIAR</button>' : ""}</div>` +
+    (S.nb.length ? S.nb.map((n, i) => `<div class="nb"><div class="h"><i>${KN[n.k]}</i><b data-i="${i}">${esc(n.t)}</b><button class="x" data-del="${i}" aria-label="Quitar">✕</button></div><textarea data-note="${i}" placeholder="Notas…">${esc(n.note)}</textarea></div>`).join("")
+      : `<p class="hint" style="padding-top:20px">El cuaderno está vacío. Usa «Guardar en cuaderno» en cualquier ficha.</p>`);
+  B.onclick = e => {
+    const t = e.target;
+    if (t.dataset.i){ const n = S.nb[+t.dataset.i]; if (n.k === "c") togglePanel("corrientes", true); else open(n.k, n.id, true); }
+    if (t.dataset.del){ S.nb.splice(+t.dataset.del, 1); nbSave(); renderNb(); }
+    if (t.id === "nbExp") exportNb();
+    if (t.id === "nbClr" && confirm("¿Vaciar el cuaderno? Se borrarán todas las notas.")){ S.nb = []; nbSave(); renderNb(); }
+  };
+  B.oninput = e => { const i = e.target.dataset.note; if (i != null){ S.nb[+i].note = e.target.value; nbSave(); } };
+}
+function exportNb(){
+  const base = location.origin + location.pathname;
+  const md = `# Cuaderno ARCANUM\n\n_Exportado el ${new Date().toLocaleString("es")}_\n\n` + S.nb.map(n => {
+    const url = n.k === "w" ? n.u : `${base}#${n.k}=${n.id}`;
+    return `## ${n.t}\n\n*${KN[n.k]}* · [enlace](${url})\n\n${n.note || ""}\n`;
+  }).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([md], {type:"text/markdown"}));
+  a.download = "cuaderno-arcanum.md"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ═══════════════ SALA DE SÍMBOLOS ═══════════════ */
+let salaF = null;
+function openSala(){
+  $("#sala").hidden = false;
+  const cs = [...new Set(D.sim.flatMap(s => s.corr))];
+  $("#salaF").innerHTML = `<button class="${!salaF ? "on" : ""}" data-c="">Todos</button>` + cs.map(c => corrChip(c, salaF === c)).join("");
+  $("#salaG").innerHTML = D.sim.filter(s => !salaF || s.corr.includes(salaF)).map(s => `<button class="sym" data-id="${s.id}">${svgSym(s)}<b>${esc(s.n)}</b></button>`).join("");
+}
+function closeSala(){ $("#sala").hidden = true; }
+
+/* ═══════════════ CRONOLOGÍA ═══════════════ */
+function renderCrono(){
+  const eras = [[-9999, "ANTIGÜEDAD"], [500, "EDAD MEDIA"], [1400, "RENACIMIENTO"], [1650, "SIGLOS XVII – XVIII"], [1800, "SIGLO XIX"], [1900, "SIGLOS XX – XXI"]];
+  let ei = -1, h = "";
+  for (const e of D.cro){
+    while (ei + 1 < eras.length && e[0] >= eras[ei + 1][0]){ ei++; h += `<div class="era-h">${eras[ei][1]}</div>`; }
+    const ps = e[2].map(id => IDX.p[id]).filter(Boolean), l = e[3] && IDX.l[e[3]];
+    h += `<div class="ev"><div class="yr${e[0] < 0 ? " bc" : ""}">${e[0] < 0 ? -e[0] + "<small style='font-size:11px'> a.C.</small>" : e[0]}</div><div class="bd"><p>${esc(e[1])}</p>
+      ${ps.length || l ? `<div class="chips">${ps.map(p => `<button data-go="p:${p.id}"><i style="background:${IDX.c[p.corr[0]].c}"></i>${esc(p.n)}</button>`).join("")}${l ? `<button data-go="l:${l.id}"><i style="background:${D.lug.cats[l.cat].c};border-radius:0;transform:rotate(45deg)"></i>${esc(l.n)}</button>` : ""}</div>` : ""}</div></div>`;
+  }
+  $("#cronoIn").innerHTML = h;
+}
+
+/* ═══════════════ BÚSQUEDA GLOBAL ═══════════════ */
+let gsel = 0, gitems = [];
+function gsearch(q){
+  const box = $("#gres"); q = q.trim();
+  if (!q){ box.hidden = true; return; }
+  const n = norm(q), out = [];
+  D.per.forEach(p => { if (norm(p.n + " " + (p.wiki || "")).includes(n)) out.push({k:"p", id:p.id, t:p.n, c:"FIGURA", s:p.a}); });
+  D.lug.l.forEach(l => { if (norm(l.n + " " + l.pais).includes(n)) out.push({k:"l", id:l.id, t:l.n, c:"LUGAR", s:l.pais}); });
+  D.sim.forEach(s => { if (norm(s.n).includes(n)) out.push({k:"s", id:s.id, t:s.n, c:"SÍMBOLO", s:""}); });
+  D.teo.t.forEach(t => { if (norm(t.n).includes(n)) out.push({k:"t", id:t.id, t:t.n, c:"TEORÍA", s:""}); });
+  D.cor.forEach(c => { if (norm(c.n).includes(n)) out.push({k:"c", id:c.id, t:c.n, c:"CORRIENTE", s:c.era}); });
+  if (out.length < 6) D.per.forEach(p => { if (!out.some(o => o.id === p.id) && norm(p.res + " " + p.cree.join(" ") + " " + p.obras.join(" ")).includes(n)) out.push({k:"p", id:p.id, t:p.n, c:"MENCIÓN", s:p.a}); });
+  gitems = out.slice(0, 10); gitems.push({k:"web", t:q});
+  gsel = 0;
+  box.innerHTML = gitems.map((o, i) => o.k === "web"
+    ? `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i class="web">WEB</i><b>Buscar «${esc(o.t)}» en la web en tiempo real →</b></button>`
+    : `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i>${o.c}</i><b>${esc(o.t)}</b><span style="color:var(--txt-faint);font-size:11px">${esc(o.s)}</span></button>`).join("");
+  box.hidden = false;
+}
+function gpick(i){
+  const o = gitems[i]; if (!o) return;
+  $("#gres").hidden = true; $("#gq").blur();
+  if (o.k === "web") webSearch(o.t);
+  else if (o.k === "c") togglePanel("corrientes", true);
+  else open(o.k, o.id, true);
+}
+
+/* ═══════════════ CONTROLES ═══════════════ */
+function bindUI(){
+  $("#views").onclick = e => { const b = e.target.closest("button"); if (b) setView(b.dataset.v); };
+  $("#panelX").onclick = closePanel;
+  $("#dsX").onclick = closeDs;
+  $("#salaX").onclick = closeSala;
+  $("#salaG").onclick = e => { const b = e.target.closest(".sym"); if (b) open("s", b.dataset.id); };
+  $("#salaF").onclick = e => { const b = e.target.closest("button"); if (!b) return; salaF = b.dataset.c || null; openSala(); };
+  $("#crono").onclick = e => { const b = e.target.closest("[data-go]"); if (b){ const [k, id] = b.dataset.go.split(":"); open(k, id, k === "l"); } };
+  const gq = $("#gq");
+  gq.oninput = () => gsearch(gq.value);
+  gq.onfocus = () => gq.value && gsearch(gq.value);
+  gq.onkeydown = e => {
+    const bs = $("#gres").querySelectorAll("button");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); gsel = (gsel + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length; bs.forEach((b, i) => b.classList.toggle("sel", i === gsel)); }
+    if (e.key === "Enter"){ e.preventDefault(); gpick(gsel); }
+    if (e.key === "Escape"){ $("#gres").hidden = true; gq.blur(); }
+  };
+  $("#gres").onmousedown = e => { const b = e.target.closest("button"); if (b){ e.preventDefault(); gpick(+b.dataset.i); } };
+  gq.onblur = () => setTimeout(() => $("#gres").hidden = true, 150);
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("input,textarea")) return;
+    if (e.key === "/"){ e.preventDefault(); gq.focus(); }
+    if (e.key === "1") setView("mapa");
+    if (e.key === "2") setView("red");
+    if (e.key === "3") setView("crono");
+    if (e.key === "Escape"){ if (!$("#sala").hidden) closeSala(); else if (!$("#dossier").hidden) closeDs(); else closePanel(); }
+  });
+  window.addEventListener("hashchange", fromHash);
+  $("#legend").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.a === "time"){ S.timeAxis = !S.timeAxis; reheat(1); }
+    if (b.dataset.a === "all"){ S.gcorr.clear(); reheat(.8); }
+    if (b.dataset.t){ const t = b.dataset.t; S.gtypes.has(t) ? S.gtypes.delete(t) : S.gtypes.add(t); reheat(.4); }
+    legend(); dirty = true;
+  };
+}
+function fromHash(){
+  const m = location.hash.match(/^#([plst])=(.+)$/);
+  if (m && ({p:IDX.p, l:IDX.l, s:IDX.s, t:IDX.t}[m[1]])[decodeURIComponent(m[2])]) open(m[1], decodeURIComponent(m[2]), true);
+}
+
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+boot().then(() => requestAnimationFrame(loop));
