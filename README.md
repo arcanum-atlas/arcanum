@@ -26,6 +26,10 @@
 - **Cuaderno de investigación**: guarda fichas y resultados con notas propias y expórtalos a Markdown. Se conserva en el navegador.
 - Enlaces directos a cualquier ficha (`#p=crowley`, `#l=cefalu`, `#s=pentagrama`, `#t=voynich`, `#a=loco`, `#x=zohar`, `#f=tiphareth`, `#c=dee,kelley`), atajos de teclado (`/`, `1 2 3`, `Esc`), diseño adaptable a móvil e instalación como app (PWA).
 
+## Fuentes de cada ficha
+
+Toda figura, lugar, símbolo, teoría, arcano, texto y sefirá termina con una sección **Fuentes**. Incluye estudios académicos de referencia, fuentes primarias cuando las hay (Agrippa, Lévi, Crowley, Maier…) y el artículo de Wikipedia que se consulta en vivo. El panel **Bibliografía y fuentes** reúne las referencias, cada una con enlaces a WorldCat y Google Libros y la lista de fichas que la citan. El cuaderno exportado a Markdown incluye las fuentes de cada entrada. Las referencias están en `data/fuentes.json`.
+
 ## Criterio
 
 ARCANUM **describe creencias, no las afirma**. Las afirmaciones de linaje y antigüedad de cada tradición se contrastan con lo que dice la historiografía. Algunas coordenadas son aproximadas, como el New Forest o el Valle de Elqui.
@@ -55,6 +59,7 @@ data/cronologia.json  hitos
 data/tarot.json       arcanos mayores
 data/textos.json      biblioteca de textos clave
 data/sefirot.json     sefirot del Árbol de la Vida
+data/fuentes.json     bibliografía y fuentes de cada ficha
 data/world.json       costas, lagos y fronteras (Natural Earth)
 ```
 
@@ -65,7 +70,7 @@ Para añadir una figura o un lugar basta con editar el JSON correspondiente.
 - Cartografía: [Natural Earth](https://www.naturalearthdata.com), dominio público.
 - Resúmenes e imágenes en vivo: Wikipedia / Wikimedia Commons (CC BY-SA).
 - Búsqueda: APIs públicas de Wikipedia, Wikidata, Internet Archive, Open Library, Crossref y GDELT.
-- Bibliografía de referencia citada en cada teoría.
+- Bibliografía académica y fuentes primarias citadas en cada ficha (ver `data/fuentes.json`).
 
 ---
 

@@ -382,3 +382,23 @@ svg.sg.tree{stroke-width:1.6}
   .cmp-sel{min-width:0;flex-basis:100%;order:3}
   .cm-hero h2{font-size:23px}
 }
+
+/* ─── fuentes ─── */
+.refs{list-style:none;display:flex;flex-direction:column;gap:8px;padding:0}
+.refs.pad,.refs.bib{padding:0 13px 10px}
+.ref{font-size:12px;line-height:1.55;color:var(--txt-dim)}
+.ref i{color:var(--txt)}
+.ref .rl2{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px;font-size:11px}
+.ref .rl2 a{color:var(--au);text-decoration:none}
+.ref .rl2 a:hover{text-decoration:underline}
+.ref details{margin-top:3px;font-size:11px;color:var(--txt-faint)}
+.ref summary{cursor:pointer;color:var(--txt-faint)}
+.ref details .cl{font-size:11px}
+.fnote{font-size:11px;line-height:1.6;color:var(--txt-faint);margin-top:8px}
+.fnote a{color:var(--au)}
+.fnote .cl{font-size:11px}
+.corr .fnote{margin-top:5px}
+.crf{padding:0 0 30px 120px;max-width:820px}
+.sym .sx{display:block;margin-top:6px;font-size:12px;line-height:1.45;color:var(--txt-dim);text-align:left}
+.sym .sf2{display:block;margin-top:6px;font-size:11px;color:var(--txt-faint);text-align:left}
+@media (max-width:820px){ .crf{padding-left:6px} }
