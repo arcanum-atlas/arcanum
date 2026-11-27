@@ -6,7 +6,7 @@ const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLow
 const yr = y => y == null ? "?" : y < 0 ? `${-y} a.C.` : String(y);
 
 const D = {};                // datos
-const IDX = {p:{}, l:{}, c:{}, s:{}, t:{}, a:{}, x:{}};
+const IDX = {p:{}, l:{}, c:{}, s:{}, t:{}, a:{}, x:{}, f:{}};
 const THUMB = {};            // id persona → url miniatura
 const IMG = {};              // id persona → Image cargada
 const S = {
@@ -24,8 +24,9 @@ async function boot(){
   try{
     log("CARGANDO CARTOGRAFÍA…");
     const get = n => fetch("data/" + n + ".json").then(r => { if (!r.ok) throw new Error(n); return r.json(); });
-    const [world, per, vin, lug, cor, teo, cro, tar, tex] = await Promise.all(
-      ["world","personas","vinculos","lugares","corrientes","teorias","cronologia","tarot","textos"].map(get));
+    const [world, per, vin, lug, cor, teo, cro, tar, tex, sef] = await Promise.all(
+      ["world","personas","vinculos","lugares","corrientes","teorias","cronologia","tarot","textos","sefirot"].map(get));
+    D.sef = sef; sef.forEach(f => IDX.f[f.id] = f);
     D.per = per; D.vin = vin; D.lug = lug; D.cor = cor; D.teo = teo; D.cro = cro; D.sim = window.SIMBOLOS;
     D.tar = tar; D.tex = tex.sort((a, b) => a.y - b.y);
     tar.forEach(a => IDX.a[a.id] = a);
@@ -450,6 +451,7 @@ const ICON = {
   corrientes:'<path d="M4 6c4 0 4 4 8 4s4-4 8-4M4 12c4 0 4 4 8 4s4-4 8-4M4 18c4 0 4 3 8 3s4-3 8-3"/>',
   simbolos:'<path d="M12 3l2.6 6.3 6.9.5-5.3 4.4 1.7 6.6L12 17.3 6.1 20.8l1.7-6.6L2.5 9.8l6.9-.5z"/>',
   teorias:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+  arbol:'<circle cx="12" cy="3.5" r="1.8"/><circle cx="7" cy="7" r="1.8"/><circle cx="17" cy="7" r="1.8"/><circle cx="7" cy="13" r="1.8"/><circle cx="17" cy="13" r="1.8"/><circle cx="12" cy="16" r="1.8"/><circle cx="12" cy="20.5" r="1.8"/><path d="M12 5.3v9M8.6 7h6.8M8.6 13h6.8M8.4 8.2l2.4 6.6M15.6 8.2l-2.4 6.6M7 8.8v2.4M17 8.8v2.4M12 17.8v.9"/>',
   tarot:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M12 8l2 4-2 4-2-4z"/>',
   biblioteca:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16 5l3.5-1 3 15.5-3.5 1z"/>',
   corresp:'<path d="M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v14M15 5v14"/>',
@@ -457,7 +459,7 @@ const ICON = {
   cuaderno:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 12h6"/>',
   acerca:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
 };
-const SECC = [["figuras","FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["acerca","ACERCA DE ARCANUM"]];
+const SECC = [["figuras","FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["acerca","ACERCA DE ARCANUM"]];
 function buildRail(){
   $("#rail").innerHTML = SECC.map(s => s ? `<button data-p="${s[0]}" data-tip="${s[1]}" aria-label="${s[1]}"><svg viewBox="0 0 24 24">${ICON[s[0]]}</svg>${s[0] === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
   $("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) togglePanel(b.dataset.p); });
@@ -465,6 +467,7 @@ function buildRail(){
 }
 function togglePanel(p, force){
   if (p === "simbolos"){ openSala(); return; }
+  if (p === "arbol"){ openArbol(); return; }
   if (S.panel === p && !force){ closePanel(); return; }
   S.panel = p;
   document.querySelectorAll("#rail button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
@@ -579,7 +582,8 @@ const RENDER = {
 function open(k, id, fly){
   S.sel = {k, id}; dirty = true;
   const B = $("#dsB"); $("#dossier").hidden = false; B.scrollTop = 0;
-  ({p:dsPersona, l:dsLugar, s:dsSimbolo, t:dsTeoria, w:dsWeb, a:dsTarot, x:dsTexto}[k])(id, B);
+  ({p:dsPersona, l:dsLugar, s:dsSimbolo, t:dsTeoria, w:dsWeb, a:dsTarot, x:dsTexto, f:dsSefira}[k])(id, B);
+  const AV = $("#arbolV"); if (AV){ AV.classList.add("ds"); if (!AV.hidden) drawArbol(); }
   if (k !== "w") history.replaceState(null, "", "#" + k + "=" + id);
   if (fly){
     if (k === "p" && S.view === "mapa") flyTo(IDX.p[id].lg.lon, IDX.p[id].lg.lat);
@@ -589,12 +593,13 @@ function open(k, id, fly){
   if (S.panel === "biblioteca") document.querySelectorAll("#xlist .item").forEach(b => b.classList.toggle("on", k === "x" && b.dataset.id === id));
   if (S.panel === "figuras") document.querySelectorAll("#plist .item").forEach(b => b.classList.toggle("on", k === "p" && b.dataset.id === id));
 }
-function closeDs(){ $("#dossier").hidden = true; S.sel = null; dirty = true; history.replaceState(null, "", location.pathname + location.search); }
+function closeDs(){ $("#dossier").hidden = true; S.sel = null; dirty = true; const AV = $("#arbolV"); if (AV){ AV.classList.remove("ds"); if (!AV.hidden) drawArbol(); } history.replaceState(null, "", location.pathname + location.search); }
 const sec = (t, h) => h ? `<div class="ds-sec"><h4>${t}</h4>${h}</div>` : "";
 const saveBtn = (k, id, t, u) => `<button class="btn${inNb(k, id) ? " saved" : ""}" data-save='${esc(JSON.stringify({k, id, t, u}))}'>${inNb(k, id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"}</button>`;
 function bindDs(B){
   B.onclick = e => {
-    const b = e.target.closest("[data-go],[data-save],[data-web],[data-fly],[data-gored]"); if (!b) return;
+    const b = e.target.closest("[data-go],[data-save],[data-web],[data-fly],[data-gored],[data-arbol]"); if (!b) return;
+    if (b.dataset.arbol){ openArbol(); return; }
     if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id, true); }
     if (b.dataset.save){ const o = JSON.parse(b.dataset.save); nbToggle(o); const on = inNb(o.k, o.id); b.classList.toggle("saved", on); b.textContent = on ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"; }
     if (b.dataset.web){ webSearch(b.dataset.web); }
@@ -656,7 +661,7 @@ function dsSimbolo(id, B){
     sec("HISTORIA", `<p>${esc(s.hist)}</p>`) +
     sec("TRADICIONES", `<div class="chips">${s.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
     sec("SÍMBOLOS EMPARENTADOS", rel.map(o => `<button class="link" data-go="s:${o.id}"><b>${esc(o.n)}</b></button>`).join("")) +
-    `<div class="ds-acts"><button class="btn pri" data-web="${esc(s.n.split("·")[0].trim())} símbolo">BUSCAR EN LA WEB</button>${saveBtn("s", id, s.n)}</div>`;
+    `<div class="ds-acts">${id === "arbol" ? '<button class="btn pri" data-arbol="1">ABRIR EL ÁRBOL INTERACTIVO</button>' : ""}<button class="btn${id === "arbol" ? "" : " pri"}" data-web="${esc(s.n.split("·")[0].trim())} símbolo">BUSCAR EN LA WEB</button>${saveBtn("s", id, s.n)}</div>`;
   bindDs(B);
 }
 function dsTeoria(id, B){
@@ -684,9 +689,9 @@ function dsTarot(id, B){
     sec("ICONOGRAFÍA", `<p>${esc(a.ico)}</p>`) +
     sec("HISTORIA E INTERPRETACIÓN", `<p>${esc(a.hist)}</p>`) +
     sec("RELACIONADO", (sym ? `<button class="link" data-go="s:${sym.id}"><b>${esc(sym.n)}</b><i>símbolo</i></button>` : "") +
-      `<button class="link" data-go="s:arbol"><b>Árbol de la Vida</b><i>sendero ${esc(a.sen.split(" ")[0])}</i></button>` +
+      a.sen.split(" · ")[1].split(" → ").map(k => D.sef.find(f => f.k === k)).filter(Boolean).map(f => `<button class="link" data-go="f:${f.id}"><span class="k" style="background:${f.hex}"></span><b>${esc(f.k)}</b><i>${esc(f.n)} · extremo del sendero</i></button>`).join("") +
       ["levi", "mathers", "waite", "smith", "crowley"].map(p => IDX.p[p]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><b>${esc(p.n)}</b><i>${esc(p.rol)}</i></button>`).join("")) +
-    `<div class="ds-acts">${prev ? `<button class="btn" data-go="a:${prev.id}">← ${esc(prev.r)}</button>` : ""}${next ? `<button class="btn" data-go="a:${next.id}">${esc(next.r)} →</button>` : ""}<button class="btn pri" data-web="${esc(a.n)} tarot">BUSCAR EN LA WEB</button>${saveBtn("a", id, a.n)}</div>`;
+    `<div class="ds-acts">${prev ? `<button class="btn" data-go="a:${prev.id}">← ${esc(prev.r)}</button>` : ""}${next ? `<button class="btn" data-go="a:${next.id}">${esc(next.r)} →</button>` : ""}<button class="btn pri" data-arbol="1">VER EN EL ÁRBOL</button><button class="btn" data-web="${esc(a.n)} tarot">BUSCAR EN LA WEB</button>${saveBtn("a", id, a.n)}</div>`;
   bindDs(B);
 }
 function dsTexto(id, B){
@@ -704,6 +709,71 @@ function dsTexto(id, B){
     `<div class="ds-acts"><button class="btn pri" data-web="${esc(x.q)}">INVESTIGAR EN LA WEB</button>${saveBtn("x", id, x.n)}</div>`;
   bindDs(B);
   wikiInto(x.wiki, "#dsLive", "#dsImg");
+}
+
+
+/* ═══════════════ ÁRBOL DE LA VIDA ═══════════════ */
+const AU = 150, AR = 33;
+let arbolMode = "letra";
+const sefXY = f => [f.x * AU, f.y * AU];
+function senderos(){
+  const byK = {}; D.sef.forEach(f => byK[f.k] = f);
+  return D.tar.map(a => { const m = a.sen.match(/^(\d+) · (\w+) → (\w+)$/); return m && {a, num:+m[1], f1:byK[m[2]], f2:byK[m[3]]}; }).filter(p => p && p.f1 && p.f2);
+}
+function openArbol(){
+  $("#arbolV").hidden = false;
+  $("#arbolV").classList.toggle("ds", !$("#dossier").hidden);
+  $("#arbolF").innerHTML = [["letra","LETRAS"],["arcano","ARCANOS"],["astro","ASTROS"],["num","SENDEROS"]].map(([k, n]) => `<button class="${arbolMode === k ? "on" : ""}" data-m="${k}">${n}</button>`).join("");
+  drawArbol();
+}
+function closeArbol(){ $("#arbolV").hidden = true; }
+function drawArbol(){
+  const ps = senderos(), sel = S.sel;
+  const selF = sel?.k === "f" ? sel.id : null, selA = sel?.k === "a" ? sel.id : null;
+  const lab = p => ({letra:p.a.heb, arcano:p.a.r.split(" ")[0], astro:p.a.g, num:p.num})[arbolMode];
+  const pil = [[-1, "SEVERIDAD"], [0, "EQUILIBRIO"], [1, "MISERICORDIA"]].map(([x, n]) =>
+    `<line class="pil" x1="${x*AU}" y1="-40" x2="${x*AU}" y2="${4.62*AU + 40}"/><text class="pilt" x="${x*AU}" y="${4.62*AU + 80}">${n}</text>`).join("");
+  const abis = `<line class="abismo" x1="${-1.45*AU}" y1="${1.15*AU}" x2="${1.45*AU}" y2="${1.15*AU}"/><text class="pilt abt" x="${1.7*AU}" y="${1.15*AU + 14}">ABISMO</text>`;
+  const paths = ps.map(p => {
+    const [x1, y1] = sefXY(p.f1), [x2, y2] = sefXY(p.f2), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    const on = selA === p.a.id || (selF && (p.f1.id === selF || p.f2.id === selF));
+    return `<g class="sd${on ? " on" : ""}" data-a="${p.a.id}" tabindex="0" role="button" aria-label="Sendero ${p.num}: ${esc(p.a.n)}">
+      <line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="ln" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>
+      <circle cx="${mx}" cy="${my}" r="15"/><text x="${mx}" y="${my}" class="pl ${arbolMode}">${esc(lab(p))}</text></g>`;
+  }).join("");
+  const sefs = D.sef.map(f => {
+    const [x, y] = sefXY(f), dk = f.id === "daath";
+    return `<g class="sf${dk ? " dk" : ""}${selF === f.id ? " on" : ""}" data-f="${f.id}" tabindex="0" role="button" aria-label="${esc(f.k)}: ${esc(f.n)}" style="--c:${f.hex}">
+      <circle class="halo" cx="${x}" cy="${y}" r="${AR + 7}"/><circle class="orb" cx="${x}" cy="${y}" r="${AR}"/>
+      <text class="sh" x="${x}" y="${y - 4}">${f.heb}</text><text class="sn" x="${x}" y="${y + 15}">${f.num ?? ""}</text>
+      <text class="sk" x="${x}" y="${y + AR + 20}">${esc(f.k)}</text><text class="ss" x="${x}" y="${y + AR + 35}">${esc(f.n.toUpperCase())}</text></g>`;
+  }).join("");
+  $("#arbolS").setAttribute("viewBox", `${-1.75*AU} ${-75} ${3.5*AU} ${4.62*AU + 175}`);
+  $("#arbolS").innerHTML = pil + abis + paths + sefs;
+}
+function arbolInfo(el){
+  const st = $("#arbolSt");
+  if (!el){ st.innerHTML = "Toca una esfera o un sendero para abrir su ficha."; return; }
+  if (el.dataset.f){ const f = IDX.f[el.dataset.f]; st.innerHTML = `<b>${esc(f.k)}</b> · ${esc(f.n)} · ${esc(f.esf)} · ${esc(f.dios)}`; }
+  else { const a = IDX.a[el.dataset.a]; st.innerHTML = `<b>Sendero ${esc(a.sen.split(" ")[0])}</b> · ${esc(a.letra)} ${a.heb} · ${esc(a.n)} · ${esc(a.atr)} ${a.g} · ${esc(a.sen.split(" · ")[1])}`; }
+}
+function dsSefira(id, B){
+  const f = IDX.f[id];
+  $("#dsT").textContent = "SEFIRÁ";
+  const ps = senderos().filter(p => p.f1.id === id || p.f2.id === id);
+  const kv = rows => `<dl class="kvl">${rows.filter(r => r[1] && r[1] !== "—").map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img sefi" style="--c:${f.hex}"><span>${f.heb}</span><b>${f.num ?? "·"}</b></div><div class="ds-t">
+      <div class="ds-tag">${f.num ? "SEFIRÁ " + f.num : "SEFIRÁ OCULTA"} · PILAR DE ${esc(f.pilar.toUpperCase())}</div><h2>${esc(f.k)}</h2>
+      <div class="sub">${esc(f.n)}<br>${esc(f.esf)}</div></div></div>` +
+    sec("SIGNIFICADO", `<p>${esc(f.res)}</p>`) +
+    sec("EN LA TRADICIÓN", `<p>${esc(f.cab)}</p>`) +
+    sec("CORRESPONDENCIAS", kv([["Nombre divino", esc(f.dios)], ["Arcángel", esc(f.arc)], ["Coro angélico", esc(f.coro)], ["Esfera", esc(f.esf)], ["Color", esc(f.col)], ["Cartas menores", esc(f.men)]])) +
+    sec(`SENDEROS · ${ps.length}`, ps.map(p => { const o = p.f1.id === id ? p.f2 : p.f1;
+      return `<button class="link" data-go="a:${p.a.id}"><span class="k" style="background:${o.hex}"></span><b>${p.num} · ${esc(p.a.n)}</b><i>${p.a.heb} ${esc(p.a.letra)} · hacia ${esc(o.k)}</i></button>`; }).join("")) +
+    sec("RELACIONADO", (f.sim && IDX.s[f.sim] ? `<button class="link" data-go="s:${f.sim}"><b>${esc(IDX.s[f.sim].n)}</b><i>símbolo</i></button>` : "") +
+      ["luria", "moises", "scholem", "fortune", "mathers"].map(p => IDX.p[p]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><b>${esc(p.n)}</b><i>${esc(p.rol)}</i></button>`).join("")) +
+    `<div class="ds-acts"><button class="btn pri" data-arbol="1">VER EN EL ÁRBOL</button><button class="btn" data-web="${esc(f.k)} sefirá">BUSCAR EN LA WEB</button>${saveBtn("f", id, f.k + " · " + f.n)}</div>`;
+  bindDs(B);
 }
 
 /* ═══════════════ CORRESPONDENCIAS ═══════════════ */
@@ -730,7 +800,7 @@ function renderCorresp(){
   const kv = rows => `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
   $("#panelB").innerHTML = `<p class="hint">Las correspondencias clásicas entre planetas, metales, días, sefirot, elementos y arcanos, según Agrippa y la Golden Dawn. Toca un símbolo o un arcano para abrir su ficha.</p>
     <div class="grp"><span>LOS SIETE PLANETAS</span></div>` +
-    PLAN.map(([id, n, met, dia, sef, ang, col]) => `<div class="cor">${symB(id)}<div><h3>${n}</h3>${kv([["Metal", met], ["Día", dia], ["Sefirá", sef], ["Arcángel", ang], ["Color", col], ["Arcano", arcB(arc(n))]])}</div></div>`).join("") +
+    PLAN.map(([id, n, met, dia, sef, ang, col]) => `<div class="cor">${symB(id)}<div><h3>${n}</h3>${kv([["Metal", met], ["Día", dia], ["Sefirá", `<button class="cl" data-go="f:${sef.toLowerCase()}">${sef}</button>`], ["Arcángel", ang], ["Color", col], ["Arcano", arcB(arc(n))]])}</div></div>`).join("") +
     `<div class="grp"><span>LOS CUATRO ELEMENTOS</span></div>` +
     ELEM.map(([id, n, q, pto, palo, ang, tetra, hum]) => `<div class="cor">${symB(id)}<div><h3>${n}</h3>${kv([["Cualidad", q], ["Punto", pto], ["Palo", palo], ["Arcángel", ang], ["Tetragrámaton", tetra], ["Humor", hum], ["Arcano", arcB(arc(n))]])}</div></div>`).join("") +
     `<div class="grp"><span>EL ZODIACO</span></div><table class="ztab"><thead><tr><th>Signo</th><th>Elemento</th><th>Regente</th><th>Arcano</th></tr></thead><tbody>` +
@@ -893,7 +963,7 @@ function nbToggle(o){
   if (i >= 0) S.nb.splice(i, 1); else S.nb.unshift({...o, note:"", ts:Date.now()});
   nbSave(); if (S.panel === "cuaderno") renderNb();
 }
-const KN = {p:"FIGURA", l:"LUGAR", s:"SÍMBOLO", t:"TEORÍA", c:"CORRIENTE", w:"WEB", a:"ARCANO", x:"TEXTO"};
+const KN = {p:"FIGURA", l:"LUGAR", s:"SÍMBOLO", t:"TEORÍA", c:"CORRIENTE", w:"WEB", a:"ARCANO", x:"TEXTO", f:"SEFIRÁ"};
 function renderNb(){
   const B = $("#panelB");
   B.innerHTML = `<p class="hint">Guarda figuras, lugares, símbolos, teorías, arcanos, textos y resultados web, y añade tus notas. Se conserva en este navegador.</p>
@@ -955,6 +1025,7 @@ function gsearch(q){
   D.sim.forEach(s => { if (norm(s.n).includes(n)) out.push({k:"s", id:s.id, t:s.n, c:"SÍMBOLO", s:""}); });
   D.teo.t.forEach(t => { if (norm(t.n).includes(n)) out.push({k:"t", id:t.id, t:t.n, c:"TEORÍA", s:""}); });
   D.cor.forEach(c => { if (norm(c.n).includes(n)) out.push({k:"c", id:c.id, t:c.n, c:"CORRIENTE", s:c.era}); });
+  D.sef.forEach(f => { if (norm(f.k + " " + f.n + " " + f.esf).includes(n)) out.push({k:"f", id:f.id, t:f.k + " · " + f.n, c:"SEFIRÁ", s:f.esf}); });
   D.tar.forEach(a => { if (norm(a.n + " " + a.letra + " " + a.atr).includes(n)) out.push({k:"a", id:a.id, t:a.n, c:"ARCANO", s:a.r}); });
   D.tex.forEach(x => { if (norm(x.n + " " + x.au).includes(n)) out.push({k:"x", id:x.id, t:x.n, c:"TEXTO", s:x.f}); });
   if (out.length < 6) D.per.forEach(p => { if (!out.some(o => o.id === p.id) && norm(p.res + " " + p.cree.join(" ") + " " + p.obras.join(" ")).includes(n)) out.push({k:"p", id:p.id, t:p.n, c:"MENCIÓN", s:p.a}); });
@@ -979,6 +1050,15 @@ function bindUI(){
   $("#panelX").onclick = closePanel;
   $("#dsX").onclick = closeDs;
   $("#salaX").onclick = closeSala;
+  if ($("#arbolV")){
+  $("#arbolX").onclick = closeArbol;
+  $("#arbolF").onclick = e => { const b = e.target.closest("button"); if (!b) return; arbolMode = b.dataset.m; openArbol(); };
+  const AS = $("#arbolS");
+  AS.onclick = e => { const g = e.target.closest("[data-f],[data-a]"); if (!g) return; g.dataset.f ? open("f", g.dataset.f) : open("a", g.dataset.a); };
+  AS.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); AS.onclick(e); } };
+  AS.onmouseover = AS.onfocusin = e => arbolInfo(e.target.closest("[data-f],[data-a]"));
+  AS.onmouseleave = () => arbolInfo(null);
+  }
   $("#salaG").onclick = e => { const b = e.target.closest(".sym"); if (b) open("s", b.dataset.id); };
   $("#salaF").onclick = e => { const b = e.target.closest("button"); if (!b) return; salaF = b.dataset.c || null; openSala(); };
   $("#crono").onclick = e => { const b = e.target.closest("[data-go]"); if (b){ const [k, id] = b.dataset.go.split(":"); open(k, id, k === "l"); } };
@@ -1000,7 +1080,7 @@ function bindUI(){
     if (e.key === "2") setView("red");
     if (e.key === "3") setView("crono");
     if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && S.sel?.k === "a" && !$("#dossier").hidden){ const i = D.tar.findIndex(a => a.id === S.sel.id) + (e.key === "ArrowRight" ? 1 : -1); if (D.tar[i]) open("a", D.tar[i].id); }
-    if (e.key === "Escape"){ if (!$("#sala").hidden) closeSala(); else if (!$("#dossier").hidden) closeDs(); else closePanel(); }
+    if (e.key === "Escape"){ if (!$("#dossier").hidden && $("#arbolV")?.hidden === false) closeDs(); else if ($("#arbolV")?.hidden === false) closeArbol(); else if (!$("#sala").hidden) closeSala(); else if (!$("#dossier").hidden) closeDs(); else closePanel(); }
   });
   window.addEventListener("hashchange", fromHash);
   $("#legend").oninput = e => {
@@ -1018,7 +1098,7 @@ function bindUI(){
   };
 }
 function fromHash(){
-  const m = location.hash.match(/^#([plstax])=(.+)$/);
+  const m = location.hash.match(/^#([plstaxf])=(.+)$/);
   if (m && IDX[m[1]][decodeURIComponent(m[2])]) open(m[1], decodeURIComponent(m[2]), true);
 }
 
