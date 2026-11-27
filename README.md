@@ -32,6 +32,19 @@
 - **Taller de sigilos**: recrea el método de Austin Osman Spare (letras únicas de una intención) y el trazado sobre los siete cuadrados mágicos planetarios de Agrippa, verificados uno a uno. El sigilo se puede descargar en SVG.
 - **Índice y navegación**: el primer botón de la barra (o Ctrl + K) abre un índice con todas las secciones agrupadas y un buscador con teclado; la barra lateral muestra solo las secciones principales. Las fichas tienen botones de atrás y adelante.
 - **El cielo de hoy**: calcula en el dispositivo la posición del Sol y de la Luna, la fase lunar con su dibujo, las próximas lunas llena y nueva, el decanato del Sol y el planeta del día, sobre la rueda zodiacal.
+- **Carta natal**: posiciones del Sol, la Luna y los planetas hasta Plutón (elementos orbitales del JPL), ascendente, medio cielo, casas por signo entero, retrogradaciones y aspectos, dibujados en una rueda. La hora se convierte con la base de husos horarios del navegador; nada sale del dispositivo.
+- **Horas planetarias**: la hora planetaria actual y las 24 del día según el orto y el ocaso de tu ciudad, en el orden caldeo de los grimorios.
+- **Calendario del mes**: fases lunares, cambios de signo del Sol, retrogradaciones de Mercurio, posibles eclipses y la rueda del año neopagana.
+- **El rayo y la serpiente**: el Árbol de la Vida se recorre animado, de Kether a Malkuth y por los 22 senderos de vuelta.
+- **Geomancia**: el escudo completo (madres, hijas, sobrinas, testigos, juez y reconciliador) con las 16 figuras y sus regentes.
+- **Gematría**: valor numérico de palabras hebreas, griegas y latinas, con teclado de letras, equivalencias clásicas y coincidencias con las sefirot y las letras del tarot.
+- **Diario de tiradas**: guarda tiradas con notas, mira qué cartas se repiten y exporta el diario.
+- **Comparar mazos**: cada una de las 78 cartas en el Visconti-Sforza, el Marsella de Jean Dodal y el Rider-Waite-Smith de 1909 (dominio público, Wikimedia Commons). También aparece en cada ficha de carta.
+- **Glosario**: 40 términos que se subrayan en las fichas y muestran su definición al pasar el ratón o tocarlos.
+- **Linajes**: árbol de maestros y discípulos de cada figura, hacia abajo y hacia arriba, con o sin influencias.
+- **La historia en el mapa**: con Época activada, «Reproducir la historia» avanza los años, muestra las figuras vivas y señala cada hito de la cronología en su lugar.
+- **Fragmento del día**: una cita de dominio público en el índice, con su fuente y lectura en voz alta.
+- **Interfaz**: tema pergamino, tamaño de letra de los paneles, modo lectura a pantalla completa, vista previa de enlaces, fichas y tiradas como imagen para compartir, fichas abiertas recientemente y favoritos en el índice, exportación del cuaderno a PDF, interfaz en inglés (los contenidos siguen en español), enlace para saltar al índice, foco visible, movimiento reducido y regiones accesibles.
 - **Pon a prueba tu saber**: rondas de diez preguntas generadas al azar a partir del atlas (autores, corrientes, siglos, arcanos, lugares, símbolos y obras), con explicación, enlace a la ficha, racha y mejor marca. Teclas 1–4 para responder.
 - **Tus correspondencias**: para una fecha de nacimiento muestra el signo solar, el elemento, el planeta regente y el del día de la semana con sus arcanos, sefirot, metales y colores; la carta de nacimiento según Mary K. Greer, y las figuras del atlas vivas ese año. Se presenta como sistema simbólico histórico y la fecha no sale del dispositivo.
 - **Hallazgo del día**: al abrir la app sin enlace directo aparece cada día una figura, obra, lugar, símbolo o texto distinto.
@@ -62,9 +75,11 @@ python -m http.server 8000
 index.html            interfaz
 css/app.css           sistema visual
 js/app.js             mapa, red, fichas, búsqueda web y cuaderno
+js/extra.js           carta natal, horas, calendario, geomancia, gematría, glosario, linajes e interfaz
 js/simbolos.js        símbolos en SVG con significado e historia
 data/personas.json    figuras
 data/vinculos.json    relaciones entre figuras
+data/glosario.json    términos del glosario
 data/lugares.json     lugares de interés
 data/corrientes.json  corrientes y creencias
 data/teorias.json     teorías y debates
