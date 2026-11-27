@@ -462,6 +462,8 @@ const ICON = {
   conexiones:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="11" r="2"/><path d="M7.1 7.4l3.3 2.4M13.5 12.4l3.7 3.9"/>',
   tarot:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M12 8l2 4-2 4-2-4z"/>',
   astrologia:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M5.6 18.4l2.5-2.5M15.9 8.1l2.5-2.5"/>',
+  todo:'<rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/>',
+  cielo:'<path d="M15.5 4.5a7.5 7.5 0 1 0 4 12.5 6 6 0 1 1-4-12.5z"/><path d="M18 4l.6 1.4L20 6l-1.4.6L18 8l-.6-1.4L16 6l1.4-.6z"/>',
   prueba:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.7-.8 1.2v.9"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/>',
   natal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>',
   recorridos:'<path d="M5 19c3-1 3-5 6-6s5 2 8-3"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="7" r="2"/><path d="M19 3v2"/>',
@@ -476,9 +478,10 @@ const ICON = {
   acerca:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
 };
 let TTAB = "mayores";
-const SECC = [["figuras","FIGURAS"],["influyentes","PERSONAS INFLUYENTES"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","TAROT: ARCANOS, MAZOS Y MANUALES"],["astrologia","ASTROLOGÍA"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["obras","CINE, LITERATURA, ARTE Y MÚSICA"],null,["recorridos","RECORRIDOS GUIADOS"],["tirada","TIRADA DE TAROT"],["sigilos","TALLER DE SIGILOS"],["natal","TUS CORRESPONDENCIAS"],["prueba","PON A PRUEBA TU SABER"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
+const SECC = [["figuras","FIGURAS"],["influyentes","PERSONAS INFLUYENTES"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","TAROT: ARCANOS, MAZOS Y MANUALES"],["astrologia","ASTROLOGÍA"],["cielo","EL CIELO DE HOY"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["obras","CINE, LITERATURA, ARTE Y MÚSICA"],null,["recorridos","RECORRIDOS GUIADOS"],["tirada","TIRADA DE TAROT"],["sigilos","TALLER DE SIGILOS"],["natal","TUS CORRESPONDENCIAS"],["prueba","PON A PRUEBA TU SABER"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
 function buildRail(){
-  $("#rail").innerHTML = SECC.map(s => s ? `<button data-p="${s[0]}" data-tip="${s[1]}" aria-label="${s[1]}"><svg viewBox="0 0 24 24">${ICON[s[0]]}</svg>${s[0] === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
+  const ttl = id => id === "todo" ? "ÍNDICE DE SECCIONES · CTRL+K" : SECC.find(s => s && s[0] === id)[1];
+  $("#rail").innerHTML = ["todo", null, ...RAIL_MAIN.slice(0, -1), null, "cuaderno"].map(id => id ? `<button data-p="${id}" data-tip="${ttl(id)}" aria-label="${ttl(id)}"${id === "todo" ? ' class="rtodo"' : ""}><svg viewBox="0 0 24 24">${ICON[id]}</svg>${id === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
   $("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) togglePanel(b.dataset.p); });
   if (!$("#rtip")) document.body.insertAdjacentHTML("beforeend", '<div class="rtip" id="rtip" hidden></div>');
   const rt = $("#rtip");
@@ -488,6 +491,8 @@ function buildRail(){
   nbBadge();
 }
 function togglePanel(p, force){
+  if (p === "todo"){ $("#idx").hidden ? openIdx() : closeIdx(); return; }
+  if (!$("#idx").hidden) closeIdx();
   if (p === "simbolos"){ openSala(); return; }
   if (p === "arbol"){ openArbol(); return; }
   if (p === "comparar"){ openCmp(); return; }
@@ -601,6 +606,7 @@ const RENDER = {
   corresp(){ renderCorresp(); },
   obras(){ renderObras(); },
   astrologia(){ renderAstro(); },
+  cielo(){ renderCielo(); },
   recorridos(){ renderRecorridos(); },
   tirada(){ renderTirada(); },
   sigilos(){ renderSigilos(); },
@@ -626,11 +632,12 @@ const RENDER = {
       <h3>Fuentes</h3><p>Cada ficha termina con sus <strong>fuentes</strong>: estudios académicos de referencia, fuentes primarias cuando las hay y el artículo de Wikipedia que se consulta en vivo. El panel <strong>Bibliografía</strong> reúne todas las referencias, con enlaces a WorldCat y Google Libros y la lista de fichas que cita cada una. Los vínculos y los hitos remiten a las fichas de sus figuras.</p>
       <h3>Obras</h3><p>El panel <strong>Cine, literatura, arte y música</strong> reúne películas, novelas, poemas, cómics, pinturas, barajas de tarot, discos y óperas marcados por estas ideas. Cada ficha explica la influencia, enlaza con sus figuras y ofrece dónde verla, leerla o escucharla: enlaces directos cuando la obra es de dominio público y plataformas legales en los demás casos.</p>
       <h3>Recorridos, tirada y sigilos</h3><p>Los <strong>recorridos guiados</strong> son viajes narrados por el mapa: la voz cuenta cada parada y el mapa vuela a la siguiente. La <strong>tirada de tarot</strong> baraja los arcanos mayores para leerlos como símbolos. El <strong>taller de sigilos</strong> recrea los métodos históricos de Agrippa y de Austin Osman Spare.</p>
+      <h3>Navegar</h3><p>El primer botón de la barra lateral abre el <strong>índice</strong> con todas las secciones agrupadas y un buscador (también con Ctrl + K). Las fichas tienen botones de <strong>atrás y adelante</strong> para recorrer lo que has ido abriendo. <strong>El cielo de hoy</strong> calcula en tu dispositivo la posición del Sol y la fase y el signo de la Luna.</p>
       <h3>Tarot y astrología</h3><p>El panel de <strong>tarot</strong> reúne los 78 arcanos (los menores con los decanatos y las figuras de la Golden Dawn), los mazos históricos, los manuales y la historia del tarot. El de <strong>astrología</strong> presenta signos, planetas, casas y aspectos en una rueda interactiva, con su historia, sus manuales y lo que dice hoy la ciencia.</p>
       <h3>Juegos y descubrimientos</h3><p><strong>Pon a prueba tu saber</strong> genera rondas de diez preguntas a partir del atlas (teclas 1–4 para responder). <strong>Tus correspondencias</strong> muestra, para una fecha de nacimiento, el signo, el planeta, los arcanos y las sefirot que le asignaba la tradición, como sistema simbólico histórico. Cada día, al abrir la app, aparece un <strong>hallazgo del día</strong>.</p>
       <h3>Escuchar</h3><p>Cada ficha y cada comparación se pueden <strong>escuchar</strong> con el botón del altavoz. Se leen con las voces en español del dispositivo, sin enviar nada fuera. El reproductor permite pausar, saltar de sección, cambiar la velocidad y la voz. El botón <strong>Aa</strong> agranda la letra de las fichas.</p>
       <h3>Criterio</h3><p>ARCANUM describe creencias, no las afirma. Cada teoría lleva su estado según la investigación actual (consenso, debatido, refutado o sin resolver). Las coordenadas de algunos lugares son aproximadas.</p>
-      <h3>Atajos</h3><p><strong>/</strong> buscar · <strong>1 2 3</strong> cambiar de vista · <strong>← →</strong> pasar arcanos · <strong>L</strong> escuchar la ficha · <strong>Esc</strong> cerrar</p>
+      <h3>Atajos</h3><p><strong>/</strong> buscar · <strong>1 2 3</strong> cambiar de vista · <strong>← →</strong> pasar arcanos · <strong>Ctrl + K</strong> índice · <strong>L</strong> escuchar la ficha · <strong>Esc</strong> cerrar</p>
       <p style="margin-top:16px;color:var(--txt-faint)">Cartografía: Natural Earth (dominio público). Imágenes y resúmenes: Wikipedia, CC BY-SA. Código abierto.</p></div>`;
   }
 };
@@ -638,6 +645,7 @@ const RENDER = {
 /* ═══════════════ FICHAS ═══════════════ */
 function open(k, id, fly){
   if (VOZ.src === "ds") vozStop();
+  navPush(k, id);
   S.sel = {k, id}; dirty = true;
   const B = $("#dsB"); $("#dossier").hidden = false; B.scrollTop = 0;
   ({p:dsPersona, l:dsLugar, s:dsSimbolo, t:dsTeoria, w:dsWeb, a:dsTarot, x:dsTexto, f:dsSefira, o:dsObra, n:dsMenor, z:dsAstro}[k])(id, B);
@@ -1797,6 +1805,155 @@ function dsAstro(id, B){
 }
 const zName = id => { const [t, k] = [id.slice(0, 1), id.slice(2)]; return t === "s" ? D.astro.signos.find(x => x.id === k)?.n : t === "p" ? D.astro.planetas.find(x => x.id === k)?.n : "Casa " + roman(+k); };
 
+
+/* ═══════════════ ÍNDICE / LANZADOR ═══════════════ */
+const GRUPOS = [
+  ["Explorar", ["figuras", "influyentes", "lugares", "conexiones", "comparar", "corrientes", "teorias"]],
+  ["Saberes", ["simbolos", "arbol", "tarot", "astrologia", "cielo", "corresp"]],
+  ["Textos y obras", ["biblioteca", "obras", "biblio"]],
+  ["Experiencias", ["recorridos", "tirada", "sigilos", "natal", "prueba"]],
+  ["Herramientas", ["web", "cuaderno", "acerca"]]
+];
+const DESC = {
+  figuras:"Magos, filósofos y ocultistas con su semblanza, obras y vínculos", influyentes:"Políticos, científicos y artistas que practicaron estas ideas",
+  lugares:"Santuarios, sedes de órdenes, residencias y enigmas en el mapa", conexiones:"El camino más corto entre dos figuras de la red",
+  comparar:"Dos figuras frente a frente", corrientes:"Hermetismo, cábala, alquimia, teosofía, Thelema y más",
+  teorias:"Hipótesis y leyendas con lo que dice la investigación", simbolos:"La sala de los signos esotéricos",
+  arbol:"Las sefirot y los 22 senderos interactivos", tarot:"78 arcanos, mazos históricos, manuales e historia",
+  astrologia:"Rueda zodiacal, signos, planetas, casas y aspectos", cielo:"El Sol y la Luna ahora mismo, con su fase y sus signos",
+  corresp:"Planetas, metales, días, elementos y arcanos", biblioteca:"Textos clave y manuales de tarot y astrología",
+  obras:"Cine, literatura, arte, música y mazos con enlaces para verlos", biblio:"Todas las referencias académicas y primarias",
+  recorridos:"Viajes narrados por el mapa", tirada:"Baraja y destapa las cartas", sigilos:"Los métodos de Agrippa y de Spare",
+  natal:"Lo que la tradición asociaba a una fecha", prueba:"Rondas de diez preguntas sobre el atlas",
+  web:"Busca en Wikipedia y en archivos abiertos", cuaderno:"Tus fichas guardadas con notas", acerca:"Qué es ARCANUM y cómo se usa"
+};
+const RAIL_MAIN = ["figuras", "lugares", "conexiones", "simbolos", "arbol", "tarot", "astrologia", "biblioteca", "obras", "recorridos", "cuaderno"];
+let IDXQ = "", IDXSEL = 0;
+function openIdx(){
+  $("#idx").hidden = false; IDXQ = ""; IDXSEL = 0;
+  renderIdx(); const i = $("#idxQ"); i.value = ""; setTimeout(() => i.focus(), 30);
+}
+function closeIdx(){ $("#idx").hidden = true; }
+function renderIdx(){
+  const q = norm(IDXQ.trim()), name = id => SECC.find(s => s && s[0] === id)?.[1] || id;
+  const secs = GRUPOS.map(([g, ids]) => [g, ids.filter(id => !q || norm(name(id) + " " + (DESC[id] || "")).includes(q))]).filter(([, ids]) => ids.length);
+  const views = [["mapa", "MAPA", "El atlas geográfico de lugares y nacimientos"], ["red", "RED", "El grafo de vínculos entre figuras"], ["crono", "CRONOLOGÍA", "La historia de lo oculto, siglo a siglo"]].filter(v => !q || norm(v[1] + " " + v[2]).includes(q));
+  const items = q.length >= 2 ? findItems(IDXQ.trim()).slice(0, 12) : [];
+  const card = (attr, icon, t, d) => `<button class="ix" ${attr}><span class="ix-i"><svg viewBox="0 0 24 24">${icon}</svg></span><span class="ix-t"><b>${esc(t)}</b><span>${esc(d)}</span></span></button>`;
+  $("#idxB").innerHTML =
+    (views.length ? `<div class="ix-g"><h3>Vistas</h3><div class="ix-grid">${views.map(v => card(`data-iv="${v[0]}"`, '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>', v[1], v[2])).join("")}</div></div>` : "") +
+    secs.map(([g, ids]) => `<div class="ix-g"><h3>${esc(g)}</h3><div class="ix-grid">${ids.map(id => card(`data-ip="${id}"`, ICON[id] || "", name(id), DESC[id] || "")).join("")}</div></div>`).join("") +
+    (items.length ? `<div class="ix-g"><h3>En el atlas</h3><div class="ix-res">${items.map(o => `<button class="ix-r" data-ik="${o.k}" data-iid="${esc(o.id)}"><i>${esc(o.c)}</i><b>${esc(o.t)}</b><span>${esc(o.s || "")}</span></button>`).join("")}</div></div>` : "") +
+    (q && !secs.length && !items.length && !views.length ? `<p class="hint">Nada coincide. Pulsa Intro para buscarlo en la web.</p>` : "");
+  const all = $("#idxB").querySelectorAll("button"); IDXSEL = Math.min(IDXSEL, all.length - 1);
+  all.forEach((b, i) => b.classList.toggle("sel", i === IDXSEL && !!q));
+}
+function idxGo(b){
+  if (!b) return;
+  closeIdx();
+  if (b.dataset.iv){ closePanel(); setView(b.dataset.iv); return; }
+  if (b.dataset.ip){ togglePanel(b.dataset.ip, true); return; }
+  if (b.dataset.ik === "c") togglePanel("corrientes", true); else open(b.dataset.ik, b.dataset.iid, true);
+}
+function initIdx(){
+  document.getElementById("app").insertAdjacentHTML("beforeend", `<section class="sala idx" id="idx" hidden aria-label="Índice de ARCANUM">
+    <div class="sala-h"><h2>Índice</h2><p>Todas las secciones del atlas. Escribe para filtrar o para buscar figuras, lugares, cartas y obras. Atajo: Ctrl + K.</p>
+      <div class="fld idx-f"><input id="idxQ" type="search" placeholder="¿Qué buscas?" autocomplete="off" aria-label="Buscar en el índice"></div>
+      <button class="x" id="idxX" aria-label="Cerrar el índice">✕</button></div>
+    <div class="idx-b" id="idxB"></div></section>`);
+  $("#idxX").onclick = closeIdx;
+  $("#idxQ").oninput = e => { IDXQ = e.target.value; IDXSEL = 0; renderIdx(); };
+  $("#idxQ").onkeydown = e => {
+    const all = $("#idxB").querySelectorAll("button");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); IDXSEL = (IDXSEL + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length; all.forEach((b, i) => b.classList.toggle("sel", i === IDXSEL)); all[IDXSEL]?.scrollIntoView({block:"nearest"}); }
+    if (e.key === "Enter"){ e.preventDefault(); if (all.length && IDXQ.trim()) idxGo(all[IDXSEL]); else if (IDXQ.trim()){ closeIdx(); webSearch(IDXQ.trim()); } }
+    if (e.key === "Escape"){ closeIdx(); }
+  };
+  $("#idxB").onclick = e => idxGo(e.target.closest("button"));
+  document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); $("#idx").hidden ? openIdx() : closeIdx(); } });
+}
+
+/* ═══════════════ HISTORIAL DE FICHAS ═══════════════ */
+const NAV = {st:[], i:-1, moving:false};
+function navPush(k, id){
+  if (NAV.moving) return;
+  const cur = NAV.st[NAV.i];
+  if (cur && cur.k === k && cur.id === id) return;
+  NAV.st = NAV.st.slice(0, NAV.i + 1); NAV.st.push({k, id}); if (NAV.st.length > 60) NAV.st.shift(); NAV.i = NAV.st.length - 1;
+  navUI();
+}
+function navGo(d){
+  const t = NAV.st[NAV.i + d]; if (!t) return;
+  NAV.i += d; NAV.moving = true; try { open(t.k, t.id); } finally { NAV.moving = false; } navUI();
+}
+function navUI(){
+  const b = $("#dsBack"), f = $("#dsFwd"); if (!b) return;
+  b.disabled = NAV.i <= 0; f.disabled = NAV.i >= NAV.st.length - 1;
+  const lab = t => t ? (KN[t.k] || "") : "";
+  b.title = NAV.i > 0 ? "Volver: " + lab(NAV.st[NAV.i - 1]).toLowerCase() : "Sin fichas anteriores";
+  f.title = NAV.i < NAV.st.length - 1 ? "Avanzar: " + lab(NAV.st[NAV.i + 1]).toLowerCase() : "Sin fichas siguientes";
+}
+function initNav(){
+  const a = $("#dossier .ph-a") || $("#dsX").parentElement;
+  a.insertAdjacentHTML("afterbegin", `<button class="x nv" id="dsBack" aria-label="Ficha anterior" disabled>‹</button><button class="x nv" id="dsFwd" aria-label="Ficha siguiente" disabled>›</button>`);
+  $("#dsBack").onclick = () => navGo(-1); $("#dsFwd").onclick = () => navGo(1);
+}
+
+/* ═══════════════ EL CIELO DE HOY ═══════════════ */
+const rad = d => d * Math.PI / 180, nrm = d => ((d % 360) + 360) % 360;
+function cielo(date){
+  const n = date.getTime() / 86400000 + 2440587.5 - 2451545.0;
+  const g = rad(357.528 + 0.9856003 * n);
+  const sol = nrm(280.460 + 0.9856474 * n + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g));
+  const Lp = 218.316 + 13.176396 * n, Mp = rad(134.963 + 13.064993 * n), Dm = rad(297.850 + 12.190749 * n);
+  const luna = nrm(Lp + 6.289 * Math.sin(Mp) + 1.274 * Math.sin(2 * Dm - Mp) + 0.658 * Math.sin(2 * Dm) + 0.214 * Math.sin(2 * Mp) - 0.186 * Math.sin(g) - 0.114 * Math.sin(rad(2 * (93.272 + 13.229350 * n))));
+  const el = nrm(luna - sol);
+  return {sol, luna, el, ilu:(1 - Math.cos(rad(el))) / 2};
+}
+const FASES = [[0, "Luna nueva"], [22.5, "Luna creciente"], [67.5, "Cuarto creciente"], [112.5, "Gibosa creciente"], [157.5, "Luna llena"], [202.5, "Gibosa menguante"], [247.5, "Cuarto menguante"], [292.5, "Luna menguante"], [337.5, "Luna nueva"]];
+const fase = el => FASES.filter(f => el >= f[0]).pop()[1];
+function nextPhase(from, target){
+  let t = from.getTime(), prev = cielo(from).el;
+  for (let h = 1; h < 24 * 31; h++){
+    const d = new Date(t + h * 3600000), e = cielo(d).el;
+    const crossed = target === 0 ? prev > 300 && e < 60 : prev < target && e >= target;
+    if (crossed) return d; prev = e;
+  }
+  return null;
+}
+function moonSVG(el){
+  const k = Math.cos(rad(el)), waxing = el < 180, R = 46, rx = Math.abs(k) * R;
+  const lit = waxing ? 1 : -1;
+  const d = `M50 4 A${R} ${R} 0 0 ${lit > 0 ? 1 : 0} 50 96 A${rx} ${R} 0 0 ${(k > 0) === (lit > 0) ? 0 : 1} 50 4Z`;
+  return `<svg viewBox="0 0 100 100" class="moon" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="m-dark"/><path d="${d}" class="m-lit"/><circle cx="50" cy="50" r="${R}" class="m-rim"/></svg>`;
+}
+function signOf(lon){ const s = D.astro.signos[Math.floor(lon / 30)]; return {s, deg:Math.floor(lon % 30)}; }
+function renderCielo(){
+  const now = new Date(), c = cielo(now), S1 = signOf(c.sol), M1 = signOf(c.luna), dow = now.getDay(), pd = DIAS[dow];
+  const nf = nextPhase(now, 180), nn = nextPhase(now, 0), fmt = d => d ? d.toLocaleDateString("es", {weekday:"long", day:"numeric", month:"long"}) : "—";
+  const P = zP(pd), cuartos = D.men.cartas.filter(m => m.dec && (m.dec[1] === S1.s.n));
+  const decSol = D.men.cartas.find(m => m.dec && m.dec[1] === S1.s.n && (m.num - 2) % 3 === Math.floor(S1.deg / 10));
+  $("#panelB").innerHTML = `<p class="hint">Posiciones aproximadas calculadas en tu dispositivo para ${now.toLocaleString("es", {dateStyle:"long", timeStyle:"short"})}, en el zodiaco tropical. Precisión de alrededor de un grado: suficiente para el signo y la fase, no para un horóscopo.</p>
+    <div class="sky">
+      <div class="sky-m">${moonSVG(c.el)}<div><span class="lb">LA LUNA</span><h3>${esc(fase(c.el))}</h3><p>Iluminada al ${Math.round(c.ilu * 100)} %. Está en ${M1.deg}° de <button class="cl" data-go="z:s-${M1.s.id}">${M1.s.g} ${esc(M1.s.n)}</button>.</p></div></div>
+      <dl class="zkv sky-k"><dt>Próxima luna llena</dt><dd>${esc(fmt(nf))}</dd><dt>Próxima luna nueva</dt><dd>${esc(fmt(nn))}</dd></dl>
+    </div>
+    <div class="cor"><span class="nat-sym">${svgSym(IDX.s.sol)}</span><div><h3>El Sol en ${esc(S1.s.n)}</h3>${`<dl>${[["Posición", `${S1.deg}° de <button class="cl" data-go="z:s-${S1.s.id}">${S1.s.g} ${esc(S1.s.n)}</button>`], ["Decanato", decSol ? `${esc(decSol.dec[0])} · <button class="cl" data-go="n:${decSol.id}">${esc(decSol.n)}</button>` : "—"], ["Elemento", esc(S1.s.el)], ["Arcano", aB(S1.s.arc)]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`}</div></div>
+    <div class="cor"><span class="nat-sym">${svgSym(IDX.s[zid(pd)])}</span><div><h3>Hoy es ${DIAN[dow]}, día de ${esc(pd)}</h3><dl>${[["Metal", esc(P.metal)], ["Sefirá", P.sef ? `<button class="cl" data-go="f:${P.sef.toLowerCase()}">${esc(P.sef)}</button>` : "—"], ["Arcano", aB(P.arc)], ["Planeta", `<button class="cl" data-go="z:p-${P.id}">${P.g} ${esc(P.n)}</button>`]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></div></div>
+    <div class="grp"><span>EL SOL Y LA LUNA EN LA RUEDA</span></div><div class="zwrap">${skyWheel(c)}</div>
+    <p class="hint">La astrología no tiene respaldo científico; las fases de la Luna y la posición del Sol, en cambio, son astronomía. Fórmulas simplificadas del Astronomical Almanac.</p>`;
+  $("#panelB").onclick = e => { const b = e.target.closest("[data-go]"); if (b){ const [k, id] = b.dataset.go.split(":"); open(k, id); } };
+}
+function skyWheel(c){
+  const cx = 160, cy = 160, pt = (lon, r) => { const a = Math.PI + rad(lon); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
+  let h = zWheel().replace('<svg viewBox="0 0 320 320" class="zwheel" aria-label="Rueda del zodiaco">', "").replace(/<text x="160"[^]*<\/svg>$/, "");
+  const [sx, sy] = pt(c.sol, 60), [mx, my] = pt(c.luna, 60);
+  return `<svg viewBox="0 0 320 320" class="zwheel" aria-label="El Sol y la Luna en el zodiaco">${h}
+    <line x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}" class="sky-l"/><line x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}" class="sky-l m"/>
+    <circle cx="${sx}" cy="${sy}" r="9" class="sky-s"/><text x="${sx}" y="${sy}" class="sky-t">☉</text>
+    <circle cx="${mx}" cy="${my}" r="9" class="sky-mo"/><text x="${mx}" y="${my}" class="sky-t">☽</text></svg>`;
+}
+
 /* ═══════════════ CORRESPONDENCIAS ═══════════════ */
 const PLAN = [
   ["saturno","Saturno","Plomo","Sábado","Binah","Tzaphkiel","Negro"],
@@ -2042,9 +2199,7 @@ function renderCrono(){
 
 /* ═══════════════ BÚSQUEDA GLOBAL ═══════════════ */
 let gsel = 0, gitems = [];
-function gsearch(q){
-  const box = $("#gres"); q = q.trim();
-  if (!q){ box.hidden = true; return; }
+function findItems(q){
   const n = norm(q), out = [];
   D.per.forEach(p => { if (norm(p.n + " " + (p.wiki || "")).includes(n)) out.push({k:"p", id:p.id, t:p.n, c:"FIGURA", s:p.a}); });
   D.lug.l.forEach(l => { if (norm(l.n + " " + l.pais).includes(n)) out.push({k:"l", id:l.id, t:l.n, c:"LUGAR", s:l.pais}); });
@@ -2059,6 +2214,12 @@ function gsearch(q){
   D.tex.forEach(x => { if (norm(x.n + " " + x.au).includes(n)) out.push({k:"x", id:x.id, t:x.n, c:"TEXTO", s:x.f}); });
   D.obr.forEach(o => { if (norm(o.n + " " + (o.ori || "") + " " + o.au).includes(n)) out.push({k:"o", id:o.id, t:o.n, c:OT[o.t].n.toUpperCase(), s:o.y + " · " + o.au}); });
   if (out.length < 6) D.per.forEach(p => { if (!out.some(o => o.id === p.id) && norm(p.res + " " + p.cree.join(" ") + " " + p.obras.join(" ")).includes(n)) out.push({k:"p", id:p.id, t:p.n, c:"MENCIÓN", s:p.a}); });
+  return out;
+}
+function gsearch(q){
+  const box = $("#gres"); q = q.trim();
+  if (!q){ box.hidden = true; return; }
+  const out = findItems(q);
   gitems = out.slice(0, 10); gitems.push({k:"web", t:q});
   gsel = 0;
   box.innerHTML = gitems.map((o, i) => o.k === "web"
@@ -2078,7 +2239,7 @@ function gpick(i){
 function bindUI(){
   $("#views").onclick = e => { const b = e.target.closest("button"); if (b) setView(b.dataset.v); };
   $("#panelX").onclick = closePanel;
-  initVoz(); initTour();
+  initVoz(); initTour(); initIdx(); initNav();
   $("#dsX").onclick = closeDs;
   $("#salaX").onclick = closeSala;
   if ($("#cmpV")){
@@ -2129,6 +2290,7 @@ function bindUI(){
     if (e.key === "3") setView("crono");
     if ((e.key === "l" || e.key === "L") && !e.ctrlKey && !e.metaKey && canVoz){ if (!$("#dossier").hidden) vozRead("ds", $("#dsB h2")?.textContent || "Ficha"); else if ($("#cmpV")?.hidden === false) $("#cmpB [data-voz]")?.click(); }
     if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && S.sel?.k === "a" && !$("#dossier").hidden){ const i = D.tar.findIndex(a => a.id === S.sel.id) + (e.key === "ArrowRight" ? 1 : -1); if (D.tar[i]) open("a", D.tar[i].id); }
+    if (e.key === "Escape" && !$("#idx").hidden){ closeIdx(); return; }
     if (e.key === "Escape"){ if (!$("#dossier").hidden && ($("#arbolV")?.hidden === false || $("#cmpV")?.hidden === false)) closeDs(); else if ($("#cmpV")?.hidden === false) closeCmp(); else if ($("#arbolV")?.hidden === false) closeArbol(); else if (!$("#sala").hidden) closeSala(); else if (!$("#dossier").hidden) closeDs(); else if (S.panel) closePanel(); else if (TOUR.r) tourStop(); }
   });
   window.addEventListener("hashchange", fromHash);
