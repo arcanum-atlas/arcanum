@@ -54,6 +54,7 @@ async function boot(){
     setTimeout(() => $("#boot").remove(), 600);
     loadThumbs();
     fromHash();
+    hallazgo();
   }catch(e){
     console.error(e);
     log("NO SE PUDO ABRIR EL ARCHIVO · " + e.message);
@@ -460,6 +461,8 @@ const ICON = {
   comparar:'<rect x="3" y="4" width="7.5" height="16"/><rect x="13.5" y="4" width="7.5" height="16"/><path d="M5.5 8h2.5M5.5 11h2.5M16 8h2.5M16 11h2.5"/>',
   conexiones:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="11" r="2"/><path d="M7.1 7.4l3.3 2.4M13.5 12.4l3.7 3.9"/>',
   tarot:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M12 8l2 4-2 4-2-4z"/>',
+  prueba:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.7-.8 1.2v.9"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/>',
+  natal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>',
   recorridos:'<path d="M5 19c3-1 3-5 6-6s5 2 8-3"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="7" r="2"/><path d="M19 3v2"/>',
   tirada:'<rect x="2.5" y="6" width="6" height="11" rx=".5" transform="rotate(-12 5.5 11.5)"/><rect x="9" y="4.5" width="6" height="11" rx=".5"/><rect x="15.5" y="6" width="6" height="11" rx=".5" transform="rotate(12 18.5 11.5)"/>',
   sigilos:'<rect x="3.5" y="3.5" width="17" height="17"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17" opacity=".45"/><path d="M6.3 17.7L12 6.3l5.7 5.7-8.5 0"/><circle cx="6.3" cy="17.7" r="1.4"/>',
@@ -471,7 +474,7 @@ const ICON = {
   cuaderno:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 12h6"/>',
   acerca:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
 };
-const SECC = [["figuras","FIGURAS"],["influyentes","PERSONAS INFLUYENTES"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["obras","CINE, LITERATURA, ARTE Y MÚSICA"],null,["recorridos","RECORRIDOS GUIADOS"],["tirada","TIRADA DE TAROT"],["sigilos","TALLER DE SIGILOS"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
+const SECC = [["figuras","FIGURAS"],["influyentes","PERSONAS INFLUYENTES"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["obras","CINE, LITERATURA, ARTE Y MÚSICA"],null,["recorridos","RECORRIDOS GUIADOS"],["tirada","TIRADA DE TAROT"],["sigilos","TALLER DE SIGILOS"],["natal","TUS CORRESPONDENCIAS"],["prueba","PON A PRUEBA TU SABER"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
 function buildRail(){
   $("#rail").innerHTML = SECC.map(s => s ? `<button data-p="${s[0]}" data-tip="${s[1]}" aria-label="${s[1]}"><svg viewBox="0 0 24 24">${ICON[s[0]]}</svg>${s[0] === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
   $("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) togglePanel(b.dataset.p); });
@@ -590,6 +593,8 @@ const RENDER = {
   recorridos(){ renderRecorridos(); },
   tirada(){ renderTirada(); },
   sigilos(){ renderSigilos(); },
+  natal(){ renderNatal(); },
+  prueba(){ renderPrueba(); },
   influyentes(){
     const AMB = ["Política", "Ciencia", "Literatura", "Arte", "Música", "Cine", "Religión"];
     const ps = D.per.filter(p => p.inf);
@@ -610,6 +615,7 @@ const RENDER = {
       <h3>Fuentes</h3><p>Cada ficha termina con sus <strong>fuentes</strong>: estudios académicos de referencia, fuentes primarias cuando las hay y el artículo de Wikipedia que se consulta en vivo. El panel <strong>Bibliografía</strong> reúne todas las referencias, con enlaces a WorldCat y Google Libros y la lista de fichas que cita cada una. Los vínculos y los hitos remiten a las fichas de sus figuras.</p>
       <h3>Obras</h3><p>El panel <strong>Cine, literatura, arte y música</strong> reúne películas, novelas, poemas, cómics, pinturas, barajas de tarot, discos y óperas marcados por estas ideas. Cada ficha explica la influencia, enlaza con sus figuras y ofrece dónde verla, leerla o escucharla: enlaces directos cuando la obra es de dominio público y plataformas legales en los demás casos.</p>
       <h3>Recorridos, tirada y sigilos</h3><p>Los <strong>recorridos guiados</strong> son viajes narrados por el mapa: la voz cuenta cada parada y el mapa vuela a la siguiente. La <strong>tirada de tarot</strong> baraja los arcanos mayores para leerlos como símbolos. El <strong>taller de sigilos</strong> recrea los métodos históricos de Agrippa y de Austin Osman Spare.</p>
+      <h3>Juegos y descubrimientos</h3><p><strong>Pon a prueba tu saber</strong> genera rondas de diez preguntas a partir del atlas (teclas 1–4 para responder). <strong>Tus correspondencias</strong> muestra, para una fecha de nacimiento, el signo, el planeta, los arcanos y las sefirot que le asignaba la tradición, como sistema simbólico histórico. Cada día, al abrir la app, aparece un <strong>hallazgo del día</strong>.</p>
       <h3>Escuchar</h3><p>Cada ficha y cada comparación se pueden <strong>escuchar</strong> con el botón del altavoz. Se leen con las voces en español del dispositivo, sin enviar nada fuera. El reproductor permite pausar, saltar de sección, cambiar la velocidad y la voz. El botón <strong>Aa</strong> agranda la letra de las fichas.</p>
       <h3>Criterio</h3><p>ARCANUM describe creencias, no las afirma. Cada teoría lleva su estado según la investigación actual (consenso, debatido, refutado o sin resolver). Las coordenadas de algunos lugares son aproximadas.</p>
       <h3>Atajos</h3><p><strong>/</strong> buscar · <strong>1 2 3</strong> cambiar de vista · <strong>← →</strong> pasar arcanos · <strong>L</strong> escuchar la ficha · <strong>Esc</strong> cerrar</p>
@@ -1105,7 +1111,7 @@ function vozTxt(el, drop){
   const c = el.cloneNode(true);
   if (drop) c.querySelectorAll(drop).forEach(e => e.remove());
   c.querySelectorAll("br").forEach(b => b.replaceWith(". "));
-  c.querySelectorAll("li,p,tr,dd").forEach(e => e.append(". "));
+  c.querySelectorAll("li,p,tr,dd,h3,.lb").forEach(e => e.append(". "));
   c.querySelectorAll(".chip,td,th,dt").forEach(e => e.append(", "));
   return c.textContent.replace(/(\d)\s*[–-]\s*(\d)/g, "$1 a $2").replace(/,\s*\./g, ".").replace(/,\s*$/, ".");
 }
@@ -1133,6 +1139,8 @@ function vozBuild(src){
     if (live && len < 500 && !live.querySelector(".spin")){ const c = live.cloneNode(true); c.querySelectorAll(".src,a,button").forEach(e => e.remove()); if (c.textContent.trim()) add(live.closest(".ds-sec") || live, "Según Wikipedia. " + c.textContent); }
   } else if (src === "tour"){
     const c = $("#tourC"); if (c) add(c, [c.querySelector(".tr-y").textContent, c.querySelector("h3").textContent, c.querySelector("p").textContent].filter(Boolean).join(". "));
+  } else if (src === "natal"){
+    document.querySelectorAll("#panelB .vz-r").forEach(c => add(c, vozTxt(c, ".nat-sym,.fnote")));
   } else if (src === "tarot"){
     document.querySelectorAll(".tir-c.rev").forEach(c => { const t = c.querySelector(".tir-t"); if (t) add(c, c.querySelector(".tir-pos").textContent + ": " + t.querySelector("b").textContent + ". " + t.querySelector("p").textContent); });
   } else if (src === "cmp"){
@@ -1525,6 +1533,137 @@ function renderSigilos(){
   };
 }
 
+
+/* ═══════════════ PRUEBA DE CONOCIMIENTOS ═══════════════ */
+const QZ = {q:[], i:0, ok:0, streak:0, ans:null, best:+localStorage.getItem("arcanum.qbest") || 0, done:false};
+const pick = a => a[rnd(a.length)];
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const roman = n => [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]].reduce((s, [v, r]) => { while (n >= v){ s += r; n -= v; } return s; }, "");
+const siglo = y => y < 0 ? `siglo ${roman(Math.floor((-y - 1) / 100) + 1)} a. C.` : `siglo ${roman(Math.floor((y - 1) / 100) + 1)}`;
+const s1 = t => (t || "").split(/(?<=\.)\s/)[0];
+function qOpts(right, pool){ return shuf([right, ...shuf([...new Set(pool.filter(x => x && x !== right))]).slice(0, 3)]); }
+const QGEN = [
+  () => { const x = pick(D.tex.filter(t => !/^(Anónimo|Varios)/.test(t.au))); return {q:`¿Quién escribió «${x.n}»?`, a:x.au.replace(/\s*\(.*\)/, ""), o:D.tex.map(t => t.au.replace(/\s*\(.*\)/, "")).filter(a => !/^(Anónimo|Varios)/.test(a)), go:"x:" + x.id, ex:s1(x.res)}; },
+  () => { const p = pick(D.per.filter(p => p.corr.length)); const c = IDX.c[p.corr[0]]; return {q:`¿Con qué corriente se asocia sobre todo a ${p.n}?`, a:c.n, o:D.cor.filter(k => !p.corr.includes(k.id)).map(k => k.n), go:"p:" + p.id, ex:s1(p.res)}; },
+  () => { const p = pick(D.per.filter(p => p.y0 != null)); const a = siglo(p.y0); const n = p.y0 < 0 ? -1 : 1; return {q:`¿En qué siglo nació ${p.n}?`, a, o:[-300, -200, -100, 100, 200, 300, 400, 500].map(d => siglo(p.y0 + d)).filter(s => s !== a), go:"p:" + p.id, ex:`${p.n}: ${p.a}.`}; },
+  () => { const t = pick(D.tar); return {q:`¿Qué arcano mayor corresponde a la letra hebrea ${t.letra}?`, a:t.n, o:D.tar.map(x => x.n), go:"a:" + t.id, ex:`Según la Golden Dawn, ${t.n} es el sendero ${t.sen}.`}; },
+  () => { const t = pick(D.tar); const a = t.atr.split(" ·")[0].replace(/\s*[^\wáéíóúñ ]+$/i, "").trim(); return {q:`¿Qué atribución astrológica o elemental da la Golden Dawn a ${t.n}?`, a, o:D.tar.map(x => x.atr.split(" ·")[0].replace(/\s*[^\wáéíóúñ ]+$/i, "").trim()), go:"a:" + t.id, ex:s1(t.sig)}; },
+  () => { const l = pick(D.lug.l); return {q:`¿En qué país está ${l.n.split(" · ")[0]}?`, a:l.pais, o:D.lug.l.map(x => x.pais), go:"l:" + l.id, ex:s1(l.res || l.d || "")}; },
+  () => { const l = pick(D.lug.l.filter(l => l.p.length)); const p = IDX.p[l.p[0]]; return {q:`¿Qué figura está ligada a ${l.n.split(" · ")[0]}?`, a:p.n, o:D.per.filter(x => !l.p.includes(x.id)).map(x => x.n), go:"l:" + l.id, ex:s1(l.res || l.d || "")}; },
+  () => { const o = pick(D.obr); return {q:`¿Quién creó «${o.n}» (${o.y})?`, a:o.au, o:shuf(D.obr).sort((a, b) => (b.t === o.t) - (a.t === o.t)).map(x => x.au), go:"o:" + o.id, ex:s1(o.inf)}; },
+  () => { const o = pick(D.obr.filter(o => o.p.some(id => !o.au.includes(IDX.p[id].n.split(" ").pop())))); const p = IDX.p[o.p.find(id => !o.au.includes(IDX.p[id].n.split(" ").pop()))]; return {q:`¿Qué figura del ocultismo dejó su huella en «${o.n}»?`, a:p.n, o:D.per.filter(x => !o.p.includes(x.id)).map(x => x.n), go:"o:" + o.id, ex:s1(o.inf)}; },
+  () => { const s = pick(D.sim); return {q:`¿Qué símbolo es este?`, sym:s.id, a:s.n, o:D.sim.map(x => x.n), go:"s:" + s.id, ex:s1(s.sig)}; }
+];
+function qNew(){
+  const out = [], seen = new Set();
+  while (out.length < 10){ const g = QGEN[rnd(QGEN.length)](); if (!g || seen.has(g.q)) continue; const o = qOpts(g.a, g.o); if (o.length < 4) continue; seen.add(g.q); out.push({...g, o}); }
+  Object.assign(QZ, {q:out, i:0, ok:0, streak:0, ans:null, done:false});
+}
+function renderPrueba(){
+  if (!QZ.q.length) qNew();
+  const B = $("#panelB");
+  if (QZ.done){
+    const msg = QZ.ok >= 9 ? "Magister templi: dominas el archivo." : QZ.ok >= 7 ? "Adepto: conoces bien el atlas." : QZ.ok >= 4 ? "Neófito aventajado: buen comienzo." : "Neófito: el archivo te espera.";
+    B.innerHTML = `<div class="qz-end"><span class="lb">RESULTADO</span><b>${QZ.ok} / ${QZ.q.length}</b><p>${msg}</p><p class="fnote">Tu mejor marca: ${QZ.best} / 10</p>
+      <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-qn="1">OTRA RONDA</button></div></div>
+      <div class="grp"><span>REPASO</span></div>${QZ.q.map((q, i) => `<button class="link" data-go="${q.go}"><span class="k" style="background:${q.hit ? "var(--gr, #6ab08a)" : "var(--rd)"}"></span><b>${i + 1}. ${esc(q.a)}</b><i>${q.hit ? "acierto" : "fallo"} · ver ficha</i></button>`).join("")}`;
+  } else {
+    const q = QZ.q[QZ.i], an = QZ.ans != null;
+    B.innerHTML = `<p class="hint">Diez preguntas generadas al azar a partir del atlas: figuras, textos, lugares, arcanos, símbolos y obras. Cada respuesta enlaza con su ficha.</p>
+      <div class="qz-top"><span>PREGUNTA ${QZ.i + 1} / ${QZ.q.length}</span><span>ACIERTOS ${QZ.ok}${QZ.streak > 1 ? ` · RACHA ${QZ.streak}` : ""}</span></div>
+      <div class="qz-bar"><i style="width:${QZ.i / QZ.q.length * 100}%"></i></div>
+      <div class="qz-q">${q.sym ? `<div class="qz-sym">${svgSym(IDX.s[q.sym])}</div>` : ""}<h3>${esc(q.q)}</h3></div>
+      <div class="qz-o">${q.o.map((o, i) => `<button class="qz-b${an ? (o === q.a ? " ok" : i === QZ.ans ? " ko" : " off") : ""}" data-qa="${i}" ${an ? "disabled" : ""}><kbd>${i + 1}</kbd>${esc(o)}</button>`).join("")}</div>
+      ${an ? `<div class="qz-ex ${q.hit ? "ok" : "ko"}"><b>${q.hit ? "¡Correcto!" : "No: era " + esc(q.a) + "."}</b>${q.ex ? `<p>${esc(q.ex)}</p>` : ""}<div class="tir-acts ds-acts" style="padding:8px 0 0"><button class="btn pri" data-qx="1">${QZ.i === QZ.q.length - 1 ? "VER RESULTADO" : "SIGUIENTE →"}</button><button class="btn" data-go="${q.go}">VER FICHA</button></div></div>` : ""}`;
+  }
+  B.onclick = e => {
+    const b = e.target.closest("[data-qa],[data-qx],[data-qn],[data-go]"); if (!b) return;
+    if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id); return; }
+    if (b.dataset.qn){ qNew(); }
+    if (b.dataset.qa) qAnswer(+b.dataset.qa);
+    if (b.dataset.qx){ if (QZ.i < QZ.q.length - 1){ QZ.i++; QZ.ans = null; } else QZ.done = true; }
+    renderPrueba();
+  };
+}
+function qAnswer(i){
+  const q = QZ.q[QZ.i]; if (QZ.ans != null) return;
+  QZ.ans = i; q.hit = q.o[i] === q.a;
+  if (q.hit){ QZ.ok++; QZ.streak++; } else QZ.streak = 0;
+  if (QZ.i === QZ.q.length - 1 && QZ.ok > QZ.best){ QZ.best = QZ.ok; localStorage.setItem("arcanum.qbest", QZ.best); }
+}
+
+/* ═══════════════ TUS CORRESPONDENCIAS ═══════════════ */
+const ZFECHA = [[3,21,"Aries"],[4,20,"Tauro"],[5,21,"Géminis"],[6,21,"Cáncer"],[7,23,"Leo"],[8,23,"Virgo"],[9,23,"Libra"],[10,23,"Escorpio"],[11,22,"Sagitario"],[12,22,"Capricornio"],[1,20,"Acuario"],[2,19,"Piscis"]];
+const DIAS = ["Sol", "Luna", "Marte", "Mercurio", "Júpiter", "Venus", "Saturno"];
+const DIAN = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+let NATAL = "";
+function signo(m, d){
+  const md = m * 100 + d;
+  const ord = ZFECHA.map(([mm, dd, n]) => [mm * 100 + dd, n]).sort((a, b) => a[0] - b[0]);
+  let s = ord[ord.length - 1][1]; for (const [v, n] of ord) if (md >= v) s = n;
+  return s;
+}
+const digits = n => String(n).split("").reduce((a, b) => a + +b, 0);
+function cartaNac(y, m, d){
+  let n = y + m + d; n = digits(n); while (n > 22) n = digits(n);
+  const a = n === 22 ? 0 : n, b = n > 9 && n !== 22 ? digits(n) : null;
+  return [a, b].filter(v => v != null);
+}
+function renderNatal(){
+  const B = $("#panelB");
+  B.innerHTML = `<p class="hint">Introduce una fecha de nacimiento y verás las correspondencias que le asignaba la tradición: signo, elemento, planeta regente, arcanos, sefirot, metales y colores. La astrología no tiene respaldo científico; aquí se muestra como sistema simbólico histórico. La fecha no sale de tu dispositivo.</p>
+    <div class="fld"><label class="lb" for="natD">Fecha de nacimiento</label><input id="natD" type="date" min="1800-01-01" max="2100-12-31" value="${esc(NATAL)}"></div><div id="natR"></div>`;
+  $("#natD").oninput = e => { NATAL = e.target.value; natalOut(); };
+  B.onclick = e => { const b = e.target.closest("[data-go],[data-voz]"); if (!b) return; if (b.dataset.voz){ vozRead("natal", "Tus correspondencias"); return; } const [k, id] = b.dataset.go.split(":"); open(k, id); };
+  natalOut();
+}
+function natalOut(){
+  const R = $("#natR"); if (!R) return;
+  const m = NATAL.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m){ R.innerHTML = `<p class="hint">Elige una fecha para empezar.</p>`; return; }
+  const [y, mo, d] = [+m[1], +m[2], +m[3]];
+  const sg = signo(mo, d), [, el, reg] = ZOD.find(z => z[0] === sg);
+  const arc = n => D.tar.find(a => a.atr.split(" · ").some(x => x.startsWith(n)));
+  const P = n => PLAN.find(p => p[1] === n), E = ELEM.find(e => e[1] === el);
+  const dow = new Date(Date.UTC(y, mo - 1, d)).getUTCDay(), pd = DIAS[dow];
+  const aS = arc(sg), aR = arc(reg), aE = arc(el), aD = arc(pd), nac = cartaNac(y, mo, d).map(n => D.tar[n]).filter(Boolean);
+  const ab = a => a ? `<button class="cl" data-go="a:${a.id}">${esc(a.r.split(" ")[0])} · ${esc(a.n)}</button>` : "—";
+  const fb = n => `<button class="cl" data-go="f:${n.toLowerCase()}">${esc(n)}</button>`;
+  const sy = id => IDX.s[id] ? `<span class="nat-sym">${svgSym(IDX.s[id])}</span>` : "";
+  const pid = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const kv = rows => `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  const vivos = D.per.filter(p => p.y0 != null && p.y0 <= y && (p.y1 == null ? y - p.y0 < 100 : p.y1 >= y)).sort((a, b) => a.y0 - b.y0);
+  const ev = D.cro.filter(e => Math.abs(e[0] - y) <= 3).slice(0, 4);
+  const RP = P(reg), DP = P(pd);
+  R.innerHTML = `<div class="nat-hero vz-r"><span class="lb">SIGNO SOLAR</span><h3>${esc(sg)}</h3><p>Signo de ${esc(el.toLowerCase())}, regido por ${esc(reg)}. Naciste en ${DIAN[dow]}, día de ${esc(pd)}.</p></div>
+    <div class="cor vz-r">${sy(pid(reg))}<div><h3>Regente · ${esc(reg)}</h3>${kv([["Arcano del signo", ab(aS)], ["Arcano del planeta", ab(aR)], ["Metal", RP[2]], ["Sefirá", fb(RP[4])], ["Arcángel", RP[5]], ["Color", RP[6]]])}</div></div>
+    <div class="cor vz-r">${sy(pid(el))}<div><h3>Elemento · ${esc(el)}</h3>${kv([["Cualidad", E[2]], ["Punto cardinal", E[3]], ["Palo del tarot", E[4]], ["Humor", E[7]], ["Arcano", ab(aE)]])}</div></div>
+    <div class="cor vz-r">${sy(pid(pd))}<div><h3>Día de nacimiento · ${esc(DIAN[dow])}</h3>${kv([["Planeta del día", pd], ["Metal", DP[2]], ["Sefirá", fb(DP[4])], ["Arcano", ab(aD)]])}</div></div>
+    <div class="cor vz-r"><div><h3>Carta de nacimiento</h3><p class="fnote" style="margin:0 0 6px">Método moderno de Mary K. Greer: se suman día, mes y año y se reducen las cifras hasta 22 o menos.</p>${kv([["Arcano" + (nac.length > 1 ? "s" : ""), nac.map(ab).join(" y ")]])}</div></div>
+    ${vivos.length ? `<div class="grp"><span>FIGURAS DEL ATLAS VIVAS EN ${y} · ${vivos.length}</span></div><div class="pad2">${vivos.slice(0, 12).map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")}</div>` : ""}
+    ${ev.length ? `<div class="grp"><span>HITOS CERCANOS A ${y}</span></div><div class="pad2">${ev.map(e => `<div class="link"><b style="color:var(--au);width:56px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")}</div>` : ""}
+    <div class="ds-acts tir-acts"><button class="btn pri vzbtn" data-voz="natal">${IC_VOZ}<span>ESCUCHAR</span></button></div>
+    <p class="hint">Fechas de signo aproximadas: el cambio puede variar un día según el año. Regencias tradicionales y atribuciones de la Golden Dawn.</p>
+    <div class="grp"><span>FUENTES</span></div><ul class="refs pad">${D.fu.tema.corresp.map(refHTML).join("")}</ul>`;
+  vozUI();
+}
+
+/* ═══════════════ HALLAZGO DEL DÍA ═══════════════ */
+function hallazgo(){
+  const hoy = new Date().toISOString().slice(0, 10);
+  if (location.hash || localStorage.getItem("arcanum.hoy") === hoy) return;
+  const seed = [...hoy].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const pools = [["p", D.per, p => p.n, p => p.res, "FIGURA"], ["o", D.obr, o => o.n, o => o.inf, "OBRA"], ["l", D.lug.l, l => l.n.split(" · ")[0], l => l.res || l.d || "", "LUGAR"], ["s", D.sim, s => s.n, s => s.sig, "SÍMBOLO"], ["x", D.tex, x => x.n, x => x.res, "TEXTO"]];
+  const [k, arr, tn, td, lab] = pools[seed % pools.length], it = arr[(seed >>> 3) % arr.length];
+  document.getElementById("app").insertAdjacentHTML("beforeend", `<aside class="hoy" id="hoy" role="dialog" aria-label="Hallazgo del día"><button class="x" id="hoyX" aria-label="Cerrar">✕</button>
+    <span class="lb">HALLAZGO DEL DÍA · ${lab}</span><h3>${esc(tn(it))}</h3><p>${esc(s1(td(it)))}</p>
+    <div class="tr-a" style="padding:6px 0 0"><button class="btn pri" id="hoyA">ABRIR LA FICHA</button><button class="btn" id="hoyR">UN RECORRIDO</button></div></aside>`);
+  const bye = () => { localStorage.setItem("arcanum.hoy", hoy); $("#hoy")?.remove(); };
+  $("#hoyX").onclick = bye;
+  $("#hoyA").onclick = () => { bye(); open(k, it.id, true); };
+  $("#hoyR").onclick = () => { bye(); togglePanel("recorridos", true); };
+}
+
 /* ═══════════════ CORRESPONDENCIAS ═══════════════ */
 const PLAN = [
   ["saturno","Saturno","Plomo","Sábado","Binah","Tzaphkiel","Negro"],
@@ -1843,7 +1982,11 @@ function bindUI(){
   $("#gres").onmousedown = e => { const b = e.target.closest("button"); if (b){ e.preventDefault(); gpick(+b.dataset.i); } };
   gq.onblur = () => setTimeout(() => $("#gres").hidden = true, 150);
   document.addEventListener("keydown", e => {
-    if (e.target.matches("input,textarea")) return;
+    if (e.target.matches?.("input,textarea,select")) return;
+    if (S.panel === "prueba" && !QZ.done && QZ.q.length){
+      if (/^[1-4]$/.test(e.key)){ if (QZ.ans == null){ qAnswer(+e.key - 1); renderPrueba(); } return; }
+      if (e.key === "Enter" && QZ.ans != null){ $("#panelB [data-qx]")?.click(); return; }
+    }
     if (e.key === "/"){ e.preventDefault(); gq.focus(); }
     if (e.key === "1") setView("mapa");
     if (e.key === "2") setView("red");
