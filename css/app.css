@@ -179,7 +179,7 @@ a{color:var(--au-hi)}
 .sala{position:absolute;inset:var(--hud) 0 0 0;background:rgba(7,6,10,.96);z-index:33;display:flex;flex-direction:column}
 .sala-h{display:flex;align-items:center;gap:16px;padding:16px 22px 10px;flex-wrap:wrap}
 .sala-h h2{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--au-hi);letter-spacing:.04em}
-.sala-h p{font-size:11px;color:var(--txt-faint);flex:1;min-width:200px}
+.sala-h p{font-size:13px;line-height:1.5;color:var(--txt-faint);flex:1;min-width:200px}
 .sala-grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:8px 22px 30px;align-content:start}
 .sym{border:1px solid var(--line);background:linear-gradient(180deg,rgba(217,178,92,.04),transparent);padding:14px 10px 10px;text-align:center;transition:.15s;color:var(--au)}
 .sym:hover{border-color:var(--au);background:rgba(217,178,92,.08);color:var(--au-hi);transform:translateY(-2px)}
