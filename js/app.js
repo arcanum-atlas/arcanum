@@ -13,7 +13,7 @@ const S = {
   view:"mapa", panel:null, sel:null,
   cats:new Set(), births:true,
   gcorr:new Set(), gtypes:new Set(), timeAxis:false,
-  pfilter:new Set(), pq:"", psort:"crono", year:null, xq:"", ra:"pitagoras", rb:"crowley", racad:false, route:null,
+  pfilter:new Set(), pq:"", psort:"crono", year:null, xq:"", ra:"pitagoras", rb:"crowley", racad:false, route:null, ca:"blavatsky", cb:"crowley",
   nb: JSON.parse(localStorage.getItem("arcanum.nb") || "[]"),
   hover:null
 };
@@ -454,6 +454,7 @@ const ICON = {
   simbolos:'<path d="M12 3l2.6 6.3 6.9.5-5.3 4.4 1.7 6.6L12 17.3 6.1 20.8l1.7-6.6L2.5 9.8l6.9-.5z"/>',
   teorias:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
   arbol:'<circle cx="12" cy="3.5" r="1.8"/><circle cx="7" cy="7" r="1.8"/><circle cx="17" cy="7" r="1.8"/><circle cx="7" cy="13" r="1.8"/><circle cx="17" cy="13" r="1.8"/><circle cx="12" cy="16" r="1.8"/><circle cx="12" cy="20.5" r="1.8"/><path d="M12 5.3v9M8.6 7h6.8M8.6 13h6.8M8.4 8.2l2.4 6.6M15.6 8.2l-2.4 6.6M7 8.8v2.4M17 8.8v2.4M12 17.8v.9"/>',
+  comparar:'<rect x="3" y="4" width="7.5" height="16"/><rect x="13.5" y="4" width="7.5" height="16"/><path d="M5.5 8h2.5M5.5 11h2.5M16 8h2.5M16 11h2.5"/>',
   conexiones:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="11" r="2"/><path d="M7.1 7.4l3.3 2.4M13.5 12.4l3.7 3.9"/>',
   tarot:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M12 8l2 4-2 4-2-4z"/>',
   biblioteca:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16 5l3.5-1 3 15.5-3.5 1z"/>',
@@ -462,7 +463,7 @@ const ICON = {
   cuaderno:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 12h6"/>',
   acerca:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
 };
-const SECC = [["figuras","FIGURAS"],["conexiones","CONEXIONES ENTRE FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["acerca","ACERCA DE ARCANUM"]];
+const SECC = [["figuras","FIGURAS"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["acerca","ACERCA DE ARCANUM"]];
 function buildRail(){
   $("#rail").innerHTML = SECC.map(s => s ? `<button data-p="${s[0]}" data-tip="${s[1]}" aria-label="${s[1]}"><svg viewBox="0 0 24 24">${ICON[s[0]]}</svg>${s[0] === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
   $("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) togglePanel(b.dataset.p); });
@@ -471,6 +472,7 @@ function buildRail(){
 function togglePanel(p, force){
   if (p === "simbolos"){ openSala(); return; }
   if (p === "arbol"){ openArbol(); return; }
+  if (p === "comparar"){ openCmp(); return; }
   if (S.panel === p && !force){ closePanel(); return; }
   S.panel = p;
   document.querySelectorAll("#rail button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
@@ -602,7 +604,8 @@ const sec = (t, h) => h ? `<div class="ds-sec"><h4>${t}</h4>${h}</div>` : "";
 const saveBtn = (k, id, t, u) => `<button class="btn${inNb(k, id) ? " saved" : ""}" data-save='${esc(JSON.stringify({k, id, t, u}))}'>${inNb(k, id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"}</button>`;
 function bindDs(B){
   B.onclick = e => {
-    const b = e.target.closest("[data-go],[data-save],[data-web],[data-fly],[data-gored],[data-arbol]"); if (!b) return;
+    const b = e.target.closest("[data-go],[data-save],[data-web],[data-fly],[data-gored],[data-arbol],[data-cmp]"); if (!b) return;
+    if (b.dataset.cmp){ const id = b.dataset.cmp; openCmp(id, S.cb !== id ? S.cb : S.ca !== id ? S.ca : [...nbrs(id)][0]); return; }
     if (b.dataset.arbol){ openArbol(); return; }
     if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id, true); }
     if (b.dataset.save){ const o = JSON.parse(b.dataset.save); nbToggle(o); const on = inNb(o.k, o.id); b.classList.toggle("saved", on); b.textContent = on ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"; }
@@ -635,7 +638,7 @@ function dsPersona(id, B){
     sec("TEORÍAS Y DEBATES", teos.map(t => `<button class="link" data-go="t:${t.id}"><span class="k" style="background:${D.teo.estados[t.st].c}"></span><b>${esc(t.n)}</b><i>${esc(D.teo.estados[t.st].n)}</i></button>`).join("")) +
     sec("CRONOLOGÍA", ev.map(e => `<div class="link"><b style="color:var(--au);width:70px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")) +
     sec("WIKIPEDIA · EN VIVO", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
-    `<div class="ds-acts"><button class="btn pri" data-web="${esc(p.n)}">INVESTIGAR EN LA WEB</button><button class="btn" data-gored="${id}">VER EN LA RED</button>${saveBtn("p", id, p.n)}</div>`;
+    `<div class="ds-acts"><button class="btn pri" data-web="${esc(p.n)}">INVESTIGAR EN LA WEB</button><button class="btn" data-gored="${id}">VER EN LA RED</button><button class="btn" data-cmp="${id}">COMPARAR</button>${saveBtn("p", id, p.n)}</div>`;
   bindDs(B);
   if (THUMB[id]) $("#dsImg").style.backgroundImage = `url("${THUMB[id]}")`;
   wikiInto(p.wiki, "#dsLive", "#dsImg", id);
@@ -820,8 +823,9 @@ function renderRuta(){
         if (i === r.length - 1) return node;
         const v = linkOf(id, r[i + 1]);
         return node + `<div class="rl" style="--c:${D.vin.tipos[v[2]].c}"><b>${esc(relTxt(v, id))}</b><span>${esc(v[3])}</span></div>`;
-      }).join("") + `</div><div class="ds-acts" style="padding:12px 13px"><button class="btn pri" id="rred">VER EN LA RED</button><button class="btn" id="rnb">GUARDAR EN CUADERNO</button></div>`;
+      }).join("") + `</div><div class="ds-acts" style="padding:12px 13px"><button class="btn pri" id="rred">VER EN LA RED</button><button class="btn" id="rcmp">COMPARAR</button><button class="btn" id="rnb">GUARDAR EN CUADERNO</button></div>`;
     $("#rred").onclick = () => { S.route = r; S.gcorr.clear(); Object.keys(D.vin.tipos).forEach(k => S.gtypes.add(k)); setView("red"); reheat(.5); centerNode(r[Math.floor(r.length / 2)]); renderRuta(); };
+    $("#rcmp").onclick = () => { closePanel(); openCmp(S.ra, S.rb); };
     $("#rnb").onclick = e => { const t = r.map(id => IDX.p[id].n).join(" → "); if (!inNb("r", r.join(">"))) nbToggle({k:"r", id:r.join(">"), t}); e.target.textContent = "✓ EN EL CUADERNO"; e.target.classList.add("saved"); };
   };
   $("#ra").onchange = $("#rb").onchange = go;
@@ -831,6 +835,71 @@ function renderRuta(){
   if (S.route) $("#rclr").onclick = () => { S.route = null; dirty = true; renderRuta(); };
   $("#rres").onclick = e => { const b = e.target.closest("[data-go]"); if (b) open("p", b.dataset.go.slice(2), true); };
   go();
+}
+
+
+/* ═══════════════ COMPARADOR DE FIGURAS ═══════════════ */
+const km = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return Math.round(2 * R * Math.asin(Math.sqrt(h))); };
+const nbrs = id => new Set(D.vin.v.flatMap(v => v[0] === id ? [v[1]] : v[1] === id ? [v[0]] : []));
+function openCmp(a, b){
+  if (a) S.ca = a; if (b) S.cb = b;
+  if (S.ca === S.cb) S.cb = D.per.find(p => p.id !== S.ca).id;
+  $("#cmpV").hidden = false; closeDs();
+  history.replaceState(null, "", `#c=${S.ca},${S.cb}`);
+  const ps = [...D.per].sort((x, y) => x.n.localeCompare(y.n, "es"));
+  const opt = sel => ps.map(p => `<option value="${p.id}"${p.id === sel ? " selected" : ""}>${esc(p.n)}</option>`).join("");
+  $("#cmpSel").innerHTML = `<select id="ca" aria-label="Primera figura">${opt(S.ca)}</select><button class="btn" id="csw" aria-label="Intercambiar">⇄</button><select id="cb" aria-label="Segunda figura">${opt(S.cb)}</select>`;
+  $("#ca").onchange = e => openCmp(e.target.value);
+  $("#cb").onchange = e => openCmp(null, e.target.value);
+  $("#csw").onclick = () => openCmp(S.cb, S.ca);
+  renderCmp();
+}
+function closeCmp(){ $("#cmpV").hidden = true; if (location.hash.startsWith("#c=")) history.replaceState(null, "", location.pathname + location.search); }
+function renderCmp(){
+  const A = IDX.p[S.ca], B = IDX.p[S.cb], now = new Date().getFullYear();
+  const end = p => p.y1 ?? (p.y0 != null && p.y0 > now - 110 ? now : null);
+  // vidas
+  let vida;
+  if (A.y0 == null || B.y0 == null) vida = "Una de las dos figuras no tiene fechas históricas.";
+  else {
+    const a1 = end(A) ?? A.y0 + 70, b1 = end(B) ?? B.y0 + 70, o0 = Math.max(A.y0, B.y0), o1 = Math.min(a1, b1);
+    vida = o1 >= o0 ? `<b>Coincidieron en vida ${o1 - o0} años</b>, de ${yr(o0)} a ${yr(o1)}.` : `<b>Les separan ${o0 - o1} años</b>: ${esc((A.y0 < B.y0 ? A : B).n)} murió ${o0 - o1} años antes de que naciera ${esc((A.y0 < B.y0 ? B : A).n)}.`;
+  }
+  const dist = km(A.lg, B.lg);
+  const shared = (xs, f) => xs.filter(f);
+  const corrC = A.corr.filter(c => B.corr.includes(c));
+  const direct = D.vin.v.filter(v => (v[0] === A.id && v[1] === B.id) || (v[0] === B.id && v[1] === A.id));
+  const r = direct.length ? null : ruta(A.id, B.id, true);
+  const nA = nbrs(A.id), nB = nbrs(B.id), comunes = [...nA].filter(x => nB.has(x) && x !== A.id && x !== B.id).map(id => IDX.p[id]);
+  const lugC = shared(D.lug.l, l => l.p.includes(A.id) && l.p.includes(B.id));
+  const teoC = shared(D.teo.t, t => t.p.includes(A.id) && t.p.includes(B.id));
+  const texC = shared(D.tex, x => x.p.includes(A.id) && x.p.includes(B.id));
+  const chip = c => `<span class="chip"><i style="background:${IDX.c[c].c}"></i>${esc(IDX.c[c].n)}</span>`;
+  const pl = p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`;
+  const row = (t, h) => h ? `<div class="cm-row"><h4>${t}</h4><div>${h}</div></div>` : "";
+  const hero = p => `<div class="cm-hero"><div class="ds-img" style="${THUMB[p.id] ? `background-image:url('${esc(THUMB[p.id])}')` : ""}">${THUMB[p.id] ? "" : esc(p.n[0])}</div><div>
+      <div class="ds-tag">${esc(p.rol.toUpperCase())}</div><h2>${esc(p.n)}</h2><div class="sub">${esc(p.a)} · ${esc(p.lg.n)}</div>
+      <div class="chips">${p.corr.map(chip).join("")}</div><button class="btn" data-go="p:${p.id}">ABRIR FICHA</button></div></div>`;
+  const two = (t, f) => `<div class="cm-two"><h4>${t}</h4>${[A, B].map(p => `<div class="cm-c"><span class="cm-who">${esc(p.n)}</span>${f(p)}</div>`).join("")}</div>`;
+  const ul = xs => xs.length ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="hint" style="padding:0">—</p>`;
+  $("#cmpB").innerHTML = `<div class="cm-heroes">${hero(A)}${hero(B)}</div>
+    <div class="cm-common"><div class="grp"><span>LO QUE LES UNE Y LES SEPARA</span></div>` +
+    row("ÉPOCA", vida) +
+    row("GEOGRAFÍA", `Nacieron a <b>${dist.toLocaleString("es")} km</b> de distancia: ${esc(A.lg.n)} y ${esc(B.lg.n)}. <button class="cl" data-fly2="1">Ver en el mapa</button>`) +
+    row("CORRIENTES EN COMÚN", corrC.length ? `<div class="chips">${corrC.map(chip).join("")}</div>` : "Ninguna: pertenecen a tradiciones distintas.") +
+    row("RELACIÓN", direct.length ? direct.map(v => `<b>${esc(IDX.p[v[0]].n)}</b> ${esc(relTxt(v, v[0]))} <b>${esc(IDX.p[v[1]].n)}</b>: ${esc(v[3])}`).join("<br>")
+      : r ? `No hay vínculo directo. Les separan <b>${r.length - 1} pasos</b>: ${r.map(id => esc(IDX.p[id].n)).join(" → ")}. <button class="cl" data-ruta="1">Ver la conexión</button>` : "No hay ninguna cadena de vínculos entre ellas.") +
+    row(`FIGURAS VINCULADAS A AMBAS · ${comunes.length}`, comunes.map(pl).join("")) +
+    row("LUGARES COMPARTIDOS", lugC.map(l => `<button class="link" data-go="l:${l.id}"><span class="k" style="background:${D.lug.cats[l.cat].c}"></span><b>${esc(l.n)}</b><i>${esc(l.pais)}</i></button>`).join("")) +
+    row("TEORÍAS EN LAS QUE APARECEN", teoC.map(t => `<button class="link" data-go="t:${t.id}"><span class="k" style="background:${D.teo.estados[t.st].c}"></span><b>${esc(t.n)}</b><i>${esc(D.teo.estados[t.st].n)}</i></button>`).join("")) +
+    row("TEXTOS QUE LES CONCIERNEN", texC.map(x => `<button class="link" data-go="x:${x.id}"><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
+    `</div>` +
+    two("SEMBLANZA", p => `<p>${esc(p.res)}</p>`) +
+    two("CREENCIAS Y DOCTRINAS", p => ul(p.cree)) +
+    two("OBRAS", p => ul(p.obras)) +
+    two("VÍNCULOS", p => `<p>${nbrs(p.id).size} figuras vinculadas</p>`) +
+    `<div class="ds-acts" style="padding:16px 0 30px"><button class="btn pri" data-web="${esc(A.n)} ${esc(B.n)}">INVESTIGAR AMBAS EN LA WEB</button><button class="btn" id="cmpNb">${inNb("m", A.id + "|" + B.id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"}</button></div>`;
 }
 
 /* ═══════════════ CORRESPONDENCIAS ═══════════════ */
@@ -927,6 +996,7 @@ async function loadThumbs(){
     }catch(e){ console.warn("miniaturas", e); }
   }
   if (S.panel === "figuras") RENDER.figuras();
+  if ($("#cmpV")?.hidden === false) renderCmp();
 }
 
 /* ═══════════════ BÚSQUEDA WEB EN TIEMPO REAL ═══════════════ */
@@ -1020,7 +1090,7 @@ function nbToggle(o){
   if (i >= 0) S.nb.splice(i, 1); else S.nb.unshift({...o, note:"", ts:Date.now()});
   nbSave(); if (S.panel === "cuaderno") renderNb();
 }
-const KN = {p:"FIGURA", l:"LUGAR", s:"SÍMBOLO", t:"TEORÍA", c:"CORRIENTE", w:"WEB", a:"ARCANO", x:"TEXTO", f:"SEFIRÁ", r:"CONEXIÓN"};
+const KN = {p:"FIGURA", l:"LUGAR", s:"SÍMBOLO", t:"TEORÍA", c:"CORRIENTE", w:"WEB", a:"ARCANO", x:"TEXTO", f:"SEFIRÁ", r:"CONEXIÓN", m:"COMPARACIÓN"};
 function renderNb(){
   const B = $("#panelB");
   B.innerHTML = `<p class="hint">Guarda figuras, lugares, símbolos, teorías, arcanos, textos y resultados web, y añade tus notas. Se conserva en este navegador.</p>
@@ -1029,7 +1099,7 @@ function renderNb(){
       : `<p class="hint" style="padding-top:20px">El cuaderno está vacío. Usa «Guardar en cuaderno» en cualquier ficha.</p>`);
   B.onclick = e => {
     const t = e.target;
-    if (t.dataset.i){ const n = S.nb[+t.dataset.i]; if (n.k === "c") togglePanel("corrientes", true); else if (n.k === "r"){ const ids = n.id.split(">"); S.ra = ids[0]; S.rb = ids.at(-1); togglePanel("conexiones", true); } else open(n.k, n.id, true); }
+    if (t.dataset.i){ const n = S.nb[+t.dataset.i]; if (n.k === "c") togglePanel("corrientes", true); else if (n.k === "m"){ const [a, b] = n.id.split("|"); openCmp(a, b); } else if (n.k === "r"){ const ids = n.id.split(">"); S.ra = ids[0]; S.rb = ids.at(-1); togglePanel("conexiones", true); } else open(n.k, n.id, true); }
     if (t.dataset.del){ S.nb.splice(+t.dataset.del, 1); nbSave(); renderNb(); }
     if (t.id === "nbExp") exportNb();
     if (t.id === "nbClr" && confirm("¿Vaciar el cuaderno? Se borrarán todas las notas.")){ S.nb = []; nbSave(); renderNb(); }
@@ -1039,7 +1109,7 @@ function renderNb(){
 function exportNb(){
   const base = location.origin + location.pathname;
   const md = `# Cuaderno ARCANUM\n\n_Exportado el ${new Date().toLocaleString("es")}_\n\n` + S.nb.map(n => {
-    const url = n.k === "w" ? n.u : n.k === "r" ? base : `${base}#${n.k}=${n.id}`;
+    const url = n.k === "w" ? n.u : n.k === "r" ? base : n.k === "m" ? `${base}#c=${n.id.replace("|", ",")}` : `${base}#${n.k}=${n.id}`;
     return `## ${n.t}\n\n*${KN[n.k]}* · [enlace](${url})\n\n${n.note || ""}\n`;
   }).join("\n");
   const a = document.createElement("a");
@@ -1107,6 +1177,18 @@ function bindUI(){
   $("#panelX").onclick = closePanel;
   $("#dsX").onclick = closeDs;
   $("#salaX").onclick = closeSala;
+  if ($("#cmpV")){
+    $("#cmpX").onclick = closeCmp;
+    $("#cmpB").onclick = e => {
+      const b = e.target.closest("[data-go],[data-fly2],[data-ruta],[data-web],#cmpNb"); if (!b) return;
+      const A = IDX.p[S.ca], B = IDX.p[S.cb];
+      if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id); }
+      if (b.dataset.fly2){ closeCmp(); setView("mapa"); const d = km(A.lg, B.lg); flyTo((A.lg.lon + B.lg.lon) / 2, (A.lg.lat + B.lg.lat) / 2, d < 400 ? 9 : d < 1500 ? 5 : d < 5000 ? 2.6 : 1.3); S.sel = {k:"p", id:A.id}; dirty = true; }
+      if (b.dataset.ruta){ S.ra = A.id; S.rb = B.id; closeCmp(); togglePanel("conexiones", true); }
+      if (b.dataset.web){ closeCmp(); webSearch(b.dataset.web); }
+      if (b.id === "cmpNb"){ nbToggle({k:"m", id:A.id + "|" + B.id, t:A.n + " ↔ " + B.n}); b.textContent = inNb("m", A.id + "|" + B.id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"; }
+    };
+  }
   if ($("#arbolV")){
   $("#arbolX").onclick = closeArbol;
   $("#arbolF").onclick = e => { const b = e.target.closest("button"); if (!b) return; arbolMode = b.dataset.m; openArbol(); };
@@ -1137,7 +1219,7 @@ function bindUI(){
     if (e.key === "2") setView("red");
     if (e.key === "3") setView("crono");
     if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && S.sel?.k === "a" && !$("#dossier").hidden){ const i = D.tar.findIndex(a => a.id === S.sel.id) + (e.key === "ArrowRight" ? 1 : -1); if (D.tar[i]) open("a", D.tar[i].id); }
-    if (e.key === "Escape"){ if (!$("#dossier").hidden && $("#arbolV")?.hidden === false) closeDs(); else if ($("#arbolV")?.hidden === false) closeArbol(); else if (!$("#sala").hidden) closeSala(); else if (!$("#dossier").hidden) closeDs(); else closePanel(); }
+    if (e.key === "Escape"){ if (!$("#dossier").hidden && ($("#arbolV")?.hidden === false || $("#cmpV")?.hidden === false)) closeDs(); else if ($("#cmpV")?.hidden === false) closeCmp(); else if ($("#arbolV")?.hidden === false) closeArbol(); else if (!$("#sala").hidden) closeSala(); else if (!$("#dossier").hidden) closeDs(); else closePanel(); }
   });
   window.addEventListener("hashchange", fromHash);
   $("#legend").oninput = e => {
@@ -1156,6 +1238,8 @@ function bindUI(){
   };
 }
 function fromHash(){
+  const c = location.hash.match(/^#c=([\w-]+),([\w-]+)$/);
+  if (c && IDX.p[c[1]] && IDX.p[c[2]]){ openCmp(c[1], c[2]); return; }
   const m = location.hash.match(/^#([plstaxf])=(.+)$/);
   if (m && IDX[m[1]][decodeURIComponent(m[2])]) open(m[1], decodeURIComponent(m[2]), true);
 }

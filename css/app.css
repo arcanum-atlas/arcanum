@@ -346,3 +346,39 @@ svg.sg.tree{stroke-width:1.6}
 .rl{margin:0 13px 0 29px;padding:6px 0 8px 16px;border-left:2px solid var(--c);font-size:12px;line-height:1.45}
 .rl b{display:block;font-weight:500;color:var(--c)}
 .rl span{color:var(--txt-dim)}
+
+/* ─── comparador ─── */
+.cmp{z-index:29}
+#cmpX{position:absolute;right:18px;top:18px;font-size:18px}
+.cmp-sel{display:flex;gap:8px;align-items:center;flex:1;min-width:260px;max-width:640px}
+.cmp-sel select{flex:1;min-width:0;background:rgba(0,0,0,.4);border:1px solid var(--line-2);color:var(--txt);padding:8px;font:inherit;font-size:13px}
+.cmp-sel .btn{padding:6px 10px;font-size:15px}
+.cmp-b{flex:1;overflow:auto;padding:6px 22px 0}
+.cmp-b > *{max-width:1100px;margin-left:auto;margin-right:auto}
+.cm-heroes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cm-hero{display:flex;gap:14px;padding:14px;border:1px solid var(--line);background:rgba(217,178,92,.03)}
+.cm-hero .ds-img{background-size:cover;background-position:center}
+.cm-hero h2{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--txt);line-height:1.1;margin:2px 0 4px}
+.cm-hero .sub{font-size:12px;color:var(--txt-dim)}
+.cm-hero .chips{padding:8px 0}
+.cm-common{margin-top:14px;border:1px solid var(--line-2)}
+.cm-common .grp{padding:12px 14px 8px}
+.cm-row{display:grid;grid-template-columns:210px 1fr;gap:14px;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--txt-dim)}
+.cm-row h4{font-size:11px;letter-spacing:.18em;color:var(--txt-faint);font-weight:500;padding-top:2px}
+.cm-row b{color:var(--txt);font-weight:500}
+.cm-row .link{font-size:13px}
+.cm-row .chips{padding:0}
+.cm-two{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:18px}
+.cm-two h4{grid-column:1/-1;font-size:11px;letter-spacing:.24em;color:var(--txt-faint);font-weight:500}
+.cm-c{padding:11px 14px;border:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--txt-dim)}
+.cm-c ul{padding-left:18px}
+.cm-c li{margin-bottom:3px}
+.cm-who{display:none}
+@media (max-width:820px){
+  .cm-heroes,.cm-two{grid-template-columns:1fr} .cm-heroes{gap:8px}
+  .cm-who{display:block;font-size:11px;letter-spacing:.14em;color:var(--au);margin-bottom:4px;text-transform:uppercase}
+  .cm-row{grid-template-columns:1fr;gap:4px}
+  .cmp-b{padding:6px 12px 0}
+  .cmp-sel{min-width:0;flex-basis:100%;order:3}
+  .cm-hero h2{font-size:23px}
+}

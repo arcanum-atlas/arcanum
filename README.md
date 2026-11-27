@@ -15,6 +15,7 @@
 - **Sala de símbolos**: 39 signos dibujados en SVG (pentagrama, Árbol de la Vida, Mónada de Dee, eneagrama, ouroboros, signos planetarios y alquímicos…) con su significado y su historia.
 - **16 teorías y debates**, cada uno con su estado según la investigación actual (consenso, debatido, refutado o sin resolver): prisca theologia, tesis de Yates, Mahatmas, Priorato de Sión, manuscrito Voynich, origen del tarot…
 - **Cronología** de 71 hitos desde el siglo VI a.C.
+- **Comparar figuras**: dos figuras lado a lado con sus años en común, la distancia entre sus lugares de nacimiento, las corrientes compartidas, su relación o la cadena que las une, las figuras, lugares, teorías y textos comunes, y sus creencias y obras enfrentadas.
 - **Conexiones entre figuras**: elige dos figuras y ARCANUM encuentra la cadena más corta de vínculos que las une, la explica paso a paso y la resalta en la red.
 - **Árbol de la Vida interactivo**: las diez sefirot y Daath, con los 22 senderos dibujados a partir de los arcanos. Se pueden etiquetar con letras hebreas, arcanos, astros o números de sendero. Cada sefirá tiene su ficha con nombre divino, arcángel, coro, esfera, color, cartas menores y senderos.
 - **Arcanos mayores del tarot**: los 22 arcanos con su letra hebrea, su atribución astrológica y su sendero en el Árbol de la Vida según la Golden Dawn, más significado, carta invertida, iconografía e historia.
@@ -23,7 +24,7 @@
 - **Filtro de época** en el mapa: elige un año y muestra solo las figuras que vivían entonces.
 - **Búsqueda web en tiempo real** en Wikipedia (ES/EN), Wikidata, Internet Archive (textos escaneados), Open Library, Crossref (artículos académicos) y GDELT (noticias, opcional).
 - **Cuaderno de investigación**: guarda fichas y resultados con notas propias y expórtalos a Markdown. Se conserva en el navegador.
-- Enlaces directos a cualquier ficha (`#p=crowley`, `#l=cefalu`, `#s=pentagrama`, `#t=voynich`, `#a=loco`, `#x=zohar`, `#f=tiphareth`), atajos de teclado (`/`, `1 2 3`, `Esc`), diseño adaptable a móvil e instalación como app (PWA).
+- Enlaces directos a cualquier ficha (`#p=crowley`, `#l=cefalu`, `#s=pentagrama`, `#t=voynich`, `#a=loco`, `#x=zohar`, `#f=tiphareth`, `#c=dee,kelley`), atajos de teclado (`/`, `1 2 3`, `Esc`), diseño adaptable a móvil e instalación como app (PWA).
 
 ## Criterio
 
