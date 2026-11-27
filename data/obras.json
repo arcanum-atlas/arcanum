@@ -489,7 +489,14 @@
 "inf": "Fue la gran novela rosacruz del siglo XIX y la leyeron los ocultistas posteriores, de Blavatsky a la Golden Dawn. Éliphas Lévi visitó a Bulwer-Lytton en Londres en 1854.",
 "wiki": "Zanoni",
 "q": "Zanoni Bulwer-Lytton",
-"wl": "en"
+"wl": "en",
+"ver": [
+{
+"t": "Leer el libro completo",
+"s": "Proyecto Gutenberg · texto original en inglés",
+"u": "https://www.gutenberg.org/ebooks/2664"
+}
+]
 },
 {
 "id": "labas",
@@ -509,7 +516,14 @@
 "res": "Un escritor que prepara un libro sobre Gilles de Rais descubre el satanismo del París de su tiempo y asiste a una misa negra.",
 "inf": "Huysmans se documentó con el abate Joseph-Antoine Boullan, enfrentado a Stanislas de Guaita en la llamada guerra de las dos rosas, que acabó entre acusaciones de hechizos.",
 "wiki": "Allá lejos",
-"q": "Là-bas Huysmans"
+"q": "Là-bas Huysmans",
+"ver": [
+{
+"t": "Leer el libro completo",
+"s": "Proyecto Gutenberg · traducción inglesa",
+"u": "https://www.gutenberg.org/ebooks/14323"
+}
+]
 },
 {
 "id": "greatgodpan",
@@ -566,7 +580,14 @@
 "res": "Relatos protagonizados por un médico que trata casos de posesión, licantropía y lugares embrujados con sus conocimientos ocultos.",
 "inf": "Blackwood fue miembro de la Golden Dawn y se interesó por la teosofía y el budismo. Su detective psíquico se apoya en ideas de la magia ceremonial.",
 "wiki": "Algernon Blackwood",
-"q": "John Silence Blackwood"
+"q": "John Silence Blackwood",
+"ver": [
+{
+"t": "Leer el libro completo",
+"s": "Proyecto Gutenberg · texto original en inglés",
+"u": "https://www.gutenberg.org/ebooks/49222"
+}
+]
 },
 {
 "id": "golemmeyrink",
@@ -607,7 +628,14 @@
 "res": "Emil Sinclair crece entre el mundo luminoso de su familia y otro oscuro, guiado por su misterioso amigo Max Demian.",
 "inf": "Hesse toma de la gnosis al dios Abraxas, que une el bien y el mal. Escribió la novela tras psicoanalizarse con Josef Lang, discípulo de Jung.",
 "wiki": "Demian",
-"q": "Demian Hesse"
+"q": "Demian Hesse",
+"ver": [
+{
+"t": "Leer el libro completo",
+"s": "Proyecto Gutenberg · texto original en alemán",
+"u": "https://www.gutenberg.org/ebooks/41907"
+}
+]
 },
 {
 "id": "segundoadvenimiento",
@@ -649,7 +677,14 @@
 "inf": "Es una novela de propaganda espiritista: Conan Doyle dedicó sus últimos años a defender la comunicación con los muertos.",
 "wiki": "The Land of Mist",
 "q": "The Land of Mist Conan Doyle",
-"wl": "en"
+"wl": "en",
+"ver": [
+{
+"t": "Leer el libro completo",
+"s": "Proyecto Gutenberg · texto original en inglés",
+"u": "https://www.gutenberg.org/ebooks/68903"
+}
+]
 },
 {
 "id": "cthulhu",
