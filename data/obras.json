@@ -1,0 +1,1356 @@
+[
+{
+"id": "haxan",
+"n": "Häxan. La brujería a través de los tiempos",
+"ori": "Häxan",
+"t": "cine",
+"y": 1922,
+"au": "Benjamin Christensen",
+"p": [],
+"corr": [
+"wicca"
+],
+"x": [],
+"pd": true,
+"res": "Película sueca y danesa, mitad documental y mitad ficción, que recorre la brujería desde la Edad Media con escenas de aquelarres, procesos e inquisidores.",
+"inf": "Christensen se basó en el Malleus Maleficarum y en actas de procesos reales, y sostuvo que muchas acusadas eran enfermas a las que su época no supo entender. En 1968 se reestrenó con la voz de William S. Burroughs.",
+"wiki": "Häxan",
+"q": "Häxan 1922 Christensen",
+"ver": [
+{
+"t": "Ver la película completa",
+"s": "Internet Archive · versión tintada y subtitulada",
+"u": "https://archive.org/details/Haxan_tinted_and_subtitled"
+}
+]
+},
+{
+"id": "golem1920",
+"n": "El Golem",
+"ori": "Der Golem, wie er in die Welt kam",
+"t": "cine",
+"y": 1920,
+"au": "Paul Wegener y Carl Boese",
+"p": [],
+"corr": [
+"cab"
+],
+"x": [
+"yetzira"
+],
+"pd": true,
+"res": "En la Praga del siglo XVI, el rabino Löw da vida a una figura de barro para proteger a la comunidad judía, hasta que la criatura escapa a su control.",
+"inf": "Lleva al cine la leyenda del gólem, ligada a la cábala práctica: la tradición la vincula al Sefer Yetzirá, que describe la creación como combinación de letras sagradas.",
+"wiki": "El Golem (película)",
+"q": "Der Golem 1920 Wegener",
+"ver": [
+{
+"t": "Ver la película completa",
+"s": "Internet Archive · dominio público",
+"u": "https://archive.org/details/the-golem-1920"
+}
+]
+},
+{
+"id": "nosferatu",
+"n": "Nosferatu",
+"ori": "Nosferatu, eine Symphonie des Grauens",
+"t": "cine",
+"y": 1922,
+"au": "F. W. Murnau",
+"p": [
+"crowley"
+],
+"corr": [
+"thel"
+],
+"x": [],
+"pd": true,
+"res": "Adaptación no autorizada de Drácula: el conde Orlok viaja de los Cárpatos a Wisborg y trae la peste con él.",
+"inf": "Su productor y diseñador, Albin Grau, era ocultista: pertenecía a la logia Pansophia y en 1925 asistió a la conferencia de Weida, donde se debatió aceptar a Crowley como guía. Suya es la carta de Orlok cubierta de signos mágicos.",
+"wiki": "Nosferatu, eine Symphonie des Grauens",
+"q": "Nosferatu 1922 Murnau",
+"ver": [
+{
+"t": "Ver la película completa",
+"s": "Internet Archive · dominio público",
+"u": "https://archive.org/details/Nosferatu1922"
+}
+]
+},
+{
+"id": "fausto1926",
+"n": "Fausto",
+"ori": "Faust – Eine deutsche Volkssage",
+"t": "cine",
+"y": 1926,
+"au": "F. W. Murnau",
+"p": [],
+"corr": [
+"alq"
+],
+"x": [],
+"pd": true,
+"res": "El sabio Fausto, desesperado ante la peste, firma un pacto con Mefistófeles a cambio de juventud y poder.",
+"inf": "Parte de la leyenda del doctor Fausto, nacida de un mago real del siglo XVI, y del Fausto de Goethe: la figura del sabio renacentista que busca el conocimiento prohibido.",
+"wiki": "Fausto (película de 1926)",
+"q": "Faust 1926 Murnau",
+"ver": [
+{
+"t": "Ver la película completa",
+"s": "Internet Archive · dominio público",
+"u": "https://archive.org/details/1926-faust"
+}
+]
+},
+{
+"id": "magician1926",
+"n": "El mago",
+"ori": "The Magician",
+"t": "cine",
+"y": 1926,
+"au": "Rex Ingram",
+"p": [
+"crowley"
+],
+"corr": [
+"thel"
+],
+"x": [],
+"pd": true,
+"res": "Un hechicero necesita la sangre de una joven para crear vida artificial en su laboratorio.",
+"inf": "Adapta la novela de Somerset Maugham cuyo villano, Oliver Haddo, es un retrato de Aleister Crowley.",
+"wiki": "The Magician (1926 film)",
+"q": "The Magician 1926 Rex Ingram",
+"wl": "en"
+},
+{
+"id": "blackcat1934",
+"n": "Satanás",
+"ori": "The Black Cat",
+"t": "cine",
+"y": 1934,
+"au": "Edgar G. Ulmer",
+"p": [
+"crowley"
+],
+"corr": [
+"thel"
+],
+"x": [],
+"pd": false,
+"res": "Una pareja en luna de miel queda atrapada en la casa de un arquitecto que dirige una secta satánica. Primer duelo entre Boris Karloff y Bela Lugosi. En algunos países se tituló El gato negro.",
+"inf": "El arquitecto Hjalmar Poelzig, sumo sacerdote de la secta, se suele leer como inspirado en Crowley, al que la prensa llamaba entonces el hombre más perverso del mundo.",
+"wiki": "Satanás (película de 1934)",
+"q": "The Black Cat 1934 Ulmer"
+},
+{
+"id": "inauguration",
+"n": "Inauguration of the Pleasure Dome",
+"t": "cine",
+"y": 1954,
+"au": "Kenneth Anger",
+"p": [
+"anger",
+"cameron",
+"crowley"
+],
+"corr": [
+"thel"
+],
+"x": [],
+"pd": false,
+"res": "Una fiesta en la que los invitados encarnan dioses y figuras míticas se convierte en una orgía visual de colores y sobreimpresiones.",
+"inf": "Anger, thelemita, la concibió como un ritual de Crowley llevado al cine. Marjorie Cameron interpreta a la Mujer Escarlata y a Kali, y Anaïs Nin a Astarté.",
+"wiki": "Inauguration of the Pleasure Dome",
+"q": "Inauguration of the Pleasure Dome Kenneth Anger"
+},
+{
+"id": "nightdemon",
+"n": "La noche del demonio",
+"ori": "Night of the Demon",
+"t": "cine",
+"y": 1957,
+"au": "Jacques Tourneur",
+"p": [
+"crowley"
+],
+"corr": [
+"gd"
+],
+"x": [],
+"pd": false,
+"res": "Un psicólogo escéptico investiga a un líder de culto que mata a sus enemigos entregándoles un pergamino con runas.",
+"inf": "Adapta el cuento Casting the Runes de M. R. James (1911). El brujo Karswell suele leerse como inspirado en Crowley.",
+"wiki": "Night of the Demon",
+"q": "Night of the Demon 1957 Tourneur"
+},
+{
+"id": "invocation",
+"n": "Invocation of My Demon Brother",
+"t": "cine",
+"y": 1969,
+"au": "Kenneth Anger",
+"p": [
+"anger",
+"crowley"
+],
+"corr": [
+"thel"
+],
+"x": [],
+"pd": false,
+"res": "Cortometraje de once minutos que monta un ritual thelemita con imágenes de Vietnam y de la contracultura.",
+"inf": "La música la compuso Mick Jagger con un sintetizador Moog; aparecen Anton LaVey, fundador de la Iglesia de Satán, y Bobby Beausoleil.",
+"wiki": "Invocation of My Demon Brother",
+"q": "Invocation of My Demon Brother Anger"
+},
+{
+"id": "devilridesout",
+"n": "La novia del diablo",
+"ori": "The Devil Rides Out",
+"t": "cine",
+"y": 1968,
+"au": "Terence Fisher (Hammer)",
+"p": [
+"crowley"
+],
+"corr": [
+"gd"
+],
+"x": [],
+"pd": false,
+"res": "El duque de Richleau, experto en ocultismo, lucha contra una secta satánica que quiere el alma de un joven amigo.",
+"inf": "Adapta la novela de Dennis Wheatley (1934), que se documentó con Crowley en persona. El jefe de la secta, Mocata, está inspirado en él.",
+"wiki": "The Devil Rides Out",
+"q": "The Devil Rides Out 1968"
+},
+{
+"id": "rosemary",
+"n": "La semilla del diablo",
+"ori": "Rosemary's Baby",
+"t": "cine",
+"y": 1968,
+"au": "Roman Polanski",
+"p": [],
+"corr": [],
+"x": [],
+"pd": false,
+"res": "Una joven embarazada descubre que sus vecinos de un edificio de Nueva York forman un aquelarre satanista.",
+"inf": "Se estrenó dos años después de que Anton LaVey fundara la Iglesia de Satán en San Francisco y popularizó la imagen del satanismo moderno. LaVey la elogió como gran publicidad para su iglesia.",
+"wiki": "Rosemary's Baby (película)",
+"q": "Rosemary's Baby 1968"
+},
+{
+"id": "montanasagrada",
+"n": "La montaña sagrada",
+"t": "cine",
+"y": 1973,
+"au": "Alejandro Jodorowsky",
+"p": [
+"jodorowsky",
+"gurdjieff"
+],
+"corr": [
+"alq",
+"cuarto"
+],
+"x": [],
+"pd": false,
+"res": "Un alquimista guía a nueve personajes poderosos en un viaje iniciático hacia la cumbre donde viven los inmortales.",
+"inf": "Está llena de tarot, alquimia y simbolismo iniciático. Jodorowsky preparó a los actores con Óscar Ichazo, de la escuela Arica, que había adaptado el eneagrama de Gurdjieff.",
+"wiki": "La montaña sagrada",
+"q": "La montaña sagrada Jodorowsky"
+},
+{
+"id": "wickerman",
+"n": "El hombre de mimbre",
+"ori": "The Wicker Man",
+"t": "cine",
+"y": 1973,
+"au": "Robin Hardy",
+"p": [],
+"corr": [
+"wicca"
+],
+"x": [],
+"pd": false,
+"res": "Un policía cristiano llega a una isla escocesa para buscar a una niña desaparecida y descubre una comunidad que ha restaurado el paganismo celta.",
+"inf": "Se inspira en La rama dorada de James Frazer y en los ritos de fertilidad, en plena expansión del neopaganismo británico.",
+"wiki": "The Wicker Man",
+"q": "The Wicker Man 1973"
+},
+{
+"id": "lucifer",
+"n": "Lucifer Rising",
+"t": "cine",
+"y": 1980,
+"au": "Kenneth Anger",
+"p": [
+"anger",
+"page",
+"crowley"
+],
+"corr": [
+"thel"
+],
+"x": [],
+"pd": false,
+"res": "Ritual cinematográfico rodado en Egipto, Alemania e Inglaterra que anuncia la llegada del Eón de Horus.",
+"inf": "Se rodó desde 1970 y se estrenó en 1980. Jimmy Page compuso una banda sonora que Anger rechazó; la definitiva la grabó Bobby Beausoleil desde la cárcel. Marianne Faithfull hace de Lilith.",
+"wiki": "Lucifer Rising",
+"q": "Lucifer Rising Kenneth Anger"
+},
+{
+"id": "novenapuerta",
+"n": "La novena puerta",
+"ori": "The Ninth Gate",
+"t": "cine",
+"y": 1999,
+"au": "Roman Polanski",
+"p": [],
+"corr": [
+"gd"
+],
+"x": [],
+"pd": false,
+"res": "Un librero sin escrúpulos busca los tres ejemplares de un grimorio cuyos grabados esconderían la invocación del diablo.",
+"inf": "Adapta El club Dumas (1993) de Arturo Pérez-Reverte. El grimorio, Las nueve puertas del reino de las sombras, es inventado, pero el mundo de bibliófilos y libros de magia está muy documentado.",
+"wiki": "La novena puerta",
+"q": "La novena puerta Polanski"
+},
+{
+"id": "bruja2015",
+"n": "La bruja",
+"ori": "The VVitch",
+"t": "cine",
+"y": 2015,
+"au": "Robert Eggers",
+"p": [],
+"corr": [],
+"x": [],
+"pd": false,
+"res": "Una familia puritana expulsada de su comunidad en la Nueva Inglaterra de 1630 se desintegra ante la sospecha de brujería.",
+"inf": "Eggers escribió muchos diálogos a partir de diarios, sermones y actas judiciales de los siglos XVI y XVII.",
+"wiki": "La bruja (película de 2015)",
+"q": "The Witch 2015 Eggers"
+},
+{
+"id": "darksong",
+"n": "A Dark Song",
+"t": "cine",
+"y": 2016,
+"au": "Liam Gavin",
+"p": [],
+"corr": [
+"gd"
+],
+"x": [
+"abramelin"
+],
+"pd": false,
+"res": "Una mujer en duelo contrata a un ocultista para encerrarse con él durante meses en una casa de Gales y realizar un largo ritual.",
+"inf": "El ritual es la operación de Abramelin, el método para conversar con el santo ángel guardián que tradujo Mathers y que fascinó a Crowley.",
+"wiki": "A Dark Song",
+"q": "A Dark Song 2016",
+"wl": "en"
+},
+{
+"id": "hereditary",
+"n": "Hereditary",
+"t": "cine",
+"y": 2018,
+"au": "Ari Aster",
+"p": [],
+"corr": [],
+"x": [
+"goetia"
+],
+"pd": false,
+"res": "Tras la muerte de la abuela, una familia descubre que ha sido preparada durante años por una secta para alojar a un demonio.",
+"inf": "El demonio, Paimon, es uno de los 72 espíritus del Ars Goetia, que lo describe como un rey servido por legiones de espíritus.",
+"wiki": "Hereditary",
+"q": "Hereditary 2018 Ari Aster"
+},
+{
+"id": "hilmadoc",
+"n": "Más allá de lo visible: Hilma af Klint",
+"ori": "Beyond the Visible – Hilma af Klint",
+"t": "cine",
+"y": 2019,
+"au": "Halina Dyrschka",
+"p": [
+"afklint",
+"steiner"
+],
+"corr": [
+"teos",
+"esp"
+],
+"x": [],
+"pd": false,
+"res": "Documental sobre la pintora sueca que creó arte abstracto antes que Kandinski y pidió que no se mostrara hasta veinte años después de su muerte.",
+"inf": "Explica cómo sus sesiones espiritistas con el grupo De Fem y la teosofía guiaron su obra, y su relación con Rudolf Steiner.",
+"wiki": "Hilma af Klint",
+"q": "Beyond the Visible Hilma af Klint documental"
+},
+{
+"id": "faustogoethe",
+"n": "Fausto",
+"t": "literatura",
+"y": 1808,
+"au": "Johann Wolfgang von Goethe",
+"p": [
+"paracelso"
+],
+"corr": [
+"alq",
+"herm"
+],
+"x": [],
+"pd": true,
+"res": "El doctor Fausto, harto de la ciencia de los libros, apuesta su alma con Mefistófeles a cambio de un instante de plenitud. La segunda parte se publicó en 1832.",
+"inf": "De joven, Goethe hizo experimentos alquímicos y leyó a Paracelso y a otros autores herméticos, como cuenta en su autobiografía. El homúnculo de la segunda parte viene directamente de Paracelso.",
+"wiki": "Fausto (Goethe)",
+"q": "Faust Goethe",
+"ver": [
+{
+"t": "Leer el libro completo",
+"s": "Proyecto Gutenberg · texto original en alemán",
+"u": "https://www.gutenberg.org/ebooks/2229"
+}
+]
+},
+{
+"id": "frankenstein",
+"n": "Frankenstein o el moderno Prometeo",
+"ori": "Frankenstein; or, The Modern Prometheus",
+"t": "literatura",
+"y": 1818,
+"au": "Mary Shelley",
+"p": [
+"agrippa",
+"paracelso",
+"albertomagno"
+],
+"corr": [
+"alq"
+],
+"x": [
+"occulta"
+],
+"pd": true,
+"res": "Victor Frankenstein crea un ser vivo con partes de cadáveres y huye horrorizado de su obra.",
+"inf": "De joven, Victor devora a Cornelio Agrippa, Paracelso y Alberto Magno, y su ambición de crear vida nace de esas lecturas antes de pasarse a la química moderna.",
+"wiki": "Frankenstein o el moderno Prometeo",
+"q": "Frankenstein Mary Shelley",
+"ver": [
+{
+"t": "Leer el libro completo",
+"s": "Proyecto Gutenberg · texto original en inglés",
+"u": "https://www.gutenberg.org/ebooks/84"
+}
+]
+},
+{
+"id": "seraphita",
+"n": "Séraphîta",
+"t": "literatura",
+"y": 1835,
+"au": "Honoré de Balzac",
+"p": [
+"swedenborg"
+],
+"corr": [
+"herm"
+],
+"x": [],
+"pd": true,
+"res": "En un pueblo de Noruega vive un ser andrógino al que una muchacha ve como hombre y un joven como mujer, y que acaba ascendiendo al cielo.",
+"inf": "Balzac construyó la novela sobre las doctrinas de Swedenborg, que expone por boca de un pastor, y la consideraba la clave de su Comedia humana.",
+"wiki": "Seraphita",
+"q": "Séraphîta Balzac"
+},
+{
+"id": "zanoni",
+"n": "Zanoni",
+"t": "literatura",
+"y": 1842,
+"au": "Edward Bulwer-Lytton",
+"p": [
+"levi"
+],
+"corr": [
+"rosa"
+],
+"x": [],
+"pd": true,
+"res": "Zanoni, inmortal de una antigua fraternidad, renuncia a su condición por amor a una cantante durante el Terror de la Revolución francesa.",
+"inf": "Fue la gran novela rosacruz del siglo XIX y la leyeron los ocultistas posteriores, de Blavatsky a la Golden Dawn. Éliphas Lévi visitó a Bulwer-Lytton en Londres en 1854.",
+"wiki": "Zanoni",
+"q": "Zanoni Bulwer-Lytton",
+"wl": "en"
+},
+{
+"id": "labas",
+"n": "Allá lejos",
+"ori": "Là-bas",
+"t": "literatura",
+"y": 1891,
+"au": "Joris-Karl Huysmans",
+"p": [
+"guaita"
+],
+"corr": [
+"mart"
+],
+"x": [],
+"pd": true,
+"res": "Un escritor que prepara un libro sobre Gilles de Rais descubre el satanismo del París de su tiempo y asiste a una misa negra.",
+"inf": "Huysmans se documentó con el abate Joseph-Antoine Boullan, enfrentado a Stanislas de Guaita en la llamada guerra de las dos rosas, que acabó entre acusaciones de hechizos.",
+"wiki": "Allá lejos",
+"q": "Là-bas Huysmans"
+},
+{
+"id": "greatgodpan",
+"n": "El gran dios Pan",
+"ori": "The Great God Pan",
+"t": "literatura",
+"y": 1894,
+"au": "Arthur Machen",
+"p": [],
+"corr": [
+"gd"
+],
+"x": [],
+"pd": true,
+"res": "Una operación en el cerebro permite a una joven ver al dios Pan; años después, una mujer misteriosa siembra la muerte en Londres.",
+"inf": "Machen, fascinado por el ocultismo, ingresó en la Golden Dawn en 1900. El relato influyó en Lovecraft y en el horror sobrenatural moderno.",
+"wiki": "El gran dios Pan",
+"q": "The Great God Pan Machen"
+},
+{
+"id": "maughammago",
+"n": "El mago",
+"ori": "The Magician",
+"t": "literatura",
+"y": 1908,
+"au": "W. Somerset Maugham",
+"p": [
+"crowley"
+],
+"corr": [
+"thel"
+],
+"x": [],
+"pd": true,
+"res": "Un mago gordo y arrogante, Oliver Haddo, seduce a la prometida de un cirujano para usarla en sus experimentos.",
+"inf": "Haddo es un retrato de Crowley, al que Maugham conoció en París. Crowley respondió en Vanity Fair con una reseña firmada como Oliver Haddo en la que acusaba a Maugham de plagio.",
+"wiki": "The Magician (Maugham novel)",
+"q": "The Magician Somerset Maugham",
+"wl": "en"
+},
+{
+"id": "johnsilence",
+"n": "John Silence",
+"ori": "John Silence, Physician Extraordinary",
+"t": "literatura",
+"y": 1908,
+"au": "Algernon Blackwood",
+"p": [],
+"corr": [
+"gd"
+],
+"x": [],
+"pd": true,
+"res": "Relatos protagonizados por un médico que trata casos de posesión, licantropía y lugares embrujados con sus conocimientos ocultos.",
+"inf": "Blackwood fue miembro de la Golden Dawn y se interesó por la teosofía y el budismo. Su detective psíquico se apoya en ideas de la magia ceremonial.",
+"wiki": "Algernon Blackwood",
+"q": "John Silence Blackwood"
+},
+{
+"id": "golemmeyrink",
+"n": "El Golem",
+"ori": "Der Golem",
+"t": "literatura",
+"y": 1915,
+"au": "Gustav Meyrink",
+"p": [],
+"corr": [
+"cab",
+"teos"
+],
+"x": [
+"yetzira"
+],
+"pd": true,
+"res": "Un restaurador de piedras preciosas del gueto de Praga vive, en sueños y visiones, la leyenda del gólem.",
+"inf": "Meyrink fue teósofo, practicó el yoga y la alquimia y perteneció a varias órdenes ocultistas. La novela fue un éxito enorme en la Alemania de la Primera Guerra Mundial.",
+"wiki": "El gólem",
+"q": "Der Golem Meyrink"
+},
+{
+"id": "demian",
+"n": "Demian",
+"t": "literatura",
+"y": 1919,
+"au": "Hermann Hesse",
+"p": [
+"jung"
+],
+"corr": [
+"gnos",
+"psi"
+],
+"x": [],
+"pd": true,
+"res": "Emil Sinclair crece entre el mundo luminoso de su familia y otro oscuro, guiado por su misterioso amigo Max Demian.",
+"inf": "Hesse toma de la gnosis al dios Abraxas, que une el bien y el mal. Escribió la novela tras psicoanalizarse con Josef Lang, discípulo de Jung.",
+"wiki": "Demian",
+"q": "Demian Hesse"
+},
+{
+"id": "segundoadvenimiento",
+"n": "El segundo advenimiento",
+"ori": "The Second Coming",
+"t": "literatura",
+"y": 1920,
+"au": "W. B. Yeats",
+"p": [
+"yeats"
+],
+"corr": [
+"gd"
+],
+"x": [],
+"pd": true,
+"res": "Poema apocalíptico sobre el fin de una era: el centro no se sostiene y una bestia avanza hacia Belén para nacer.",
+"inf": "Sus espirales que se ensanchan proceden del sistema que Yeats y su esposa Georgie recibieron por escritura automática, publicado en Una visión (1925). Yeats fue miembro destacado de la Golden Dawn.",
+"wiki": "The Second Coming (poem)",
+"q": "The Second Coming Yeats",
+"wl": "en"
+},
+{
+"id": "landofmist",
+"n": "La tierra de la bruma",
+"ori": "The Land of Mist",
+"t": "literatura",
+"y": 1926,
+"au": "Arthur Conan Doyle",
+"p": [
+"doyle"
+],
+"corr": [
+"esp"
+],
+"x": [],
+"pd": true,
+"res": "El irascible profesor Challenger, protagonista de El mundo perdido, investiga médiums y sesiones en Londres y acaba convencido.",
+"inf": "Es una novela de propaganda espiritista: Conan Doyle dedicó sus últimos años a defender la comunicación con los muertos.",
+"wiki": "The Land of Mist",
+"q": "The Land of Mist Conan Doyle",
+"wl": "en"
+},
+{
+"id": "cthulhu",
+"n": "La llamada de Cthulhu",
+"ori": "The Call of Cthulhu",
+"t": "literatura",
+"y": 1928,
+"au": "H. P. Lovecraft",
+"p": [
+"grant"
+],
+"corr": [
+"caos"
+],
+"x": [],
+"pd": true,
+"res": "Notas dispersas revelan un culto mundial a Cthulhu, un ser cósmico que duerme bajo el océano en espera de despertar.",
+"inf": "Lovecraft era materialista y lo inventó todo, incluido el grimorio Necronomicón. Aun así, Kenneth Grant y la magia del caos incorporaron sus mitos al trabajo ritual.",
+"wiki": "La llamada de Cthulhu",
+"q": "The Call of Cthulhu Lovecraft"
+},
+{
+"id": "moonchild",
+"n": "Moonchild",
+"t": "literatura",
+"y": 1929,
+"au": "Aleister Crowley",
+"p": [
+"crowley",
+"mathers",
+"waite",
+"yeats"
+],
+"corr": [
+"thel",
+"gd"
+],
+"x": [],
+"pd": false,
+"res": "Un grupo de magos intenta encarnar un espíritu en el hijo que espera una joven, mientras una logia rival trata de impedirlo.",
+"inf": "Crowley expone en forma de novela su visión de la magia y caricaturiza a sus antiguos compañeros de la Golden Dawn: Mathers, Waite y Yeats aparecen con otros nombres.",
+"wiki": "Moonchild (novel)",
+"q": "Moonchild Crowley",
+"wl": "en"
+},
+{
+"id": "mensagem",
+"n": "Mensaje",
+"ori": "Mensagem",
+"t": "literatura",
+"y": 1934,
+"au": "Fernando Pessoa",
+"p": [
+"pessoa"
+],
+"corr": [
+"rosa"
+],
+"x": [],
+"pd": true,
+"res": "Único libro en portugués que Pessoa publicó en vida: poemas sobre los héroes de Portugal y su destino espiritual.",
+"inf": "Mezcla la historia de Portugal con simbolismo rosacruz y templario y con el mito del rey Sebastián que ha de volver.",
+"wiki": "Mensagem",
+"q": "Mensagem Fernando Pessoa"
+},
+{
+"id": "seapriestess",
+"n": "La sacerdotisa del mar",
+"ori": "The Sea Priestess",
+"t": "literatura",
+"y": 1938,
+"au": "Dion Fortune",
+"p": [
+"fortune"
+],
+"corr": [
+"gd",
+"wicca"
+],
+"x": [],
+"pd": false,
+"res": "Una misteriosa mujer, encarnación de una sacerdotisa de la Atlántida, inicia a un agente inmobiliario en el culto a la diosa.",
+"inf": "Fortune expone en forma de novela su magia de la polaridad y su culto a Isis; muchos temas pasaron luego a la wicca.",
+"wiki": "Dion Fortune",
+"q": "The Sea Priestess Dion Fortune"
+},
+{
+"id": "aleph",
+"n": "El Aleph",
+"t": "literatura",
+"y": 1949,
+"au": "Jorge Luis Borges",
+"p": [
+"scholem"
+],
+"corr": [
+"cab"
+],
+"x": [
+"zohar"
+],
+"pd": false,
+"res": "En un sótano de Buenos Aires, el narrador encuentra un punto que contiene todos los puntos del universo.",
+"inf": "El aleph, primera letra hebrea, simboliza para la cábala lo infinito. Borges estudió la cábala a través de Gershom Scholem, al que cita en su poema El Golem.",
+"wiki": "El Aleph (cuento)",
+"q": "El Aleph Borges"
+},
+{
+"id": "maestromargarita",
+"n": "El maestro y Margarita",
+"t": "literatura",
+"y": 1967,
+"au": "Mijaíl Bulgákov",
+"p": [],
+"corr": [],
+"x": [],
+"pd": false,
+"res": "El diablo, bajo el nombre de profesor Woland, visita el Moscú soviético con su séquito y pone la ciudad patas arriba.",
+"inf": "Escrita entre 1928 y 1940 y publicada tras la muerte del autor, reinterpreta el Fausto y la demonología tradicional como sátira del régimen soviético.",
+"wiki": "El maestro y Margarita",
+"q": "El maestro y Margarita Bulgákov"
+},
+{
+"id": "trompetilla",
+"n": "La trompetilla acústica",
+"ori": "Le cornet acoustique",
+"t": "literatura",
+"y": 1974,
+"au": "Leonora Carrington",
+"p": [
+"carrington",
+"gurdjieff"
+],
+"corr": [
+"cuarto",
+"gnos"
+],
+"x": [],
+"pd": false,
+"res": "Una anciana de 92 años encerrada en una extraña residencia emprende una aventura en busca del Grial.",
+"inf": "Mezcla mitos celtas, gnosis, el Grial y las ideas de Gurdjieff que Carrington compartía con Remedios Varo en México.",
+"wiki": "Leonora Carrington",
+"q": "La trompetilla acústica Carrington"
+},
+{
+"id": "alquimista",
+"n": "El alquimista",
+"t": "literatura",
+"y": 1988,
+"au": "Paulo Coelho",
+"p": [
+"coelho"
+],
+"corr": [
+"alq"
+],
+"x": [],
+"pd": false,
+"res": "Un pastor andaluz viaja a Egipto en busca de un tesoro y aprende de un alquimista a escuchar el alma del mundo.",
+"inf": "Traduce la alquimia en una búsqueda interior. Coelho pertenecía a la orden católica esotérica RAM y antes había frecuentado la thelema.",
+"wiki": "El alquimista (novela)",
+"q": "El alquimista Paulo Coelho"
+},
+{
+"id": "pendulo",
+"n": "El péndulo de Foucault",
+"t": "literatura",
+"y": 1988,
+"au": "Umberto Eco",
+"p": [
+"andreae"
+],
+"corr": [
+"rosa",
+"herm"
+],
+"x": [
+"fama"
+],
+"pd": false,
+"res": "Tres editores milaneses inventan por juego un Plan secreto que une a templarios, rosacruces y cátaros, y descubren que otros se lo creen.",
+"inf": "Es una sátira erudita del pensamiento ocultista y conspirativo, con citas reales de la literatura hermética en cada capítulo.",
+"wiki": "El péndulo de Foucault",
+"q": "El péndulo de Foucault Eco"
+},
+{
+"id": "fromhell",
+"n": "From Hell",
+"t": "comic",
+"y": 1989,
+"au": "Alan Moore y Eddie Campbell",
+"p": [
+"moore"
+],
+"corr": [
+"mason"
+],
+"x": [],
+"pd": false,
+"res": "Novela gráfica sobre Jack el Destripador que atribuye los crímenes al médico real William Gull.",
+"inf": "Gull, masón, mata como en un ritual y traza sobre el mapa de Londres un pentagrama de iglesias y monumentos. Moore se declararía mago poco después.",
+"wiki": "From Hell",
+"q": "From Hell Alan Moore"
+},
+{
+"id": "invisibles",
+"n": "Los Invisibles",
+"ori": "The Invisibles",
+"t": "comic",
+"y": 1994,
+"au": "Grant Morrison",
+"p": [
+"morrison"
+],
+"corr": [
+"caos"
+],
+"x": [],
+"pd": false,
+"res": "Una célula de anarquistas con poderes mágicos combate a una conspiración que mantiene a la humanidad dormida.",
+"inf": "Morrison la planteó como un hipersigilo: un relato mágico que debía cambiar su propia vida. Bebe de la magia del caos, la gnosis y la contracultura.",
+"wiki": "The Invisibles",
+"q": "The Invisibles Grant Morrison"
+},
+{
+"id": "promethea",
+"n": "Promethea",
+"t": "comic",
+"y": 1999,
+"au": "Alan Moore y J. H. Williams III",
+"p": [
+"moore",
+"crowley"
+],
+"corr": [
+"cab",
+"gd"
+],
+"x": [],
+"pd": false,
+"res": "Una estudiante se convierte en Promethea, una diosa de la imaginación, y viaja por los mundos del espíritu.",
+"inf": "Es un curso de magia en forma de cómic: recorre el Árbol de la Vida sefirá a sefirá y explica el tarot, la cábala y la magia de la Golden Dawn y de Crowley.",
+"wiki": "Promethea",
+"q": "Promethea Alan Moore"
+},
+{
+"id": "melencolia",
+"n": "Melencolia I",
+"t": "arte",
+"y": 1514,
+"au": "Alberto Durero",
+"p": [
+"agrippa",
+"ficino"
+],
+"corr": [
+"astro",
+"neop"
+],
+"x": [
+"occulta"
+],
+"pd": true,
+"res": "Grabado de un ángel pensativo rodeado de instrumentos de medida, un poliedro y un cuadrado mágico.",
+"inf": "Representa la melancolía saturnina, que Ficino asociaba al genio. El cuadrado mágico de Júpiter serviría para contrarrestarla. Panofsky lo relacionó con la Filosofía oculta de Agrippa, que circulaba en manuscrito.",
+"wiki": "Melancolía I",
+"q": "Melencolia I Dürer"
+},
+{
+"id": "ancianodias",
+"n": "El Anciano de los Días",
+"ori": "The Ancient of Days",
+"t": "arte",
+"y": 1794,
+"au": "William Blake",
+"p": [
+"blake",
+"swedenborg",
+"bohme"
+],
+"corr": [
+"herm"
+],
+"x": [],
+"pd": true,
+"res": "Frontispicio del libro Europa, una profecía: un anciano se asoma desde el sol y mide el mundo con un compás.",
+"inf": "Es Urizen, la razón que limita, de la mitología propia de Blake, construida tras leer a Swedenborg y a Böhme.",
+"wiki": "El anciano de los días",
+"q": "The Ancient of Days Blake"
+},
+{
+"id": "escuelaplaton",
+"n": "La escuela de Platón",
+"ori": "L'École de Platon",
+"t": "arte",
+"y": 1898,
+"au": "Jean Delville",
+"p": [],
+"corr": [
+"rosa",
+"teos"
+],
+"x": [],
+"pd": true,
+"res": "Platón enseña a sus discípulos, figuras andróginas, en un jardín de luz. Está en el Museo de Orsay de París.",
+"inf": "Delville, teósofo, expuso en los Salones de la Rosa+Cruz de Joséphin Péladan y concibió la pintura como camino de iniciación espiritual.",
+"wiki": "Jean Delville",
+"q": "L'École de Platon Delville"
+},
+{
+"id": "diezmayores",
+"n": "Las diez mayores",
+"ori": "De tio största",
+"t": "arte",
+"y": 1907,
+"au": "Hilma af Klint",
+"p": [
+"afklint",
+"steiner"
+],
+"corr": [
+"teos",
+"esp"
+],
+"x": [],
+"pd": true,
+"res": "Diez cuadros gigantes, de más de tres metros, sobre las edades de la vida humana, de la infancia a la vejez.",
+"inf": "Forman parte de las Pinturas para el templo, que Af Klint decía pintar por encargo de guías espirituales. Son abstractas años antes que Kandinski.",
+"wiki": "Hilma af Klint",
+"q": "Hilma af Klint The Ten Largest"
+},
+{
+"id": "riderwaite",
+"n": "Tarot Rider-Waite",
+"t": "arte",
+"y": 1909,
+"au": "Pamela Colman Smith y Arthur E. Waite",
+"p": [
+"smith",
+"waite"
+],
+"corr": [
+"gd"
+],
+"x": [
+"pictorialkey"
+],
+"pd": true,
+"res": "Baraja de 78 cartas dibujada por Pamela Colman Smith según las instrucciones de Waite.",
+"inf": "Fue la primera en ilustrar con escenas todos los arcanos menores y difundió el simbolismo de la Golden Dawn. Es el modelo de la mayoría de tarots actuales.",
+"wiki": "Tarot Rider-Waite",
+"q": "Rider-Waite tarot Pamela Colman Smith"
+},
+{
+"id": "evolucion",
+"n": "Evolución",
+"ori": "Evolutie",
+"t": "arte",
+"y": 1911,
+"au": "Piet Mondrian",
+"p": [
+"mondrian",
+"blavatsky"
+],
+"corr": [
+"teos"
+],
+"x": [],
+"pd": true,
+"res": "Tríptico de tres figuras femeninas de pie con los ojos cerrados o abiertos. Está en el Kunstmuseum de La Haya.",
+"inf": "Representa el ascenso por grados de conciencia según la teosofía: Mondrian se había hecho miembro de la Sociedad Teosófica en 1909.",
+"wiki": "Piet Mondrian",
+"q": "Mondrian Evolution 1911"
+},
+{
+"id": "composicion7",
+"n": "Composición VII",
+"t": "arte",
+"y": 1913,
+"au": "Vasili Kandinski",
+"p": [
+"kandinsky",
+"blavatsky",
+"steiner"
+],
+"corr": [
+"teos",
+"antro"
+],
+"x": [],
+"pd": true,
+"res": "Gran lienzo abstracto que Kandinski consideraba su obra más compleja. Está en la Galería Tretiakov de Moscú.",
+"inf": "Un año antes había publicado De lo espiritual en el arte, donde cita a Blavatsky y a Steiner y defiende que el color actúa directamente sobre el alma.",
+"wiki": "Composición VII",
+"q": "Kandinsky Composition VII"
+},
+{
+"id": "thoth",
+"n": "Tarot de Thoth",
+"t": "arte",
+"y": 1943,
+"au": "Frieda Harris y Aleister Crowley",
+"p": [
+"crowley"
+],
+"corr": [
+"thel",
+"gd"
+],
+"x": [],
+"pd": false,
+"res": "Los 78 cuadros que Frieda Harris pintó entre 1938 y 1943 para el tarot de Crowley.",
+"inf": "Combinan el simbolismo de la Golden Dawn, la Thelema y la geometría proyectiva. Ni Harris ni Crowley vieron la baraja impresa, publicada en 1969.",
+"wiki": "Tarot Thoth",
+"q": "Thoth tarot Frieda Harris"
+},
+{
+"id": "peyote",
+"n": "Peyote Vision",
+"t": "arte",
+"y": 1955,
+"au": "Marjorie Cameron",
+"p": [
+"cameron",
+"parsons"
+],
+"corr": [
+"thel"
+],
+"x": [],
+"pd": false,
+"res": "Dibujo visionario de una mujer unida sexualmente a una criatura, hecho bajo los efectos del peyote.",
+"inf": "Cameron, thelemita y viuda de Jack Parsons, lo prestó a la exposición de Wallace Berman en la galería Ferus de Los Ángeles (1957); la policía la clausuró y detuvo a Berman por obscenidad.",
+"wiki": "Marjorie Cameron",
+"q": "Cameron Peyote Vision"
+},
+{
+"id": "bordandomanto",
+"n": "Bordando el manto terrestre",
+"t": "arte",
+"y": 1961,
+"au": "Remedios Varo",
+"p": [
+"varo",
+"gurdjieff",
+"ouspensky"
+],
+"corr": [
+"cuarto",
+"alq"
+],
+"x": [],
+"pd": false,
+"res": "Muchachas encerradas en una torre bordan el mundo bajo la vigilancia de una figura encapuchada. Es la tabla central de un tríptico.",
+"inf": "Varo, lectora de Gurdjieff y Ouspensky, pintó personajes que despiertan de la vida mecánica o escapan de ella, con alquimia, música y astronomía.",
+"wiki": "Remedios Varo",
+"q": "Bordando el manto terrestre Remedios Varo"
+},
+{
+"id": "mundomagico",
+"n": "El mundo mágico de los mayas",
+"t": "arte",
+"y": 1964,
+"au": "Leonora Carrington",
+"p": [
+"carrington"
+],
+"corr": [
+"alq"
+],
+"x": [],
+"pd": false,
+"res": "Gran mural encargado por el Museo Nacional de Antropología de México, donde sigue expuesto.",
+"inf": "Carrington viajó a Chiapas para prepararlo y fundió la cosmología maya con su propio imaginario esotérico, surrealista y alquímico.",
+"wiki": "Leonora Carrington",
+"q": "El mundo mágico de los mayas Carrington"
+},
+{
+"id": "tarotdali",
+"n": "Tarot de Dalí",
+"t": "arte",
+"y": 1984,
+"au": "Salvador Dalí",
+"p": [],
+"corr": [
+"astro"
+],
+"x": [],
+"pd": false,
+"res": "Baraja completa en la que Dalí mezcla sus pinturas con obras clásicas de la historia del arte.",
+"inf": "Nació de un encargo para la película de James Bond Vive y deja morir (1973) que no se llegó a usar, y se publicó en 1984.",
+"wiki": "Salvador Dalí",
+"q": "Dalí Universal Tarot"
+},
+{
+"id": "flautamagica",
+"n": "La flauta mágica",
+"ori": "Die Zauberflöte",
+"t": "musica",
+"y": 1791,
+"au": "Wolfgang Amadeus Mozart",
+"p": [],
+"corr": [
+"mason"
+],
+"x": [],
+"pd": true,
+"res": "Ópera en la que el príncipe Tamino y Pamina superan las pruebas del silencio, el fuego y el agua en el templo del sabio Sarastro.",
+"inf": "Mozart y su libretista, Emanuel Schikaneder, eran masones, y la ópera escenifica una iniciación llena de simbolismo masónico, como el número tres.",
+"wiki": "La flauta mágica",
+"q": "Die Zauberflöte Mozart"
+},
+{
+"id": "sonneries",
+"n": "Sonneries de la Rose+Croix",
+"t": "musica",
+"y": 1892,
+"au": "Erik Satie",
+"p": [],
+"corr": [
+"rosa",
+"mart"
+],
+"x": [],
+"pd": true,
+"res": "Tres breves piezas solemnes para piano o trompetas y arpas.",
+"inf": "Satie fue el compositor oficial de la Orden de la Rosa+Cruz Católica de Joséphin Péladan y escribió estas fanfarrias para sus actos.",
+"wiki": "Erik Satie",
+"q": "Sonneries de la Rose+Croix Satie"
+},
+{
+"id": "prometeo",
+"n": "Prometeo: el poema del fuego",
+"ori": "Prométhée, le poème du feu",
+"t": "musica",
+"y": 1910,
+"au": "Aleksandr Skriabin",
+"p": [
+"scriabin",
+"blavatsky"
+],
+"corr": [
+"teos"
+],
+"x": [
+"doctrina"
+],
+"pd": true,
+"res": "Obra para orquesta y piano con una parte para un teclado de luces que inunda la sala de colores.",
+"inf": "Skriabin, lector de La doctrina secreta de Blavatsky, quería una música que transformara la conciencia; Prometeo es el portador de la luz de la teosofía.",
+"wiki": "Prometheus: The Poem of Fire",
+"q": "Scriabin Prometheus Poem of Fire",
+"wl": "en"
+},
+{
+"id": "planetas",
+"n": "Los planetas",
+"ori": "The Planets",
+"t": "musica",
+"y": 1916,
+"au": "Gustav Holst",
+"p": [],
+"corr": [
+"astro"
+],
+"x": [],
+"pd": true,
+"res": "Suite orquestal en siete movimientos, de Marte, el que trae la guerra, a Neptuno, el místico.",
+"inf": "Cada movimiento retrata el carácter astrológico de un planeta, no su mitología. Holst estudió astrología y tomó títulos de los libros del astrólogo teósofo Alan Leo.",
+"wiki": "Los planetas",
+"q": "Holst The Planets",
+"ver": [
+{
+"t": "Escuchar la obra completa",
+"s": "Internet Archive · grabación de dominio público",
+"u": "https://archive.org/details/Holst-ThePlanets"
+}
+]
+},
+{
+"id": "sgtpepper",
+"n": "Sgt. Pepper's Lonely Hearts Club Band",
+"t": "musica",
+"y": 1967,
+"au": "The Beatles",
+"p": [
+"crowley",
+"jung"
+],
+"corr": [
+"thel",
+"psi"
+],
+"x": [],
+"pd": false,
+"res": "Disco conceptual de los Beatles con una portada que reúne a decenas de personajes admirados por el grupo.",
+"inf": "Entre ellos aparecen Aleister Crowley y Carl Jung: señal de cómo el ocultismo y la psicología profunda entraron en la cultura pop de los sesenta.",
+"wiki": "Sgt. Pepper's Lonely Hearts Club Band",
+"q": "Sgt Pepper's Lonely Hearts Club Band"
+},
+{
+"id": "ledzep3",
+"n": "Led Zeppelin III",
+"t": "musica",
+"y": 1970,
+"au": "Led Zeppelin",
+"p": [
+"page",
+"crowley"
+],
+"corr": [
+"thel"
+],
+"x": [],
+"pd": false,
+"res": "Tercer disco del grupo, entre el rock duro y el folk acústico.",
+"inf": "Jimmy Page hizo grabar en el surco final del vinilo el lema de Thelema, Haz tu voluntad. En el disco siguiente, Page eligió como símbolo el sigilo Zoso, que nunca ha explicado.",
+"wiki": "Led Zeppelin III",
+"q": "Led Zeppelin III"
+},
+{
+"id": "sociedadealternativa",
+"n": "Sociedade Alternativa",
+"t": "musica",
+"y": 1974,
+"au": "Raul Seixas y Paulo Coelho",
+"p": [
+"seixas",
+"coelho",
+"crowley"
+],
+"corr": [
+"thel"
+],
+"x": [
+"legis"
+],
+"pd": false,
+"res": "Canción del disco Gita convertida en himno de la contracultura brasileña.",
+"inf": "Repite el lema de Thelema, Haz lo que quieras, y cita el Libro de la Ley. Seixas y Coelho planearon fundar una comunidad thelemita y fueron detenidos por la dictadura en 1974.",
+"wiki": "Raul Seixas",
+"q": "Sociedade Alternativa Raul Seixas"
+},
+{
+"id": "stationtostation",
+"n": "Station to Station",
+"t": "musica",
+"y": 1976,
+"au": "David Bowie",
+"p": [
+"bowie",
+"crowley"
+],
+"corr": [
+"cab",
+"thel"
+],
+"x": [],
+"pd": false,
+"res": "Disco grabado en Los Ángeles en una de las épocas más oscuras de Bowie.",
+"inf": "La canción que le da título habla de ir de Kether a Malkuth, los extremos del Árbol de la Vida. En Quicksand (1971) ya había citado a Crowley y a la Golden Dawn.",
+"wiki": "Station to Station",
+"q": "Station to Station Bowie"
+},
+{
+"id": "mrcrowley",
+"n": "Mr. Crowley",
+"t": "musica",
+"y": 1980,
+"au": "Ozzy Osbourne",
+"p": [
+"crowley"
+],
+"corr": [
+"thel"
+],
+"x": [],
+"pd": false,
+"res": "Canción del disco Blizzard of Ozz con un célebre solo de guitarra de Randy Rhoads.",
+"inf": "Interroga a Crowley sobre su vida y su legado, y contribuyó a convertirlo en un icono del rock duro.",
+"wiki": "Mr. Crowley",
+"q": "Mr. Crowley Ozzy Osbourne"
+},
+{
+"id": "forcehand",
+"n": "Force the Hand of Chance",
+"t": "musica",
+"y": 1982,
+"au": "Psychic TV",
+"p": [
+"porridge",
+"spare"
+],
+"corr": [
+"caos"
+],
+"x": [],
+"pd": false,
+"res": "Primer disco del grupo de Genesis P-Orridge tras disolver Throbbing Gristle.",
+"inf": "Iba ligado a Thee Temple ov Psychick Youth, una red mágica que difundía el trabajo con sigilos inspirado en Austin Osman Spare y que influyó en la magia del caos.",
+"wiki": "Psychic TV",
+"q": "Force the Hand of Chance Psychic TV"
+}
+]

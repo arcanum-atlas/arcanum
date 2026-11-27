@@ -444,3 +444,22 @@ body.voz-on .dossier,body.voz-on .panel{bottom:104px}
   .vz-n{display:none}
   body.voz-on .dossier,body.voz-on .panel{bottom:150px}
 }
+
+/* ─── obras ─── */
+.ds-img.ob,.item .av.ob{filter:none;font-family:var(--serif);font-size:40px}
+.item .av.ob{font-size:17px}
+.verl{display:flex;flex-direction:column}
+.link.ver.now{border-color:rgba(217,178,92,.35);background:rgba(217,178,92,.06)}
+.link.ver.now b{color:var(--au-hi)}
+.ochips{padding:2px 13px 10px}
+/* ─── voz: estado y consejo ─── */
+#vzS.err{color:var(--rd);letter-spacing:.04em}
+.vz-h{display:flex;align-items:center;gap:10px;padding:8px 12px 10px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--txt-dim)}
+.vz-h[hidden]{display:none}
+.vz-h span{flex:1}
+.vz-h .btn{flex:none;white-space:nowrap}
+#vzV optgroup{color:var(--au);font-style:normal}
+#vzV option{color:var(--txt);background:#0c0a10}
+@media (max-width:820px){ .vz-h{flex-wrap:wrap} .vz-h span{flex-basis:calc(100% - 40px)} }
+a.link,a.link:hover{text-decoration:none}
+.link.ver i{text-decoration:none}

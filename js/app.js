@@ -6,7 +6,7 @@ const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLow
 const yr = y => y == null ? "?" : y < 0 ? `${-y} a.C.` : String(y);
 
 const D = {};                // datos
-const IDX = {p:{}, l:{}, c:{}, s:{}, t:{}, a:{}, x:{}, f:{}};
+const IDX = {p:{}, l:{}, c:{}, s:{}, t:{}, a:{}, x:{}, f:{}, o:{}};
 const THUMB = {};            // id persona → url miniatura
 const IMG = {};              // id persona → Image cargada
 const S = {
@@ -24,8 +24,9 @@ async function boot(){
   try{
     log("CARGANDO CARTOGRAFÍA…");
     const get = n => fetch("data/" + n + ".json").then(r => { if (!r.ok) throw new Error(n); return r.json(); });
-    const [world, per, vin, lug, cor, teo, cro, tar, tex, sef, fu] = await Promise.all(
-      ["world","personas","vinculos","lugares","corrientes","teorias","cronologia","tarot","textos","sefirot","fuentes"].map(get));
+    const [world, per, vin, lug, cor, teo, cro, tar, tex, sef, fu, obr] = await Promise.all(
+      ["world","personas","vinculos","lugares","corrientes","teorias","cronologia","tarot","textos","sefirot","fuentes","obras"].map(get));
+    D.obr = obr.sort((a, b) => a.y - b.y); obr.forEach(o => IDX.o[o.id] = o);
     D.fu = fu; D.sef = sef; sef.forEach(f => IDX.f[f.id] = f);
     D.per = per; D.vin = vin; D.lug = lug; D.cor = cor; D.teo = teo; D.cro = cro; D.sim = window.SIMBOLOS;
     D.tar = tar; D.tex = tex.sort((a, b) => a.y - b.y);
@@ -458,6 +459,7 @@ const ICON = {
   comparar:'<rect x="3" y="4" width="7.5" height="16"/><rect x="13.5" y="4" width="7.5" height="16"/><path d="M5.5 8h2.5M5.5 11h2.5M16 8h2.5M16 11h2.5"/>',
   conexiones:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="11" r="2"/><path d="M7.1 7.4l3.3 2.4M13.5 12.4l3.7 3.9"/>',
   tarot:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M12 8l2 4-2 4-2-4z"/>',
+  obras:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9h18M3 15h18M7 5v4M12 5v4M17 5v4M7 15v4M12 15v4M17 15v4"/>',
   biblioteca:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16 5l3.5-1 3 15.5-3.5 1z"/>',
   corresp:'<path d="M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v14M15 5v14"/>',
   web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
@@ -465,7 +467,7 @@ const ICON = {
   cuaderno:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 12h6"/>',
   acerca:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
 };
-const SECC = [["figuras","FIGURAS"],["influyentes","PERSONAS INFLUYENTES"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
+const SECC = [["figuras","FIGURAS"],["influyentes","PERSONAS INFLUYENTES"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["obras","CINE, LITERATURA, ARTE Y MÚSICA"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
 function buildRail(){
   $("#rail").innerHTML = SECC.map(s => s ? `<button data-p="${s[0]}" data-tip="${s[1]}" aria-label="${s[1]}"><svg viewBox="0 0 24 24">${ICON[s[0]]}</svg>${s[0] === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
   $("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) togglePanel(b.dataset.p); });
@@ -575,6 +577,7 @@ const RENDER = {
     $("#xlist").onclick = e => { const b = e.target.closest(".item"); if (b) open("x", b.dataset.id); };
   },
   corresp(){ renderCorresp(); },
+  obras(){ renderObras(); },
   influyentes(){
     const AMB = ["Política", "Ciencia", "Literatura", "Arte", "Música", "Cine", "Religión"];
     const ps = D.per.filter(p => p.inf);
@@ -593,6 +596,7 @@ const RENDER = {
       <h3>Cómo usarlo</h3><p><strong>Mapa</strong>: lugares de interés y lugares de nacimiento. <strong>Red</strong>: maestros, discípulos, influencias y rupturas; activa el eje temporal para ordenar por época. <strong>Cronología</strong>: hitos desde Pitágoras hasta hoy. Activa <strong>Época</strong> en el mapa para ver qué figuras vivían en un año concreto. Consulta los <strong>arcanos del tarot</strong>, la <strong>biblioteca</strong> de textos clave y la <strong>tabla de correspondencias</strong>. Busca con <strong>/</strong> y guarda lo que te interese en el <strong>cuaderno</strong>, que puedes exportar en Markdown.</p>
       <h3>Búsqueda en tiempo real</h3><p>Consulta en vivo Wikipedia (español e inglés), Wikidata, Internet Archive (libros y textos escaneados), Open Library, artículos académicos (Crossref) y, de forma opcional, noticias recientes vía GDELT. Las fichas de figuras cargan su resumen e imagen desde Wikipedia en el momento.</p>
       <h3>Fuentes</h3><p>Cada ficha termina con sus <strong>fuentes</strong>: estudios académicos de referencia, fuentes primarias cuando las hay y el artículo de Wikipedia que se consulta en vivo. El panel <strong>Bibliografía</strong> reúne todas las referencias, con enlaces a WorldCat y Google Libros y la lista de fichas que cita cada una. Los vínculos y los hitos remiten a las fichas de sus figuras.</p>
+      <h3>Obras</h3><p>El panel <strong>Cine, literatura, arte y música</strong> reúne películas, novelas, poemas, cómics, pinturas, barajas de tarot, discos y óperas marcados por estas ideas. Cada ficha explica la influencia, enlaza con sus figuras y ofrece dónde verla, leerla o escucharla: enlaces directos cuando la obra es de dominio público y plataformas legales en los demás casos.</p>
       <h3>Escuchar</h3><p>Cada ficha y cada comparación se pueden <strong>escuchar</strong> con el botón del altavoz. Se leen con las voces en español del dispositivo, sin enviar nada fuera. El reproductor permite pausar, saltar de sección, cambiar la velocidad y la voz. El botón <strong>Aa</strong> agranda la letra de las fichas.</p>
       <h3>Criterio</h3><p>ARCANUM describe creencias, no las afirma. Cada teoría lleva su estado según la investigación actual (consenso, debatido, refutado o sin resolver). Las coordenadas de algunos lugares son aproximadas.</p>
       <h3>Atajos</h3><p><strong>/</strong> buscar · <strong>1 2 3</strong> cambiar de vista · <strong>← →</strong> pasar arcanos · <strong>L</strong> escuchar la ficha · <strong>Esc</strong> cerrar</p>
@@ -605,7 +609,7 @@ function open(k, id, fly){
   if (VOZ.src === "ds") vozStop();
   S.sel = {k, id}; dirty = true;
   const B = $("#dsB"); $("#dossier").hidden = false; B.scrollTop = 0;
-  ({p:dsPersona, l:dsLugar, s:dsSimbolo, t:dsTeoria, w:dsWeb, a:dsTarot, x:dsTexto, f:dsSefira}[k])(id, B);
+  ({p:dsPersona, l:dsLugar, s:dsSimbolo, t:dsTeoria, w:dsWeb, a:dsTarot, x:dsTexto, f:dsSefira, o:dsObra}[k])(id, B);
   const fh = fuentesHTML(k, id), acts = B.querySelector(".ds-acts");
   if (fh) acts ? acts.insertAdjacentHTML("beforebegin", fh) : B.insertAdjacentHTML("beforeend", fh);
   if (canVoz && acts) acts.insertAdjacentHTML("afterbegin", `<button class="btn vzbtn" data-voz="ds">${IC_VOZ}<span>ESCUCHAR</span></button>`);
@@ -616,6 +620,7 @@ function open(k, id, fly){
     if (k === "p" && S.view === "red") centerNode(id);
     if (k === "l"){ if (S.view !== "mapa") setView("mapa"); flyTo(IDX.l[id].lon, IDX.l[id].lat); }
   }
+  if (S.panel === "obras") document.querySelectorAll("#olist .item").forEach(b => b.classList.toggle("on", k === "o" && b.dataset.id === id));
   if (S.panel === "biblioteca") document.querySelectorAll("#xlist .item").forEach(b => b.classList.toggle("on", k === "x" && b.dataset.id === id));
   if (S.panel === "figuras") document.querySelectorAll("#plist .item").forEach(b => b.classList.toggle("on", k === "p" && b.dataset.id === id));
 }
@@ -656,6 +661,7 @@ function dsPersona(id, B){
       return `<button class="link" data-go="p:${o.id}" title="${esc(note)}"><span class="k" style="background:${D.vin.tipos[t].c}"></span><b>${esc(o.n)}</b><i>${esc(dir)} · ${esc(note)}</i></button>`;
     }).join("")) +
     sec("EN LA BIBLIOTECA", txs.map(x => `<button class="link" data-go="x:${x.id}"><span class="k" style="background:${IDX.c[x.corr[0]].c}"></span><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
+    sec("EN EL CINE, LA LITERATURA Y EL ARTE", obraLinks(D.obr.filter(o => o.p.includes(id)))) +
     sec("LUGARES DE INTERÉS", places.map(l => `<button class="link" data-go="l:${l.id}"><span class="k" style="background:${D.lug.cats[l.cat].c}"></span><b>${esc(l.n)}</b><i>${esc(l.pais)}</i></button>`).join("")) +
     sec("TEORÍAS Y DEBATES", teos.map(t => `<button class="link" data-go="t:${t.id}"><span class="k" style="background:${D.teo.estados[t.st].c}"></span><b>${esc(t.n)}</b><i>${esc(D.teo.estados[t.st].n)}</i></button>`).join("")) +
     sec("CRONOLOGÍA", ev.map(e => `<div class="link"><b style="color:var(--au);width:70px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")) +
@@ -732,6 +738,7 @@ function dsTexto(id, B){
     sec("CORRIENTES", `<div class="chips">${x.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
     sec("DE QUÉ TRATA", `<p>${esc(x.res)}</p>`) +
     sec("FIGURAS", x.p.map(pid => IDX.p[pid]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
+    sec("EN EL CINE, LA LITERATURA Y EL ARTE", obraLinks(D.obr.filter(o => o.x.includes(id)))) +
     sec("LEER Y CONSULTAR", `<a class="link" target="_blank" rel="noopener" href="https://archive.org/search?query=${encodeURIComponent(x.q)}&and[]=mediatype%3A%22texts%22"><b>Internet Archive</b><i>ediciones escaneadas ↗</i></a>
       <a class="link" target="_blank" rel="noopener" href="https://openlibrary.org/search?q=${encodeURIComponent(x.q)}"><b>Open Library</b><i>ediciones y préstamo ↗</i></a>
       <a class="link" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=bks&q=${encodeURIComponent(x.q)}"><b>Google Libros</b><i>vista previa ↗</i></a>`) +
@@ -941,6 +948,7 @@ function refsFor(k, id){
     case "a": return uniq(F.tema.tarot);
     case "x": return uniq(corrRefs(IDX.x[id].corr)).slice(0, 5);
     case "f": return uniq(F.tema.sefirot);
+    case "o": { const o = IDX.o[id]; return uniq([...o.p.flatMap(p => (F.per[p] || []).slice(0, 1)), ...corrRefs(o.corr)]).slice(0, 4); }
     case "c": return uniq(F.corr[id] || []);
     case "m": { const [a, b] = id.split("|"); return uniq([...refsFor("p", a), ...refsFor("p", b)]); }
     case "r": return uniq(id.split(">").flatMap(x => D.fu.per[x] || []));
@@ -955,6 +963,7 @@ function wikiFor(k, id){
     case "a": return IDX.a[id].n + " (tarot)";
     case "x": return IDX.x[id].wiki;
     case "f": return IDX.f[id].k;
+    case "o": return IDX.o[id].wiki;
     case "c": return IDX.c[id].wiki;
     default: return null;
   }
@@ -976,7 +985,8 @@ function fuentesHTML(k, id){
   const keys = refsFor(k, id);
   if (keys.length) h += `<ul class="refs">${keys.map(refHTML).join("")}</ul>`;
   const w = wikiFor(k, id);
-  if (w) h += `<p class="fnote">Obra de consulta general: <a href="${wikiURL(w)}" target="_blank" rel="noopener">Wikipedia · ${esc(w)} ↗</a></p>`;
+  if (w) h += `<p class="fnote">Obra de consulta general: <a href="${k === "o" && IDX.o[id].wl ? `https://${IDX.o[id].wl}.wikipedia.org/wiki/${encodeURIComponent(w.replace(/ /g, "_"))}` : wikiURL(w)}" target="_blank" rel="noopener">Wikipedia · ${esc(w)} ↗</a></p>`;
+  if (k === "o") h += `<p class="fnote">Los enlaces para ver, leer o escuchar llevan a archivos públicos (Internet Archive, Proyecto Gutenberg, IMSLP, museos) o a buscadores de plataformas legales; la disponibilidad depende de cada país.</p>`;
   if (k === "p") h += `<p class="fnote">Fuentes primarias: las obras de la figura citadas arriba.</p>`;
   if (k === "l") h += `<p class="fnote">Coordenadas contrastadas con OpenStreetMap; algunas son aproximadas.</p>`;
   return h ? sec("FUENTES", h + `<p class="fnote"><button class="cl" data-biblio="1">Ver toda la bibliografía</button></p>`) : "";
@@ -1018,17 +1028,51 @@ function renderBiblio(){
 
 /* ═══════════════ LECTOR DE VOZ ═══════════════ */
 const canVoz = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
-const VOZ = {q:[], i:0, src:null, title:"", paused:false, tok:0, el:null,
+const VOZ = {q:[], i:0, src:null, title:"", paused:false, tok:0, el:null, qid:0, loading:false, err:"",
   rate:+localStorage.getItem("arcanum.vrate") || 1, voice:localStorage.getItem("arcanum.voice") || ""};
 const RATES = [0.8, 1, 1.2, 1.4, 1.7];
 const IC_PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>';
 const IC_PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg>';
 const IC_VOZ = '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
+/* Voces neuronales Piper (MIT) ejecutadas en el navegador con ONNX: gratis, sin servidor, se guardan en el dispositivo. */
+const NEU = [
+  {id:"es_ES-davefx-medium", n:"Dave · España", mb:60},
+  {id:"es_ES-sharvard-medium", n:"Sharvard · España", mb:75},
+  {id:"es_MX-claude-high", n:"Claude · México · alta calidad", mb:110},
+  {id:"es_MX-ald-medium", n:"Ald · México", mb:60}
+];
+const NEU_LIB = "https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm";
+const NEUX = {lib:null, chain:Promise.resolve(), cache:new Map(), audio:null, cur:-1, dl:null};
+const isNeu = () => VOZ.voice.startsWith("neu:");
+const neuId = () => VOZ.voice.slice(4);
+const neuOk = () => JSON.parse(localStorage.getItem("arcanum.neuok") || "[]");
+function neuLib(){ return NEUX.lib ||= import(NEU_LIB).catch(e => { NEUX.lib = null; throw e; }); }
+function neuGet(i){
+  const c = VOZ.q[i]; if (!c) return null;
+  const vid = neuId(), key = vid + "|" + VOZ.qid + "|" + i;
+  if (!NEUX.cache.has(key)){
+    const p = NEUX.chain = NEUX.chain.catch(() => {}).then(async () => {
+      const t = await neuLib();
+      const wav = await t.predict({text:c.t, voiceId:vid}, pr => { if (pr && pr.total){ NEUX.dl = Math.round(pr.loaded / pr.total * 100); vozUI(); } });
+      NEUX.dl = null;
+      const ok = neuOk(); if (!ok.includes(vid)){ ok.push(vid); localStorage.setItem("arcanum.neuok", JSON.stringify(ok)); vozFillVoices(); }
+      return URL.createObjectURL(wav);
+    });
+    NEUX.cache.set(key, p);
+  }
+  return NEUX.cache.get(key);
+}
+function neuClear(){
+  NEUX.cache.forEach(p => p.then(u => URL.revokeObjectURL(u)).catch(() => {}));
+  NEUX.cache.clear(); NEUX.cur = -1; NEUX.dl = null;
+  if (NEUX.audio){ NEUX.audio.pause(); NEUX.audio.removeAttribute("src"); }
+}
 function vozVoices(){ return canVoz ? speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)) : []; }
+const vozRank = v => (/natural|neural/i.test(v.name) ? 8 : 0) + (/google/i.test(v.name) ? 5 : 0) + (/online|premium|enhanced|mejorada/i.test(v.name) ? 3 : 0) + (/es-ES/i.test(v.lang) ? 1 : 0);
+const vozHuman = v => v && vozRank(v) >= 5;
 function vozPick(){
   const vs = vozVoices();
-  return vs.find(v => v.name === VOZ.voice) || vs.find(v => /es-ES/i.test(v.lang) && /natural|online|google|neural/i.test(v.name)) ||
-    vs.find(v => /es-ES/i.test(v.lang)) || vs.find(v => /natural|online|google|neural/i.test(v.name)) || vs[0] || null;
+  return vs.find(v => v.name === VOZ.voice) || vs.slice().sort((a, b) => vozRank(b) - vozRank(a))[0] || null;
 }
 const vozClean = t => t.replace(/[↗✓◆★✕֐-׿☀-⛿✀-➿]|[\u{1F300}-\u{1FAFF}]/gu, "").replace(/\.(\s*\.)+/g, ".").replace(/\s*·\s*/g, ", ").replace(/\s*→\s*/g, " hacia ").replace(/\s*↔\s*/g, " y ")
   .replace(/\bc\.\s(?=\d)/g, "hacia ").replace(/\ba\.\s?C\./g, "antes de Cristo").replace(/\bd\.\s?C\./g, "después de Cristo")
@@ -1095,14 +1139,36 @@ function vozRead(src, title){
   if (VOZ.src === src && VOZ.q.length && VOZ.title === title){ vozToggle(); return; }
   vozStop(true);
   const q = vozBuild(src); if (!q.length) return;
-  Object.assign(VOZ, {q, i:0, src, title, paused:false});
+  Object.assign(VOZ, {q, i:0, src, title, paused:false, err:"", qid:VOZ.qid + 1});
+  if (isNeu()) NEUX.audio ||= new Audio();
   $("#voz").hidden = false; document.body.classList.add("voz-on");
+  if ("mediaSession" in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({title, artist:"ARCANUM", album:"Atlas de lo oculto"});
   vozSay();
 }
 function vozSay(){
-  const tok = ++VOZ.tok; speechSynthesis.cancel();
+  const tok = ++VOZ.tok; if (canVoz) speechSynthesis.cancel();
+  NEUX.audio?.pause();
   const c = VOZ.q[VOZ.i]; if (!c){ vozStop(); return; }
   vozHL(c.el);
+  if (isNeu()){
+    const a = NEUX.audio ||= new Audio();
+    VOZ.loading = true; vozUI();
+    neuGet(VOZ.i).then(url => {
+      if (tok !== VOZ.tok) return;
+      VOZ.loading = false; NEUX.cur = VOZ.i;
+      a.src = url; a.playbackRate = VOZ.rate;
+      a.onended = () => { if (tok !== VOZ.tok) return; VOZ.i++; vozSay(); };
+      if (!VOZ.paused) a.play().catch(() => { VOZ.paused = true; vozUI(); });
+      neuGet(VOZ.i + 1); neuGet(VOZ.i + 2);
+      vozUI();
+    }).catch(err => {
+      console.warn("Voz neuronal:", err);
+      if (tok !== VOZ.tok) return;
+      VOZ.loading = false; VOZ.err = "No se pudo cargar la voz neuronal; sigo con la del dispositivo.";
+      VOZ.voice = ""; localStorage.setItem("arcanum.voice", ""); vozFillVoices(); vozSay();
+    });
+    return;
+  }
   const u = new SpeechSynthesisUtterance(c.t), v = vozPick();
   u.lang = v ? v.lang : "es-ES"; if (v) u.voice = v; u.rate = VOZ.rate;
   u.onend = () => { if (tok !== VOZ.tok || VOZ.paused) return; VOZ.i++; vozSay(); };
@@ -1114,6 +1180,13 @@ function vozSay(){
 function vozToggle(){
   if (!VOZ.q.length) return;
   VOZ.paused = !VOZ.paused;
+  if (isNeu()){
+    const a = NEUX.audio;
+    if (VOZ.paused){ a?.pause(); vozUI(); }
+    else if (a && NEUX.cur === VOZ.i && a.src && !a.ended){ a.play().catch(() => {}); vozUI(); }
+    else vozSay();
+    return;
+  }
   if (VOZ.paused){ VOZ.tok++; speechSynthesis.cancel(); vozUI(); } else vozSay();
 }
 function vozJump(d){
@@ -1125,9 +1198,16 @@ function vozJump(d){
 }
 function vozStop(keepBar){
   VOZ.tok++; if (canVoz) speechSynthesis.cancel();
-  vozHL(null); VOZ.q = []; VOZ.i = 0; VOZ.src = null; VOZ.title = ""; VOZ.paused = false;
+  neuClear();
+  vozHL(null); VOZ.q = []; VOZ.i = 0; VOZ.src = null; VOZ.title = ""; VOZ.paused = false; VOZ.loading = false;
   if (!keepBar && $("#voz")){ $("#voz").hidden = true; document.body.classList.remove("voz-on"); }
   vozUI();
+}
+function vozSetVoice(v){
+  VOZ.voice = v; VOZ.err = ""; localStorage.setItem("arcanum.voice", v);
+  if (isNeu()) NEUX.audio ||= new Audio();
+  vozFillVoices();
+  if (VOZ.q.length){ neuClear(); VOZ.qid++; VOZ.paused = false; vozSay(); } else vozUI();
 }
 function vozUI(){
   const on = VOZ.q.length > 0, playing = on && !VOZ.paused;
@@ -1135,14 +1215,21 @@ function vozUI(){
   if (!$("#voz")) return;
   $("#vzP").innerHTML = playing ? IC_PAUSE : IC_PLAY; $("#vzP").setAttribute("aria-label", playing ? "Pausar" : "Reanudar");
   $("#vzT").textContent = VOZ.title || "";
+  const st = $("#vzS");
+  st.classList.toggle("err", !!VOZ.err);
+  st.textContent = VOZ.err ? VOZ.err : NEUX.dl != null ? `DESCARGANDO LA VOZ · ${NEUX.dl} %` : VOZ.loading && playing ? "PREPARANDO LA VOZ…" : VOZ.paused ? "EN PAUSA" : "ESCUCHANDO";
   $("#vzN").textContent = on ? `${Math.min(VOZ.i + 1, VOZ.q.length)} / ${VOZ.q.length}` : "";
   $("#vzBar").style.width = on ? (VOZ.i / VOZ.q.length * 100) + "%" : "0";
   $("#vzR").textContent = String(VOZ.rate).replace(".", ",") + "×";
+  $("#vzH").hidden = !on || isNeu() || vozHuman(vozPick()) || localStorage.getItem("arcanum.vhint") === "0";
+  if ("mediaSession" in navigator) navigator.mediaSession.playbackState = on ? (playing ? "playing" : "paused") : "none";
 }
 function vozFillVoices(){
   const sel = $("#vzV"); if (!sel) return;
-  const vs = vozVoices(), cur = vozPick();
-  sel.innerHTML = vs.length ? vs.map(v => `<option value="${esc(v.name)}"${cur && v.name === cur.name ? " selected" : ""}>${esc(v.name.replace(/Microsoft |Google |\s*\(.*\)|Online|Natural/g, " ").replace(/\s+/g, " ").trim() || v.name)} · ${esc(v.lang)}</option>`).join("") : `<option>Voz del sistema</option>`;
+  const vs = vozVoices().sort((a, b) => vozRank(b) - vozRank(a)), cur = isNeu() ? null : vozPick(), ok = neuOk();
+  const short = v => v.name.replace(/Microsoft |Google |\s*\(.*\)|Online|Natural|Neural/g, " ").replace(/\s+-\s+Spanish.*$/i, "").replace(/\s+/g, " ").trim() || v.name;
+  sel.innerHTML = `<optgroup label="Voces neuronales · gratis y más humanas">${NEU.map(n => `<option value="neu:${n.id}"${VOZ.voice === "neu:" + n.id ? " selected" : ""}>${esc(n.n)}${ok.includes(n.id) ? " · descargada" : ` · ${n.mb} MB`}</option>`).join("")}</optgroup>` +
+    `<optgroup label="Voces del dispositivo">${vs.length ? vs.map(v => `<option value="${esc(v.name)}"${cur && v.name === cur.name ? " selected" : ""}>${vozHuman(v) ? "★ " : ""}${esc(short(v))} · ${esc(v.lang)}</option>`).join("") : `<option value=""${!isNeu() ? " selected" : ""}>Voz del sistema</option>`}</optgroup>`;
 }
 function initVoz(){
   if (!canVoz) return;
@@ -1154,26 +1241,109 @@ function initVoz(){
       <button class="vz-b" id="vzPrev" aria-label="Sección anterior" title="Sección anterior"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z" fill="currentColor"/></svg></button>
       <button class="vz-b pri" id="vzP" aria-label="Pausar">${IC_PAUSE}</button>
       <button class="vz-b" id="vzNext" aria-label="Sección siguiente" title="Sección siguiente"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor"/></svg></button>
-      <div class="vz-t"><span>ESCUCHANDO</span><b id="vzT"></b></div>
+      <div class="vz-t"><span id="vzS">ESCUCHANDO</span><b id="vzT"></b></div>
       <span class="vz-n" id="vzN"></span>
       <button class="vz-b vz-r" id="vzR" title="Velocidad">1×</button>
       <select id="vzV" aria-label="Voz"></select>
       <button class="vz-b" id="vzX" aria-label="Detener la lectura" title="Detener">✕</button>
-    </div></div>`);
+    </div>
+    <div class="vz-h" id="vzH" hidden><span>¿Suena robótica? Prueba una voz neuronal gratuita: suena mucho más humana. Se descarga una sola vez (unos 60 MB) y luego funciona sin conexión.</span><button class="btn" id="vzHB">USAR VOZ HUMANA</button><button class="x" id="vzHX" aria-label="Ocultar el consejo">✕</button></div></div>`);
   vozFillVoices(); speechSynthesis.onvoiceschanged = vozFillVoices;
   $("#vzP").onclick = vozToggle;
   $("#vzPrev").onclick = () => vozJump(-1);
   $("#vzNext").onclick = () => vozJump(1);
   $("#vzX").onclick = () => vozStop();
-  $("#vzR").onclick = () => { VOZ.rate = RATES[(RATES.indexOf(VOZ.rate) + 1) % RATES.length] || 1; localStorage.setItem("arcanum.vrate", VOZ.rate); if (VOZ.q.length && !VOZ.paused) vozSay(); else vozUI(); };
-  $("#vzV").onchange = e => { VOZ.voice = e.target.value; localStorage.setItem("arcanum.voice", VOZ.voice); if (VOZ.q.length && !VOZ.paused) vozSay(); };
+  $("#vzR").onclick = () => { VOZ.rate = RATES[(RATES.indexOf(VOZ.rate) + 1) % RATES.length] || 1; localStorage.setItem("arcanum.vrate", VOZ.rate); if (isNeu() && NEUX.audio){ NEUX.audio.playbackRate = VOZ.rate; vozUI(); } else if (VOZ.q.length && !VOZ.paused) vozSay(); else vozUI(); };
+  $("#vzV").onchange = e => vozSetVoice(e.target.value);
+  $("#vzHB").onclick = () => vozSetVoice("neu:" + NEU[0].id);
+  $("#vzHX").onclick = () => { localStorage.setItem("arcanum.vhint", "0"); vozUI(); };
+  if ("mediaSession" in navigator){ const ms = navigator.mediaSession; [["play", () => VOZ.paused && vozToggle()], ["pause", () => !VOZ.paused && vozToggle()], ["nexttrack", () => vozJump(1)], ["previoustrack", () => vozJump(-1)], ["stop", () => vozStop()]].forEach(([a, h]) => { try { ms.setActionHandler(a, h); } catch {} }); }
   $("#dsVoz").onclick = () => vozRead("ds", $("#dsB h2")?.textContent || "Ficha");
   const ZS = [1, 1.12, 1.25, 0.92]; let z = +localStorage.getItem("arcanum.dz") || 1;
   const setZ = () => { $("#dsB").style.setProperty("--dz", z); $("#dsZ").classList.toggle("on", z !== 1); };
   setZ();
   $("#dsZ").onclick = () => { z = ZS[(ZS.indexOf(z) + 1) % ZS.length] || 1; localStorage.setItem("arcanum.dz", z); setZ(); };
-  window.addEventListener("beforeunload", () => speechSynthesis.cancel());
+  window.addEventListener("beforeunload", () => { speechSynthesis.cancel(); NEUX.audio?.pause(); });
   vozUI();
+}
+
+
+/* ═══════════════ OBRAS: CINE, LITERATURA, ARTE Y MÚSICA ═══════════════ */
+const OT = {
+  cine:{n:"Cine", c:"#d9805f", g:"▶", v:"DÓNDE VERLA"},
+  literatura:{n:"Literatura", c:"#d9b25c", g:"¶", v:"DÓNDE LEERLA"},
+  comic:{n:"Cómic", c:"#8fbf6a", g:"▦", v:"DÓNDE LEERLO"},
+  arte:{n:"Arte", c:"#b48ce0", g:"◈", v:"DÓNDE VERLA"},
+  musica:{n:"Música", c:"#5fc2c9", g:"♪", v:"DÓNDE ESCUCHARLA"}
+};
+let OF = "", OQ = "", OPD = false;
+const obraLinks = os => os.map(o => `<button class="link" data-go="o:${o.id}"><span class="k" style="background:${OT[o.t].c}"></span><b>${esc(o.n)}</b><i>${esc(OT[o.t].n.toLowerCase())} · ${o.y}</i></button>`).join("");
+function verLinks(o){
+  const q = encodeURIComponent(o.q), L = [];
+  const a = (u, b, i, cls = "") => L.push(`<a class="link ver${cls}" target="_blank" rel="noopener" href="${esc(u)}"><span class="k" style="background:${cls ? "var(--au)" : "var(--line-2)"}"></span><b>${esc(b)}</b><i>${esc(i)} ↗</i></a>`);
+  (o.ver || []).forEach(v => a(v.u, v.t, v.s, " now"));
+  if (o.t === "cine"){
+    if (o.pd) a(`https://archive.org/search?query=${q}&and[]=mediatype%3A%22movies%22`, "Internet Archive", "copias de dominio público");
+    a(`https://www.justwatch.com/es/buscar?q=${encodeURIComponent(o.ori || o.n)}`, "JustWatch", "en qué plataforma está en tu país");
+    a(`https://www.filmaffinity.com/es/search.php?stext=${q}`, "FilmAffinity", "ficha, críticas y dónde verla");
+    a(`https://www.youtube.com/results?search_query=${encodeURIComponent(o.q + (o.pd ? " película completa" : " tráiler"))}`, "YouTube", o.pd ? "película completa y restauraciones" : "tráiler");
+  } else if (o.t === "literatura" || o.t === "comic"){
+    if (o.pd) a(`https://www.gutenberg.org/ebooks/search/?query=${q}`, "Proyecto Gutenberg", "libro electrónico gratuito");
+    if (o.pd) a(`https://archive.org/search?query=${q}&and[]=mediatype%3A%22texts%22`, "Internet Archive", "ediciones escaneadas");
+    a(`https://openlibrary.org/search?q=${q}`, "Open Library", "ediciones y préstamo digital");
+    a(`https://www.google.com/search?tbm=bks&q=${q}`, "Google Libros", "vista previa");
+    a(`https://search.worldcat.org/search?q=${q}`, "WorldCat", "en qué biblioteca está");
+  } else if (o.t === "arte"){
+    a(`https://commons.wikimedia.org/w/index.php?search=${q}&title=Special:MediaSearch&type=image`, "Wikimedia Commons", "imágenes en alta resolución");
+    a(`https://artsandculture.google.com/search?q=${q}`, "Google Arts & Culture", "museos y exposiciones");
+  } else if (o.t === "musica"){
+    a(`https://www.youtube.com/results?search_query=${q}`, "YouTube", "grabaciones y conciertos");
+    a(`https://open.spotify.com/search/${q}`, "Spotify", "escuchar el disco o la obra");
+    if (o.pd) a(`https://imslp.org/index.php?title=Special:Search&search=${q}`, "IMSLP", "partitura gratuita, dominio público");
+    if (o.pd) a(`https://archive.org/search?query=${q}&and[]=mediatype%3A%22audio%22`, "Internet Archive", "grabaciones históricas");
+  }
+  return L.join("");
+}
+function renderObras(){
+  const B = $("#panelB");
+  B.innerHTML = `<p class="hint">Películas, novelas, poemas, cómics, pinturas, barajas de tarot, discos y óperas marcados por estas ideas. Cada ficha explica la influencia y dice dónde verla, leerla o escucharla: enlace directo si es de dominio público, plataformas legales si no.</p>
+    <div class="chips ochips">${[["", "Todas"], ...Object.entries(OT).map(([k, t]) => [k, t.n])].map(([k, n]) => `<button class="chip${OF === k ? " on" : ""}" data-of="${k}">${k ? `<i style="background:${OT[k].c}"></i>` : ""}${esc(n)} · ${k ? D.obr.filter(o => o.t === k).length : D.obr.length}</button>`).join("")}
+      <button class="chip${OPD ? " on" : ""}" data-pd="1">Gratis · dominio público</button></div>
+    <div class="fld"><input id="oq" type="search" placeholder="Filtrar por título, autor o figura…" value="${esc(OQ)}"></div><div id="olist"></div>`;
+  const list = () => {
+    const q = norm(OQ);
+    const os = D.obr.filter(o => (!OF || o.t === OF) && (!OPD || o.pd) && (!q || norm(o.n + " " + (o.ori || "") + " " + o.au + " " + o.p.map(p => IDX.p[p]?.n || "").join(" ")).includes(q)));
+    const tipos = OF ? [OF] : Object.keys(OT);
+    $("#olist").innerHTML = tipos.map(t => { const xs = os.filter(o => o.t === t); return xs.length ? `<div class="grp"><span>${OT[t].n.toUpperCase()} · ${xs.length}</span></div>` + xs.map(o =>
+      `<button class="item${S.sel?.k === "o" && S.sel.id === o.id ? " on" : ""}" data-id="${o.id}"><span class="av ob" style="color:${OT[o.t].c}">${OT[o.t].g}</span><span class="tx"><b>${esc(o.n)}</b><span>${o.y} · ${esc(o.au)}${o.pd ? " · gratis" : ""}</span></span><span class="dot" style="background:${OT[o.t].c}"></span></button>`).join("") : ""; }).join("") || `<p class="hint">Ninguna obra coincide.</p>`;
+  };
+  list();
+  $("#oq").oninput = e => { OQ = e.target.value; list(); };
+  B.onclick = e => {
+    const c = e.target.closest("[data-of],[data-pd]");
+    if (c){ if (c.dataset.pd) OPD = !OPD; else OF = c.dataset.of; renderObras(); return; }
+    const b = e.target.closest("#olist .item"); if (b) open("o", b.dataset.id);
+  };
+}
+function dsObra(id, B){
+  const o = IDX.o[id], T = OT[o.t];
+  $("#dsT").textContent = T.n.toUpperCase();
+  const figs = o.p.map(p => IDX.p[p]).filter(Boolean), txs = o.x.map(x => IDX.x[x]).filter(Boolean);
+  const rel = D.obr.filter(r => r.id !== id && (r.p.some(p => o.p.includes(p)) || r.x.some(x => o.x.includes(x)))).slice(0, 6);
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img ob" id="dsImg" style="color:${T.c}">${T.g}</div><div class="ds-t">
+      <div class="ds-tag">${esc(T.n.toUpperCase())} · ${o.y}</div>${o.pd ? `<span class="inf-tag">DOMINIO PÚBLICO · GRATIS</span>` : ""}<h2>${esc(o.n)}</h2>
+      <div class="sub">${o.ori && o.ori !== o.n ? `<i>${esc(o.ori)}</i><br>` : ""}${esc(o.au)}</div></div></div>` +
+    sec("DE QUÉ TRATA", `<p>${esc(o.res)}</p>`) +
+    sec("LA HUELLA OCULTA", `<p>${esc(o.inf)}</p>`) +
+    sec(T.v, `<div class="verl">${verLinks(o)}</div>${o.pd ? `<p class="fnote">Dominio público en EE. UU., donde se alojan Internet Archive y Proyecto Gutenberg. En otros países la situación puede variar según la fecha de muerte de sus autores.</p>` : ""}`) +
+    (o.corr.length ? sec("CORRIENTES", `<div class="chips">${o.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) : "") +
+    sec("FIGURAS", figs.map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
+    sec("TEXTOS", txs.map(x => `<button class="link" data-go="x:${x.id}"><span class="k" style="background:${IDX.c[x.corr[0]].c}"></span><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
+    sec("OBRAS RELACIONADAS", obraLinks(rel)) +
+    sec("WIKIPEDIA · EN VIVO", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
+    `<div class="ds-acts"><button class="btn pri" data-web="${esc(o.q)}">INVESTIGAR EN LA WEB</button>${saveBtn("o", id, o.n)}</div>`;
+  bindDs(B);
+  wikiInto(o.wiki, "#dsLive", "#dsImg", null, o.wl || "es");
 }
 
 /* ═══════════════ CORRESPONDENCIAS ═══════════════ */
@@ -1366,7 +1536,7 @@ function nbToggle(o){
   if (i >= 0) S.nb.splice(i, 1); else S.nb.unshift({...o, note:"", ts:Date.now()});
   nbSave(); if (S.panel === "cuaderno") renderNb();
 }
-const KN = {p:"FIGURA", l:"LUGAR", s:"SÍMBOLO", t:"TEORÍA", c:"CORRIENTE", w:"WEB", a:"ARCANO", x:"TEXTO", f:"SEFIRÁ", r:"CONEXIÓN", m:"COMPARACIÓN"};
+const KN = {p:"FIGURA", l:"LUGAR", s:"SÍMBOLO", t:"TEORÍA", c:"CORRIENTE", w:"WEB", a:"ARCANO", x:"TEXTO", f:"SEFIRÁ", r:"CONEXIÓN", m:"COMPARACIÓN", o:"OBRA"};
 function renderNb(){
   const B = $("#panelB");
   B.innerHTML = `<p class="hint">Guarda figuras, lugares, símbolos, teorías, arcanos, textos y resultados web, y añade tus notas. Se conserva en este navegador.</p>
@@ -1433,6 +1603,7 @@ function gsearch(q){
   D.sef.forEach(f => { if (norm(f.k + " " + f.n + " " + f.esf).includes(n)) out.push({k:"f", id:f.id, t:f.k + " · " + f.n, c:"SEFIRÁ", s:f.esf}); });
   D.tar.forEach(a => { if (norm(a.n + " " + a.letra + " " + a.atr).includes(n)) out.push({k:"a", id:a.id, t:a.n, c:"ARCANO", s:a.r}); });
   D.tex.forEach(x => { if (norm(x.n + " " + x.au).includes(n)) out.push({k:"x", id:x.id, t:x.n, c:"TEXTO", s:x.f}); });
+  D.obr.forEach(o => { if (norm(o.n + " " + (o.ori || "") + " " + o.au).includes(n)) out.push({k:"o", id:o.id, t:o.n, c:OT[o.t].n.toUpperCase(), s:o.y + " · " + o.au}); });
   if (out.length < 6) D.per.forEach(p => { if (!out.some(o => o.id === p.id) && norm(p.res + " " + p.cree.join(" ") + " " + p.obras.join(" ")).includes(n)) out.push({k:"p", id:p.id, t:p.n, c:"MENCIÓN", s:p.a}); });
   gitems = out.slice(0, 10); gitems.push({k:"web", t:q});
   gsel = 0;
@@ -1521,7 +1692,7 @@ function bindUI(){
 function fromHash(){
   const c = location.hash.match(/^#c=([\w-]+),([\w-]+)$/);
   if (c && IDX.p[c[1]] && IDX.p[c[2]]){ openCmp(c[1], c[2]); return; }
-  const m = location.hash.match(/^#([plstaxf])=(.+)$/);
+  const m = location.hash.match(/^#([plstaxfo])=(.+)$/);
   if (m && IDX[m[1]][decodeURIComponent(m[2])]) open(m[1], decodeURIComponent(m[2]), true);
 }
 

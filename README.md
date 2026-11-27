@@ -24,7 +24,8 @@
 - **Tabla de correspondencias**: los planetas con su metal, día, sefirá, arcángel, color y arcano; los cuatro elementos y el zodiaco, enlazados con sus símbolos y cartas.
 - **Filtro de época** en el mapa: elige un año y muestra solo las figuras que vivían entonces.
 - **Búsqueda web en tiempo real** en Wikipedia (ES/EN), Wikidata, Internet Archive (textos escaneados), Open Library, Crossref (artículos académicos) y GDELT (noticias, opcional).
-- **Escuchar**: cada ficha y cada comparación se pueden oír con las voces en español del dispositivo (Web Speech API, sin servicios externos). El reproductor resalta la sección que se lee y permite pausar, saltar de sección, cambiar la velocidad y la voz. Atajo: **L**. El botón **Aa** agranda la letra de las fichas.
+- **Cine, literatura, arte y música**: 65 obras marcadas por el ocultismo, de *Melencolia I* de Durero y *La flauta mágica* a *Nosferatu*, *La montaña sagrada*, *Promethea* o *Station to Station*. Cada ficha explica la influencia, enlaza con sus figuras y textos y dice dónde verla, leerla o escucharla: enlaces directos a Internet Archive, Proyecto Gutenberg o IMSLP cuando es de dominio público, y JustWatch, FilmAffinity, Spotify, Open Library o Wikimedia Commons en los demás casos.
+- **Escuchar**: cada ficha y cada comparación se pueden oír en voz alta. Además de las voces del dispositivo, ofrece voces neuronales gratuitas ([Piper](https://github.com/rhasspy/piper), licencia MIT) que se ejecutan en el propio navegador con ONNX: suenan mucho más humanas, se descargan una vez (60–110 MB) y después funcionan sin conexión. El reproductor resalta la sección que se lee y permite pausar, saltar de sección, cambiar la velocidad y la voz. Atajo: **L**. El botón **Aa** agranda la letra de las fichas.
 - **Cuaderno de investigación**: guarda fichas y resultados con notas propias y expórtalos a Markdown. Se conserva en el navegador.
 - Enlaces directos a cualquier ficha (`#p=crowley`, `#l=cefalu`, `#s=pentagrama`, `#t=voynich`, `#a=loco`, `#x=zohar`, `#f=tiphareth`, `#c=dee,kelley`), atajos de teclado (`/`, `1 2 3`, `Esc`), diseño adaptable a móvil e instalación como app (PWA).
 
@@ -60,6 +61,7 @@ data/teorias.json     teorías y debates
 data/cronologia.json  hitos
 data/tarot.json       arcanos mayores
 data/textos.json      biblioteca de textos clave
+data/obras.json       cine, literatura, arte y música
 data/sefirot.json     sefirot del Árbol de la Vida
 data/fuentes.json     bibliografía y fuentes de cada ficha
 data/world.json       costas, lagos y fronteras (Natural Earth)
