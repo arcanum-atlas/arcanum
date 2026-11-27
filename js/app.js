@@ -639,7 +639,7 @@ function dsLugar(id, B){
       <div class="ds-tag" style="color:${c.c}">${esc(c.n.toUpperCase())}</div><h2>${esc(l.n)}</h2>
       <div class="sub">${esc(l.pais)} · ${esc(l.era)}<br>${l.lat.toFixed(3)}°, ${l.lon.toFixed(3)}°</div></div></div>` +
     sec("DESCRIPCIÓN", `<p>${esc(l.res)}</p>`) +
-    sec("CORRIENTES", `<div class="chips">${l.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
+    sec("CORRIENTES", l.corr.length && `<div class="chips">${l.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
     sec("FIGURAS VINCULADAS", l.p.map(pid => IDX.p[pid]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
     sec("ACONTECIMIENTOS", ev.map(e => `<div class="link"><b style="color:var(--au);width:70px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")) +
     `<div class="ds-acts"><button class="btn pri" data-fly="${l.lon},${l.lat}">VER EN EL MAPA</button><button class="btn" data-web="${esc(l.n)}">BUSCAR EN LA WEB</button>
