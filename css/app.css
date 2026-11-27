@@ -242,7 +242,11 @@ svg.sg.tree{stroke-width:1.6}
   .rail button[data-tip]:hover::after{display:none}
   .panel,.dossier{left:0;right:0;width:auto;top:auto;bottom:96px;height:58vh}
   .dossier{bottom:0;height:72vh}
-  .status .legend{display:none}
+  .status .legend span,#stInfo{display:none}
+  .status{gap:10px;padding:0 10px}
+  .rail{justify-content:safe center;overflow-x:auto;scrollbar-width:none}
+  .rail button{flex:none}
+  .legend input[type=range]{width:110px}
   .crono-in{padding-left:6px} .crono-in::before{left:98px} .crono{bottom:96px}
   .sala{bottom:0}
 }
@@ -251,3 +255,40 @@ svg.sg.tree{stroke-width:1.6}
 .legend button.lg.on{border-color:var(--line-2);color:var(--txt)}
 .sala-h{position:relative;padding-right:56px}
 #salaX{position:absolute;right:18px;top:18px;font-size:18px}
+
+/* ─── época en el mapa ─── */
+.legend input[type=range]{width:180px;accent-color:var(--au);cursor:pointer}
+.legend .yrv{font-family:var(--serif);font-size:16px;color:var(--au-hi);min-width:62px;letter-spacing:0}
+
+/* ─── tarot ─── */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:4px 13px 16px}
+.tcard{aspect-ratio:5/8;border:1px solid var(--line-2);background:linear-gradient(180deg,rgba(217,178,92,.07),rgba(217,178,92,.01));display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 4px 9px;position:relative;transition:.15s;color:var(--au)}
+.tcard::before{content:"";position:absolute;inset:3px;border:1px solid var(--line);pointer-events:none}
+.tcard:hover{border-color:var(--au);background:rgba(217,178,92,.1)}
+.tcard .tn,.ds-img.tc .tn{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.06em}
+.tcard .tg,.ds-img.tc .tg{font-size:30px;line-height:1;font-family:"Segoe UI Symbol","Noto Sans Symbols","Apple Symbols",var(--serif)}
+.tcard .th,.ds-img.tc .th{font-family:"Times New Roman",serif;font-size:17px;color:var(--txt-dim)}
+.tcard b,.ds-img.tc b{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--txt);text-align:center;line-height:1.1}
+.ds-img.tc{filter:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 4px;color:var(--au);position:relative}
+.ds-img.tc::before{content:"";position:absolute;inset:3px;border:1px solid var(--line)}
+.ds-img.tc b{font-size:13px}
+.sub .heb{font-family:"Times New Roman",serif;font-size:17px;color:var(--au-hi)}
+.ds-img.bk,.item .av.bk{filter:sepia(.3) contrast(1.05);font-family:var(--serif);color:var(--au)}
+
+/* ─── correspondencias ─── */
+.cor{display:flex;gap:12px;padding:10px 13px;border-bottom:1px solid var(--line)}
+.cor h3{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--txt);margin-bottom:4px}
+.cor > div{flex:1;min-width:0}
+.csym{width:46px;height:46px;flex:none;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--au)}
+.csym:hover{border-color:var(--au)}
+.csym svg{width:34px;height:34px}
+.cor dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12px}
+.cor dt{color:var(--txt-faint);font-size:11px;letter-spacing:.06em;align-self:baseline}
+.cor dd{color:var(--txt-dim)}
+.cl{color:var(--au-hi);text-align:left;font-size:12px;padding:0;text-decoration:underline dotted rgba(243,213,140,.5);text-underline-offset:3px}
+.cl:hover{color:#fff}
+.ztab{width:calc(100% - 26px);margin:4px 13px 8px;border-collapse:collapse;font-size:12px}
+.ztab th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.08em;color:var(--txt-faint);padding:5px 4px;border-bottom:1px solid var(--line-2)}
+.ztab td{padding:6px 4px;border-bottom:1px solid var(--line);color:var(--txt-dim)}
+.ztab td:first-child{color:var(--txt)}
+#stInfo{white-space:nowrap}

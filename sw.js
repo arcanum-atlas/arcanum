@@ -1,9 +1,9 @@
 /* ARCANUM · service worker
    Red primero para lo propio; sin conexión sirve la última copia. Lo externo (APIs, Wikipedia) no se toca. */
-const CACHE = "arcanum-v1";
+const CACHE = "arcanum-v2";
 const BASE = ["./", "index.html", "css/app.css", "js/app.js", "js/simbolos.js", "manifest.webmanifest",
   "data/world.json", "data/personas.json", "data/vinculos.json", "data/lugares.json",
-  "data/corrientes.json", "data/teorias.json", "data/cronologia.json", "icons/icon.svg"];
+  "data/corrientes.json", "data/teorias.json", "data/cronologia.json", "data/tarot.json", "data/textos.json", "icons/icon.svg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("arcanum-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

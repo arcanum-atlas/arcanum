@@ -15,9 +15,13 @@
 - **Sala de símbolos**: 33 signos dibujados en SVG (pentagrama, Árbol de la Vida, Mónada de Dee, eneagrama, ouroboros, signos planetarios y alquímicos…) con su significado y su historia.
 - **16 teorías y debates**, cada uno con su estado según la investigación actual (consenso, debatido, refutado o sin resolver): prisca theologia, tesis de Yates, Mahatmas, Priorato de Sión, manuscrito Voynich, origen del tarot…
 - **Cronología** de 53 hitos desde el siglo VI a.C.
+- **Arcanos mayores del tarot**: los 22 arcanos con su letra hebrea, su atribución astrológica y su sendero en el Árbol de la Vida según la Golden Dawn, más significado, carta invertida, iconografía e historia.
+- **Biblioteca de textos clave**: 36 obras, del *Corpus Hermeticum* y el *Zóhar* a *Liber AL*, *La doctrina secreta* o *El libro rojo*, con enlaces directos a ediciones escaneadas en Internet Archive, Open Library y Google Libros.
+- **Tabla de correspondencias**: los planetas con su metal, día, sefirá, arcángel, color y arcano; los cuatro elementos y el zodiaco, enlazados con sus símbolos y cartas.
+- **Filtro de época** en el mapa: elige un año y muestra solo las figuras que vivían entonces.
 - **Búsqueda web en tiempo real** en Wikipedia (ES/EN), Wikidata, Internet Archive (textos escaneados), Open Library, Crossref (artículos académicos) y GDELT (noticias, opcional).
 - **Cuaderno de investigación**: guarda fichas y resultados con notas propias y expórtalos a Markdown. Se conserva en el navegador.
-- Enlaces directos a cualquier ficha (`#p=crowley`, `#l=cefalu`, `#s=pentagrama`, `#t=voynich`), atajos de teclado (`/`, `1 2 3`, `Esc`), diseño adaptable a móvil e instalación como app (PWA).
+- Enlaces directos a cualquier ficha (`#p=crowley`, `#l=cefalu`, `#s=pentagrama`, `#t=voynich`, `#a=loco`, `#x=zohar`), atajos de teclado (`/`, `1 2 3`, `Esc`), diseño adaptable a móvil e instalación como app (PWA).
 
 ## Criterio
 
@@ -45,6 +49,8 @@ data/lugares.json     lugares de interés
 data/corrientes.json  corrientes y creencias
 data/teorias.json     teorías y debates
 data/cronologia.json  hitos
+data/tarot.json       arcanos mayores
+data/textos.json      biblioteca de textos clave
 data/world.json       costas, lagos y fronteras (Natural Earth)
 ```
 
