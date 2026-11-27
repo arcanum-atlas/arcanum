@@ -24,8 +24,9 @@ async function boot(){
   try{
     log("CARGANDO CARTOGRAFÍA…");
     const get = n => fetch("data/" + n + ".json").then(r => { if (!r.ok) throw new Error(n); return r.json(); });
-    const [world, per, vin, lug, cor, teo, cro, tar, tex, sef, fu, obr] = await Promise.all(
-      ["world","personas","vinculos","lugares","corrientes","teorias","cronologia","tarot","textos","sefirot","fuentes","obras"].map(get));
+    const [world, per, vin, lug, cor, teo, cro, tar, tex, sef, fu, obr, rec] = await Promise.all(
+      ["world","personas","vinculos","lugares","corrientes","teorias","cronologia","tarot","textos","sefirot","fuentes","obras","recorridos"].map(get));
+    D.rec = rec;
     D.obr = obr.sort((a, b) => a.y - b.y); obr.forEach(o => IDX.o[o.id] = o);
     D.fu = fu; D.sef = sef; sef.forEach(f => IDX.f[f.id] = f);
     D.per = per; D.vin = vin; D.lug = lug; D.cor = cor; D.teo = teo; D.cro = cro; D.sim = window.SIMBOLOS;
@@ -459,6 +460,9 @@ const ICON = {
   comparar:'<rect x="3" y="4" width="7.5" height="16"/><rect x="13.5" y="4" width="7.5" height="16"/><path d="M5.5 8h2.5M5.5 11h2.5M16 8h2.5M16 11h2.5"/>',
   conexiones:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="11" r="2"/><path d="M7.1 7.4l3.3 2.4M13.5 12.4l3.7 3.9"/>',
   tarot:'<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M12 8l2 4-2 4-2-4z"/>',
+  recorridos:'<path d="M5 19c3-1 3-5 6-6s5 2 8-3"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="7" r="2"/><path d="M19 3v2"/>',
+  tirada:'<rect x="2.5" y="6" width="6" height="11" rx=".5" transform="rotate(-12 5.5 11.5)"/><rect x="9" y="4.5" width="6" height="11" rx=".5"/><rect x="15.5" y="6" width="6" height="11" rx=".5" transform="rotate(12 18.5 11.5)"/>',
+  sigilos:'<rect x="3.5" y="3.5" width="17" height="17"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17" opacity=".45"/><path d="M6.3 17.7L12 6.3l5.7 5.7-8.5 0"/><circle cx="6.3" cy="17.7" r="1.4"/>',
   obras:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9h18M3 15h18M7 5v4M12 5v4M17 5v4M7 15v4M12 15v4M17 15v4"/>',
   biblioteca:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16 5l3.5-1 3 15.5-3.5 1z"/>',
   corresp:'<path d="M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v14M15 5v14"/>',
@@ -467,10 +471,15 @@ const ICON = {
   cuaderno:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 12h6"/>',
   acerca:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
 };
-const SECC = [["figuras","FIGURAS"],["influyentes","PERSONAS INFLUYENTES"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["obras","CINE, LITERATURA, ARTE Y MÚSICA"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
+const SECC = [["figuras","FIGURAS"],["influyentes","PERSONAS INFLUYENTES"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","ARCANOS MAYORES DEL TAROT"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["obras","CINE, LITERATURA, ARTE Y MÚSICA"],null,["recorridos","RECORRIDOS GUIADOS"],["tirada","TIRADA DE TAROT"],["sigilos","TALLER DE SIGILOS"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
 function buildRail(){
   $("#rail").innerHTML = SECC.map(s => s ? `<button data-p="${s[0]}" data-tip="${s[1]}" aria-label="${s[1]}"><svg viewBox="0 0 24 24">${ICON[s[0]]}</svg>${s[0] === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
   $("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) togglePanel(b.dataset.p); });
+  if (!$("#rtip")) document.body.insertAdjacentHTML("beforeend", '<div class="rtip" id="rtip" hidden></div>');
+  const rt = $("#rtip");
+  $("#rail").addEventListener("mouseover", e => { const b = e.target.closest("button[data-tip]"); if (!b) return; const r = b.getBoundingClientRect(); rt.textContent = b.dataset.tip; rt.style.left = (r.right + 8) + "px"; rt.style.top = (r.top + r.height / 2) + "px"; rt.hidden = false; });
+  $("#rail").addEventListener("mouseleave", () => rt.hidden = true);
+  $("#rail").addEventListener("scroll", () => rt.hidden = true);
   nbBadge();
 }
 function togglePanel(p, force){
@@ -578,6 +587,9 @@ const RENDER = {
   },
   corresp(){ renderCorresp(); },
   obras(){ renderObras(); },
+  recorridos(){ renderRecorridos(); },
+  tirada(){ renderTirada(); },
+  sigilos(){ renderSigilos(); },
   influyentes(){
     const AMB = ["Política", "Ciencia", "Literatura", "Arte", "Música", "Cine", "Religión"];
     const ps = D.per.filter(p => p.inf);
@@ -597,6 +609,7 @@ const RENDER = {
       <h3>Búsqueda en tiempo real</h3><p>Consulta en vivo Wikipedia (español e inglés), Wikidata, Internet Archive (libros y textos escaneados), Open Library, artículos académicos (Crossref) y, de forma opcional, noticias recientes vía GDELT. Las fichas de figuras cargan su resumen e imagen desde Wikipedia en el momento.</p>
       <h3>Fuentes</h3><p>Cada ficha termina con sus <strong>fuentes</strong>: estudios académicos de referencia, fuentes primarias cuando las hay y el artículo de Wikipedia que se consulta en vivo. El panel <strong>Bibliografía</strong> reúne todas las referencias, con enlaces a WorldCat y Google Libros y la lista de fichas que cita cada una. Los vínculos y los hitos remiten a las fichas de sus figuras.</p>
       <h3>Obras</h3><p>El panel <strong>Cine, literatura, arte y música</strong> reúne películas, novelas, poemas, cómics, pinturas, barajas de tarot, discos y óperas marcados por estas ideas. Cada ficha explica la influencia, enlaza con sus figuras y ofrece dónde verla, leerla o escucharla: enlaces directos cuando la obra es de dominio público y plataformas legales en los demás casos.</p>
+      <h3>Recorridos, tirada y sigilos</h3><p>Los <strong>recorridos guiados</strong> son viajes narrados por el mapa: la voz cuenta cada parada y el mapa vuela a la siguiente. La <strong>tirada de tarot</strong> baraja los arcanos mayores para leerlos como símbolos. El <strong>taller de sigilos</strong> recrea los métodos históricos de Agrippa y de Austin Osman Spare.</p>
       <h3>Escuchar</h3><p>Cada ficha y cada comparación se pueden <strong>escuchar</strong> con el botón del altavoz. Se leen con las voces en español del dispositivo, sin enviar nada fuera. El reproductor permite pausar, saltar de sección, cambiar la velocidad y la voz. El botón <strong>Aa</strong> agranda la letra de las fichas.</p>
       <h3>Criterio</h3><p>ARCANUM describe creencias, no las afirma. Cada teoría lleva su estado según la investigación actual (consenso, debatido, refutado o sin resolver). Las coordenadas de algunos lugares son aproximadas.</p>
       <h3>Atajos</h3><p><strong>/</strong> buscar · <strong>1 2 3</strong> cambiar de vista · <strong>← →</strong> pasar arcanos · <strong>L</strong> escuchar la ficha · <strong>Esc</strong> cerrar</p>
@@ -1118,6 +1131,10 @@ function vozBuild(src){
     vozFromSecs([...B.querySelectorAll(".ds-sec")], add);
     const len = out.reduce((n, c) => n + c.t.length, 0), live = B.querySelector("#dsLive");
     if (live && len < 500 && !live.querySelector(".spin")){ const c = live.cloneNode(true); c.querySelectorAll(".src,a,button").forEach(e => e.remove()); if (c.textContent.trim()) add(live.closest(".ds-sec") || live, "Según Wikipedia. " + c.textContent); }
+  } else if (src === "tour"){
+    const c = $("#tourC"); if (c) add(c, [c.querySelector(".tr-y").textContent, c.querySelector("h3").textContent, c.querySelector("p").textContent].filter(Boolean).join(". "));
+  } else if (src === "tarot"){
+    document.querySelectorAll(".tir-c.rev").forEach(c => { const t = c.querySelector(".tir-t"); if (t) add(c, c.querySelector(".tir-pos").textContent + ": " + t.querySelector("b").textContent + ". " + t.querySelector("p").textContent); });
   } else if (src === "cmp"){
     const C = $("#cmpB");
     C.querySelectorAll(".cm-hero").forEach(h => add(h, h.querySelector("h2").textContent + ". " + [...h.querySelectorAll(".sub")].map(e => vozTxt(e)).join(". ")));
@@ -1148,7 +1165,7 @@ function vozRead(src, title){
 function vozSay(){
   const tok = ++VOZ.tok; if (canVoz) speechSynthesis.cancel();
   NEUX.audio?.pause();
-  const c = VOZ.q[VOZ.i]; if (!c){ vozStop(); return; }
+  const c = VOZ.q[VOZ.i]; if (!c){ const was = VOZ.src; vozStop(); if (was === "tour") tourEnded(); return; }
   vozHL(c.el);
   if (isNeu()){
     const a = NEUX.audio ||= new Audio();
@@ -1344,6 +1361,168 @@ function dsObra(id, B){
     `<div class="ds-acts"><button class="btn pri" data-web="${esc(o.q)}">INVESTIGAR EN LA WEB</button>${saveBtn("o", id, o.n)}</div>`;
   bindDs(B);
   wikiInto(o.wiki, "#dsLive", "#dsImg", null, o.wl || "es");
+}
+
+
+/* ═══════════════ RECORRIDOS GUIADOS ═══════════════ */
+const TOUR = {r:null, i:0, auto:false};
+function renderRecorridos(){
+  $("#panelB").innerHTML = `<p class="hint">Viajes narrados por el mapa: cada parada cuenta un episodio y el mapa vuela hasta él. Pulsa <b>Escuchar</b> en el recorrido y la voz lo narra de principio a fin, parada a parada.</p>` +
+    D.rec.map(r => `<button class="tourc" data-tour="${r.id}" style="--c:${r.c}"><span class="tc-n">${r.pasos.length} PARADAS</span><b>${esc(r.n)}</b><span>${esc(r.sub)}</span>
+      <span class="tc-p">${r.pasos.map(st => esc(stepName(st))).join(" · ")}</span></button>`).join("");
+  $("#panelB").onclick = e => { const b = e.target.closest("[data-tour]"); if (b) startTour(b.dataset.tour); };
+}
+function stepName(st){ return st.k === "l" ? IDX.l[st.id].n.split(" · ")[0] : st.k === "p" ? IDX.p[st.id].n : IDX.o[st.id].n; }
+function startTour(id, auto){
+  closePanel();
+  TOUR.r = D.rec.find(r => r.id === id); TOUR.auto = !!auto;
+  $("#tour").hidden = false; document.body.classList.add("tour-on");
+  tourGo(0);
+}
+function tourGo(i){
+  const r = TOUR.r; if (!r) return;
+  TOUR.i = Math.max(0, Math.min(r.pasos.length - 1, i));
+  const st = r.pasos[TOUR.i];
+  if (st.k === "o"){ open("o", st.id); }
+  else {
+    if (!$("#dossier").hidden) closeDs();
+    if (S.view !== "mapa") setView("mapa");
+    const g = st.k === "l" ? IDX.l[st.id] : IDX.p[st.id].lg;
+    flyTo(g.lon, g.lat, 6.5); S.sel = {k:st.k, id:st.id}; dirty = true;
+  }
+  const where = st.k === "l" ? `${IDX.l[st.id].n} · ${IDX.l[st.id].pais}` : st.k === "p" ? `${IDX.p[st.id].n} · nace en ${IDX.p[st.id].lg.n}` : `${OT[IDX.o[st.id].t].n} · ${IDX.o[st.id].au}`;
+  $("#tourB").innerHTML = `<div class="tr-h" style="--c:${r.c}"><span>${esc(r.n.toUpperCase())}</span><span>${TOUR.i + 1} / ${r.pasos.length}</span></div>
+    <div class="tr-dots">${r.pasos.map((_, k) => `<button class="${k === TOUR.i ? "on" : k < TOUR.i ? "past" : ""}" data-ti="${k}" aria-label="Parada ${k + 1}"></button>`).join("")}</div>
+    <div class="tr-c" id="tourC"><div class="tr-y">${esc(st.y || "")}</div><h3>${esc(stepName(st))}</h3><div class="tr-w">${esc(where)}</div><p>${esc(st.t)}</p></div>
+    <div class="tr-a">
+      <button class="btn" data-tp="-1" ${TOUR.i === 0 ? "disabled" : ""} aria-label="Parada anterior">←</button>
+      <button class="btn pri vzbtn" data-voz="tour" id="tourV">${IC_VOZ}<span>ESCUCHAR</span></button>
+      ${st.k !== "o" ? `<button class="btn" data-tf="1">FICHA</button>` : ""}
+      <button class="btn" data-tp="1" aria-label="Parada siguiente">${TOUR.i === r.pasos.length - 1 ? "FIN" : "→"}</button>
+    </div>`;
+  vozUI();
+}
+function tourStop(){
+  if (VOZ.src === "tour") vozStop();
+  TOUR.r = null; TOUR.auto = false; $("#tour").hidden = true; document.body.classList.remove("tour-on");
+}
+function tourRead(){ vozRead("tour", TOUR.r.n + " · " + (TOUR.i + 1)); }
+function tourEnded(){
+  if (!TOUR.r || !TOUR.auto) return;
+  if (TOUR.i >= TOUR.r.pasos.length - 1){ TOUR.auto = false; vozUI(); return; }
+  setTimeout(() => { if (!TOUR.r || !TOUR.auto) return; tourGo(TOUR.i + 1); setTimeout(() => TOUR.auto && tourRead(), 900); }, 700);
+}
+function initTour(){
+  document.getElementById("app").insertAdjacentHTML("beforeend", `<section class="tour" id="tour" hidden aria-label="Recorrido guiado"><button class="x" id="tourX" aria-label="Salir del recorrido">✕</button><div id="tourB"></div></section>`);
+  $("#tourX").onclick = tourStop;
+  $("#tourB").onclick = e => {
+    const b = e.target.closest("[data-tp],[data-ti],[data-voz],[data-tf]"); if (!b) return;
+    if (b.dataset.voz){ if (VOZ.src === "tour" && VOZ.q.length){ TOUR.auto = VOZ.paused; vozToggle(); } else { TOUR.auto = true; tourRead(); } return; }
+    if (b.dataset.tf){ const st = TOUR.r.pasos[TOUR.i]; open(st.k, st.id); return; }
+    const reading = VOZ.src === "tour" && VOZ.q.length && !VOZ.paused;
+    if (VOZ.src === "tour") vozStop();
+    if (b.dataset.tp === "1" && TOUR.i === TOUR.r.pasos.length - 1){ tourStop(); return; }
+    tourGo(b.dataset.ti != null ? +b.dataset.ti : TOUR.i + +b.dataset.tp);
+    if (reading) setTimeout(tourRead, 900);
+  };
+}
+
+/* ═══════════════ TIRADA DE TAROT ═══════════════ */
+const TIRADAS = {
+  una:{n:"Una carta", p:["La carta del día"]},
+  tres:{n:"Pasado · presente · futuro", p:["Pasado", "Presente", "Futuro"]},
+  consejo:{n:"Situación · obstáculo · consejo", p:["Situación", "Obstáculo", "Consejo"]},
+  cruz:{n:"Cruz de cinco", p:["Tú ahora", "Lo que te frena", "La raíz", "Lo que llega", "Hacia dónde va"]}
+};
+const TIR = {t:"tres", inv:true, cards:[], open:new Set()};
+function rnd(n){ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+function tirar(){
+  const deck = D.tar.map(a => a.id);
+  for (let i = deck.length - 1; i > 0; i--){ const j = rnd(i + 1); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  TIR.cards = TIRADAS[TIR.t].p.map((pos, i) => ({id:deck[i], pos, inv:TIR.inv && rnd(100) < 30}));
+  TIR.open = new Set(); if (VOZ.src === "tarot") vozStop();
+}
+const first = t => t.split(/(?<=[.;])\s/)[0].replace(/[.;]$/, "");
+function renderTirada(){
+  if (!TIR.cards.length) tirar();
+  const all = TIR.open.size === TIR.cards.length;
+  $("#panelB").innerHTML = `<p class="hint">Baraja los 22 arcanos mayores y destapa las cartas una a una. Hoy el tarot se usa sobre todo como herramienta de reflexión y de lectura simbólica: la investigación no respalda que sirva para predecir.</p>
+    <div class="chips">${Object.entries(TIRADAS).map(([k, t]) => `<button class="${TIR.t === k ? "on" : ""}" data-tt="${k}">${esc(t.n)}</button>`).join("")}<button class="${TIR.inv ? "on" : ""}" data-tinv="1">Con invertidas</button></div>
+    <div class="tir tir-${TIR.cards.length}">${TIR.cards.map((c, i) => { const a = IDX.a[c.id], o = TIR.open.has(i);
+      return `<div class="tir-c${o ? " rev" : ""}" data-ci="${i}"><div class="tir-pos">${esc(c.pos)}</div>
+        <button class="tir-f" data-flip="${i}" aria-label="${o ? esc(a.n) : "Destapar la carta " + (i + 1)}"><span class="tir-in${c.inv ? " inv" : ""}"><span class="tir-back"><svg viewBox="0 0 40 64"><rect x="3" y="3" width="34" height="58" rx="1"/><circle cx="20" cy="32" r="9"/><path d="M20 19l11 19H9z"/><path d="M20 45L9 26h22z"/></svg></span><span class="tir-front tcard">${tcard(a)}</span></span></button>
+        ${o ? `<div class="tir-t"><b>${esc(a.n)}${c.inv ? " · invertida" : ""}</b><p>${esc(first(c.inv ? a.inv : a.sig))}.</p><button class="cl" data-go="a:${a.id}">Ver el arcano →</button></div>` : ""}</div>`; }).join("")}</div>
+    <div class="ds-acts tir-acts">${all ? `<button class="btn pri vzbtn" data-voz="tarot">${IC_VOZ}<span>ESCUCHAR</span></button>` : `<button class="btn pri" data-all="1">DESTAPAR TODAS</button>`}<button class="btn" data-re="1">BARAJAR DE NUEVO</button></div>
+    <div class="grp"><span>FUENTES</span></div><ul class="refs pad">${D.fu.tema.tarot.map(refHTML).join("")}</ul>`;
+  vozUI();
+  $("#panelB").onclick = e => {
+    const b = e.target.closest("[data-tt],[data-tinv],[data-flip],[data-all],[data-re],[data-go],[data-voz]"); if (!b) return;
+    if (b.dataset.tt){ TIR.t = b.dataset.tt; tirar(); }
+    if (b.dataset.tinv){ TIR.inv = !TIR.inv; tirar(); }
+    if (b.dataset.re) tirar();
+    if (b.dataset.all) TIR.cards.forEach((_, i) => TIR.open.add(i));
+    if (b.dataset.flip){ const i = +b.dataset.flip; if (TIR.open.has(i)){ open("a", TIR.cards[i].id); return; } TIR.open.add(i); b.closest(".tir-c").classList.add("rev"); setTimeout(renderTirada, 520); return; }
+    if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id); return; }
+    if (b.dataset.voz){ vozRead("tarot", "Tirada · " + TIRADAS[TIR.t].n); return; }
+    renderTirada();
+  };
+}
+
+/* ═══════════════ TALLER DE SIGILOS ═══════════════ */
+const KAMEA = {"saturno":[[4,9,2],[3,5,7],[8,1,6]],"jupiter":[[4,14,15,1],[9,7,6,12],[5,11,10,8],[16,2,3,13]],"marte":[[11,24,7,20,3],[4,12,25,8,16],[17,5,13,21,9],[10,18,1,14,22],[23,6,19,2,15]],"sol":[[6,32,3,34,35,1],[7,11,27,28,8,30],[19,14,16,15,23,24],[18,20,22,21,17,13],[25,29,10,9,26,12],[36,5,33,4,2,31]],"venus":[[22,47,16,41,10,35,4],[5,23,48,17,42,11,29],[30,6,24,49,18,36,12],[13,31,7,25,43,19,37],[38,14,32,1,26,44,20],[21,39,8,33,2,27,45],[46,15,40,9,34,3,28]],"mercurio":[[8,58,59,5,4,62,63,1],[49,15,14,52,53,11,10,56],[41,23,22,44,45,19,18,48],[32,34,35,29,28,38,39,25],[40,26,27,37,36,30,31,33],[17,47,46,20,21,43,42,24],[9,55,54,12,13,51,50,16],[64,2,3,61,60,6,7,57]],"luna":[[37,78,29,70,21,62,13,54,5],[6,38,79,30,71,22,63,14,46],[47,7,39,80,31,72,23,55,15],[16,48,8,40,81,32,64,24,56],[57,17,49,9,41,73,33,65,25],[26,58,18,50,1,42,74,34,66],[67,27,59,10,51,2,43,75,35],[36,68,19,60,11,52,3,44,76],[77,28,69,20,61,12,53,4,45]]};
+const KN2 = {saturno:["Saturno", "♄", "#8f8aa8", "tiempo, límites, estructura"], jupiter:["Júpiter", "♃", "#6b8fd6", "expansión, abundancia, generosidad"], marte:["Marte", "♂", "#d0614e", "fuerza, valor, acción"], sol:["Sol", "☉", "#e3b341", "vitalidad, éxito, claridad"], venus:["Venus", "♀", "#5fb07d", "amor, belleza, armonía"], mercurio:["Mercurio", "☿", "#d9905a", "comunicación, estudio, ingenio"], luna:["Luna", "☽", "#b8c4d6", "sueños, intuición, emociones"]};
+const SIG = {txt:"Tengo la mente clara y serena", k:"sol", voc:false};
+const ABC = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+function sigLetters(t, voc){
+  const up = t.toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\u0001/g, "Ñ");
+  let ls = [...up].filter(c => ABC.includes(c));
+  if (voc) ls = ls.filter(c => !"AEIOU".includes(c));
+  return [...new Set(ls)];
+}
+function sigSVG(k, nums, big){
+  const M = KAMEA[k], n = M.length, cs = 300 / n, pos = {}, col = KN2[k][2];
+  M.forEach((r, y) => r.forEach((v, x) => pos[v] = [x * cs + cs / 2 + 10, y * cs + cs / 2 + 10]));
+  const pts = nums.map(v => pos[v]).filter((p, i, a) => i === 0 || p !== a[i - 1]);
+  let path = "";
+  if (pts.length){
+    path = `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="${big ? 4 : 3}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const [x0, y0] = pts[0]; path += `<circle cx="${x0}" cy="${y0}" r="${big ? 9 : 7}" fill="none" stroke="${col}" stroke-width="3"/>`;
+    const L = pts[pts.length - 1], P = pts[pts.length - 2] || [L[0] - 1, L[1]];
+    const dx = L[0] - P[0], dy = L[1] - P[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d * 11, ny = dx / d * 11;
+    path += `<line x1="${L[0] - nx}" y1="${L[1] - ny}" x2="${L[0] + nx}" y2="${L[1] + ny}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  const grid = big ? "" : M.map((r, y) => r.map((v, x) => `<rect x="${x * cs + 10}" y="${y * cs + 10}" width="${cs}" height="${cs}" class="kc${nums.includes(v) ? " on" : ""}"/><text x="${x * cs + cs / 2 + 10}" y="${y * cs + cs / 2 + 10}" class="kt" style="font-size:${Math.max(9, cs / 2.8)}px">${v}</text>`).join("")).join("");
+  return `<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" class="${big ? "sig-big" : "sig-k"}">${big ? `<rect width="320" height="320" fill="#0c0a10"/><circle cx="160" cy="160" r="150" fill="none" stroke="${col}" stroke-opacity=".35"/>` : ""}${grid}${path}</svg>`;
+}
+function renderSigilos(){
+  const ls = sigLetters(SIG.txt, SIG.voc), n2 = KAMEA[SIG.k].length ** 2;
+  const nums = ls.map(c => { let v = ABC.indexOf(c) + 1; while (v > n2) v -= n2; return v; });
+  const K = KN2[SIG.k];
+  $("#panelB").innerHTML = `<p class="hint">Recrea dos técnicas históricas: la de Austin Osman Spare, que reducía una frase de intención a sus letras únicas, y la de los cuadrados mágicos planetarios de Agrippa, sobre los que la Golden Dawn trazaba los nombres. Es una curiosidad histórica y un juego gráfico.</p>
+    <div class="fld"><label class="lb" for="sgT">1 · Escribe una intención en presente</label><input id="sgT" type="text" maxlength="80" value="${esc(SIG.txt)}"></div>
+    <div class="fld"><label class="lb">2 · Elige el cuadrado planetario</label></div>
+    <div class="chips">${Object.entries(KN2).map(([k, p]) => `<button class="${SIG.k === k ? "on" : ""}" data-kk="${k}" title="${esc(p[3])}"><i style="background:${p[2]}"></i>${p[1]} ${esc(p[0])} · ${KAMEA[k].length}×${KAMEA[k].length}</button>`).join("")}<button class="${SIG.voc ? "on" : ""}" data-voc="1">Sin vocales</button></div>
+    <div class="sig-steps">
+      <div><span class="lb">LETRAS ÚNICAS · MÉTODO DE SPARE</span><p class="sig-l">${ls.map(esc).join(" ") || "—"}</p></div>
+      <div><span class="lb">NÚMEROS · A=1 … Z=27${n2 < 27 ? `, REDUCIDOS A 1–${n2}` : ""}</span><p class="sig-l">${nums.join(" · ") || "—"}</p></div>
+    </div>
+    <div class="sig-wrap"><div><span class="lb">3 · TRAZADO · ${esc(K[1])} ${esc(K[0].toUpperCase())}</span>${sigSVG(SIG.k, nums)}</div>
+      <div><span class="lb">4 · EL SIGILO</span>${sigSVG(SIG.k, nums, true)}<p class="fnote">El círculo marca el inicio y la barra el final. ${esc(K[0])} se asocia tradicionalmente con ${esc(K[3])}.</p></div></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" id="sgD">DESCARGAR EL SIGILO (SVG)</button></div>
+    <div class="grp"><span>CÓMO FUNCIONA</span></div>
+    <p class="hint">Agrippa publicó en <i>De occulta philosophia</i> (1533) siete cuadrados mágicos, uno por planeta, en los que filas, columnas y diagonales suman lo mismo. Los magos convertían cada letra de un nombre en un número y unían las casillas con una línea: el dibujo resultante era el sello del espíritu. A comienzos del siglo XX, Spare simplificó la idea: escribir el deseo, tachar las letras repetidas y fundir las restantes en un signo que se «olvida» para que actúe el inconsciente. La magia del caos retomó su método en los años setenta.</p>
+    <ul class="refs pad">${["agrippa1533", "spare1913"].filter(k => D.fu.refs[k]).map(refHTML).join("")}</ul>`;
+  const inp = $("#sgT");
+  inp.oninput = () => { SIG.txt = inp.value; const p = inp.selectionStart; renderSigilos(); const i2 = $("#sgT"); i2.focus(); i2.setSelectionRange(p, p); };
+  $("#sgD").onclick = () => {
+    const svg = sigSVG(SIG.k, nums, true), a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml"})); a.download = "sigilo-" + SIG.k + ".svg"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  $("#panelB").onclick = e => {
+    const b = e.target.closest("[data-kk],[data-voc]"); if (!b) return;
+    if (b.dataset.kk) SIG.k = b.dataset.kk; else SIG.voc = !SIG.voc;
+    renderSigilos();
+  };
 }
 
 /* ═══════════════ CORRESPONDENCIAS ═══════════════ */
@@ -1624,7 +1803,7 @@ function gpick(i){
 function bindUI(){
   $("#views").onclick = e => { const b = e.target.closest("button"); if (b) setView(b.dataset.v); };
   $("#panelX").onclick = closePanel;
-  initVoz();
+  initVoz(); initTour();
   $("#dsX").onclick = closeDs;
   $("#salaX").onclick = closeSala;
   if ($("#cmpV")){
@@ -1671,7 +1850,7 @@ function bindUI(){
     if (e.key === "3") setView("crono");
     if ((e.key === "l" || e.key === "L") && !e.ctrlKey && !e.metaKey && canVoz){ if (!$("#dossier").hidden) vozRead("ds", $("#dsB h2")?.textContent || "Ficha"); else if ($("#cmpV")?.hidden === false) $("#cmpB [data-voz]")?.click(); }
     if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && S.sel?.k === "a" && !$("#dossier").hidden){ const i = D.tar.findIndex(a => a.id === S.sel.id) + (e.key === "ArrowRight" ? 1 : -1); if (D.tar[i]) open("a", D.tar[i].id); }
-    if (e.key === "Escape"){ if (!$("#dossier").hidden && ($("#arbolV")?.hidden === false || $("#cmpV")?.hidden === false)) closeDs(); else if ($("#cmpV")?.hidden === false) closeCmp(); else if ($("#arbolV")?.hidden === false) closeArbol(); else if (!$("#sala").hidden) closeSala(); else if (!$("#dossier").hidden) closeDs(); else closePanel(); }
+    if (e.key === "Escape"){ if (!$("#dossier").hidden && ($("#arbolV")?.hidden === false || $("#cmpV")?.hidden === false)) closeDs(); else if ($("#cmpV")?.hidden === false) closeCmp(); else if ($("#arbolV")?.hidden === false) closeArbol(); else if (!$("#sala").hidden) closeSala(); else if (!$("#dossier").hidden) closeDs(); else if (S.panel) closePanel(); else if (TOUR.r) tourStop(); }
   });
   window.addEventListener("hashchange", fromHash);
   $("#legend").oninput = e => {
@@ -1690,6 +1869,8 @@ function bindUI(){
   };
 }
 function fromHash(){
+  const tm = location.hash.match(/^#tour=([\w-]+)$/);
+  if (tm && D.rec.some(r => r.id === tm[1])){ startTour(tm[1]); return; }
   const c = location.hash.match(/^#c=([\w-]+),([\w-]+)$/);
   if (c && IDX.p[c[1]] && IDX.p[c[2]]){ openCmp(c[1], c[2]); return; }
   const m = location.hash.match(/^#([plstaxfo])=(.+)$/);

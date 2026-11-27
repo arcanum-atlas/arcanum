@@ -1,0 +1,46 @@
+[
+{"id":"hermetica","n":"La cadena hermética","sub":"De Egipto a Florencia y al Instituto Warburg","c":"#d9b25c","pasos":[
+ {"k":"l","id":"hermopolis","y":"Antigüedad","t":"Todo empieza en Hermópolis, la ciudad de Thot, el dios egipcio de la escritura y la sabiduría. Los griegos lo identificaron con su Hermes, y de esa fusión nació Hermes Trismegisto, el tres veces grande."},
+ {"k":"l","id":"alejandria","y":"Siglos II y III","t":"En el Egipto romano, en ambientes griegos como el de Alejandría, se escribieron los tratados atribuidos a Hermes: el Corpus Hermeticum. De esa misma cultura salió Zósimo de Panópolis, el primer alquimista cuya obra conservamos."},
+ {"k":"l","id":"harran","y":"Siglo IX","t":"En Harrán, los sabeos se presentaron ante los califas como seguidores de Hermes. Así la tradición hermética, la astrología y la magia astral pasaron al mundo árabe, y de allí a la Europa medieval."},
+ {"k":"l","id":"careggi","y":"1463","t":"En la villa de Careggi, Cosme de Médici pidió a Marsilio Ficino que dejara a Platón y tradujera antes el Corpus Hermeticum, recién llegado de Macedonia. Se creía más antiguo que Moisés: la sabiduría original de la humanidad."},
+ {"k":"l","id":"campofiori","y":"1600","t":"Giordano Bruno llevó el hermetismo hasta imaginar un universo infinito, lleno de mundos. La Inquisición lo quemó en el Campo de' Fiori. Catorce años después, Isaac Casaubon demostró que los textos de Hermes eran de época cristiana."},
+ {"k":"l","id":"warburg","y":"1964","t":"Frances Yates, del Instituto Warburg de Londres, publicó Giordano Bruno y la tradición hermética. El libro mostró que la magia renacentista había sido central en la historia de las ideas y abrió el estudio académico del esoterismo."}
+]},
+{"id":"goldendawn","n":"Los magos de Londres","sub":"Auge y caída de la Golden Dawn","c":"#c76b8f","pasos":[
+ {"k":"l","id":"britishmuseum","y":"1880","t":"En la sala de lectura del Museo Británico, Samuel Liddell Mathers copiaba grimorios y manuscritos olvidados que acabarían siendo el material de la orden. Allí conoció a la pintora Moina Bergson, su futura esposa."},
+ {"k":"p","id":"westcott","y":"1888","t":"El médico forense William Wynn Westcott fundó en Londres la Orden Hermética de la Golden Dawn junto con Mathers y William Woodman. Decían basarse en unos manuscritos cifrados de origen misterioso."},
+ {"k":"p","id":"yeats","y":"1890","t":"La orden atrajo a escritores y artistas. El poeta W. B. Yeats se inició en 1890 y llegaría a dirigir su rama londinense. La magia ceremonial impregnaría toda su obra."},
+ {"k":"l","id":"boleskine","y":"1899","t":"Aleister Crowley compró Boleskine House, junto al lago Ness, para realizar la operación de Abramelin. La dejó a medias en 1900 para apoyar a Mathers en la crisis que rompió la orden."},
+ {"k":"l","id":"cairo","y":"1904","t":"En El Cairo, Crowley afirmó haber recibido el Libro de la Ley de una entidad llamada Aiwass. Para él, aquello superaba la Golden Dawn y abría un nuevo eón."},
+ {"k":"l","id":"glastonbury","y":"1924","t":"Otros herederos siguieron su propio camino. Dion Fortune, formada en una rama de la orden, fundó la Fraternidad de la Luz Interior y convirtió Glastonbury en su refugio espiritual."},
+ {"k":"p","id":"regardie","y":"1937","t":"Entre 1937 y 1940, Israel Regardie publicó los rituales secretos de la orden. Desde entonces cualquiera puede leerlos, y casi toda la magia ceremonial moderna desciende de ellos."}
+]},
+{"id":"crowley","n":"La vuelta al mundo de Crowley","sub":"Vida y leyenda de la Gran Bestia","c":"#b65a4a","pasos":[
+ {"k":"p","id":"crowley","y":"1875","t":"Edward Alexander Crowley nació en Leamington, en una familia de los Hermanos de Plymouth, un grupo cristiano muy estricto. Su propia madre lo llamaba la Bestia, y él acabó adoptando el nombre."},
+ {"k":"l","id":"boleskine","y":"1899","t":"Con la herencia de su padre compró Boleskine House, en las Tierras Altas de Escocia, para invocar a su santo ángel guardián con el método de Abramelin."},
+ {"k":"l","id":"guiza","y":"1903","t":"En su viaje de bodas pasó una noche en la Cámara del Rey de la Gran Pirámide. Meses después, de vuelta en Egipto, su esposa Rose empezó a entrar en trance y a anunciarle que el dios Horus quería hablarle."},
+ {"k":"l","id":"cairo","y":"1904","t":"En El Cairo, durante tres días de abril, escribió al dictado el Libro de la Ley. Su lema central dice: haz tu voluntad será toda la ley."},
+ {"k":"l","id":"cefalu","y":"1920","t":"En Cefalù, Sicilia, fundó la Abadía de Thelema, una comunidad mágica. Tras la muerte de un joven seguidor, Raoul Loveday, la prensa británica lo llamó el hombre más perverso del mundo y Mussolini lo expulsó de Italia en 1923."},
+ {"k":"l","id":"boca","y":"1930","t":"En Portugal fingió su suicidio en la Boca do Inferno, junto a Cascais, con la complicidad de Fernando Pessoa, que llevó a la prensa una nota falsa de despedida."},
+ {"k":"o","id":"sgtpepper","y":"1967","t":"Murió en 1947 en Hastings, pobre y casi olvidado. Veinte años después, los Beatles lo pusieron en la portada de Sgt. Pepper's, y la contracultura lo convirtió en icono del rock."}
+]},
+{"id":"espiritus","n":"Del espiritismo a la teosofía","sub":"Médiums, maestros ocultos y el arte abstracto","c":"#7aa6d9","pasos":[
+ {"k":"l","id":"hydesville","y":"1848","t":"En Hydesville, Nueva York, las hermanas Fox dijeron comunicarse con un espíritu mediante golpes. Fue el comienzo del espiritismo moderno. En 1888 una de ellas confesó el fraude, aunque luego se retractó."},
+ {"k":"p","id":"kardec","y":"1857","t":"El pedagogo francés Hippolyte Rivail, con el seudónimo de Allan Kardec, ordenó esos mensajes en una doctrina con reencarnación: El libro de los espíritus. Su espiritismo arraigó con fuerza en Brasil."},
+ {"k":"l","id":"nyts","y":"1875","t":"En Nueva York, Helena Blavatsky y Henry Olcott fundaron la Sociedad Teosófica, que quería unir ciencia, religión y filosofía y buscar la sabiduría de Oriente."},
+ {"k":"l","id":"adyar","y":"1882","t":"La sede se trasladó a Adyar, en la India. Desde allí la teosofía difundió por Occidente el karma, la reencarnación y la idea de unos maestros ocultos que guían a la humanidad."},
+ {"k":"l","id":"goetheanum","y":"1913","t":"Rudolf Steiner rompió con la teosofía y fundó la antroposofía, con sede en el Goetheanum de Dornach. De ella nacieron la pedagogía Waldorf y la agricultura biodinámica."},
+ {"k":"l","id":"ojai","y":"1929","t":"La Sociedad había presentado al joven Jiddu Krishnamurti como futuro Instructor del Mundo. En 1929 él disolvió la orden creada a su alrededor: la verdad, dijo, es una tierra sin caminos."},
+ {"k":"o","id":"diezmayores","y":"1907","t":"La teosofía cambió también el arte. Hilma af Klint, Kandinski y Mondrian quisieron pintar lo invisible, y de esa búsqueda espiritual salió buena parte de la pintura abstracta."}
+]},
+{"id":"americas","n":"Lo oculto en las Américas","sub":"De la Casa Blanca al Valle de Elqui","c":"#6ab08a","pasos":[
+ {"k":"l","id":"casablanca","y":"1863","t":"En plena guerra civil, Mary Todd Lincoln, de luto por su hijo Willie, organizó sesiones espiritistas en la Casa Blanca. Según algunos testimonios, el presidente asistió al menos a una."},
+ {"k":"l","id":"pasadena","y":"1942","t":"En Pasadena, el ingeniero de cohetes Jack Parsons dirigía una logia de Crowley en su mansión. Allí realizó con L. Ron Hubbard el Trabajo de Babalon y conoció a la artista Marjorie Cameron."},
+ {"k":"p","id":"xulsolar","y":"1924","t":"En Buenos Aires, el pintor Xul Solar, amigo de Borges, volvió de Europa con la astrología, la cábala y el tarot. Inventó idiomas, un ajedrez y una pintura llena de signos esotéricos."},
+ {"k":"o","id":"bordandomanto","y":"1961","t":"En Ciudad de México, las exiliadas Remedios Varo y Leonora Carrington compartieron alquimia, tarot y las ideas de Gurdjieff, y las convirtieron en algunas de las pinturas más misteriosas del siglo."},
+ {"k":"p","id":"jodorowsky","y":"1973","t":"El chileno Alejandro Jodorowsky filmó en México La montaña sagrada, una película iniciática, y dedicó décadas a restaurar y enseñar el tarot de Marsella."},
+ {"k":"p","id":"seixas","y":"1974","t":"En Brasil, Raul Seixas y Paulo Coelho llevaron la Thelema a la música popular con Sociedade Alternativa. La dictadura los detuvo ese mismo año."},
+ {"k":"l","id":"elqui","y":"Desde 1960","t":"El Valle de Elqui, en Chile, tierra de Gabriela Mistral, atrae desde los años sesenta a buscadores de la Nueva Era por su cielo limpio y su fama de lugar de energía."}
+]}
+]
