@@ -517,7 +517,7 @@ body.voz-on .tour{bottom:110px}
 .tir-back,.tir-front{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .tir-back{display:grid;place-items:center;border:1px solid var(--au-soft);background:repeating-linear-gradient(45deg,rgba(217,178,92,.06) 0 6px,transparent 6px 12px),#110d16;color:var(--au)}
 .tir-back svg{width:60%;fill:none;stroke:currentColor;stroke-width:1}
-.tir-f:hover .tir-back{border-color:var(--au);box-shadow:0 0 18px rgba(217,178,92,.25)}
+.tir-f:hover .tir-back{border-color:var(--au);background-color:#17121d}
 .tir-front{transform:rotateY(180deg)}
 .tir-front.tcard{width:auto;aspect-ratio:auto}
 .tir-t{font-size:12px;line-height:1.5;color:var(--txt-dim);text-align:center}
