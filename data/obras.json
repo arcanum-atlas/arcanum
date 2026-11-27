@@ -984,7 +984,7 @@
 {
 "id": "riderwaite",
 "n": "Tarot Rider-Waite",
-"t": "arte",
+"t": "mazo",
 "y": 1909,
 "au": "Pamela Colman Smith y Arthur E. Waite",
 "p": [
@@ -1049,7 +1049,7 @@
 {
 "id": "thoth",
 "n": "Tarot de Thoth",
-"t": "arte",
+"t": "mazo",
 "y": 1943,
 "au": "Frieda Harris y Aleister Crowley",
 "p": [
@@ -1130,7 +1130,7 @@
 {
 "id": "tarotdali",
 "n": "Tarot de Dalí",
-"t": "arte",
+"t": "mazo",
 "y": 1984,
 "au": "Salvador Dalí",
 "p": [],
@@ -1352,5 +1352,106 @@
 "inf": "Iba ligado a Thee Temple ov Psychick Youth, una red mágica que difundía el trabajo con sigilos inspirado en Austin Osman Spare y que influyó en la magia del caos.",
 "wiki": "Psychic TV",
 "q": "Force the Hand of Chance Psychic TV"
+},
+{
+"id": "viscontisforza",
+"n": "Tarot Visconti-Sforza",
+"t": "mazo",
+"y": 1450,
+"au": "Atribuido a Bonifacio Bembo",
+"p": [],
+"corr": [],
+"x": [],
+"pd": true,
+"res": "Varios mazos de lujo pintados con oro para los duques de Milán. Son los tarots más antiguos que se conservan casi completos; sus cartas están repartidas entre la Morgan Library de Nueva York, la Accademia Carrara de Bérgamo y colecciones privadas.",
+"inf": "Nació como juego de cartas de corte, sin ninguna intención oculta. Su iconografía de triunfos (el Carro, la Rueda, la Muerte) sería tres siglos después la materia prima del tarot esotérico.",
+"wiki": "Tarot Visconti-Sforza",
+"q": "Visconti-Sforza tarot"
+},
+{
+"id": "solabusca",
+"n": "Tarot Sola Busca",
+"t": "mazo",
+"y": 1491,
+"au": "Anónimo (Ferrara o Venecia)",
+"p": [
+"smith"
+],
+"corr": [
+"alq"
+],
+"x": [],
+"pd": true,
+"res": "Mazo grabado hacia 1491 y conservado completo en la Pinacoteca de Brera de Milán. Es el primero conocido con escenas en todas las cartas numeradas, y sus triunfos muestran héroes de la Antigüedad.",
+"inf": "Algunos investigadores ven en él simbolismo alquímico. Pamela Colman Smith vio fotografías suyas en el Museo Británico en 1907, y varias cartas del Rider-Waite, como el Tres de Espadas, copian su composición.",
+"wiki": "Tarot Sola Busca",
+"q": "Sola Busca tarot"
+},
+{
+"id": "marsella",
+"n": "Tarot de Marsella",
+"t": "mazo",
+"y": 1650,
+"au": "Jean Noblet, Jean Dodal, Nicolas Conver y otros",
+"p": [
+"courtdegebelin",
+"levi",
+"jodorowsky"
+],
+"corr": [
+"herm"
+],
+"x": [],
+"pd": true,
+"res": "Patrón de tarot grabado en madera que se difundió desde Francia en los siglos XVII y XVIII. La versión de Nicolas Conver (1760) fue la más reproducida.",
+"inf": "Fue el mazo que leyeron Court de Gébelin y Éliphas Lévi cuando inventaron el tarot ocultista. En 1997 Jodorowsky y Philippe Camoin publicaron una restauración que lo popularizó en el mundo hispano.",
+"wiki": "Tarot de Marsella",
+"q": "Tarot de Marseille Conver"
+},
+{
+"id": "etteillamazo",
+"n": "Tarot de Etteilla",
+"t": "mazo",
+"y": 1789,
+"au": "Etteilla",
+"p": [
+"etteilla",
+"courtdegebelin"
+],
+"corr": [
+"herm"
+],
+"x": [
+"etteillamanual"
+],
+"pd": true,
+"res": "Mazo de 78 cartas rediseñado por Etteilla con títulos y significados escritos en cada carta, derechos e invertidos.",
+"inf": "Fue el primer tarot creado expresamente para la adivinación, siguiendo la idea de Court de Gébelin de que el tarot era un libro egipcio que había que restaurar.",
+"wiki": "Etteilla",
+"q": "Etteilla tarot deck"
+},
+{
+"id": "wirthmazo",
+"n": "Tarot de Oswald Wirth",
+"t": "mazo",
+"y": 1889,
+"au": "Oswald Wirth y Stanislas de Guaita",
+"p": [
+"wirth",
+"guaita",
+"papus"
+],
+"corr": [
+"mart",
+"cab"
+],
+"x": [
+"tarotbohemios"
+],
+"pd": true,
+"res": "Los 22 arcanos mayores redibujados por Wirth bajo la dirección de Guaita, con las letras hebreas impresas en cada carta.",
+"inf": "Fue el primer tarot diseñado por ocultistas. Papus lo reprodujo en su Tarot de los bohemios ese mismo año y fijó el vínculo entre los arcanos y la cábala en Francia.",
+"wiki": "Oswald Wirth",
+"q": "Oswald Wirth tarot 1889"
 }
 ]

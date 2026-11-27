@@ -576,3 +576,50 @@ body.voz-on .tour{bottom:110px}
 @keyframes hoyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){ .hoy{animation:none} }
 @media (max-width:820px){ .hoy{right:6px;left:6px;width:auto;bottom:100px} }
+
+/* ─── arcanos menores ─── */
+.tgrid.mg{grid-template-columns:repeat(4,1fr);gap:6px}
+.tcard.sm{padding:6px 3px 7px}
+.tcard.sm .tn{font-size:12px}
+.tcard.sm .tg{font-size:22px}
+.tcard.sm .th{font-size:11px;font-family:var(--mono)}
+.tcard.sm b{font-size:11px}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mmini{padding:6px 0;border:1px solid var(--line);font-size:11px;color:var(--txt-dim)}
+.mmini:hover{border-color:var(--au);color:var(--txt)}
+.mmini.on{border-color:var(--au);color:var(--au-hi);background:rgba(217,178,92,.1)}
+/* ─── astrología ─── */
+.zwrap{padding:4px 20px 6px}
+.zwheel{width:100%;height:auto;display:block}
+.zwheel .zs path{fill:color-mix(in srgb,var(--c) 14%,#0c0a10);stroke:var(--line-2);transition:fill .15s}
+.zwheel .zs:hover path,.zwheel .zs:focus path{fill:color-mix(in srgb,var(--c) 34%,#0c0a10)}
+.zwheel .zs{cursor:pointer;outline:none}
+.zwheel .zg{fill:var(--txt);font-size:19px;text-anchor:middle;dominant-baseline:central;font-family:"Segoe UI Symbol","Noto Sans Symbols","Apple Symbols",serif}
+.zwheel .zr{fill:var(--au);font-size:14px;text-anchor:middle;dominant-baseline:central;font-family:"Segoe UI Symbol","Noto Sans Symbols","Apple Symbols",serif}
+.zwheel .zin{fill:#0c0a10;stroke:var(--line-2)}
+.zwheel .zc{fill:var(--au);font-size:12px;letter-spacing:.3em;text-anchor:middle;font-family:var(--mono)}
+.zwheel .zc2{fill:var(--txt-faint);font-size:9.5px;text-anchor:middle;font-family:var(--mono)}
+.item .av.zav{font-size:19px;font-family:"Segoe UI Symbol","Noto Sans Symbols","Apple Symbols",var(--serif);filter:none;color:var(--au)}
+.ds-img.zimg{filter:none;font-size:56px;color:var(--au);font-family:"Segoe UI Symbol","Noto Sans Symbols","Apple Symbols",var(--serif)}
+.zkv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12px}
+.zkv dt{color:var(--txt-faint);font-size:11px;letter-spacing:.04em}
+.zkv dd{color:var(--txt)}
+.asp{display:flex;gap:10px;align-items:center;padding:10px 13px;border-bottom:1px solid var(--line)}
+.asp-g{flex:none;width:30px;font-size:24px;color:var(--au);text-align:center;font-family:"Segoe UI Symbol","Noto Sans Symbols",serif}
+.asp > div{flex:1;min-width:0}
+.asp b{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--txt)}
+.asp-n{display:block;font-size:11px;color:var(--txt-faint);letter-spacing:.06em}
+.asp p{font-size:12px;line-height:1.55;color:var(--txt-dim);margin-top:3px}
+.aspv{flex:none;width:54px;height:54px}
+.aspv circle{fill:none;stroke:var(--line-2)}
+.aspv line{stroke:var(--au);stroke-width:1.5}
+.aspv .d{fill:var(--au);stroke:none}
+.ahist{padding:4px 13px 8px}
+.ah{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.ah > b{font-family:var(--serif);font-size:16px;color:var(--au);font-weight:600}
+.ah h4{font-size:13px;color:var(--txt);font-weight:600;margin-bottom:2px}
+.ah p{font-size:12px;line-height:1.55;color:var(--txt-dim)}
+.ciencia{margin:12px 13px 4px;padding:10px 12px;border-left:2px solid var(--cy);background:rgba(255,255,255,.02)}
+.ciencia p{font-size:12px;line-height:1.6;color:var(--txt-dim)}
+.nat-l{font:inherit;color:inherit;padding:0;border:0;background:none;cursor:pointer;text-align:left}
+.nat-l:hover{color:var(--au-hi)}

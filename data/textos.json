@@ -1,38 +1,860 @@
 [
-{"id":"corpus","n":"Corpus Hermeticum","f":"s. II–III","y":200,"au":"Anónimo (atribuido a Hermes Trismegisto)","p":["hermes","ficino"],"corr":["herm"],"res":"Diecisiete tratados griegos en forma de diálogo sobre Dios, el cosmos y la salvación del alma por el conocimiento. Ficino lo tradujo al latín en 1463 y desató el hermetismo renacentista.","q":"Corpus Hermeticum","wiki":"Corpus Hermeticum"},
-{"id":"esmeralda","n":"Tabla de Esmeralda","f":"s. VI–VIII","y":700,"au":"Anónimo (atribuido a Hermes Trismegisto)","p":["hermes","newton"],"corr":["herm","alq"],"res":"Texto breve y enigmático, conocido primero en árabe, que contiene la máxima «lo de arriba es como lo de abajo». Fue la carta fundacional de la alquimia; Newton hizo su propia traducción.","q":"Emerald Tablet Hermes","wiki":"Tabla de Esmeralda"},
-{"id":"asclepio","n":"Asclepio","f":"s. II–III","y":250,"au":"Anónimo (hermético)","p":["hermes"],"corr":["herm"],"res":"Diálogo hermético conservado en latín. Su pasaje sobre los sacerdotes egipcios que animaban estatuas fascinó y escandalizó a los lectores medievales y renacentistas.","q":"Asclepius hermetic","wiki":"Asclepio (Hermes Trismegisto)"},
-{"id":"nag","n":"Biblioteca de Nag Hammadi","f":"s. II–IV (hallada en 1945)","y":350,"au":"Varios autores gnósticos","p":[],"corr":["gnos"],"res":"Trece códices coptos enterrados en Egipto y hallados en 1945: el Evangelio de Tomás, el Apócrifo de Juan, el Evangelio de la Verdad… Transformó el estudio del gnosticismo, antes conocido sobre todo por sus detractores.","q":"Nag Hammadi library","wiki":"Biblioteca de Nag Hammadi"},
-{"id":"pistis","n":"Pistis Sophia","f":"s. III–IV","y":300,"au":"Anónimo gnóstico","p":["blavatsky"],"corr":["gnos"],"res":"Tratado gnóstico copto sobre la caída y redención de Sophia, la Sabiduría. Muy leído por la Teosofía y por Jung antes del hallazgo de Nag Hammadi.","q":"Pistis Sophia","wiki":"Pistis Sophia"},
-{"id":"enneadas","n":"Enéadas","f":"c. 270","y":270,"au":"Plotino (editadas por Porfirio)","p":["plotino","ficino"],"corr":["neop"],"res":"Los tratados de Plotino ordenados en seis grupos de nueve. Exponen la emanación desde el Uno y el retorno del alma a su origen, base de casi toda la mística occidental posterior.","q":"Plotinus Enneads","wiki":"Enéadas"},
-{"id":"yetzira","n":"Séfer Yetzirá","f":"s. III–VI","y":400,"au":"Anónimo (atribuido a Abraham)","p":["luria","abulafia"],"corr":["cab"],"res":"El Libro de la Formación: Dios crea el mundo con las diez sefirot y las veintidós letras hebreas. Es la raíz de la cábala y de las correspondencias entre letras, planetas y signos.","q":"Sefer Yetzirah","wiki":"Séfer Yetzirá"},
-{"id":"zohar","n":"Zóhar","f":"c. 1280–1300","y":1290,"au":"Moisés de León (atribuido a Simeón bar Yojai)","p":["moises","luria"],"corr":["cab"],"res":"El Libro del Esplendor, comentario místico de la Torá escrito en arameo en Castilla. Es la obra central de la cábala; Scholem demostró que su autor fue Moisés de León.","q":"Zohar","wiki":"Zóhar"},
-{"id":"picatrix","n":"Picatrix (Ghāyat al-Ḥakīm)","f":"s. X–XI","y":1050,"au":"Anónimo (atribuido a al-Maŷrīṭī)","p":[],"corr":["astro"],"res":"Manual árabe de magia astral traducido al castellano y al latín en la corte de Alfonso X. Enseña a fabricar talismanes que captan la influencia de los astros.","q":"Picatrix","wiki":"Picatrix"},
-{"id":"clavicula","n":"Clavícula de Salomón","f":"s. XIV–XV","y":1450,"au":"Anónimo (atribuido a Salomón)","p":["mathers"],"corr":["gd"],"res":"El grimorio más difundido de Europa: purificaciones, círculos, pentáculos planetarios e instrumentos del mago. Mathers publicó una edición inglesa en 1889.","q":"Key of Solomon","wiki":"Clavícula de Salomón"},
-{"id":"goetia","n":"Lemegeton · Ars Goetia","f":"s. XVII","y":1650,"au":"Anónimo","p":["mathers","crowley"],"corr":["gd"],"res":"La Clavícula Menor de Salomón, cuya primera parte cataloga 72 espíritus con sus sellos. La edición de Mathers y Crowley de 1904 la hizo célebre en el ocultismo moderno.","q":"Lemegeton Goetia","wiki":"Ars Goetia"},
-{"id":"abramelin","n":"El libro de Abramelín","f":"s. XV (manuscritos del XVIII)","y":1458,"au":"Abraham de Worms (atribuido)","p":["mathers","crowley"],"corr":["gd","thel"],"res":"Describe un retiro de seis meses para obtener el «conocimiento y conversación del Santo Ángel Guardián». Crowley lo intentó en Boleskine y lo convirtió en la meta central de su sistema.","q":"Abramelin magic","wiki":"El libro de la magia sagrada de Abramelín el mago"},
-{"id":"occulta","n":"De occulta philosophia","f":"1533","y":1533,"au":"Heinrich Cornelius Agrippa","p":["agrippa"],"corr":["herm","cab","astro"],"res":"Tres libros que sistematizan toda la magia del Renacimiento: natural, celeste y ceremonial. Sus tablas de correspondencias fueron el manual de referencia durante tres siglos.","q":"Agrippa De occulta philosophia","wiki":"De occulta philosophia libri tres"},
-{"id":"monas","n":"Monas Hieroglyphica","f":"1564","y":1564,"au":"John Dee","p":["dee"],"corr":["herm","alq"],"res":"Veinticuatro teoremas que derivan todo el cosmos de un solo glifo que reúne Luna, Sol, elementos y fuego. El signo reaparece en las Bodas Químicas rosacruces.","q":"Monas Hieroglyphica Dee","wiki":"Monas Hieroglyphica"},
-{"id":"fama","n":"Fama Fraternitatis","f":"1614","y":1614,"au":"Anónimo (círculo de Tubinga)","p":["andreae","fludd"],"corr":["rosa"],"res":"El primer manifiesto rosacruz: narra la vida de Christian Rosenkreutz y el hallazgo de su tumba, e invita a los sabios a una reforma universal. Provocó una tormenta de respuestas en toda Europa.","q":"Fama Fraternitatis","wiki":"Fama Fraternitatis"},
-{"id":"bodas","n":"Las bodas químicas de Christian Rosenkreutz","f":"1616","y":1616,"au":"Johann Valentin Andreae","p":["andreae"],"corr":["rosa","alq"],"res":"Novela alegórica en siete días en que Rosenkreutz asiste a las bodas de un rey y una reina en un castillo. Es a la vez un relato iniciático y una descripción velada de la Gran Obra.","q":"Chymical Wedding of Christian Rosenkreutz","wiki":"Bodas químicas de Christian Rosenkreutz"},
-{"id":"aurora","n":"Aurora","f":"1612","y":1612,"au":"Jakob Böhme","p":["bohme"],"corr":["mart"],"res":"El primer libro del zapatero de Görlitz, escrito tras una visión. Expone un Dios que se engendra a sí mismo a partir de un abismo sin fondo y marcó a la teosofía cristiana y al idealismo alemán.","q":"Jakob Boehme Aurora","wiki":"Jakob Böhme"},
-{"id":"cielo","n":"Del cielo y del infierno","f":"1758","y":1758,"au":"Emanuel Swedenborg","p":["swedenborg"],"corr":["esp"],"res":"Relato de lo que Swedenborg afirmaba haber visto en el mundo de los espíritus durante años de visiones. Anticipó la cosmología del espiritismo y fascinó a Blake, Balzac y Kant.","q":"Swedenborg Heaven and Hell","wiki":"Emanuel Swedenborg"},
-{"id":"espiritus","n":"El libro de los espíritus","f":"1857","y":1857,"au":"Allan Kardec","p":["kardec"],"corr":["esp"],"res":"Mil diecinueve preguntas respondidas, según Kardec, por espíritus a través de médiums. Es la obra fundacional del espiritismo y sigue siendo muy leída en Brasil.","q":"Kardec Le livre des esprits","wiki":"El libro de los espíritus"},
-{"id":"dogma","n":"Dogma y ritual de la alta magia","f":"1854–1856","y":1855,"au":"Éliphas Lévi","p":["levi"],"corr":["herm","cab"],"res":"Une cábala, tarot y magia ceremonial en un sistema coherente; aquí aparece el dibujo de Baphomet. Es el libro con que empieza el ocultismo moderno.","q":"Eliphas Levi Dogme et rituel de la haute magie","wiki":"Dogma y ritual de la alta magia"},
-{"id":"isis","n":"Isis sin velo","f":"1877","y":1877,"au":"Helena P. Blavatsky","p":["blavatsky"],"corr":["teos"],"res":"Dos volúmenes contra el materialismo científico y la teología dogmática, que buscan una sabiduría antigua común a todas las religiones. Fue un éxito inmediato y lanzó la Teosofía.","q":"Isis Unveiled Blavatsky","wiki":"Isis sin velo"},
-{"id":"doctrina","n":"La doctrina secreta","f":"1888","y":1888,"au":"Helena P. Blavatsky","p":["blavatsky"],"corr":["teos"],"res":"Comentario a las supuestas Estancias de Dzyan: cosmogénesis, ciclos y razas raíz. Es la obra mayor de la Teosofía y fuente de buena parte de la espiritualidad del siglo XX.","q":"The Secret Doctrine Blavatsky","wiki":"La doctrina secreta"},
-{"id":"kybalion","n":"El Kybalion","f":"1908","y":1908,"au":"«Tres iniciados» (William W. Atkinson)","p":["hermes"],"corr":["herm"],"res":"Presenta siete «principios herméticos». Pese a su nombre, no procede de la Antigüedad: es una obra del Nuevo Pensamiento estadounidense, hoy atribuida a Atkinson.","q":"The Kybalion","wiki":"El Kybalion"},
-{"id":"legis","n":"Liber AL vel Legis (El libro de la ley)","f":"1904","y":1904,"au":"Aleister Crowley (dictado por Aiwass, según él)","p":["crowley"],"corr":["thel"],"res":"Tres capítulos que Crowley dijo haber recibido en El Cairo de una entidad llamada Aiwass. Proclama la era de Horus y la ley «Haz tu voluntad será toda la Ley».","q":"Liber AL vel Legis","wiki":"Liber AL vel Legis"},
-{"id":"magick","n":"Magick in Theory and Practice","f":"1929","y":1929,"au":"Aleister Crowley","p":["crowley"],"corr":["thel"],"res":"Expone la magia como «ciencia y arte de causar cambios conforme a la voluntad». Es el tratado más sistemático de Crowley y la base de Liber ABA.","q":"Crowley Magick in Theory and Practice","wiki":"Magick (libro)"},
-{"id":"tarotbohemios","n":"El tarot de los bohemios","f":"1889","y":1889,"au":"Papus","p":["papus","levi"],"corr":["cab","mart"],"res":"Sistematiza la relación entre los 22 arcanos mayores, las letras hebreas y el Árbol de la Vida siguiendo a Lévi, con ilustraciones de Oswald Wirth.","q":"Papus Tarot of the Bohemians","wiki":"Papus"},
-{"id":"pictorialkey","n":"The Pictorial Key to the Tarot","f":"1910","y":1910,"au":"Arthur E. Waite (ilustr. Pamela C. Smith)","p":["waite","smith"],"corr":["gd"],"res":"Guía del mazo Rider-Waite-Smith, el primero con escenas ilustradas en todos los arcanos menores. Es el modelo de casi todos los tarots actuales.","q":"Waite Pictorial Key to the Tarot","wiki":"Tarot Rider-Waite"},
-{"id":"cabalamistica","n":"La cábala mística","f":"1935","y":1935,"au":"Dion Fortune","p":["fortune"],"corr":["gd","cab"],"res":"Explica el Árbol de la Vida como mapa de la psique y del cosmos según la tradición de la Golden Dawn. Sigue siendo una de las introducciones más leídas a la cábala hermética.","q":"Dion Fortune Mystical Qabalah","wiki":"Dion Fortune"},
-{"id":"goldendawn","n":"The Golden Dawn","f":"1937–1940","y":1937,"au":"Israel Regardie","p":["regardie","mathers"],"corr":["gd"],"res":"Cuatro volúmenes con los rituales y enseñanzas de la Golden Dawn, publicados por Regardie rompiendo el secreto de la orden. Hizo accesible su sistema a todo el mundo.","q":"Regardie The Golden Dawn","wiki":"Israel Regardie"},
-{"id":"misterio","n":"El misterio de las catedrales","f":"1926","y":1926,"au":"Fulcanelli","p":["fulcanelli"],"corr":["alq"],"res":"Lee la escultura de Notre-Dame de París y otras catedrales góticas como un tratado alquímico en piedra. La identidad de su autor sigue sin aclararse.","q":"Fulcanelli Le Mystère des cathédrales","wiki":"El misterio de las catedrales"},
-{"id":"aradia","n":"Aradia o el evangelio de las brujas","f":"1899","y":1899,"au":"Charles G. Leland","p":["gardner"],"corr":["wicca"],"res":"Supuesto texto de una brujería toscana que adora a Diana y a su hija Aradia. Su autenticidad es dudosa, pero influyó mucho en la Wicca.","q":"Leland Aradia Gospel of the Witches","wiki":"Aradia o el evangelio de las brujas"},
-{"id":"witchcraft","n":"Witchcraft Today","f":"1954","y":1954,"au":"Gerald Gardner","p":["gardner"],"corr":["wicca"],"res":"Presenta la Wicca como superviviente de un antiguo culto pagano, siguiendo a Margaret Murray. Es el libro que dio a conocer públicamente la brujería moderna.","q":"Gerald Gardner Witchcraft Today","wiki":"Gerald Gardner"},
-{"id":"placer","n":"The Book of Pleasure","f":"1913","y":1913,"au":"Austin Osman Spare","p":["spare"],"corr":["caos"],"res":"Expone el método de los sigilos: condensar un deseo en un signo y olvidarlo para que actúe en el inconsciente. Fue redescubierto por la magia del caos.","q":"Austin Osman Spare Book of Pleasure","wiki":"Austin Osman Spare"},
-{"id":"librorojo","n":"El libro rojo","f":"1914–1930 (publicado en 2009)","y":1914,"au":"Carl Gustav Jung","p":["jung"],"corr":["psi"],"res":"Diario ilustrado de las visiones que Jung provocó durante su crisis de 1913. Es la fuente secreta de su teoría de los arquetipos y del inconsciente colectivo.","q":"Jung Red Book Liber Novus","wiki":"El libro rojo (Jung)"},
-{"id":"bruno","n":"Giordano Bruno y la tradición hermética","f":"1964","y":1964,"au":"Frances A. Yates","p":["yates","bruno"],"corr":["acad","herm"],"res":"Estudio que leyó a Bruno como un mago hermético y no como un mártir de la ciencia. Fundó el estudio académico del esoterismo, aunque su tesis hoy se discute.","q":"Frances Yates Giordano Bruno Hermetic Tradition","wiki":"Frances Yates"},
-{"id":"tendencias","n":"Las grandes tendencias de la mística judía","f":"1941","y":1941,"au":"Gershom Scholem","p":["scholem"],"corr":["acad","cab"],"res":"Historia crítica de la mística judía desde la merkabá hasta el jasidismo. Convirtió la cábala en objeto de estudio académico.","q":"Scholem Major Trends in Jewish Mysticism","wiki":"Gershom Scholem"}
+{
+"id": "corpus",
+"n": "Corpus Hermeticum",
+"f": "s. II–III",
+"y": 200,
+"au": "Anónimo (atribuido a Hermes Trismegisto)",
+"p": [
+"hermes",
+"ficino"
+],
+"corr": [
+"herm"
+],
+"res": "Diecisiete tratados griegos en forma de diálogo sobre Dios, el cosmos y la salvación del alma por el conocimiento. Ficino lo tradujo al latín en 1463 y desató el hermetismo renacentista.",
+"q": "Corpus Hermeticum",
+"wiki": "Corpus Hermeticum"
+},
+{
+"id": "esmeralda",
+"n": "Tabla de Esmeralda",
+"f": "s. VI–VIII",
+"y": 700,
+"au": "Anónimo (atribuido a Hermes Trismegisto)",
+"p": [
+"hermes",
+"newton"
+],
+"corr": [
+"herm",
+"alq"
+],
+"res": "Texto breve y enigmático, conocido primero en árabe, que contiene la máxima «lo de arriba es como lo de abajo». Fue la carta fundacional de la alquimia; Newton hizo su propia traducción.",
+"q": "Emerald Tablet Hermes",
+"wiki": "Tabla de Esmeralda"
+},
+{
+"id": "asclepio",
+"n": "Asclepio",
+"f": "s. II–III",
+"y": 250,
+"au": "Anónimo (hermético)",
+"p": [
+"hermes"
+],
+"corr": [
+"herm"
+],
+"res": "Diálogo hermético conservado en latín. Su pasaje sobre los sacerdotes egipcios que animaban estatuas fascinó y escandalizó a los lectores medievales y renacentistas.",
+"q": "Asclepius hermetic",
+"wiki": "Asclepio (Hermes Trismegisto)"
+},
+{
+"id": "nag",
+"n": "Biblioteca de Nag Hammadi",
+"f": "s. II–IV (hallada en 1945)",
+"y": 350,
+"au": "Varios autores gnósticos",
+"p": [],
+"corr": [
+"gnos"
+],
+"res": "Trece códices coptos enterrados en Egipto y hallados en 1945: el Evangelio de Tomás, el Apócrifo de Juan, el Evangelio de la Verdad… Transformó el estudio del gnosticismo, antes conocido sobre todo por sus detractores.",
+"q": "Nag Hammadi library",
+"wiki": "Biblioteca de Nag Hammadi"
+},
+{
+"id": "pistis",
+"n": "Pistis Sophia",
+"f": "s. III–IV",
+"y": 300,
+"au": "Anónimo gnóstico",
+"p": [
+"blavatsky"
+],
+"corr": [
+"gnos"
+],
+"res": "Tratado gnóstico copto sobre la caída y redención de Sophia, la Sabiduría. Muy leído por la Teosofía y por Jung antes del hallazgo de Nag Hammadi.",
+"q": "Pistis Sophia",
+"wiki": "Pistis Sophia"
+},
+{
+"id": "enneadas",
+"n": "Enéadas",
+"f": "c. 270",
+"y": 270,
+"au": "Plotino (editadas por Porfirio)",
+"p": [
+"plotino",
+"ficino"
+],
+"corr": [
+"neop"
+],
+"res": "Los tratados de Plotino ordenados en seis grupos de nueve. Exponen la emanación desde el Uno y el retorno del alma a su origen, base de casi toda la mística occidental posterior.",
+"q": "Plotinus Enneads",
+"wiki": "Enéadas"
+},
+{
+"id": "yetzira",
+"n": "Séfer Yetzirá",
+"f": "s. III–VI",
+"y": 400,
+"au": "Anónimo (atribuido a Abraham)",
+"p": [
+"luria",
+"abulafia"
+],
+"corr": [
+"cab"
+],
+"res": "El Libro de la Formación: Dios crea el mundo con las diez sefirot y las veintidós letras hebreas. Es la raíz de la cábala y de las correspondencias entre letras, planetas y signos.",
+"q": "Sefer Yetzirah",
+"wiki": "Séfer Yetzirá"
+},
+{
+"id": "zohar",
+"n": "Zóhar",
+"f": "c. 1280–1300",
+"y": 1290,
+"au": "Moisés de León (atribuido a Simeón bar Yojai)",
+"p": [
+"moises",
+"luria"
+],
+"corr": [
+"cab"
+],
+"res": "El Libro del Esplendor, comentario místico de la Torá escrito en arameo en Castilla. Es la obra central de la cábala; Scholem demostró que su autor fue Moisés de León.",
+"q": "Zohar",
+"wiki": "Zóhar"
+},
+{
+"id": "picatrix",
+"n": "Picatrix (Ghāyat al-Ḥakīm)",
+"f": "s. X–XI",
+"y": 1050,
+"au": "Anónimo (atribuido a al-Maŷrīṭī)",
+"p": [],
+"corr": [
+"astro"
+],
+"res": "Manual árabe de magia astral traducido al castellano y al latín en la corte de Alfonso X. Enseña a fabricar talismanes que captan la influencia de los astros.",
+"q": "Picatrix",
+"wiki": "Picatrix",
+"man": "astrologia"
+},
+{
+"id": "clavicula",
+"n": "Clavícula de Salomón",
+"f": "s. XIV–XV",
+"y": 1450,
+"au": "Anónimo (atribuido a Salomón)",
+"p": [
+"mathers"
+],
+"corr": [
+"gd"
+],
+"res": "El grimorio más difundido de Europa: purificaciones, círculos, pentáculos planetarios e instrumentos del mago. Mathers publicó una edición inglesa en 1889.",
+"q": "Key of Solomon",
+"wiki": "Clavícula de Salomón"
+},
+{
+"id": "goetia",
+"n": "Lemegeton · Ars Goetia",
+"f": "s. XVII",
+"y": 1650,
+"au": "Anónimo",
+"p": [
+"mathers",
+"crowley"
+],
+"corr": [
+"gd"
+],
+"res": "La Clavícula Menor de Salomón, cuya primera parte cataloga 72 espíritus con sus sellos. La edición de Mathers y Crowley de 1904 la hizo célebre en el ocultismo moderno.",
+"q": "Lemegeton Goetia",
+"wiki": "Ars Goetia"
+},
+{
+"id": "abramelin",
+"n": "El libro de Abramelín",
+"f": "s. XV (manuscritos del XVIII)",
+"y": 1458,
+"au": "Abraham de Worms (atribuido)",
+"p": [
+"mathers",
+"crowley"
+],
+"corr": [
+"gd",
+"thel"
+],
+"res": "Describe un retiro de seis meses para obtener el «conocimiento y conversación del Santo Ángel Guardián». Crowley lo intentó en Boleskine y lo convirtió en la meta central de su sistema.",
+"q": "Abramelin magic",
+"wiki": "El libro de la magia sagrada de Abramelín el mago"
+},
+{
+"id": "occulta",
+"n": "De occulta philosophia",
+"f": "1533",
+"y": 1533,
+"au": "Heinrich Cornelius Agrippa",
+"p": [
+"agrippa"
+],
+"corr": [
+"herm",
+"cab",
+"astro"
+],
+"res": "Tres libros que sistematizan toda la magia del Renacimiento: natural, celeste y ceremonial. Sus tablas de correspondencias fueron el manual de referencia durante tres siglos.",
+"q": "Agrippa De occulta philosophia",
+"wiki": "De occulta philosophia libri tres"
+},
+{
+"id": "monas",
+"n": "Monas Hieroglyphica",
+"f": "1564",
+"y": 1564,
+"au": "John Dee",
+"p": [
+"dee"
+],
+"corr": [
+"herm",
+"alq"
+],
+"res": "Veinticuatro teoremas que derivan todo el cosmos de un solo glifo que reúne Luna, Sol, elementos y fuego. El signo reaparece en las Bodas Químicas rosacruces.",
+"q": "Monas Hieroglyphica Dee",
+"wiki": "Monas Hieroglyphica"
+},
+{
+"id": "fama",
+"n": "Fama Fraternitatis",
+"f": "1614",
+"y": 1614,
+"au": "Anónimo (círculo de Tubinga)",
+"p": [
+"andreae",
+"fludd"
+],
+"corr": [
+"rosa"
+],
+"res": "El primer manifiesto rosacruz: narra la vida de Christian Rosenkreutz y el hallazgo de su tumba, e invita a los sabios a una reforma universal. Provocó una tormenta de respuestas en toda Europa.",
+"q": "Fama Fraternitatis",
+"wiki": "Fama Fraternitatis"
+},
+{
+"id": "bodas",
+"n": "Las bodas químicas de Christian Rosenkreutz",
+"f": "1616",
+"y": 1616,
+"au": "Johann Valentin Andreae",
+"p": [
+"andreae"
+],
+"corr": [
+"rosa",
+"alq"
+],
+"res": "Novela alegórica en siete días en que Rosenkreutz asiste a las bodas de un rey y una reina en un castillo. Es a la vez un relato iniciático y una descripción velada de la Gran Obra.",
+"q": "Chymical Wedding of Christian Rosenkreutz",
+"wiki": "Bodas químicas de Christian Rosenkreutz"
+},
+{
+"id": "aurora",
+"n": "Aurora",
+"f": "1612",
+"y": 1612,
+"au": "Jakob Böhme",
+"p": [
+"bohme"
+],
+"corr": [
+"mart"
+],
+"res": "El primer libro del zapatero de Görlitz, escrito tras una visión. Expone un Dios que se engendra a sí mismo a partir de un abismo sin fondo y marcó a la teosofía cristiana y al idealismo alemán.",
+"q": "Jakob Boehme Aurora",
+"wiki": "Jakob Böhme"
+},
+{
+"id": "cielo",
+"n": "Del cielo y del infierno",
+"f": "1758",
+"y": 1758,
+"au": "Emanuel Swedenborg",
+"p": [
+"swedenborg"
+],
+"corr": [
+"esp"
+],
+"res": "Relato de lo que Swedenborg afirmaba haber visto en el mundo de los espíritus durante años de visiones. Anticipó la cosmología del espiritismo y fascinó a Blake, Balzac y Kant.",
+"q": "Swedenborg Heaven and Hell",
+"wiki": "Emanuel Swedenborg"
+},
+{
+"id": "espiritus",
+"n": "El libro de los espíritus",
+"f": "1857",
+"y": 1857,
+"au": "Allan Kardec",
+"p": [
+"kardec"
+],
+"corr": [
+"esp"
+],
+"res": "Mil diecinueve preguntas respondidas, según Kardec, por espíritus a través de médiums. Es la obra fundacional del espiritismo y sigue siendo muy leída en Brasil.",
+"q": "Kardec Le livre des esprits",
+"wiki": "El libro de los espíritus"
+},
+{
+"id": "dogma",
+"n": "Dogma y ritual de la alta magia",
+"f": "1854–1856",
+"y": 1855,
+"au": "Éliphas Lévi",
+"p": [
+"levi"
+],
+"corr": [
+"herm",
+"cab"
+],
+"res": "Une cábala, tarot y magia ceremonial en un sistema coherente; aquí aparece el dibujo de Baphomet. Es el libro con que empieza el ocultismo moderno.",
+"q": "Eliphas Levi Dogme et rituel de la haute magie",
+"wiki": "Dogma y ritual de la alta magia"
+},
+{
+"id": "isis",
+"n": "Isis sin velo",
+"f": "1877",
+"y": 1877,
+"au": "Helena P. Blavatsky",
+"p": [
+"blavatsky"
+],
+"corr": [
+"teos"
+],
+"res": "Dos volúmenes contra el materialismo científico y la teología dogmática, que buscan una sabiduría antigua común a todas las religiones. Fue un éxito inmediato y lanzó la Teosofía.",
+"q": "Isis Unveiled Blavatsky",
+"wiki": "Isis sin velo"
+},
+{
+"id": "doctrina",
+"n": "La doctrina secreta",
+"f": "1888",
+"y": 1888,
+"au": "Helena P. Blavatsky",
+"p": [
+"blavatsky"
+],
+"corr": [
+"teos"
+],
+"res": "Comentario a las supuestas Estancias de Dzyan: cosmogénesis, ciclos y razas raíz. Es la obra mayor de la Teosofía y fuente de buena parte de la espiritualidad del siglo XX.",
+"q": "The Secret Doctrine Blavatsky",
+"wiki": "La doctrina secreta"
+},
+{
+"id": "kybalion",
+"n": "El Kybalion",
+"f": "1908",
+"y": 1908,
+"au": "«Tres iniciados» (William W. Atkinson)",
+"p": [
+"hermes"
+],
+"corr": [
+"herm"
+],
+"res": "Presenta siete «principios herméticos». Pese a su nombre, no procede de la Antigüedad: es una obra del Nuevo Pensamiento estadounidense, hoy atribuida a Atkinson.",
+"q": "The Kybalion",
+"wiki": "El Kybalion"
+},
+{
+"id": "legis",
+"n": "Liber AL vel Legis (El libro de la ley)",
+"f": "1904",
+"y": 1904,
+"au": "Aleister Crowley (dictado por Aiwass, según él)",
+"p": [
+"crowley"
+],
+"corr": [
+"thel"
+],
+"res": "Tres capítulos que Crowley dijo haber recibido en El Cairo de una entidad llamada Aiwass. Proclama la era de Horus y la ley «Haz tu voluntad será toda la Ley».",
+"q": "Liber AL vel Legis",
+"wiki": "Liber AL vel Legis"
+},
+{
+"id": "magick",
+"n": "Magick in Theory and Practice",
+"f": "1929",
+"y": 1929,
+"au": "Aleister Crowley",
+"p": [
+"crowley"
+],
+"corr": [
+"thel"
+],
+"res": "Expone la magia como «ciencia y arte de causar cambios conforme a la voluntad». Es el tratado más sistemático de Crowley y la base de Liber ABA.",
+"q": "Crowley Magick in Theory and Practice",
+"wiki": "Magick (libro)"
+},
+{
+"id": "tarotbohemios",
+"n": "El tarot de los bohemios",
+"f": "1889",
+"y": 1889,
+"au": "Papus",
+"p": [
+"papus",
+"levi"
+],
+"corr": [
+"cab",
+"mart"
+],
+"res": "Sistematiza la relación entre los 22 arcanos mayores, las letras hebreas y el Árbol de la Vida siguiendo a Lévi, con ilustraciones de Oswald Wirth.",
+"q": "Papus Tarot of the Bohemians",
+"wiki": "Papus",
+"man": "tarot"
+},
+{
+"id": "pictorialkey",
+"n": "The Pictorial Key to the Tarot",
+"f": "1910",
+"y": 1910,
+"au": "Arthur E. Waite (ilustr. Pamela C. Smith)",
+"p": [
+"waite",
+"smith"
+],
+"corr": [
+"gd"
+],
+"res": "Guía del mazo Rider-Waite-Smith, el primero con escenas ilustradas en todos los arcanos menores. Es el modelo de casi todos los tarots actuales.",
+"q": "Waite Pictorial Key to the Tarot",
+"wiki": "Tarot Rider-Waite",
+"man": "tarot"
+},
+{
+"id": "cabalamistica",
+"n": "La cábala mística",
+"f": "1935",
+"y": 1935,
+"au": "Dion Fortune",
+"p": [
+"fortune"
+],
+"corr": [
+"gd",
+"cab"
+],
+"res": "Explica el Árbol de la Vida como mapa de la psique y del cosmos según la tradición de la Golden Dawn. Sigue siendo una de las introducciones más leídas a la cábala hermética.",
+"q": "Dion Fortune Mystical Qabalah",
+"wiki": "Dion Fortune"
+},
+{
+"id": "goldendawn",
+"n": "The Golden Dawn",
+"f": "1937–1940",
+"y": 1937,
+"au": "Israel Regardie",
+"p": [
+"regardie",
+"mathers"
+],
+"corr": [
+"gd"
+],
+"res": "Cuatro volúmenes con los rituales y enseñanzas de la Golden Dawn, publicados por Regardie rompiendo el secreto de la orden. Hizo accesible su sistema a todo el mundo.",
+"q": "Regardie The Golden Dawn",
+"wiki": "Israel Regardie"
+},
+{
+"id": "misterio",
+"n": "El misterio de las catedrales",
+"f": "1926",
+"y": 1926,
+"au": "Fulcanelli",
+"p": [
+"fulcanelli"
+],
+"corr": [
+"alq"
+],
+"res": "Lee la escultura de Notre-Dame de París y otras catedrales góticas como un tratado alquímico en piedra. La identidad de su autor sigue sin aclararse.",
+"q": "Fulcanelli Le Mystère des cathédrales",
+"wiki": "El misterio de las catedrales"
+},
+{
+"id": "aradia",
+"n": "Aradia o el evangelio de las brujas",
+"f": "1899",
+"y": 1899,
+"au": "Charles G. Leland",
+"p": [
+"gardner"
+],
+"corr": [
+"wicca"
+],
+"res": "Supuesto texto de una brujería toscana que adora a Diana y a su hija Aradia. Su autenticidad es dudosa, pero influyó mucho en la Wicca.",
+"q": "Leland Aradia Gospel of the Witches",
+"wiki": "Aradia o el evangelio de las brujas"
+},
+{
+"id": "witchcraft",
+"n": "Witchcraft Today",
+"f": "1954",
+"y": 1954,
+"au": "Gerald Gardner",
+"p": [
+"gardner"
+],
+"corr": [
+"wicca"
+],
+"res": "Presenta la Wicca como superviviente de un antiguo culto pagano, siguiendo a Margaret Murray. Es el libro que dio a conocer públicamente la brujería moderna.",
+"q": "Gerald Gardner Witchcraft Today",
+"wiki": "Gerald Gardner"
+},
+{
+"id": "placer",
+"n": "The Book of Pleasure",
+"f": "1913",
+"y": 1913,
+"au": "Austin Osman Spare",
+"p": [
+"spare"
+],
+"corr": [
+"caos"
+],
+"res": "Expone el método de los sigilos: condensar un deseo en un signo y olvidarlo para que actúe en el inconsciente. Fue redescubierto por la magia del caos.",
+"q": "Austin Osman Spare Book of Pleasure",
+"wiki": "Austin Osman Spare"
+},
+{
+"id": "librorojo",
+"n": "El libro rojo",
+"f": "1914–1930 (publicado en 2009)",
+"y": 1914,
+"au": "Carl Gustav Jung",
+"p": [
+"jung"
+],
+"corr": [
+"psi"
+],
+"res": "Diario ilustrado de las visiones que Jung provocó durante su crisis de 1913. Es la fuente secreta de su teoría de los arquetipos y del inconsciente colectivo.",
+"q": "Jung Red Book Liber Novus",
+"wiki": "El libro rojo (Jung)"
+},
+{
+"id": "bruno",
+"n": "Giordano Bruno y la tradición hermética",
+"f": "1964",
+"y": 1964,
+"au": "Frances A. Yates",
+"p": [
+"yates",
+"bruno"
+],
+"corr": [
+"acad",
+"herm"
+],
+"res": "Estudio que leyó a Bruno como un mago hermético y no como un mártir de la ciencia. Fundó el estudio académico del esoterismo, aunque su tesis hoy se discute.",
+"q": "Frances Yates Giordano Bruno Hermetic Tradition",
+"wiki": "Frances Yates"
+},
+{
+"id": "tendencias",
+"n": "Las grandes tendencias de la mística judía",
+"f": "1941",
+"y": 1941,
+"au": "Gershom Scholem",
+"p": [
+"scholem"
+],
+"corr": [
+"acad",
+"cab"
+],
+"res": "Historia crítica de la mística judía desde la merkabá hasta el jasidismo. Convirtió la cábala en objeto de estudio académico.",
+"q": "Scholem Major Trends in Jewish Mysticism",
+"wiki": "Gershom Scholem"
+},
+{
+"id": "tetrabiblos",
+"n": "Tetrabiblos",
+"f": "s. II",
+"y": 150,
+"au": "Claudio Ptolomeo",
+"p": [
+"ptolomeo"
+],
+"corr": [
+"astro"
+],
+"man": "astrologia",
+"res": "Tratado en cuatro libros que fundamenta la astrología en la física de Aristóteles: cualidades de planetas y signos, astrología mundana y cartas natales. Fue el manual de referencia durante quince siglos.",
+"q": "Ptolemy Tetrabiblos",
+"wiki": "Tetrabiblos"
+},
+{
+"id": "antologias",
+"n": "Antologías",
+"f": "s. II",
+"y": 175,
+"au": "Vettius Valens",
+"p": [],
+"corr": [
+"astro"
+],
+"man": "astrologia",
+"res": "La mayor colección conservada de astrología helenística práctica: técnicas de predicción ilustradas con más de cien horóscopos reales de clientes.",
+"q": "Vettius Valens Anthologies",
+"wiki": "Vettius Valens"
+},
+{
+"id": "granintroduccion",
+"n": "Gran introducción a la astrología",
+"f": "c. 848",
+"y": 848,
+"au": "Abu Ma'shar",
+"p": [
+"abumashar"
+],
+"corr": [
+"astro"
+],
+"man": "astrologia",
+"res": "Síntesis de la astrología griega, persa e india que defiende su carácter científico. Traducida al latín en el siglo XII, fue la puerta de la astrología a la Europa medieval.",
+"q": "Abu Ma'shar Great Introduction astrology",
+"wiki": "Albumasar"
+},
+{
+"id": "christianastrology",
+"n": "Christian Astrology",
+"f": "1647",
+"y": 1647,
+"au": "William Lilly",
+"p": [
+"lilly",
+"ashmole"
+],
+"corr": [
+"astro"
+],
+"man": "astrologia",
+"res": "Primer gran manual de astrología en inglés. Su segundo libro sistematiza la astrología horaria, que responde una pregunta concreta con el cielo del momento; los astrólogos tradicionales lo siguen usando.",
+"q": "Lilly Christian Astrology 1647",
+"wiki": "William Lilly"
+},
+{
+"id": "astrologyforall",
+"n": "Astrology for All",
+"f": "1899",
+"y": 1899,
+"au": "Alan Leo",
+"p": [
+"alanleo"
+],
+"corr": [
+"astro",
+"teos"
+],
+"man": "astrologia",
+"res": "Manual divulgativo que simplifica la astrología y la centra en el carácter y en el signo solar, con la teosofía como fondo. Abrió el camino a la astrología popular del siglo XX.",
+"q": "Alan Leo Astrology for All",
+"wiki": "Alan Leo"
+},
+{
+"id": "astropersonalidad",
+"n": "La astrología de la personalidad",
+"f": "1936",
+"y": 1936,
+"au": "Dane Rudhyar",
+"p": [
+"rudhyar",
+"jung"
+],
+"corr": [
+"astro",
+"psi"
+],
+"man": "astrologia",
+"res": "Reinterpreta la astrología con la psicología de Jung y la filosofía holística: la carta natal como semilla del potencial humano y no como destino.",
+"q": "Rudhyar The Astrology of Personality",
+"wiki": "Dane Rudhyar"
+},
+{
+"id": "saturnogreene",
+"n": "Saturno",
+"f": "1976",
+"y": 1976,
+"au": "Liz Greene",
+"p": [],
+"corr": [
+"astro",
+"psi"
+],
+"man": "astrologia",
+"res": "Lectura junguiana de Saturno como sombra y maestro interior. Consolidó la astrología psicológica de finales del siglo XX.",
+"q": "Liz Greene Saturn A New Look at an Old Devil",
+"wiki": "Liz Greene"
+},
+{
+"id": "mondeprimitif",
+"n": "El mundo primitivo, volumen VIII",
+"f": "1781",
+"y": 1781,
+"au": "Antoine Court de Gébelin",
+"p": [
+"courtdegebelin"
+],
+"corr": [
+"herm",
+"mason"
+],
+"man": "tarot",
+"res": "Afirma que el tarot es el libro de Thot, un saber egipcio escondido en un juego de cartas. La tesis era falsa, pero dio origen a todo el tarot ocultista.",
+"q": "Court de Gébelin Monde primitif tarot",
+"wiki": "Antoine Court de Gébelin"
+},
+{
+"id": "etteillamanual",
+"n": "Manera de recrearse con el juego de cartas llamado tarot",
+"f": "1783–1785",
+"y": 1785,
+"au": "Etteilla",
+"p": [
+"etteilla"
+],
+"corr": [
+"herm",
+"astro"
+],
+"man": "tarot",
+"res": "Primer manual de cartomancia con tarot: da significados derechos e invertidos a cada carta y prepara el primer mazo diseñado para adivinar.",
+"q": "Etteilla Manière de se récréer tarots",
+"wiki": "Etteilla"
+},
+{
+"id": "librothoth",
+"n": "El libro de Thoth",
+"f": "1944",
+"y": 1944,
+"au": "Aleister Crowley",
+"p": [
+"crowley"
+],
+"corr": [
+"thel",
+"gd"
+],
+"man": "tarot",
+"res": "Manual del tarot de Thoth: expone las correspondencias cabalísticas, astrológicas y alquímicas de las 78 cartas según la Thelema, y renombra arcanos como la Lujuria, el Ajuste, el Arte o el Eón.",
+"q": "Crowley Book of Thoth",
+"wiki": "Tarot Thoth"
+},
+{
+"id": "casetarot",
+"n": "The Tarot: A Key to the Wisdom of the Ages",
+"f": "1947",
+"y": 1947,
+"au": "Paul Foster Case",
+"p": [
+"case"
+],
+"corr": [
+"gd",
+"cab"
+],
+"man": "tarot",
+"res": "Explica los arcanos mayores como claves de la cábala hermética y de la psicología espiritual, con un mazo para colorear que el estudiante completa.",
+"q": "Paul Foster Case The Tarot Key to the Wisdom of the Ages",
+"wiki": "Paul Foster Case"
+},
+{
+"id": "juegotarot",
+"n": "The Game of Tarot",
+"f": "1980",
+"y": 1980,
+"au": "Michael Dummett",
+"p": [],
+"corr": [
+"acad"
+],
+"man": "tarot",
+"res": "Historia documental del tarot como juego de cartas desde el siglo XV. Demostró el origen italiano del mazo y desmontó el mito egipcio.",
+"q": "Dummett The Game of Tarot",
+"wiki": "Michael Dummett"
+},
+{
+"id": "78grados",
+"n": "78 grados de sabiduría",
+"f": "1980–1983",
+"y": 1980,
+"au": "Rachel Pollack",
+"p": [
+"pollack",
+"waite",
+"smith"
+],
+"corr": [
+"gd",
+"psi"
+],
+"man": "tarot",
+"res": "Lectura carta a carta del tarot Rider-Waite-Smith como viaje psicológico y espiritual, con influencia de Jung. Es el manual moderno más citado.",
+"q": "Rachel Pollack Seventy-Eight Degrees of Wisdom",
+"wiki": "Rachel Pollack"
+},
+{
+"id": "tarotforyourself",
+"n": "Tarot for Your Self",
+"f": "1984",
+"y": 1984,
+"au": "Mary K. Greer",
+"p": [],
+"corr": [
+"psi"
+],
+"man": "tarot",
+"res": "Propone el tarot como herramienta de autoconocimiento y escritura personal, no de predicción. Incluye el método de las cartas de nacimiento.",
+"q": "Mary K. Greer Tarot for Your Self",
+"wiki": "Tarot"
+},
+{
+"id": "viatarot",
+"n": "La vía del tarot",
+"f": "2004",
+"y": 2004,
+"au": "Alejandro Jodorowsky y Marianne Costa",
+"p": [
+"jodorowsky"
+],
+"corr": [
+"psi",
+"herm"
+],
+"man": "tarot",
+"res": "Estudio del tarot de Marsella restaurado como lenguaje simbólico y herramienta terapéutica, con su lectura de la numerología y los colores.",
+"q": "Jodorowsky Costa La vía del tarot",
+"wiki": "Alejandro Jodorowsky"
+}
 ]

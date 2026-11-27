@@ -846,6 +846,62 @@
 "y": "2001",
 "ed": "Princeton University Press",
 "g": "Influyentes"
+},
+"decker2002": {
+"a": "Decker, Ronald & Dummett, Michael",
+"t": "A History of the Occult Tarot, 1870–1970",
+"y": "2002",
+"ed": "Duckworth",
+"g": "Tarot"
+},
+"pingree1968": {
+"a": "Pingree, David",
+"t": "The Thousands of Abū Ma'shar",
+"y": "1968",
+"ed": "Warburg Institute",
+"g": "Astrología"
+},
+"curry1989": {
+"a": "Curry, Patrick",
+"t": "Prophecy and Power: Astrology in Early Modern England",
+"y": "1989",
+"ed": "Princeton University Press",
+"g": "Astrología"
+},
+"curry1992": {
+"a": "Curry, Patrick",
+"t": "A Confusion of Prophets: Victorian and Edwardian Astrology",
+"y": "1992",
+"ed": "Collins & Brown",
+"g": "Astrología"
+},
+"carlson1985": {
+"a": "Carlson, Shawn",
+"t": "«A double-blind test of astrology», Nature 318",
+"y": "1985",
+"ed": "Nature Publishing Group",
+"g": "Astrología"
+},
+"ptolomeo1940": {
+"a": "Ptolomeo, Claudio (trad. F. E. Robbins)",
+"t": "Tetrabiblos (fuente primaria)",
+"y": "1940",
+"ed": "Harvard University Press, Loeb Classical Library",
+"g": "Astrología"
+},
+"lilly1647": {
+"a": "Lilly, William",
+"t": "Christian Astrology (fuente primaria)",
+"y": "1647",
+"ed": "Londres, John Partridge & Humphrey Blunden",
+"g": "Astrología"
+},
+"pollack1980": {
+"a": "Pollack, Rachel",
+"t": "Seventy-Eight Degrees of Wisdom (fuente primaria)",
+"y": "1980–1983",
+"ed": "Aquarian Press",
+"g": "Tarot"
 }
 },
 "corr": {
@@ -1260,12 +1316,36 @@
 ],
 "hubbard": [
 "pendle2005"
+],
+"ptolomeo": [
+"ptolomeo1940",
+"tester1987"
+],
+"abumashar": [
+"pingree1968",
+"campion2009"
+],
+"lilly": [
+"lilly1647",
+"curry1989"
+],
+"alanleo": [
+"curry1992",
+"campion2009"
+],
+"rudhyar": [
+"campion2009"
+],
+"pollack": [
+"pollack1980",
+"farley2009"
 ]
 },
 "tema": {
 "tarot": [
 "dummett1980",
 "ddd1996",
+"decker2002",
 "farley2009",
 "waite1910",
 "crowley1944"
@@ -1293,6 +1373,13 @@
 "faivre1994",
 "hanegraaff2012",
 "stuckrad2005"
+],
+"astrologia": [
+"tester1987",
+"campion2009",
+"curry1989",
+"ptolomeo1940",
+"carlson1985"
 ]
 },
 "sim": {

@@ -1,116 +1,3346 @@
 [
-{"id":"hermes","n":"Hermes Trismegisto","a":"Legendario","y0":null,"y1":null,"lg":{"n":"Alejandría, Egipto","lat":31.2001,"lon":29.9187},"corr":["herm","alq"],"rol":"Sabio mítico","res":"Figura legendaria que funde al dios egipcio Thot con el griego Hermes. Se le atribuyeron los textos herméticos, escritos en realidad en el Egipto romano. El Renacimiento lo creyó un sabio contemporáneo de Moisés.","cree":["Todo emana de una Mente divina única","Lo de arriba es como lo de abajo","El ser humano puede volverse divino por la gnosis"],"obras":["Corpus Hermeticum","Asclepio","Tabla de Esmeralda (atribuida)"],"wiki":"Hermes Trismegisto"},
-{"id":"pitagoras","n":"Pitágoras de Samos","a":"c. 570 – c. 495 a.C.","y0":-570,"y1":-495,"lg":{"n":"Samos, Grecia","lat":37.7546,"lon":26.9775},"corr":["neop"],"rol":"Filósofo y fundador de escuela","res":"Fundó en Crotona una comunidad de vida filosófica y religiosa. Casi todo lo que sabemos de él procede de autores muy posteriores, que lo convirtieron en el arquetipo del sabio iniciado.","cree":["El número es el principio de la realidad","Transmigración de las almas","Armonía de las esferas"],"obras":["No dejó escritos; los Versos áureos le fueron atribuidos"],"wiki":"Pitágoras"},
-{"id":"plotino","n":"Plotino","a":"204 – 270","y0":204,"y1":270,"lg":{"n":"Licópolis (Asiut), Egipto","lat":27.1809,"lon":31.1837},"corr":["neop"],"rol":"Filósofo neoplatónico","res":"Formado en Alejandría, enseñó en Roma. Sus tratados, editados por Porfirio como Enéadas, describen la emanación desde lo Uno y el retorno místico del alma.","cree":["Lo Uno, el Intelecto y el Alma como hipóstasis","El alma puede unirse con lo Uno en éxtasis","La materia es el último grado de la emanación"],"obras":["Enéadas"],"wiki":"Plotino"},
-{"id":"jamblico","n":"Jámblico de Calcis","a":"c. 245 – c. 325","y0":245,"y1":325,"lg":{"n":"Calcis, Siria","lat":35.8333,"lon":37.05},"corr":["neop"],"rol":"Filósofo y teúrgo","res":"Discípulo de Porfirio, defendió que la filosofía sola no basta: los ritos teúrgicos, con símbolos y sustancias, unen el alma con los dioses. Influyó decisivamente en la magia renacentista.","cree":["La teúrgia supera a la contemplación","Los símbolos materiales tienen poder divino","Jerarquía de dioses, démones y héroes"],"obras":["Sobre los misterios de Egipto","Vida pitagórica"],"wiki":"Jámblico"},
-{"id":"zosimo","n":"Zósimo de Panópolis","a":"fl. c. 300","y0":300,"y1":null,"lg":{"n":"Panópolis (Ajmim), Egipto","lat":26.5622,"lon":31.7454},"corr":["alq","herm","gnos"],"rol":"Alquimista","res":"Uno de los primeros alquimistas con obra conservada. Describe aparatos de laboratorio y sueños visionarios en los que la transmutación es también purificación del alma.","cree":["La transmutación es material y espiritual","El agua divina como agente de la Obra","Visiones como guía del trabajo alquímico"],"obras":["Memorias auténticas","Sobre el instrumento y el horno"],"wiki":"Zósimo de Panópolis"},
-{"id":"llull","n":"Ramon Llull","a":"1232 – 1316","y0":1232,"y1":1316,"lg":{"n":"Palma de Mallorca","lat":39.5696,"lon":2.6502},"corr":["cab","acad"],"rol":"Filósofo y místico","res":"Tras una conversión, recibió en el Puig de Randa la idea de su Arte: un sistema combinatorio de principios divinos con figuras giratorias. Su lulismo marcó a Bruno, Agrippa y Leibniz; la alquimia lulista le fue atribuida después.","cree":["Un Arte universal puede demostrar la verdad a cualquier fe","La combinación de atributos divinos genera conocimiento","Figuras y ruedas como máquinas de pensar"],"obras":["Ars magna","Libro del gentil y los tres sabios","Llibre de meravelles"],"wiki":"Ramon Llull"},
-{"id":"abulafia","n":"Abraham Abulafia","a":"1240 – c. 1291","y0":1240,"y1":1291,"lg":{"n":"Zaragoza","lat":41.6488,"lon":-0.8891},"corr":["cab"],"rol":"Cabalista extático","res":"Fundador de la cábala profética o extática, basada en la permutación de letras, la respiración y la meditación del Nombre divino para alcanzar la profecía.","cree":["La combinación de letras produce estados proféticos","El Nombre divino como objeto de meditación","La unión del intelecto humano con el Intelecto Agente"],"obras":["Or ha-Sejel","Jayé ha-Olam ha-Bá"],"wiki":"Abraham Abulafia"},
-{"id":"moises","n":"Moisés de León","a":"c. 1240 – 1305","y0":1240,"y1":1305,"lg":{"n":"León, Castilla","lat":42.5987,"lon":-5.5671},"corr":["cab"],"rol":"Cabalista","res":"Vivió en Guadalajara y Ávila. Difundió el Zóhar presentándolo como obra antigua de Simón bar Yojai; la investigación moderna, desde Scholem, lo considera su autor principal.","cree":["Las diez sefirot como estructura de la divinidad","Lo masculino y lo femenino en Dios (la Shejiná)","La Torá tiene un cuerpo y un alma secreta"],"obras":["Zóhar (atribuido)","Séfer ha-Rimón"],"wiki":"Moisés de León"},
-{"id":"flamel","n":"Nicolas Flamel","a":"c. 1330 – 1418","y0":1330,"y1":1418,"lg":{"n":"París","lat":48.8634,"lon":2.3542},"corr":["alq"],"rol":"Escribano (alquimista legendario)","res":"Escribano parisino próspero y real. Dos siglos después de su muerte se le atribuyó haber logrado la Piedra filosofal, y su leyenda creció hasta la literatura juvenil actual.","cree":["(Atribuido) La Piedra lograda tras descifrar el libro de Abraham el Judío","(Atribuido) Lectura alquímica de jeroglíficos en el cementerio de los Inocentes"],"obras":["Livre des figures hiéroglyphiques (1612, atribución tardía)"],"wiki":"Nicolas Flamel"},
-{"id":"ficino","n":"Marsilio Ficino","a":"1433 – 1499","y0":1433,"y1":1499,"lg":{"n":"Figline Valdarno","lat":43.6198,"lon":11.4691},"corr":["herm","neop","astro"],"rol":"Filósofo y traductor","res":"Por encargo de Cosimo de Médici tradujo el Corpus Hermeticum (1463) antes que a Platón. Desde la villa de Careggi impulsó el platonismo florentino y una magia astral para la salud del alma.","cree":["Prisca theologia: Hermes, Zoroastro y Platón transmiten una misma verdad","El spiritus mundi enlaza astros y almas","Música y talismanes atraen influencias celestes"],"obras":["Pimander (traducción, 1463/1471)","Theologia Platonica","De vita libri tres"],"wiki":"Marsilio Ficino"},
-{"id":"pico","n":"Giovanni Pico della Mirandola","a":"1463 – 1494","y0":1463,"y1":1494,"lg":{"n":"Mirandola","lat":44.8869,"lon":11.0661},"corr":["cab","herm","neop"],"rol":"Filósofo","res":"Propuso debatir en Roma 900 tesis (1486) que unían filosofía, magia y cábala. Fue condenado, pero fundó la cábala cristiana y escribió el célebre discurso sobre la dignidad humana.","cree":["La cábala confirma la verdad cristiana","La magia natural es la consumación de la filosofía","El ser humano no tiene lugar fijo: elige lo que es"],"obras":["Conclusiones (900 tesis)","Oratio de hominis dignitate","Heptaplus"],"wiki":"Giovanni Pico della Mirandola"},
-{"id":"agrippa","n":"Heinrich Cornelius Agrippa","a":"1486 – 1535","y0":1486,"y1":1535,"lg":{"n":"Colonia","lat":50.9375,"lon":6.9603},"corr":["herm","cab","astro"],"rol":"Erudito y mago","res":"Su De occulta philosophia (1533) es la gran enciclopedia de la magia renacentista: magia natural, celeste y ceremonial, con cuadrados mágicos, sellos planetarios y alfabetos.","cree":["El mundo tiene tres niveles: elemental, celeste e intelectual","Las virtudes ocultas descienden por correspondencias","El mago asciende por los tres mundos"],"obras":["De occulta philosophia libri tres","De incertitudine et vanitate scientiarum"],"wiki":"Heinrich Cornelius Agrippa"},
-{"id":"paracelso","n":"Paracelso","a":"1493 – 1541","y0":1493,"y1":1541,"lg":{"n":"Einsiedeln, Suiza","lat":47.127,"lon":8.7517},"corr":["alq","herm"],"rol":"Médico y alquimista","res":"Theophrastus von Hohenheim rompió con la medicina de Galeno y llevó la alquimia al tratamiento de enfermedades. Formuló la tria prima y una cosmología de espíritus elementales.","cree":["Azufre, mercurio y sal componen todos los cuerpos","El médico debe leer las signaturas de la naturaleza","Existen espíritus elementales: gnomos, ondinas, silfos y salamandras"],"obras":["Paragranum","Astronomia magna","Liber de nymphis, sylphis, pygmaeis et salamandris"],"wiki":"Paracelso"},
-{"id":"nostradamus","n":"Nostradamus","a":"1503 – 1566","y0":1503,"y1":1566,"lg":{"n":"Saint-Rémy-de-Provence","lat":43.7894,"lon":4.8317},"corr":["astro"],"rol":"Boticario y vidente","res":"Michel de Nostredame publicó en 1555 Les Prophéties, cuartetas oscuras que se reinterpretan tras cada gran acontecimiento. Fue astrólogo de Catalina de Médici.","cree":["La astrología judiciaria permite prever el porvenir","La visión profética como don divino"],"obras":["Les Prophéties (1555)","Almanaques"],"wiki":"Nostradamus"},
-{"id":"luria","n":"Isaac Luria","a":"1534 – 1572","y0":1534,"y1":1572,"lg":{"n":"Jerusalén","lat":31.7683,"lon":35.2137},"corr":["cab"],"rol":"Cabalista","res":"En apenas dos años en Safed formó la cábala luriánica, transmitida por su discípulo Jaim Vital: una mitología cósmica de contracción, ruptura y reparación.","cree":["Tsimtsum: Dios se contrae para dejar espacio al mundo","Shevirat ha-kelim: la ruptura de los vasos","Tikún: la reparación del mundo por la acción humana"],"obras":["Etz Jaim (redactado por Jaim Vital)"],"wiki":"Isaac Luria"},
-{"id":"dee","n":"John Dee","a":"1527 – 1608/9","y0":1527,"y1":1609,"lg":{"n":"Londres","lat":51.5072,"lon":-0.1276},"corr":["herm","cab","alq","astro"],"rol":"Matemático y mago","res":"Consejero de Isabel I, matemático y dueño de la mayor biblioteca de Inglaterra en Mortlake. Con Edward Kelley mantuvo sesiones con ángeles de las que nació el sistema enoquiano.","cree":["La matemática revela la estructura divina","Los ángeles pueden enseñar la lengua de Adán","La Mónada resume todo el saber en un signo"],"obras":["Monas Hieroglyphica (1564)","Prefacio a Euclides (1570)","Diarios espirituales"],"wiki":"John Dee"},
-{"id":"kelley","n":"Edward Kelley","a":"1555 – 1597/8","y0":1555,"y1":1598,"lg":{"n":"Worcester","lat":52.192,"lon":-2.22},"corr":["alq"],"rol":"Médium y alquimista","res":"Vidente de John Dee en las conversaciones angélicas. En Bohemia se hizo famoso como alquimista en la corte de Rodolfo II, que terminó encarcelándolo.","cree":["Visión en la piedra de obsidiana (scrying)","Transmutación mediante el polvo rojo"],"obras":["Tractatus duo egregii de lapide philosophorum (atribuido)"],"wiki":"Edward Kelley"},
-{"id":"bruno","n":"Giordano Bruno","a":"1548 – 1600","y0":1548,"y1":1600,"lg":{"n":"Nola","lat":40.926,"lon":14.5297},"corr":["herm","neop"],"rol":"Filósofo","res":"Fraile dominico que defendió un universo infinito con mundos innumerables, usó el arte de la memoria y la magia hermética, y fue quemado por la Inquisición en Roma en 1600.","cree":["Universo infinito y pluralidad de mundos","Un alma del mundo anima toda la materia","El arte de la memoria transforma la mente"],"obras":["De umbris idearum","La cena de las cenizas","Del infinito, universo y mundos"],"wiki":"Giordano Bruno"},
-{"id":"fludd","n":"Robert Fludd","a":"1574 – 1637","y0":1574,"y1":1637,"lg":{"n":"Bearsted, Kent","lat":51.2752,"lon":0.5768},"corr":["rosa","herm","alq"],"rol":"Médico y filósofo","res":"Defensor público de los rosacruces y autor de enormes tratados ilustrados sobre macrocosmos y microcosmos. Polemizó con Kepler y Mersenne.","cree":["El universo es una armonía musical entre luz y tinieblas","El microcosmos humano refleja el macrocosmos","La Biblia contiene la verdadera filosofía natural"],"obras":["Utriusque cosmi historia","Apologia compendiaria"],"wiki":"Robert Fludd"},
-{"id":"bohme","n":"Jakob Böhme","a":"1575 – 1624","y0":1575,"y1":1624,"lg":{"n":"Alt Seidenberg, Silesia","lat":51.0167,"lon":15.0},"corr":["herm","alq"],"rol":"Místico zapatero","res":"Zapatero de Görlitz que, tras una visión, escribió sobre el nacimiento de Dios desde el Ungrund. Influyó en el pietismo, el romanticismo, Saint-Martin y Hegel.","cree":["El Ungrund: abismo sin fondo anterior a Dios","Las cosas tienen signaturas que revelan su esencia","El mal es parte del proceso de revelación divina"],"obras":["Aurora (1612)","De signatura rerum","Mysterium magnum"],"wiki":"Jakob Böhme"},
-{"id":"andreae","n":"Johann Valentin Andreae","a":"1586 – 1654","y0":1586,"y1":1654,"lg":{"n":"Herrenberg","lat":48.5967,"lon":8.8708},"corr":["rosa","alq"],"rol":"Teólogo luterano","res":"Reconoció ser autor de las Bodas químicas (1616) y probablemente estuvo detrás de los otros manifiestos, aunque luego los llamó un juego (ludibrium).","cree":["Una reforma cristiana universal del saber","La alegoría alquímica como camino espiritual","La sociedad ideal como comunidad cristiana (Christianopolis)"],"obras":["Bodas químicas de Christian Rosenkreuz (1616)","Christianopolis (1619)"],"wiki":"Johann Valentin Andreae"},
-{"id":"newton","n":"Isaac Newton","a":"1643 – 1727","y0":1643,"y1":1727,"lg":{"n":"Woolsthorpe, Lincolnshire","lat":52.8093,"lon":-0.6305},"corr":["alq"],"rol":"Físico y alquimista","res":"Además de los Principia, escribió más de un millón de palabras sobre alquimia y profecía bíblica. Keynes, que compró sus papeles, lo llamó «el último de los magos».","cree":["La alquimia revela fuerzas activas de la materia","La prisca sapientia ya conocía la gravedad","Las profecías de Daniel y el Apocalipsis pueden calcularse"],"obras":["Index chemicus (manuscrito)","Praxis (manuscrito)","Observations upon the Prophecies"],"wiki":"Isaac Newton","inf":"Ciencia"},
-{"id":"swedenborg","n":"Emanuel Swedenborg","a":"1688 – 1772","y0":1688,"y1":1772,"lg":{"n":"Estocolmo","lat":59.3293,"lon":18.0686},"corr":["herm"],"rol":"Científico y visionario","res":"Ingeniero de minas y anatomista que desde 1744 afirmó visitar el cielo y el infierno. Su doctrina de las correspondencias influyó en Blake, Balzac, Kardec y el esoterismo posterior.","cree":["Correspondencia entre mundo natural y espiritual","El cielo y el infierno son estados del alma","Los ángeles fueron seres humanos"],"obras":["Arcana Coelestia","Del cielo y del infierno (1758)"],"wiki":"Emanuel Swedenborg"},
-{"id":"saintgermain","n":"Conde de Saint-Germain","a":"? – 1784","y0":1691,"y1":1784,"lg":{"n":"Eckernförde (lugar de muerte)","lat":54.4697,"lon":9.8381},"corr":["alq","mason","teos"],"rol":"Aventurero","res":"Personaje cosmopolita de origen desconocido, músico y químico en las cortes del siglo XVIII. La teosofía lo convirtió después en un Maestro Ascendido inmortal.","cree":["(Atribuido) Elixir de longevidad","(Teosofía) Maestro de la Gran Fraternidad Blanca"],"obras":["La Très Sainte Trinosophie (atribución dudosa)"],"wiki":"Conde de Saint-Germain"},
-{"id":"saintmartin","n":"Louis-Claude de Saint-Martin","a":"1743 – 1803","y0":1743,"y1":1803,"lg":{"n":"Amboise","lat":47.4133,"lon":0.9825},"corr":["mart"],"rol":"Filósofo místico","res":"El «Filósofo Desconocido». Discípulo de Martinès de Pasqually, abandonó la teurgia por una vía interior del corazón y tradujo a Böhme al francés.","cree":["El ser humano es un ángel caído que debe reintegrarse","La vía interior supera los ritos externos","El hombre como clave para leer la naturaleza"],"obras":["Des erreurs et de la vérité","Tableau naturel","L'Homme de désir"],"wiki":"Louis Claude de Saint-Martin"},
-{"id":"cagliostro","n":"Alessandro Cagliostro","a":"1743 – 1795","y0":1743,"y1":1795,"lg":{"n":"Palermo","lat":38.1157,"lon":13.3615},"corr":["mason","alq"],"rol":"Aventurero y masón","res":"Giuseppe Balsamo recorrió Europa como curandero y fundador de una Masonería Egipcia. Implicado en el asunto del collar, murió preso de la Inquisición en San Leo.","cree":["Masonería egipcia con regeneración física y moral","Admisión de mujeres en logias de adopción"],"obras":["Rituel de la maçonnerie égyptienne"],"wiki":"Alessandro Cagliostro"},
-{"id":"kardec","n":"Allan Kardec","a":"1804 – 1869","y0":1804,"y1":1869,"lg":{"n":"Lyon","lat":45.764,"lon":4.8357},"corr":["esp"],"rol":"Pedagogo y codificador","res":"Hippolyte Léon Denizard Rivail compiló respuestas de médiums en El libro de los espíritus (1857). Su espiritismo, muy fuerte en Brasil, es una religión con millones de seguidores.","cree":["Los espíritus enseñan mediante médiums","Reencarnación y progreso moral","Caridad como vía de salvación"],"obras":["El libro de los espíritus (1857)","El libro de los médiums (1861)"],"wiki":"Allan Kardec"},
-{"id":"levi","n":"Éliphas Lévi","a":"1810 – 1875","y0":1810,"y1":1875,"lg":{"n":"París","lat":48.8566,"lon":2.3522},"corr":["mart","cab","herm"],"rol":"Ocultista","res":"Alphonse-Louis Constant, ex seminarista y socialista, reinventó la magia como ciencia de la voluntad y la luz astral. Dibujó el Baphomet y unió los arcanos del tarot a las letras hebreas.","cree":["La luz astral es el agente universal","La voluntad educada es el poder del mago","Los 22 arcanos mayores corresponden a las 22 letras hebreas"],"obras":["Dogme et rituel de la haute magie (1854–56)","Histoire de la magie (1860)"],"wiki":"Éliphas Lévi"},
-{"id":"blavatsky","n":"Helena Blavatsky","a":"1831 – 1891","y0":1831,"y1":1891,"lg":{"n":"Ekaterinoslav (Dnipró)","lat":48.4647,"lon":35.0462},"corr":["teos"],"rol":"Fundadora de la Sociedad Teosófica","res":"Viajera rusa que fundó en 1875 la Sociedad Teosófica con Olcott. Afirmó recibir enseñanzas de Mahatmas tibetanos; el informe Hodgson (1885) la acusó de fraude.","cree":["Maestros ocultos guían la evolución humana","Una Doctrina Secreta común a todas las religiones","Razas raíz y ciclos cósmicos"],"obras":["Isis sin velo (1877)","La doctrina secreta (1888)","La voz del silencio"],"wiki":"Helena Blavatsky"},
-{"id":"olcott","n":"Henry Steel Olcott","a":"1832 – 1907","y0":1832,"y1":1907,"lg":{"n":"Orange, Nueva Jersey","lat":40.7707,"lon":-74.2326},"corr":["teos"],"rol":"Cofundador y presidente de la ST","res":"Abogado y coronel que presidió la Sociedad Teosófica, trasladó su sede a Adyar y tuvo un papel clave en el renacimiento budista de Sri Lanka.","cree":["Fraternidad universal sin distinción de credo","El budismo como religión racional"],"obras":["Catecismo budista (1881)","Old Diary Leaves"],"wiki":"Henry Steel Olcott"},
-{"id":"besant","n":"Annie Besant","a":"1847 – 1933","y0":1847,"y1":1933,"lg":{"n":"Londres","lat":51.4613,"lon":-0.1383},"corr":["teos"],"rol":"Presidenta de la ST","res":"Librepensadora y activista que se convirtió a la teosofía y presidió la Sociedad desde 1907. Promovió a Krishnamurti como futuro Instructor del Mundo y apoyó la autonomía de la India.","cree":["Llegada de un Instructor del Mundo","Clarividencia aplicada al estudio de la materia (química oculta)"],"obras":["La sabiduría antigua","Química oculta (con Leadbeater)"],"wiki":"Annie Besant"},
-{"id":"westcott","n":"William Wynn Westcott","a":"1848 – 1925","y0":1848,"y1":1925,"lg":{"n":"Leamington Spa","lat":52.2852,"lon":-1.5201},"corr":["gd","rosa","mason"],"rol":"Médico forense y cofundador de la GD","res":"Forense de Londres y rosacruz masónico. Presentó los Manuscritos cifrados y las cartas de la supuesta Anna Sprengel para fundar la Golden Dawn en 1888.","cree":["Continuidad de una tradición rosacruz alemana","Estudio sistemático de la cábala"],"obras":["Traducción del Séfer Yetsirá (1887)","Numbers: Their Occult Power"],"wiki":"William Wynn Westcott"},
-{"id":"mathers","n":"S. L. MacGregor Mathers","a":"1854 – 1918","y0":1854,"y1":1918,"lg":{"n":"Londres","lat":51.545,"lon":-0.0553},"corr":["gd","cab"],"rol":"Cofundador y jefe de la GD","res":"Desarrolló los rituales y el currículo de la Golden Dawn y tradujo grimorios clave. Tras el cisma de 1900 fundó la Alpha et Omega desde París.","cree":["Los Jefes Secretos dirigen la Orden desde planos sutiles","El grimorio como manual de transformación"],"obras":["The Kabbalah Unveiled (1887)","La magia sagrada de Abramelín (trad., 1898)","La Llave de Salomón (trad.)"],"wiki":"Samuel Liddell MacGregor Mathers"},
-{"id":"moina","n":"Moina Mathers","a":"1865 – 1928","y0":1865,"y1":1928,"lg":{"n":"Ginebra","lat":46.2044,"lon":6.1432},"corr":["gd"],"rol":"Artista y maga","res":"Mina Bergson, hermana del filósofo Henri Bergson, fue la primera iniciada de la Golden Dawn y pintó gran parte de su simbología. Dirigió la Alpha et Omega tras la muerte de su marido.","cree":["Arte y visión como herramientas mágicas","Egipto como fuente de los misterios"],"obras":["Prefacio a The Kabbalah Unveiled (1926)"],"wiki":"Moina Mathers"},
-{"id":"papus","n":"Papus","a":"1865 – 1916","y0":1865,"y1":1916,"lg":{"n":"A Coruña","lat":43.3623,"lon":-8.4115},"corr":["mart","cab","astro"],"rol":"Médico y ocultista","res":"Gérard Encausse, nacido en A Coruña, refundó la Orden Martinista (c. 1891), dirigió la revista L'Initiation y escribió obras divulgativas muy leídas en el mundo hispano.","cree":["El tarot como clave absoluta de la ciencia oculta","Reintegración martinista del ser humano","Ocultismo como ciencia experimental"],"obras":["Le Tarot des Bohémiens (1889)","Traité méthodique de science occulte (1891)"],"wiki":"Papus"},
-{"id":"steiner","n":"Rudolf Steiner","a":"1861 – 1925","y0":1861,"y1":1925,"lg":{"n":"Donji Kraljevec, Croacia","lat":46.3667,"lon":16.6333},"corr":["antro","teos"],"rol":"Filósofo y fundador de la antroposofía","res":"Editor de Goethe y secretario de la sección alemana de la Sociedad Teosófica, se separó en 1912–13 para fundar la Sociedad Antroposófica. Construyó el Goetheanum en Dornach.","cree":["Ciencia espiritual con rigor del pensamiento","Cuerpos etérico y astral","Cristo como centro de la evolución"],"obras":["La filosofía de la libertad (1894)","Teosofía (1904)","La ciencia oculta (1910)"],"wiki":"Rudolf Steiner"},
-{"id":"waite","n":"Arthur Edward Waite","a":"1857 – 1942","y0":1857,"y1":1942,"lg":{"n":"Brooklyn, Nueva York","lat":40.6782,"lon":-73.9442},"corr":["gd","rosa","astro"],"rol":"Erudito y místico","res":"Historiador del ocultismo y miembro de la Golden Dawn, encargó a Pamela Colman Smith el tarot publicado por Rider en 1909, el más influyente del siglo XX.","cree":["Mística cristiana por encima de la magia","El Grial y la masonería como vías de unión"],"obras":["The Pictorial Key to the Tarot (1910)","The Holy Kabbalah","The Book of Ceremonial Magic"],"wiki":"Arthur Edward Waite"},
-{"id":"smith","n":"Pamela Colman Smith","a":"1878 – 1951","y0":1878,"y1":1951,"lg":{"n":"Pimlico, Londres","lat":51.4893,"lon":-0.1334},"corr":["gd","astro"],"rol":"Ilustradora","res":"Artista de la Golden Dawn que dibujó las 78 cartas del tarot Rider–Waite–Smith, incluidos los arcanos menores con escenas completas, algo poco común entonces.","cree":["Visión sinestésica: pintaba lo que oía en la música"],"obras":["Tarot Rider–Waite–Smith (1909)"],"wiki":"Pamela Colman Smith","inf":"Arte"},
-{"id":"yeats","n":"William Butler Yeats","a":"1865 – 1939","y0":1865,"y1":1939,"lg":{"n":"Dublín","lat":53.3498,"lon":-6.2603},"corr":["gd","teos"],"rol":"Poeta, Nobel 1923","res":"Pasó por la Sociedad Teosófica y fue miembro activo de la Golden Dawn durante décadas. Con su esposa George practicó escritura automática, de la que nació A Vision.","cree":["Los ciclos históricos y las fases de la luna","El símbolo como puerta a la memoria colectiva"],"obras":["A Vision (1925)","The Celtic Twilight"],"wiki":"William Butler Yeats","inf":"Literatura"},
-{"id":"crowley","n":"Aleister Crowley","a":"1875 – 1947","y0":1875,"y1":1947,"lg":{"n":"Royal Leamington Spa","lat":52.2852,"lon":-1.5201},"corr":["thel","gd","cab"],"rol":"Mago y fundador de Thelema","res":"Iniciado en la Golden Dawn en 1898, recibió en El Cairo en 1904 el Libro de la Ley. Dirigió la A∴A∴ y la OTO, y la prensa lo llamó «el hombre más perverso del mundo».","cree":["«Haz tu voluntad será toda la Ley»","El eón de Horus sucede a los de Isis y Osiris","Magick: ciencia y arte de producir cambios conforme a la voluntad"],"obras":["Liber AL vel Legis (1904)","Magick (Liber ABA)","El libro de Thoth (1944)","Diario de un drogadicto"],"wiki":"Aleister Crowley"},
-{"id":"reuss","n":"Theodor Reuss","a":"1855 – 1923","y0":1855,"y1":1923,"lg":{"n":"Augsburgo","lat":48.3705,"lon":10.8978},"corr":["thel","mason"],"rol":"Jefe de la OTO","res":"Cantante, periodista y masón irregular que dirigió la Ordo Templi Orientis y nombró a Crowley jefe de su rama británica en 1912.","cree":["Masonería de altos grados con un secreto sexual-mágico"],"obras":["Oriflamme (revista)"],"wiki":"Theodor Reuss"},
-{"id":"gurdjieff","n":"G. I. Gurdjieff","a":"c. 1866/77 – 1949","y0":1872,"y1":1949,"lg":{"n":"Alexandropol (Guiumri), Armenia","lat":40.7894,"lon":43.8475},"corr":["cuarto"],"rol":"Maestro espiritual","res":"Tras años de viajes por Asia Central, enseñó en Moscú y luego en el Priorato de Fontainebleau-Avon. Sus «movimientos» y su eneagrama siguen practicándose.","cree":["El ser humano vive dormido","Recuerdo de sí y trabajo consciente","Ley del tres y ley del siete"],"obras":["Relatos de Belcebú a su nieto","Encuentros con hombres notables"],"wiki":"George Gurdjieff"},
-{"id":"ouspensky","n":"P. D. Ouspensky","a":"1878 – 1947","y0":1878,"y1":1947,"lg":{"n":"Moscú","lat":55.7558,"lon":37.6173},"corr":["cuarto"],"rol":"Matemático y escritor","res":"Autor de Tertium Organum y principal sistematizador del Cuarto Camino, que enseñó en Londres de forma independiente tras romper con Gurdjieff.","cree":["La cuarta dimensión como clave de la conciencia","Recurrencia eterna de la vida"],"obras":["Tertium Organum (1912)","Fragmentos de una enseñanza desconocida (1947)"],"wiki":"Piotr Uspenski"},
-{"id":"jung","n":"Carl Gustav Jung","a":"1875 – 1961","y0":1875,"y1":1961,"lg":{"n":"Kesswil, Suiza","lat":47.5966,"lon":9.3166},"corr":["psi","alq","gnos"],"rol":"Psiquiatra","res":"Fundador de la psicología analítica. Leyó la alquimia y la gnosis como mapas del inconsciente y registró en El libro rojo su propia confrontación visionaria.","cree":["Inconsciente colectivo y arquetipos","Individuación como Gran Obra","Sincronicidad (con Wolfgang Pauli)"],"obras":["Psicología y alquimia (1944)","El libro rojo (pub. 2009)","Mysterium coniunctionis"],"wiki":"Carl Gustav Jung","inf":"Ciencia"},
-{"id":"guenon","n":"René Guénon","a":"1886 – 1951","y0":1886,"y1":1951,"lg":{"n":"Blois","lat":47.5861,"lon":1.3359},"corr":["trad"],"rol":"Metafísico","res":"Pasó por el martinismo y la iglesia gnóstica antes de criticarlos con dureza. Se instaló en El Cairo en 1930, vivió como musulmán sufí y fundó el tradicionalismo.","cree":["Tradición primordial","Decadencia cíclica del mundo moderno","Iniciación regular frente a pseudo-iniciación"],"obras":["El teosofismo (1921)","La crisis del mundo moderno (1927)","El reino de la cantidad (1945)"],"wiki":"René Guénon"},
-{"id":"fulcanelli","n":"Fulcanelli","a":"fl. 1920s","y0":1926,"y1":null,"lg":{"n":"París","lat":48.853,"lon":2.3499},"corr":["alq"],"rol":"Alquimista seudónimo","res":"Autor anónimo de El misterio de las catedrales (1926), que lee la escultura gótica como un libro de alquimia. Su identidad es uno de los grandes enigmas del ocultismo.","cree":["Las catedrales son libros de piedra alquímicos","La «cábala fonética» o lengua de los pájaros"],"obras":["Le Mystère des cathédrales (1926)","Les Demeures philosophales (1930)"],"wiki":"Fulcanelli"},
-{"id":"fortune","n":"Dion Fortune","a":"1890 – 1946","y0":1890,"y1":1946,"lg":{"n":"Llandudno, Gales","lat":53.3241,"lon":-3.8276},"corr":["gd"],"rol":"Ocultista y novelista","res":"Violet Firth se inició en la Alpha et Omega y fundó la Society of the Inner Light. Su Cábala mística es un clásico y vinculó la magia con Glastonbury y la psicología.","cree":["El Árbol de la Vida como psicología del alma","Polaridad mágica entre lo masculino y lo femenino","Glastonbury como centro espiritual de Inglaterra"],"obras":["La cábala mística (1935)","Autodefensa psíquica (1930)","La sacerdotisa del mar"],"wiki":"Dion Fortune"},
-{"id":"regardie","n":"Israel Regardie","a":"1907 – 1985","y0":1907,"y1":1985,"lg":{"n":"Londres","lat":51.5154,"lon":-0.0708},"corr":["gd","thel"],"rol":"Escritor y psicoterapeuta","res":"Secretario de Crowley y luego miembro de la Stella Matutina. En 1937–40 publicó los rituales de la Golden Dawn, rompiendo el secreto para salvarlos del olvido.","cree":["La magia como psicoterapia","El secreto ritual no debe impedir su preservación"],"obras":["The Golden Dawn (1937–40)","Un jardín de granadas","El árbol de la vida"],"wiki":"Israel Regardie"},
-{"id":"spare","n":"Austin Osman Spare","a":"1886 – 1956","y0":1886,"y1":1956,"lg":{"n":"Snow Hill, Londres","lat":51.5171,"lon":-0.1046},"corr":["caos","thel"],"rol":"Artista y mago","res":"Dibujante prodigio que creó un método personal de magia con sigilos y el estado de vacuidad «ni-ni». Breve probacionista de la A∴A∴, es el precursor de la magia del caos.","cree":["El sigilo: un deseo convertido en signo y olvidado","El estado de vacío activa el deseo","Atavismo: recuerdos de vidas anteriores"],"obras":["The Book of Pleasure (1913)","Earth Inferno"],"wiki":"Austin Osman Spare"},
-{"id":"parsons","n":"Jack Parsons","a":"1914 – 1952","y0":1914,"y1":1952,"lg":{"n":"Los Ángeles","lat":34.0522,"lon":-118.2437},"corr":["thel"],"rol":"Ingeniero de cohetes y thelemita","res":"Cofundador del Jet Propulsion Laboratory y de Aerojet, pionero de los combustibles sólidos. Dirigió la Agape Lodge de la OTO y realizó el Babalon Working en 1946.","cree":["Invocación de Babalon para un nuevo eón","Libertad absoluta de la voluntad"],"obras":["Freedom Is a Two-Edged Sword","The Book of Babalon"],"wiki":"Jack Parsons","inf":"Ciencia"},
-{"id":"gardner","n":"Gerald Gardner","a":"1884 – 1964","y0":1884,"y1":1964,"lg":{"n":"Blundellsands, Merseyside","lat":53.4853,"lon":-3.0453},"corr":["wicca"],"rol":"Funcionario colonial y fundador de la Wicca","res":"Afirmó haber sido iniciado en un aquelarre del New Forest en 1939 y dio a conocer la Wicca en Witchcraft Today (1954). Integró material de Crowley y de la magia ceremonial.","cree":["Diosa y Dios como polaridad sagrada","Supervivencia de un culto pagano antiguo (tesis Murray)","El aquelarre como unidad ritual"],"obras":["High Magic's Aid (1949)","Witchcraft Today (1954)"],"wiki":"Gerald Gardner"},
-{"id":"grant","n":"Kenneth Grant","a":"1924 – 2011","y0":1924,"y1":2011,"lg":{"n":"Ilford, Essex","lat":51.5588,"lon":0.0855},"corr":["thel","caos"],"rol":"Escritor y jefe de la OTO tifoniana","res":"Secretario de Crowley en sus últimos años y amigo de Spare. Su Trilogía tifoniana mezcla Thelema, tantra, Lovecraft y ufología.","cree":["Corriente tifoniana y el «lado nocturno» del Árbol","Contacto con inteligencias extraterrestres"],"obras":["The Magical Revival (1972)","Nightside of Eden (1977)"],"wiki":"Kenneth Grant"},
-{"id":"hall","n":"Manly P. Hall","a":"1901 – 1990","y0":1901,"y1":1990,"lg":{"n":"Peterborough, Ontario","lat":44.3091,"lon":-78.3197},"corr":["mason","rosa","herm"],"rol":"Escritor y conferenciante","res":"Publicó con 27 años The Secret Teachings of All Ages (1928), gran enciclopedia ilustrada del esoterismo, y fundó en Los Ángeles la Philosophical Research Society.","cree":["Todas las tradiciones comparten una sabiduría perenne","Francis Bacon y el proyecto rosacruz de América"],"obras":["The Secret Teachings of All Ages (1928)","The Lost Keys of Freemasonry"],"wiki":"Manly P. Hall"},
-{"id":"rosodeluna","n":"Mario Roso de Luna","a":"1872 – 1931","y0":1872,"y1":1931,"lg":{"n":"Logrosán, Cáceres","lat":39.336,"lon":-5.4929},"corr":["teos"],"rol":"Astrónomo y teósofo","res":"El «mago rojo de Logrosán», abogado y astrónomo aficionado que descubrió un cometa en 1893. Fue el gran difusor de la teosofía en España y Latinoamérica.","cree":["Unidad entre ciencia, mito y teosofía","Los mitos guardan memoria de civilizaciones perdidas"],"obras":["El tesoro de los lagos de Somiedo","De gentes del otro mundo","Biblioteca de las maravillas"],"wiki":"Mario Roso de Luna"},
-{"id":"bailey","n":"Alice Bailey","a":"1880 – 1949","y0":1880,"y1":1949,"lg":{"n":"Mánchester","lat":53.4808,"lon":-2.2426},"corr":["teos"],"rol":"Escritora","res":"Teósofa que afirmó escribir al dictado del Maestro Djwal Khul. Su obra difundió la expresión «Nueva Era» y la idea del retorno del Cristo.","cree":["Los siete rayos","Jerarquía espiritual de Maestros","Advenimiento de una Era de Acuario"],"obras":["Tratado sobre fuego cósmico","La exteriorización de la Jerarquía"],"wiki":"Alice Bailey"},
-{"id":"yates","n":"Frances Yates","a":"1899 – 1981","y0":1899,"y1":1981,"lg":{"n":"Southsea, Portsmouth","lat":50.7853,"lon":-1.0896},"corr":["acad"],"rol":"Historiadora (Instituto Warburg)","res":"Sus estudios sobre Bruno, el arte de la memoria y la Ilustración rosacruz abrieron el esoterismo renacentista a la historia académica, aunque su tesis principal es hoy muy discutida.","cree":["(Tesis) La tradición hermética impulsó la revolución científica"],"obras":["Giordano Bruno y la tradición hermética (1964)","El arte de la memoria (1966)","La Ilustración rosacruz (1972)"],"wiki":"Frances Yates"},
-{"id":"scholem","n":"Gershom Scholem","a":"1897 – 1982","y0":1897,"y1":1982,"lg":{"n":"Berlín","lat":52.52,"lon":13.405},"corr":["acad","cab"],"rol":"Historiador de la mística judía","res":"Fundó el estudio académico de la cábala en la Universidad Hebrea de Jerusalén y demostró, entre otras cosas, la autoría medieval del Zóhar.","cree":["(Método) La cábala como fuerza viva de la historia judía"],"obras":["Las grandes tendencias de la mística judía (1941)","Sabbatai Sevi (1957)"],"wiki":"Gershom Scholem"},
-{"id":"apolonio","n":"Apolonio de Tiana","a":"c. 15 – c. 100","y0":15,"y1":100,"lg":{"n":"Tiana, Capadocia","lat":37.83,"lon":34.62},"corr":["neop"],"rol":"Filósofo pitagórico y taumaturgo","res":"Sabio itinerante que vivió como un pitagórico estricto: vegetariano, célibe y vestido de lino. Su biografía, escrita por Filóstrato, lo pintó como obrador de milagros, y los paganos lo opusieron a Cristo.","cree":["La vida pura pitagórica como camino a lo divino","El sabio puede ver el futuro y obrar prodigios","Rechazo de los sacrificios sangrientos"],"obras":["Vida de Apolonio de Tiana (Filóstrato, s. III)","Libro de los secretos de la creación (atribuido, árabe)"],"wiki":"Apolonio de Tiana"},
-{"id":"simonmago","n":"Simón el Mago","a":"s. I","y0":5,"y1":65,"lg":{"n":"Gitta, Samaria","lat":32.27,"lon":35.09},"corr":["gnos"],"rol":"Mago y gnóstico legendario","res":"Mago samaritano que, según los Hechos de los Apóstoles, quiso comprar a Pedro el poder del Espíritu; de ahí la palabra «simonía». Los Padres de la Iglesia lo convirtieron en el fundador de toda herejía gnóstica.","cree":["Él mismo como «Gran Poder» de Dios","Helena como el Pensamiento divino caído en la materia","Salvación por la gracia, no por la ley"],"obras":["La Gran Revelación (atribuida, citada por Hipólito)"],"wiki":"Simón el Mago"},
-{"id":"valentin","n":"Valentín","a":"c. 100 – c. 160","y0":100,"y1":160,"lg":{"n":"Delta del Nilo, Egipto","lat":31.0,"lon":31.4},"corr":["gnos"],"rol":"Maestro gnóstico","res":"Formado en Alejandría, enseñó en Roma y estuvo cerca de ser elegido obispo. Creó el sistema gnóstico más elaborado, con treinta eones y el drama de Sophia. Su escuela fue la más influyente de la gnosis cristiana.","cree":["El Pleroma de treinta eones emanados del Abismo","La caída de Sophia origina el mundo material","Los seres humanos se dividen en espirituales, anímicos y materiales"],"obras":["Fragmentos (citados por Clemente de Alejandría)","Evangelio de la Verdad (atribuido)"],"wiki":"Valentín (gnóstico)"},
-{"id":"porfirio","n":"Porfirio","a":"234 – c. 305","y0":234,"y1":305,"lg":{"n":"Tiro, Fenicia","lat":33.27,"lon":35.2},"corr":["neop"],"rol":"Filósofo neoplatónico","res":"Discípulo de Plotino, ordenó y publicó sus escritos como las Enéadas. Escribió contra los cristianos y una introducción a la lógica de Aristóteles que se leyó durante toda la Edad Media.","cree":["El alma se purifica ascendiendo hacia el Uno","La filosofía es superior al rito para salvar el alma","Los oráculos encierran sabiduría divina"],"obras":["Vida de Plotino","Isagoge","Sobre el antro de las ninfas","Contra los cristianos"],"wiki":"Porfirio"},
-{"id":"proclo","n":"Proclo","a":"412 – 485","y0":412,"y1":485,"lg":{"n":"Constantinopla","lat":41.01,"lon":28.98},"corr":["neop"],"rol":"Filósofo y teúrgo","res":"Director de la Academia de Atenas y el último gran sistematizador del neoplatonismo. Rezaba al sol tres veces al día y se decía iniciado en todos los cultos. A través del Pseudo-Dionisio, su pensamiento entró en la teología cristiana.","cree":["Toda realidad procede del Uno en tríadas","La teúrgia une el alma con los dioses","Cadenas de simpatía enlazan dioses, astros, piedras y plantas"],"obras":["Elementos de teología","Teología platónica","Sobre el arte hierático"],"wiki":"Proclo"},
-{"id":"jabir","n":"Jābir ibn Hayyān","a":"c. 721 – c. 815","y0":721,"y1":815,"lg":{"n":"Tus, Persia","lat":36.48,"lon":59.52},"corr":["alq"],"rol":"Alquimista","res":"Nombre bajo el que circula un enorme corpus árabe de alquimia, en gran parte escrito por varios autores entre los siglos IX y X. En latín fue «Geber», y su teoría de que los metales nacen de azufre y mercurio dominó la alquimia europea.","cree":["Todos los metales se componen de azufre y mercurio","La ciencia de la balanza: el equilibrio numérico de las cualidades","El elixir puede perfeccionar metales y cuerpos"],"obras":["Libro de los setenta","Libro de las balanzas","Summa perfectionis (pseudo-Geber, latín)"],"wiki":"Jabir ibn Hayyan"},
-{"id":"albertomagno","n":"Alberto Magno","a":"c. 1200 – 1280","y0":1200,"y1":1280,"lg":{"n":"Lauingen, Suabia","lat":48.57,"lon":10.43},"corr":["alq","astro"],"rol":"Teólogo y naturalista","res":"Fraile dominico, maestro de Tomás de Aquino y el sabio más enciclopédico de su siglo. Estudió minerales, plantas y animales, y le atribuyeron después libros de secretos mágicos y un célebre grimorio popular.","cree":["Las piedras y plantas tienen virtudes ocultas","Los astros influyen en el mundo sublunar sin anular la libertad","La alquimia es una investigación legítima de la naturaleza"],"obras":["De mineralibus","Speculum astronomiae (atribuido)","El Gran Alberto (grimorio apócrifo)"],"wiki":"Alberto Magno"},
-{"id":"rogerbacon","n":"Roger Bacon","a":"c. 1219 – c. 1292","y0":1219,"y1":1292,"lg":{"n":"Ilchester, Inglaterra","lat":51.0,"lon":-2.68},"corr":["alq"],"rol":"Fraile y filósofo natural","res":"Franciscano de Oxford que defendió la experiencia como fuente de saber y escribió sobre óptica, alquimia y astrología. La leyenda lo convirtió en mago con una cabeza de bronce parlante, y durante siglos se le atribuyó el manuscrito Voynich.","cree":["La ciencia experimental confirma y amplía la razón","La alquimia práctica puede prolongar la vida","Los secretos de la naturaleza deben ocultarse al vulgo"],"obras":["Opus maius","Epistola de secretis operibus"],"wiki":"Roger Bacon"},
-{"id":"arnau","n":"Arnau de Vilanova","a":"c. 1240 – 1311","y0":1240,"y1":1311,"lg":{"n":"Valencia","lat":39.47,"lon":-0.38},"corr":["alq"],"rol":"Médico y alquimista","res":"Médico de reyes y papas, enseñó en Montpellier y escribió sobre medicina, teología y el fin del mundo. Bajo su nombre circularon muchos tratados alquímicos, entre ellos el Rosarium philosophorum.","cree":["La medicina como arte que restaura el equilibrio natural","La inminente llegada del Anticristo y la reforma de la Iglesia","El oro potable como remedio universal (tratados atribuidos)"],"obras":["Regimen sanitatis","Rosarium philosophorum (atribuido)"],"wiki":"Arnau de Vilanova"},
-{"id":"tritemio","n":"Johannes Trithemius","a":"1462 – 1516","y0":1462,"y1":1516,"lg":{"n":"Trittenheim","lat":49.83,"lon":6.9},"corr":["herm","astro"],"rol":"Abad y criptógrafo","res":"Abad benedictino de Sponheim y luego de Würzburg, bibliófilo y maestro de Agrippa. Su Steganographia parecía un manual para invocar ángeles mensajeros, pero era un tratado de criptografía en clave.","cree":["Los ángeles planetarios gobiernan las eras del mundo","La magia natural es legítima y piadosa","El saber debe protegerse con escrituras secretas"],"obras":["Steganographia (c. 1499)","Polygraphia (1518)","De septem secundeis"],"wiki":"Johannes Trithemius"},
-{"id":"maier","n":"Michael Maier","a":"1568 – 1622","y0":1568,"y1":1622,"lg":{"n":"Rendsburg, Holstein","lat":54.3,"lon":9.66},"corr":["rosa","alq"],"rol":"Médico y alquimista","res":"Médico de Rodolfo II en Praga y defensor ardiente de los rosacruces. Su Atalanta Fugiens une cincuenta emblemas grabados, epigramas y fugas musicales para enseñar la alquimia con los ojos, el oído y la mente.","cree":["La alquimia está cifrada en los mitos clásicos","La Fraternidad Rosacruz existe y custodia la verdadera sabiduría","El arte reúne imagen, música y palabra"],"obras":["Atalanta Fugiens (1617)","Symbola aureae mensae (1617)","Themis aurea (1618)"],"wiki":"Michael Maier"},
-{"id":"kircher","n":"Athanasius Kircher","a":"1602 – 1680","y0":1602,"y1":1680,"lg":{"n":"Geisa, Turingia","lat":50.72,"lon":9.95},"corr":["herm","cab"],"rol":"Jesuita y polímata","res":"Jesuita del Colegio Romano que escribió sobre todo: magnetismo, volcanes, música, China y jeroglíficos. Creyó descifrar la escritura egipcia como un simbolismo hermético, y aunque se equivocó, su obra reunió cábala, hermetismo y ciencia barroca.","cree":["Los jeroglíficos esconden la teología de Hermes","Una armonía magnética une todo el universo","La cábala y Egipto prefiguran el cristianismo"],"obras":["Oedipus Aegyptiacus (1652–1654)","Mundus subterraneus (1665)","Musurgia universalis (1650)"],"wiki":"Athanasius Kircher"},
-{"id":"ashmole","n":"Elias Ashmole","a":"1617 – 1692","y0":1617,"y1":1692,"lg":{"n":"Lichfield, Inglaterra","lat":52.68,"lon":-1.83},"corr":["alq","astro","mason"],"rol":"Anticuario y alquimista","res":"Coleccionista, astrólogo y alquimista. Es uno de los primeros masones especulativos documentados, iniciado en 1646. Reunió los textos alquímicos ingleses, salvó manuscritos de John Dee y donó sus colecciones a Oxford.","cree":["La alquimia inglesa es una tradición venerable","La astrología electiva para elegir el momento de actuar","La fraternidad masónica como sociedad de sabios"],"obras":["Theatrum Chemicum Britannicum (1652)","The Institution of the Order of the Garter (1672)"],"wiki":"Elias Ashmole"},
-{"id":"pasqually","n":"Martinès de Pasqually","a":"c. 1727 – 1774","y0":1727,"y1":1774,"lg":{"n":"Grenoble","lat":45.19,"lon":5.72},"corr":["mart","mason"],"rol":"Teúrgo y fundador de los Élus Coëns","res":"Misterioso taumaturgo que fundó en Francia la Orden de los Caballeros Masones Élus Coëns del Universo. Su teúrgia buscaba restaurar al ser humano en su dignidad original mediante ritos y el contacto con espíritus. Murió en Santo Domingo.","cree":["El ser humano cayó de una condición gloriosa y debe ser reintegrado","Los ritos teúrgicos atraen «pases» de seres espirituales","Una reconciliación final de todos los seres con Dios"],"obras":["Tratado de la reintegración de los seres"],"wiki":"Martinez de Pasqually"},
-{"id":"mesmer","n":"Franz Anton Mesmer","a":"1734 – 1815","y0":1734,"y1":1815,"lg":{"n":"Iznang, lago de Constanza","lat":47.71,"lon":8.95},"corr":["esp"],"rol":"Médico (magnetismo animal)","res":"Médico vienés que afirmó curar con un fluido universal, el magnetismo animal. En París sus sesiones con la «cubeta» causaron furor hasta que una comisión real, con Franklin y Lavoisier, atribuyó los efectos a la imaginación. De él vienen la hipnosis y buena parte del espiritismo.","cree":["Un fluido sutil llena el universo y une los cuerpos","La enfermedad es un desequilibrio de ese fluido","El magnetizador puede restablecerlo con pases"],"obras":["Mémoire sur la découverte du magnétisme animal (1779)"],"wiki":"Franz Mesmer"},
-{"id":"courtdegebelin","n":"Antoine Court de Gébelin","a":"1725 – 1784","y0":1725,"y1":1784,"lg":{"n":"Nîmes","lat":43.84,"lon":4.36},"corr":["herm","mason"],"rol":"Pastor y erudito","res":"Pastor protestante y masón que buscó en su obra Le Monde primitif la lengua y religión originales de la humanidad. En 1781 afirmó que el tarot era el Libro de Thot de los sacerdotes egipcios: una idea sin fundamento que creó el tarot esotérico.","cree":["Existió una sabiduría primitiva universal","El tarot es un libro egipcio cifrado en imágenes","Los mitos son alegorías agrícolas y astronómicas"],"obras":["Le Monde primitif (1773–1782)"],"wiki":"Antoine Court de Gébelin"},
-{"id":"etteilla","n":"Etteilla","a":"1738 – 1791","y0":1738,"y1":1791,"lg":{"n":"París","lat":48.86,"lon":2.35},"corr":["herm"],"rol":"Cartomántico","res":"Jean-Baptiste Alliette, que firmaba con su nombre al revés, fue el primer tarotista profesional. Publicó el primer mazo diseñado para la adivinación y popularizó el origen egipcio del tarot propuesto por Court de Gébelin.","cree":["El tarot es el libro de Thot y contiene toda la sabiduría","Las cartas sirven para leer el destino","El orden original del mazo debía restaurarse"],"obras":["Manière de se récréer avec le jeu de cartes nommées tarots (1783–1785)","Grand Etteilla (mazo)"],"wiki":"Etteilla"},
-{"id":"randolph","n":"Paschal Beverly Randolph","a":"1825 – 1875","y0":1825,"y1":1875,"lg":{"n":"Nueva York","lat":40.71,"lon":-74.0},"corr":["esp","rosa"],"rol":"Médico y ocultista","res":"Médico afroamericano, médium y escritor, fundó la Fraternitas Rosae Crucis, la orden rosacruz más antigua de Estados Unidos. Sus enseñanzas sobre magia sexual y espejos mágicos influyeron en la Hermetic Brotherhood of Luxor y en la OTO.","cree":["La energía sexual es una fuerza mágica y regeneradora","Los espejos mágicos permiten la clarividencia","El alma progresa tras la muerte"],"obras":["Eulis! (1874)","Seership! (1868)","Magia Sexualis (póstumo)"],"wiki":"Paschal Beverly Randolph"},
-{"id":"kingsford","n":"Anna Kingsford","a":"1846 – 1888","y0":1846,"y1":1888,"lg":{"n":"Stratford, Londres","lat":51.54,"lon":0.0},"corr":["teos","herm"],"rol":"Médica y mística","res":"Una de las primeras mujeres inglesas licenciadas en medicina, militante contra la vivisección y vegetariana. Presidió la logia de Londres de la Sociedad Teosófica, la dejó para fundar la Sociedad Hermética y defendió un cristianismo esotérico.","cree":["Un cristianismo esotérico y hermético","Las visiones del sueño como revelaciones","La compasión hacia los animales como deber espiritual"],"obras":["The Perfect Way (1882, con Edward Maitland)","Clothed with the Sun (1889)"],"wiki":"Anna Kingsford"},
-{"id":"guaita","n":"Stanislas de Guaita","a":"1861 – 1897","y0":1861,"y1":1897,"lg":{"n":"Tarquimpol, Lorena","lat":48.78,"lon":6.75},"corr":["rosa","cab","mart"],"rol":"Poeta y ocultista","res":"Marqués y poeta convertido al ocultismo por la lectura de Lévi. En 1888 fundó con Papus la Orden Cabalística de la Rosacruz y protagonizó la «guerra de los magos» con el abate Boullan. Murió a los 36 años.","cree":["La cábala como clave de todas las tradiciones","La magia negra existe y debe combatirse","La iniciación es un renacimiento interior"],"obras":["Au seuil du mystère (1886)","Le Serpent de la Genèse (1891–1897)"],"wiki":"Stanislas de Guaita"},
-{"id":"wirth","n":"Oswald Wirth","a":"1860 – 1943","y0":1860,"y1":1943,"lg":{"n":"Brienz, Suiza","lat":46.75,"lon":8.04},"corr":["mason","herm"],"rol":"Masón y simbolista","res":"Secretario de Guaita, dibujó bajo su dirección los 22 arcanos de un tarot cabalístico en 1889. Después dedicó su vida al simbolismo masónico y escribió un estudio sobre el tarot que sigue en catálogo.","cree":["El tarot es un libro de imágenes para la meditación","El simbolismo masónico encierra una iniciación real","La alquimia como transformación interior"],"obras":["Le Tarot des imagiers du Moyen Âge (1927)","Le Livre de l'apprenti (1893)"],"wiki":"Oswald Wirth"},
-{"id":"heindel","n":"Max Heindel","a":"1865 – 1919","y0":1865,"y1":1919,"lg":{"n":"Aarhus, Dinamarca","lat":56.16,"lon":10.2},"corr":["rosa","teos"],"rol":"Fundador de la Rosicrucian Fellowship","res":"Ingeniero danés emigrado a California que, tras asistir a las conferencias de Steiner, publicó una cosmología rosacruz cristiana. En 1909 fundó la Rosicrucian Fellowship, con sede en Mount Ecclesia, Oceanside.","cree":["La evolución del espíritu a través de periodos cósmicos","El renacimiento y la ley de consecuencia","La astrología como herramienta de curación"],"obras":["Concepto rosacruz del cosmos (1909)","El mensaje de las estrellas (1918)"],"wiki":"Max Heindel"},
-{"id":"case","n":"Paul Foster Case","a":"1884 – 1954","y0":1884,"y1":1954,"lg":{"n":"Fairport, Nueva York","lat":43.1,"lon":-77.44},"corr":["gd","cab"],"rol":"Fundador de los BOTA","res":"Músico y ocultista estadounidense, miembro de una rama de la Golden Dawn. Fundó los Builders of the Adytum en Los Ángeles y creó un tarot para colorear que enseña la cábala hermética por correspondencia.","cree":["El tarot es un sistema de símbolos que transforma la mente","La cábala hermética como camino de autorrealización","Cada letra hebrea encierra una potencia de la conciencia"],"obras":["The Tarot: A Key to the Wisdom of the Ages (1947)","The True and Invisible Rosicrucian Order (1927)"],"wiki":"Paul Foster Case"},
-{"id":"bardon","n":"Franz Bardon","a":"1909 – 1958","y0":1909,"y1":1958,"lg":{"n":"Opava, Silesia","lat":49.94,"lon":17.9},"corr":["herm"],"rol":"Ocultista","res":"Ocultista checo que sobrevivió a un campo nazi y luego fue encarcelado por el régimen comunista, donde murió. Su Iniciación al hermetismo propone un entrenamiento progresivo de la mente, el cuerpo y el alma que se ha vuelto un clásico práctico.","cree":["El equilibrio de los cuatro elementos en el alma","La magia como entrenamiento sistemático de la voluntad","El ser humano es un microcosmos del universo"],"obras":["Iniciación al hermetismo (1956)","La práctica de la evocación mágica (1956)","La clave de la verdadera cábala (1957)"],"wiki":"Franz Bardon"},
-{"id":"cameron","n":"Marjorie Cameron","a":"1922 – 1995","y0":1922,"y1":1995,"lg":{"n":"Belle Plaine, Iowa","lat":41.9,"lon":-92.28},"corr":["thel"],"rol":"Artista y maga","res":"Artista y actriz que Jack Parsons identificó con la mujer elemental invocada en el Babalon Working de 1946; se casaron ese año. Sus dibujos visionarios y su papel en el cine de Kenneth Anger la convirtieron en un icono de la contracultura.","cree":["Babalon como fuerza divina femenina encarnada","El arte como acto mágico","La Thelema como liberación de la voluntad"],"obras":["Pinturas y dibujos visionarios","Inauguration of the Pleasure Dome (Anger, 1954; actriz)"],"wiki":"Marjorie Cameron","inf":"Arte"},
-{"id":"valiente","n":"Doreen Valiente","a":"1922 – 1999","y0":1922,"y1":1999,"lg":{"n":"Mitcham, Londres","lat":51.4,"lon":-0.17},"corr":["wicca"],"rol":"Sacerdotisa y escritora","res":"Iniciada por Gardner en 1953, reescribió buena parte del Libro de las Sombras eliminando el material de Crowley. Suya es la Carga de la Diosa, el texto más recitado de la Wicca. Rompió con Gardner en 1957.","cree":["La Diosa y el Dios como polaridad divina","La Rede wiccana: haz lo que quieras si no dañas a nadie","La brujería como religión de la naturaleza"],"obras":["La Carga de la Diosa","Witchcraft for Tomorrow (1978)","The Rebirth of Witchcraft (1989)"],"wiki":"Doreen Valiente"},
-{"id":"krishnamurti","n":"Jiddu Krishnamurti","a":"1895 – 1986","y0":1895,"y1":1986,"lg":{"n":"Madanapalle, India","lat":13.55,"lon":78.5},"corr":["teos"],"rol":"Maestro espiritual","res":"Descubierto de niño en Adyar por Leadbeater, la Sociedad Teosófica lo educó como futuro Instructor del Mundo. En 1929 disolvió la orden creada para él y pasó el resto de su vida enseñando que ningún maestro ni organización conduce a la verdad.","cree":["La verdad no se alcanza por ningún camino establecido","La observación sin juicio libera de la mente condicionada","Rechazo de toda autoridad espiritual"],"obras":["A los pies del Maestro (1910, atribuido)","La libertad primera y última (1954)"],"wiki":"Jiddu Krishnamurti"},
-{"id":"evola","n":"Julius Evola","a":"1898 – 1974","y0":1898,"y1":1974,"lg":{"n":"Roma","lat":41.9,"lon":12.5},"corr":["trad","herm"],"rol":"Filósofo tradicionalista","res":"Pintor dadaísta, después esoterista del Grupo de Ur y teórico de una «Tradición» aristocrática y antimoderna. Escribió sobre alquimia, tantra y el Grial. Su pensamiento político reaccionario lo ha hecho referencia de la extrema derecha, lo que la investigación señala críticamente.","cree":["La modernidad es una decadencia desde una edad de oro","La alquimia como vía de reintegración espiritual","Una jerarquía espiritual de castas"],"obras":["La tradición hermética (1931)","Rebelión contra el mundo moderno (1934)","Introducción a la magia (Grupo de Ur, 1927–1929)"],"wiki":"Julius Evola"},
-{"id":"faivre","n":"Antoine Faivre","a":"1934 – 2021","y0":1934,"y1":2021,"lg":{"n":"Reims","lat":49.26,"lon":4.03},"corr":["acad"],"rol":"Historiador del esoterismo","res":"Titular de la primera cátedra universitaria de esoterismo occidental, en la Sorbona. Definió el esoterismo como una «forma de pensamiento» con seis rasgos: correspondencias, naturaleza viva, imaginación, transmutación, concordancia y transmisión.","cree":["El esoterismo occidental es un objeto histórico legítimo","Seis rasgos definen la forma de pensamiento esotérica","Hay que estudiarlo sin creer ni descalificar"],"obras":["Accès de l'ésotérisme occidental (1986)","L'ésotérisme (1992)"],"wiki":"Antoine Faivre"},
-{"id":"hanegraaff","n":"Wouter J. Hanegraaff","a":"1961 –","y0":1961,"y1":null,"lg":{"n":"Ámsterdam","lat":52.37,"lon":4.9},"corr":["acad"],"rol":"Historiador del esoterismo","res":"Catedrático en la Universidad de Ámsterdam y primer presidente de la European Society for the Study of Western Esotericism. Su Esotericism and the Academy sostiene que el esoterismo es el «conocimiento rechazado» de la cultura occidental.","cree":["El esoterismo es el saber que la cultura oficial rechazó","La Nueva Era como esoterismo secularizado","El estudio debe ser empírico e histórico"],"obras":["New Age Religion and Western Culture (1996)","Esotericism and the Academy (2012)"],"wiki":"Wouter Hanegraaff"},
-{"id":"doyle","inf":"Literatura","n":"Arthur Conan Doyle","a":"1859 – 1930","y0":1859,"y1":1930,"lg":{"n":"Edimburgo","lat":55.95,"lon":-3.19},"corr":["esp"],"rol":"Escritor, creador de Sherlock Holmes","res":"El creador del detective más racional de la literatura fue el gran propagandista del espiritismo en el mundo anglosajón. Tras perder a su hijo en la Primera Guerra Mundial, dedicó sus últimos años a dar conferencias por todo el mundo y llegó a defender la autenticidad de las hadas de Cottingley.","cree":["Los espíritus de los muertos se comunican a través de médiums","El espiritismo es una nueva revelación religiosa","Las fotografías de las hadas de Cottingley eran auténticas"],"obras":["The New Revelation (1918)","The Coming of the Fairies (1922)","The History of Spiritualism (1926)"],"wiki":"Arthur Conan Doyle"},
-{"id":"wallace","inf":"Ciencia","n":"Alfred Russel Wallace","a":"1823 – 1913","y0":1823,"y1":1913,"lg":{"n":"Usk, Gales","lat":51.7,"lon":-2.9},"corr":["esp"],"rol":"Naturalista, codescubridor de la selección natural","res":"Formuló la teoría de la selección natural a la vez que Darwin. Desde 1865 asistió a sesiones espiritistas y defendió públicamente los fenómenos mediúmnicos, convencido de que la evolución no explicaba por sí sola la mente humana.","cree":["Los fenómenos espiritistas son hechos comprobables","Una inteligencia superior guía la evolución humana","La ciencia debe investigar lo sobrenatural sin prejuicios"],"obras":["On Miracles and Modern Spiritualism (1875)","El archipiélago malayo (1869)"],"wiki":"Alfred Russel Wallace"},
-{"id":"crookes","inf":"Ciencia","n":"William Crookes","a":"1832 – 1919","y0":1832,"y1":1919,"lg":{"n":"Londres","lat":51.51,"lon":-0.13},"corr":["esp"],"rol":"Químico y físico","res":"Descubridor del talio e inventor del tubo de Crookes, presidente de la Royal Society. En la década de 1870 investigó a médiums como Daniel Dunglas Home y Florence Cook y afirmó haber fotografiado el espíritu materializado «Katie King», lo que dañó su reputación científica.","cree":["Existe una «fuerza psíquica» medible","Los fenómenos mediúmnicos merecen estudio de laboratorio","El espíritu sobrevive a la muerte"],"obras":["Researches in the Phenomena of Spiritualism (1874)"],"wiki":"William Crookes"},
-{"id":"mackenzieking","inf":"Política","n":"William Lyon Mackenzie King","a":"1874 – 1950","y0":1874,"y1":1950,"lg":{"n":"Berlin (Kitchener), Ontario","lat":43.45,"lon":-80.49},"corr":["esp"],"rol":"Primer ministro de Canadá","res":"El primer ministro que más tiempo gobernó Canadá llevaba una vida espiritual secreta: consultaba a médiums, practicaba la mesa giratoria y creía hablar con su madre muerta, con su perro y con estadistas fallecidos. Se supo tras su muerte gracias a sus diarios.","cree":["Los muertos pueden aconsejar a los vivos","Las señales y coincidencias guían las decisiones","La comunicación con su madre difunta"],"obras":["Diarios (1893–1950, publicados en línea por Library and Archives Canada)"],"wiki":"William Lyon Mackenzie King"},
-{"id":"marytodd","inf":"Política","n":"Mary Todd Lincoln","a":"1818 – 1882","y0":1818,"y1":1882,"lg":{"n":"Lexington, Kentucky","lat":38.04,"lon":-84.5},"corr":["esp"],"rol":"Primera dama de Estados Unidos","res":"Tras la muerte de su hijo Willie en 1862, la esposa de Abraham Lincoln organizó sesiones espiritistas en la Casa Blanca con médiums como Nettie Colburn. Es el caso más célebre de espiritismo en el poder estadounidense.","cree":["El contacto con los hijos fallecidos","Los médiums como mediadores con el más allá"],"obras":["Cartas (publicadas en 1972)"],"wiki":"Mary Todd Lincoln"},
-{"id":"quigley","inf":"Política","n":"Joan Quigley","a":"1927 – 2014","y0":1927,"y1":2014,"lg":{"n":"San Francisco","lat":37.77,"lon":-122.42},"corr":["astro"],"rol":"Astróloga de la Casa Blanca","res":"Astróloga que, según reveló en 1988 el exjefe de gabinete Donald Regan, aconsejaba a Nancy Reagan sobre las fechas de los viajes y actos del presidente tras el atentado de 1981. Ella misma lo contó en un libro en 1990.","cree":["La astrología electiva para escoger el momento propicio","Las cartas astrales permiten anticipar riesgos"],"obras":["«What Does Joan Say?» (1990)"],"wiki":"Joan Quigley"},
-{"id":"blake","inf":"Arte","n":"William Blake","a":"1757 – 1827","y0":1757,"y1":1827,"lg":{"n":"Londres (Soho)","lat":51.513,"lon":-0.136},"corr":["herm"],"rol":"Poeta y grabador visionario","res":"Poeta y pintor que decía ver ángeles desde niño. Leyó a Swedenborg, Böhme y Paracelso, asistió en 1789 a la primera conferencia de la Nueva Iglesia swedenborgiana y construyó una mitología propia de dioses, caídas y redenciones.","cree":["La imaginación es la presencia divina en el ser humano","Los contrarios son necesarios para el progreso","Una mitología personal de cuatro «Zoas»"],"obras":["El matrimonio del cielo y el infierno (1790–1793)","Jerusalén (1804–1820)"],"wiki":"William Blake"},
-{"id":"kandinsky","inf":"Arte","n":"Vasili Kandinski","a":"1866 – 1944","y0":1866,"y1":1944,"lg":{"n":"Moscú","lat":55.76,"lon":37.62},"corr":["teos","antro"],"rol":"Pintor, pionero de la abstracción","res":"Uno de los inventores de la pintura abstracta. Leyó a Blavatsky, asistió a conferencias de Steiner y tomó de la teosofía la idea de que formas y colores tienen vibraciones espirituales. Su ensayo De lo espiritual en el arte las cita expresamente.","cree":["El arte expresa una «necesidad interior» espiritual","Colores y formas producen vibraciones en el alma","Una nueva época espiritual se acerca"],"obras":["De lo espiritual en el arte (1911)","Punto y línea sobre el plano (1926)"],"wiki":"Vasili Kandinski"},
-{"id":"mondrian","inf":"Arte","n":"Piet Mondrian","a":"1872 – 1944","y0":1872,"y1":1944,"lg":{"n":"Amersfoort","lat":52.16,"lon":5.39},"corr":["teos"],"rol":"Pintor del neoplasticismo","res":"Ingresó en la Sociedad Teosófica de los Países Bajos en 1909. Sus cuadrículas de líneas negras y colores primarios buscaban expresar la armonía universal y el equilibrio de los opuestos que había aprendido de la teosofía.","cree":["La realidad esencial es armonía de opuestos","La horizontal y la vertical expresan lo femenino y lo masculino","El arte puede preparar una humanidad espiritual"],"obras":["Composición con rojo, amarillo y azul (1930)","Le Néo-Plasticisme (1920)"],"wiki":"Piet Mondrian"},
-{"id":"afklint","inf":"Arte","n":"Hilma af Klint","a":"1862 – 1944","y0":1862,"y1":1944,"lg":{"n":"Solna, Estocolmo","lat":59.34,"lon":18.03},"corr":["teos","antro","esp"],"rol":"Pintora abstracta y médium","res":"Pintó obras abstractas desde 1906, años antes que Kandinski, guiada según ella por espíritus a los que contactaba en sesiones con el grupo De Fem («Las Cinco»). Teósofa y luego antropósofa, pidió que su obra no se mostrara hasta veinte años después de su muerte.","cree":["Los Altos Maestros dictaban sus pinturas","La evolución espiritual de la humanidad","El arte como templo de conocimiento"],"obras":["Pinturas para el templo (1906–1915)","Los diez mayores (1907)"],"wiki":"Hilma af Klint"},
-{"id":"scriabin","inf":"Música","n":"Aleksandr Skriabin","a":"1872 – 1915","y0":1872,"y1":1915,"lg":{"n":"Moscú","lat":55.75,"lon":37.6},"corr":["teos"],"rol":"Compositor","res":"Compositor ruso que leyó La doctrina secreta de Blavatsky y se convenció de que su música podía transformar la conciencia de la humanidad. Soñaba con un Mysterium, una obra total de siete días en el Himalaya que acabaría con el mundo tal como lo conocemos.","cree":["La música como acto teúrgico","La sinestesia: cada tono tiene un color","Un éxtasis colectivo final transformaría el mundo"],"obras":["Prometeo, poema del fuego (1910)","Poema del éxtasis (1908)","Mysterium (inacabado)"],"wiki":"Aleksandr Skriabin"},
-{"id":"pessoa","inf":"Literatura","n":"Fernando Pessoa","a":"1888 – 1935","y0":1888,"y1":1935,"lg":{"n":"Lisboa","lat":38.71,"lon":-9.14},"corr":["astro","rosa","thel"],"rol":"Poeta","res":"El gran poeta portugués levantó cartas astrales de sus heterónimos y escribió sobre rosacrucismo y templarios. Mantuvo correspondencia con Crowley, que lo visitó en Lisboa en 1930; juntos escenificaron su falso suicidio en la Boca do Inferno.","cree":["La astrología como clave del carácter","Una tradición iniciática rosacruz y templaria","El poeta como iniciado"],"obras":["Mensagem (1934)","Textos esotéricos (póstumos)","Traducción al portugués del «Himno a Pan» de Crowley"],"wiki":"Fernando Pessoa"},
-{"id":"page","inf":"Música","n":"Jimmy Page","a":"1944 –","y0":1944,"y1":null,"lg":{"n":"Heston, Londres","lat":51.48,"lon":-0.38},"corr":["thel"],"rol":"Guitarrista de Led Zeppelin","res":"El guitarrista de Led Zeppelin es uno de los grandes coleccionistas de manuscritos de Crowley. Compró Boleskine House en 1970, abrió una librería ocultista en Londres y grabó frases de Crowley en el vinilo de Led Zeppelin III.","cree":["Interés declarado por la obra y la figura de Crowley"],"obras":["Led Zeppelin III (1970)","Led Zeppelin IV (1971), con sus cuatro símbolos"],"wiki":"Jimmy Page"},
-{"id":"bowie","inf":"Música","n":"David Bowie","a":"1947 – 2016","y0":1947,"y1":2016,"lg":{"n":"Brixton, Londres","lat":51.46,"lon":-0.115},"corr":["thel","gd"],"rol":"Músico","res":"Mencionó a Crowley y a la Golden Dawn en la canción «Quicksand» (1971) y en los años setenta se interesó por la cábala y el ocultismo, una etapa que él mismo describió después como peligrosa. Su último disco, Blackstar, se ha leído en clave esotérica.","cree":["Interés por la cábala y la magia ceremonial en los años setenta"],"obras":["Hunky Dory (1971)","Station to Station (1976)","Blackstar (2016)"],"wiki":"David Bowie"},
-{"id":"anger","inf":"Cine","n":"Kenneth Anger","a":"1927 – 2023","y0":1927,"y1":2023,"lg":{"n":"Santa Mónica, California","lat":34.02,"lon":-118.49},"corr":["thel"],"rol":"Cineasta","res":"Cineasta experimental y thelemita declarado. Viajó en 1955 a Cefalù para descubrir los frescos de la Abadía de Thelema y concibió sus películas como rituales mágicos. Influyó en el videoclip y el cine underground.","cree":["El cine como invocación mágica","La era de Horus anunciada por Crowley"],"obras":["Inauguration of the Pleasure Dome (1954)","Scorpio Rising (1963)","Lucifer Rising (1972)","Hollywood Babilonia (1959)"],"wiki":"Kenneth Anger"},
-{"id":"moore","inf":"Literatura","n":"Alan Moore","a":"1953 –","y0":1953,"y1":null,"lg":{"n":"Northampton","lat":52.24,"lon":-0.9},"corr":["gd","cab","caos"],"rol":"Guionista de cómic","res":"Autor de Watchmen y V de Vendetta. En 1993, al cumplir cuarenta años, se declaró mago. Su cómic Promethea es un curso ilustrado de cábala hermética y tarot, y defiende que la magia y el arte son lo mismo.","cree":["La magia es arte y el arte es magia","El espacio de las ideas es un territorio real","La cábala como mapa de la conciencia"],"obras":["Promethea (1999–2005)","From Hell (1989–1996)","The Moon and Serpent Bumper Book of Magic (2024)"],"wiki":"Alan Moore"},
-{"id":"morrison","inf":"Literatura","n":"Grant Morrison","a":"1960 –","y0":1960,"y1":null,"lg":{"n":"Glasgow","lat":55.86,"lon":-4.25},"corr":["caos"],"rol":"Guionista de cómic","res":"Guionista de Batman y de The Invisibles, una serie concebida como «hipersigilo»: un sigilo mágico en forma de cómic. En su ensayo «Pop Magic!» divulgó la magia del caos para el gran público.","cree":["Los sigilos funcionan al margen de la creencia","La ficción puede actuar como hechizo","La magia del caos como técnica práctica"],"obras":["The Invisibles (1994–2000)","«Pop Magic!» (2003)","Supergods (2011)"],"wiki":"Grant Morrison"},
-{"id":"porridge","inf":"Música","n":"Genesis P-Orridge","a":"1950 – 2020","y0":1950,"y1":2020,"lg":{"n":"Mánchester","lat":53.48,"lon":-2.24},"corr":["caos"],"rol":"Músico y artista","res":"Fundador de Throbbing Gristle, pioneros de la música industrial, y de Psychic TV. Creó la red Thee Temple ov Psychick Youth, que difundió entre miles de jóvenes la práctica de sigilos inspirada en Spare y en Burroughs.","cree":["El sigilo sexual como práctica de liberación","La identidad como obra de arte modificable"],"obras":["Thee Psychick Bible (1994, recopilación)","20 Jazz Funk Greats (Throbbing Gristle, 1979)"],"wiki":"Genesis P-Orridge"},
-{"id":"jodorowsky","inf":"Cine","n":"Alejandro Jodorowsky","a":"1929 –","y0":1929,"y1":null,"lg":{"n":"Tocopilla, Chile","lat":-22.09,"lon":-70.2},"corr":["herm","psi"],"rol":"Cineasta y tarólogo","res":"Director de El topo y La montaña sagrada, película llena de simbolismo alquímico. En 1997 publicó con Philippe Camoin una restauración del tarot de Marsella y desarrolló la «psicomagia», una terapia con actos simbólicos.","cree":["El tarot como lenguaje del inconsciente, no como adivinación","La psicomagia: curar con actos simbólicos","La película como iniciación"],"obras":["La montaña sagrada (1973)","La vía del tarot (2004, con Marianne Costa)","Psicomagia (1995)"],"wiki":"Alejandro Jodorowsky"},
-{"id":"coelho","inf":"Literatura","n":"Paulo Coelho","a":"1947 –","y0":1947,"y1":null,"lg":{"n":"Río de Janeiro","lat":-22.91,"lon":-43.17},"corr":["thel","herm"],"rol":"Novelista","res":"Uno de los autores más vendidos del mundo. En los años setenta se acercó a la Thelema con Raul Seixas; después ingresó en la orden católica-esotérica RAM y relató su iniciación en El peregrino de Compostela. El alquimista lleva la búsqueda alquímica a la novela.","cree":["Cada persona tiene una «leyenda personal»","El universo conspira a favor de quien desea algo","La alquimia como camino de transformación interior"],"obras":["El peregrino de Compostela (Diario de un mago) (1987)","El alquimista (1988)"],"wiki":"Paulo Coelho"},
-{"id":"seixas","inf":"Música","n":"Raul Seixas","a":"1945 – 1989","y0":1945,"y1":1989,"lg":{"n":"Salvador de Bahía","lat":-12.97,"lon":-38.5},"corr":["thel"],"rol":"Músico","res":"Padre del rock brasileño. Con Paulo Coelho compuso «Sociedade Alternativa» (1974), cuyo estribillo repite la ley de Thelema: «Faz o que tu queres, pois é tudo da lei». La dictadura los detuvo brevemente ese año.","cree":["La ley de Thelema como libertad frente al autoritarismo","Una sociedad alternativa sin represión"],"obras":["Gita (1974)","Krig-ha, Bandolo! (1973)"],"wiki":"Raul Seixas"},
-{"id":"carrington","inf":"Arte","n":"Leonora Carrington","a":"1917 – 2011","y0":1917,"y1":2011,"lg":{"n":"Clayton Green, Lancashire","lat":53.72,"lon":-2.63},"corr":["alq","cuarto"],"rol":"Pintora y escritora surrealista","res":"Surrealista inglesa que vivió en México desde 1942. Su pintura está llena de alquimia, cábala, tarot y mitología celta; asistió a grupos del Cuarto Camino y pintó su propio tarot de arcanos mayores.","cree":["La alquimia como transformación de la conciencia","La mujer como guardiana de un saber mágico","Lo animal y lo sagrado están unidos"],"obras":["La trompetilla acústica (1974)","Tarot de los arcanos mayores (c. 1955)","El mundo mágico de los mayas (1964)"],"wiki":"Leonora Carrington"},
-{"id":"varo","inf":"Arte","n":"Remedios Varo","a":"1908 – 1963","y0":1908,"y1":1963,"lg":{"n":"Anglès, Girona","lat":41.96,"lon":2.64},"corr":["cuarto","alq"],"rol":"Pintora surrealista","res":"Pintora catalana exiliada en México. Estudió a Gurdjieff y Ouspensky, la alquimia y la geometría sagrada, y pintó figuras que tejen el mundo, destilan estrellas o viajan hacia el conocimiento.","cree":["El despertar de la conciencia según el Cuarto Camino","La alquimia como imagen del trabajo interior","El ser humano como tejedor del cosmos"],"obras":["Bordando el manto terrestre (1961)","Creación de las aves (1957)","La llamada (1961)"],"wiki":"Remedios Varo"},
-{"id":"xulsolar","inf":"Arte","n":"Xul Solar","a":"1887 – 1963","y0":1887,"y1":1963,"lg":{"n":"San Fernando, Buenos Aires","lat":-34.44,"lon":-58.56},"corr":["astro","thel"],"rol":"Pintor e inventor","res":"Pintor argentino amigo de Borges, astrólogo e inventor de lenguas y de un ajedrez astrológico, el panajedrez. Conoció a Crowley en Francia en 1924 y participó en sus prácticas mágicas, según la investigación sobre sus diarios.","cree":["La astrología como lenguaje universal","Las visiones como acceso a otros planos","Una lengua y un juego que unan todos los saberes"],"obras":["San Signos (visiones, 1924)","Panajedrez","Pan Tree (1954)"],"wiki":"Xul Solar"},
-{"id":"breton","inf":"Literatura","n":"André Breton","a":"1896 – 1966","y0":1896,"y1":1966,"lg":{"n":"Tinchebray, Normandía","lat":48.76,"lon":-0.73},"corr":["herm","alq"],"rol":"Fundador del surrealismo","res":"El fundador del surrealismo comparó la escritura automática con la Gran Obra alquímica y reivindicó el ocultismo como fuente de rebeldía. Su libro Arcano 17 toma su título del arcano de la Estrella del tarot.","cree":["El surrealismo como «ocultación profunda»","La alquimia del verbo","Un punto del espíritu donde se resuelven los contrarios"],"obras":["Segundo manifiesto del surrealismo (1930)","Arcano 17 (1944)"],"wiki":"André Breton"},
-{"id":"pauli","inf":"Ciencia","n":"Wolfgang Pauli","a":"1900 – 1958","y0":1900,"y1":1958,"lg":{"n":"Viena","lat":48.21,"lon":16.37},"corr":["psi"],"rol":"Físico, Premio Nobel 1945","res":"Uno de los fundadores de la física cuántica. Durante veinticinco años mantuvo correspondencia con Jung sobre sueños, arquetipos y sincronicidad, y estudió la polémica entre Kepler y el rosacruz Robert Fludd como choque de dos visiones del mundo.","cree":["Mente y materia podrían ser aspectos de una misma realidad","Los arquetipos influyen en las teorías científicas","La sincronicidad como principio de conexión no causal"],"obras":["«La influencia de las ideas arquetípicas en las teorías científicas de Kepler» (1952)","Correspondencia con Jung (1932–1958)"],"wiki":"Wolfgang Pauli"},
-{"id":"hubbard","inf":"Religión","n":"L. Ron Hubbard","a":"1911 – 1986","y0":1911,"y1":1986,"lg":{"n":"Tilden, Nebraska","lat":42.05,"lon":-97.83},"corr":["thel"],"rol":"Escritor y fundador de la Cienciología","res":"Antes de fundar la Cienciología, vivió en la casa de Jack Parsons en Pasadena y participó con él en el ritual del Babalon Working en 1946. La sociedad comercial entre ambos terminó ese mismo año en pleito. La Iglesia de la Cienciología ha dado otra versión de este episodio.","cree":["(Etapa thelemita) la magia ritual de Crowley","(Después) la doctrina de la Cienciología"],"obras":["Dianética (1950)"],"wiki":"L. Ron Hubbard"}
+{
+"id": "hermes",
+"n": "Hermes Trismegisto",
+"a": "Legendario",
+"y0": null,
+"y1": null,
+"lg": {
+"n": "Alejandría, Egipto",
+"lat": 31.2001,
+"lon": 29.9187
+},
+"corr": [
+"herm",
+"alq"
+],
+"rol": "Sabio mítico",
+"res": "Figura legendaria que funde al dios egipcio Thot con el griego Hermes. Se le atribuyeron los textos herméticos, escritos en realidad en el Egipto romano. El Renacimiento lo creyó un sabio contemporáneo de Moisés.",
+"cree": [
+"Todo emana de una Mente divina única",
+"Lo de arriba es como lo de abajo",
+"El ser humano puede volverse divino por la gnosis"
+],
+"obras": [
+"Corpus Hermeticum",
+"Asclepio",
+"Tabla de Esmeralda (atribuida)"
+],
+"wiki": "Hermes Trismegisto"
+},
+{
+"id": "pitagoras",
+"n": "Pitágoras de Samos",
+"a": "c. 570 – c. 495 a.C.",
+"y0": -570,
+"y1": -495,
+"lg": {
+"n": "Samos, Grecia",
+"lat": 37.7546,
+"lon": 26.9775
+},
+"corr": [
+"neop"
+],
+"rol": "Filósofo y fundador de escuela",
+"res": "Fundó en Crotona una comunidad de vida filosófica y religiosa. Casi todo lo que sabemos de él procede de autores muy posteriores, que lo convirtieron en el arquetipo del sabio iniciado.",
+"cree": [
+"El número es el principio de la realidad",
+"Transmigración de las almas",
+"Armonía de las esferas"
+],
+"obras": [
+"No dejó escritos; los Versos áureos le fueron atribuidos"
+],
+"wiki": "Pitágoras"
+},
+{
+"id": "plotino",
+"n": "Plotino",
+"a": "204 – 270",
+"y0": 204,
+"y1": 270,
+"lg": {
+"n": "Licópolis (Asiut), Egipto",
+"lat": 27.1809,
+"lon": 31.1837
+},
+"corr": [
+"neop"
+],
+"rol": "Filósofo neoplatónico",
+"res": "Formado en Alejandría, enseñó en Roma. Sus tratados, editados por Porfirio como Enéadas, describen la emanación desde lo Uno y el retorno místico del alma.",
+"cree": [
+"Lo Uno, el Intelecto y el Alma como hipóstasis",
+"El alma puede unirse con lo Uno en éxtasis",
+"La materia es el último grado de la emanación"
+],
+"obras": [
+"Enéadas"
+],
+"wiki": "Plotino"
+},
+{
+"id": "jamblico",
+"n": "Jámblico de Calcis",
+"a": "c. 245 – c. 325",
+"y0": 245,
+"y1": 325,
+"lg": {
+"n": "Calcis, Siria",
+"lat": 35.8333,
+"lon": 37.05
+},
+"corr": [
+"neop"
+],
+"rol": "Filósofo y teúrgo",
+"res": "Discípulo de Porfirio, defendió que la filosofía sola no basta: los ritos teúrgicos, con símbolos y sustancias, unen el alma con los dioses. Influyó decisivamente en la magia renacentista.",
+"cree": [
+"La teúrgia supera a la contemplación",
+"Los símbolos materiales tienen poder divino",
+"Jerarquía de dioses, démones y héroes"
+],
+"obras": [
+"Sobre los misterios de Egipto",
+"Vida pitagórica"
+],
+"wiki": "Jámblico"
+},
+{
+"id": "zosimo",
+"n": "Zósimo de Panópolis",
+"a": "fl. c. 300",
+"y0": 300,
+"y1": null,
+"lg": {
+"n": "Panópolis (Ajmim), Egipto",
+"lat": 26.5622,
+"lon": 31.7454
+},
+"corr": [
+"alq",
+"herm",
+"gnos"
+],
+"rol": "Alquimista",
+"res": "Uno de los primeros alquimistas con obra conservada. Describe aparatos de laboratorio y sueños visionarios en los que la transmutación es también purificación del alma.",
+"cree": [
+"La transmutación es material y espiritual",
+"El agua divina como agente de la Obra",
+"Visiones como guía del trabajo alquímico"
+],
+"obras": [
+"Memorias auténticas",
+"Sobre el instrumento y el horno"
+],
+"wiki": "Zósimo de Panópolis"
+},
+{
+"id": "llull",
+"n": "Ramon Llull",
+"a": "1232 – 1316",
+"y0": 1232,
+"y1": 1316,
+"lg": {
+"n": "Palma de Mallorca",
+"lat": 39.5696,
+"lon": 2.6502
+},
+"corr": [
+"cab",
+"acad"
+],
+"rol": "Filósofo y místico",
+"res": "Tras una conversión, recibió en el Puig de Randa la idea de su Arte: un sistema combinatorio de principios divinos con figuras giratorias. Su lulismo marcó a Bruno, Agrippa y Leibniz; la alquimia lulista le fue atribuida después.",
+"cree": [
+"Un Arte universal puede demostrar la verdad a cualquier fe",
+"La combinación de atributos divinos genera conocimiento",
+"Figuras y ruedas como máquinas de pensar"
+],
+"obras": [
+"Ars magna",
+"Libro del gentil y los tres sabios",
+"Llibre de meravelles"
+],
+"wiki": "Ramon Llull"
+},
+{
+"id": "abulafia",
+"n": "Abraham Abulafia",
+"a": "1240 – c. 1291",
+"y0": 1240,
+"y1": 1291,
+"lg": {
+"n": "Zaragoza",
+"lat": 41.6488,
+"lon": -0.8891
+},
+"corr": [
+"cab"
+],
+"rol": "Cabalista extático",
+"res": "Fundador de la cábala profética o extática, basada en la permutación de letras, la respiración y la meditación del Nombre divino para alcanzar la profecía.",
+"cree": [
+"La combinación de letras produce estados proféticos",
+"El Nombre divino como objeto de meditación",
+"La unión del intelecto humano con el Intelecto Agente"
+],
+"obras": [
+"Or ha-Sejel",
+"Jayé ha-Olam ha-Bá"
+],
+"wiki": "Abraham Abulafia"
+},
+{
+"id": "moises",
+"n": "Moisés de León",
+"a": "c. 1240 – 1305",
+"y0": 1240,
+"y1": 1305,
+"lg": {
+"n": "León, Castilla",
+"lat": 42.5987,
+"lon": -5.5671
+},
+"corr": [
+"cab"
+],
+"rol": "Cabalista",
+"res": "Vivió en Guadalajara y Ávila. Difundió el Zóhar presentándolo como obra antigua de Simón bar Yojai; la investigación moderna, desde Scholem, lo considera su autor principal.",
+"cree": [
+"Las diez sefirot como estructura de la divinidad",
+"Lo masculino y lo femenino en Dios (la Shejiná)",
+"La Torá tiene un cuerpo y un alma secreta"
+],
+"obras": [
+"Zóhar (atribuido)",
+"Séfer ha-Rimón"
+],
+"wiki": "Moisés de León"
+},
+{
+"id": "flamel",
+"n": "Nicolas Flamel",
+"a": "c. 1330 – 1418",
+"y0": 1330,
+"y1": 1418,
+"lg": {
+"n": "París",
+"lat": 48.8634,
+"lon": 2.3542
+},
+"corr": [
+"alq"
+],
+"rol": "Escribano (alquimista legendario)",
+"res": "Escribano parisino próspero y real. Dos siglos después de su muerte se le atribuyó haber logrado la Piedra filosofal, y su leyenda creció hasta la literatura juvenil actual.",
+"cree": [
+"(Atribuido) La Piedra lograda tras descifrar el libro de Abraham el Judío",
+"(Atribuido) Lectura alquímica de jeroglíficos en el cementerio de los Inocentes"
+],
+"obras": [
+"Livre des figures hiéroglyphiques (1612, atribución tardía)"
+],
+"wiki": "Nicolas Flamel"
+},
+{
+"id": "ficino",
+"n": "Marsilio Ficino",
+"a": "1433 – 1499",
+"y0": 1433,
+"y1": 1499,
+"lg": {
+"n": "Figline Valdarno",
+"lat": 43.6198,
+"lon": 11.4691
+},
+"corr": [
+"herm",
+"neop",
+"astro"
+],
+"rol": "Filósofo y traductor",
+"res": "Por encargo de Cosimo de Médici tradujo el Corpus Hermeticum (1463) antes que a Platón. Desde la villa de Careggi impulsó el platonismo florentino y una magia astral para la salud del alma.",
+"cree": [
+"Prisca theologia: Hermes, Zoroastro y Platón transmiten una misma verdad",
+"El spiritus mundi enlaza astros y almas",
+"Música y talismanes atraen influencias celestes"
+],
+"obras": [
+"Pimander (traducción, 1463/1471)",
+"Theologia Platonica",
+"De vita libri tres"
+],
+"wiki": "Marsilio Ficino"
+},
+{
+"id": "pico",
+"n": "Giovanni Pico della Mirandola",
+"a": "1463 – 1494",
+"y0": 1463,
+"y1": 1494,
+"lg": {
+"n": "Mirandola",
+"lat": 44.8869,
+"lon": 11.0661
+},
+"corr": [
+"cab",
+"herm",
+"neop"
+],
+"rol": "Filósofo",
+"res": "Propuso debatir en Roma 900 tesis (1486) que unían filosofía, magia y cábala. Fue condenado, pero fundó la cábala cristiana y escribió el célebre discurso sobre la dignidad humana.",
+"cree": [
+"La cábala confirma la verdad cristiana",
+"La magia natural es la consumación de la filosofía",
+"El ser humano no tiene lugar fijo: elige lo que es"
+],
+"obras": [
+"Conclusiones (900 tesis)",
+"Oratio de hominis dignitate",
+"Heptaplus"
+],
+"wiki": "Giovanni Pico della Mirandola"
+},
+{
+"id": "agrippa",
+"n": "Heinrich Cornelius Agrippa",
+"a": "1486 – 1535",
+"y0": 1486,
+"y1": 1535,
+"lg": {
+"n": "Colonia",
+"lat": 50.9375,
+"lon": 6.9603
+},
+"corr": [
+"herm",
+"cab",
+"astro"
+],
+"rol": "Erudito y mago",
+"res": "Su De occulta philosophia (1533) es la gran enciclopedia de la magia renacentista: magia natural, celeste y ceremonial, con cuadrados mágicos, sellos planetarios y alfabetos.",
+"cree": [
+"El mundo tiene tres niveles: elemental, celeste e intelectual",
+"Las virtudes ocultas descienden por correspondencias",
+"El mago asciende por los tres mundos"
+],
+"obras": [
+"De occulta philosophia libri tres",
+"De incertitudine et vanitate scientiarum"
+],
+"wiki": "Heinrich Cornelius Agrippa"
+},
+{
+"id": "paracelso",
+"n": "Paracelso",
+"a": "1493 – 1541",
+"y0": 1493,
+"y1": 1541,
+"lg": {
+"n": "Einsiedeln, Suiza",
+"lat": 47.127,
+"lon": 8.7517
+},
+"corr": [
+"alq",
+"herm"
+],
+"rol": "Médico y alquimista",
+"res": "Theophrastus von Hohenheim rompió con la medicina de Galeno y llevó la alquimia al tratamiento de enfermedades. Formuló la tria prima y una cosmología de espíritus elementales.",
+"cree": [
+"Azufre, mercurio y sal componen todos los cuerpos",
+"El médico debe leer las signaturas de la naturaleza",
+"Existen espíritus elementales: gnomos, ondinas, silfos y salamandras"
+],
+"obras": [
+"Paragranum",
+"Astronomia magna",
+"Liber de nymphis, sylphis, pygmaeis et salamandris"
+],
+"wiki": "Paracelso"
+},
+{
+"id": "nostradamus",
+"n": "Nostradamus",
+"a": "1503 – 1566",
+"y0": 1503,
+"y1": 1566,
+"lg": {
+"n": "Saint-Rémy-de-Provence",
+"lat": 43.7894,
+"lon": 4.8317
+},
+"corr": [
+"astro"
+],
+"rol": "Boticario y vidente",
+"res": "Michel de Nostredame publicó en 1555 Les Prophéties, cuartetas oscuras que se reinterpretan tras cada gran acontecimiento. Fue astrólogo de Catalina de Médici.",
+"cree": [
+"La astrología judiciaria permite prever el porvenir",
+"La visión profética como don divino"
+],
+"obras": [
+"Les Prophéties (1555)",
+"Almanaques"
+],
+"wiki": "Nostradamus"
+},
+{
+"id": "luria",
+"n": "Isaac Luria",
+"a": "1534 – 1572",
+"y0": 1534,
+"y1": 1572,
+"lg": {
+"n": "Jerusalén",
+"lat": 31.7683,
+"lon": 35.2137
+},
+"corr": [
+"cab"
+],
+"rol": "Cabalista",
+"res": "En apenas dos años en Safed formó la cábala luriánica, transmitida por su discípulo Jaim Vital: una mitología cósmica de contracción, ruptura y reparación.",
+"cree": [
+"Tsimtsum: Dios se contrae para dejar espacio al mundo",
+"Shevirat ha-kelim: la ruptura de los vasos",
+"Tikún: la reparación del mundo por la acción humana"
+],
+"obras": [
+"Etz Jaim (redactado por Jaim Vital)"
+],
+"wiki": "Isaac Luria"
+},
+{
+"id": "dee",
+"n": "John Dee",
+"a": "1527 – 1608/9",
+"y0": 1527,
+"y1": 1609,
+"lg": {
+"n": "Londres",
+"lat": 51.5072,
+"lon": -0.1276
+},
+"corr": [
+"herm",
+"cab",
+"alq",
+"astro"
+],
+"rol": "Matemático y mago",
+"res": "Consejero de Isabel I, matemático y dueño de la mayor biblioteca de Inglaterra en Mortlake. Con Edward Kelley mantuvo sesiones con ángeles de las que nació el sistema enoquiano.",
+"cree": [
+"La matemática revela la estructura divina",
+"Los ángeles pueden enseñar la lengua de Adán",
+"La Mónada resume todo el saber en un signo"
+],
+"obras": [
+"Monas Hieroglyphica (1564)",
+"Prefacio a Euclides (1570)",
+"Diarios espirituales"
+],
+"wiki": "John Dee"
+},
+{
+"id": "kelley",
+"n": "Edward Kelley",
+"a": "1555 – 1597/8",
+"y0": 1555,
+"y1": 1598,
+"lg": {
+"n": "Worcester",
+"lat": 52.192,
+"lon": -2.22
+},
+"corr": [
+"alq"
+],
+"rol": "Médium y alquimista",
+"res": "Vidente de John Dee en las conversaciones angélicas. En Bohemia se hizo famoso como alquimista en la corte de Rodolfo II, que terminó encarcelándolo.",
+"cree": [
+"Visión en la piedra de obsidiana (scrying)",
+"Transmutación mediante el polvo rojo"
+],
+"obras": [
+"Tractatus duo egregii de lapide philosophorum (atribuido)"
+],
+"wiki": "Edward Kelley"
+},
+{
+"id": "bruno",
+"n": "Giordano Bruno",
+"a": "1548 – 1600",
+"y0": 1548,
+"y1": 1600,
+"lg": {
+"n": "Nola",
+"lat": 40.926,
+"lon": 14.5297
+},
+"corr": [
+"herm",
+"neop"
+],
+"rol": "Filósofo",
+"res": "Fraile dominico que defendió un universo infinito con mundos innumerables, usó el arte de la memoria y la magia hermética, y fue quemado por la Inquisición en Roma en 1600.",
+"cree": [
+"Universo infinito y pluralidad de mundos",
+"Un alma del mundo anima toda la materia",
+"El arte de la memoria transforma la mente"
+],
+"obras": [
+"De umbris idearum",
+"La cena de las cenizas",
+"Del infinito, universo y mundos"
+],
+"wiki": "Giordano Bruno"
+},
+{
+"id": "fludd",
+"n": "Robert Fludd",
+"a": "1574 – 1637",
+"y0": 1574,
+"y1": 1637,
+"lg": {
+"n": "Bearsted, Kent",
+"lat": 51.2752,
+"lon": 0.5768
+},
+"corr": [
+"rosa",
+"herm",
+"alq"
+],
+"rol": "Médico y filósofo",
+"res": "Defensor público de los rosacruces y autor de enormes tratados ilustrados sobre macrocosmos y microcosmos. Polemizó con Kepler y Mersenne.",
+"cree": [
+"El universo es una armonía musical entre luz y tinieblas",
+"El microcosmos humano refleja el macrocosmos",
+"La Biblia contiene la verdadera filosofía natural"
+],
+"obras": [
+"Utriusque cosmi historia",
+"Apologia compendiaria"
+],
+"wiki": "Robert Fludd"
+},
+{
+"id": "bohme",
+"n": "Jakob Böhme",
+"a": "1575 – 1624",
+"y0": 1575,
+"y1": 1624,
+"lg": {
+"n": "Alt Seidenberg, Silesia",
+"lat": 51.0167,
+"lon": 15.0
+},
+"corr": [
+"herm",
+"alq"
+],
+"rol": "Místico zapatero",
+"res": "Zapatero de Görlitz que, tras una visión, escribió sobre el nacimiento de Dios desde el Ungrund. Influyó en el pietismo, el romanticismo, Saint-Martin y Hegel.",
+"cree": [
+"El Ungrund: abismo sin fondo anterior a Dios",
+"Las cosas tienen signaturas que revelan su esencia",
+"El mal es parte del proceso de revelación divina"
+],
+"obras": [
+"Aurora (1612)",
+"De signatura rerum",
+"Mysterium magnum"
+],
+"wiki": "Jakob Böhme"
+},
+{
+"id": "andreae",
+"n": "Johann Valentin Andreae",
+"a": "1586 – 1654",
+"y0": 1586,
+"y1": 1654,
+"lg": {
+"n": "Herrenberg",
+"lat": 48.5967,
+"lon": 8.8708
+},
+"corr": [
+"rosa",
+"alq"
+],
+"rol": "Teólogo luterano",
+"res": "Reconoció ser autor de las Bodas químicas (1616) y probablemente estuvo detrás de los otros manifiestos, aunque luego los llamó un juego (ludibrium).",
+"cree": [
+"Una reforma cristiana universal del saber",
+"La alegoría alquímica como camino espiritual",
+"La sociedad ideal como comunidad cristiana (Christianopolis)"
+],
+"obras": [
+"Bodas químicas de Christian Rosenkreuz (1616)",
+"Christianopolis (1619)"
+],
+"wiki": "Johann Valentin Andreae"
+},
+{
+"id": "newton",
+"n": "Isaac Newton",
+"a": "1643 – 1727",
+"y0": 1643,
+"y1": 1727,
+"lg": {
+"n": "Woolsthorpe, Lincolnshire",
+"lat": 52.8093,
+"lon": -0.6305
+},
+"corr": [
+"alq"
+],
+"rol": "Físico y alquimista",
+"res": "Además de los Principia, escribió más de un millón de palabras sobre alquimia y profecía bíblica. Keynes, que compró sus papeles, lo llamó «el último de los magos».",
+"cree": [
+"La alquimia revela fuerzas activas de la materia",
+"La prisca sapientia ya conocía la gravedad",
+"Las profecías de Daniel y el Apocalipsis pueden calcularse"
+],
+"obras": [
+"Index chemicus (manuscrito)",
+"Praxis (manuscrito)",
+"Observations upon the Prophecies"
+],
+"wiki": "Isaac Newton",
+"inf": "Ciencia"
+},
+{
+"id": "swedenborg",
+"n": "Emanuel Swedenborg",
+"a": "1688 – 1772",
+"y0": 1688,
+"y1": 1772,
+"lg": {
+"n": "Estocolmo",
+"lat": 59.3293,
+"lon": 18.0686
+},
+"corr": [
+"herm"
+],
+"rol": "Científico y visionario",
+"res": "Ingeniero de minas y anatomista que desde 1744 afirmó visitar el cielo y el infierno. Su doctrina de las correspondencias influyó en Blake, Balzac, Kardec y el esoterismo posterior.",
+"cree": [
+"Correspondencia entre mundo natural y espiritual",
+"El cielo y el infierno son estados del alma",
+"Los ángeles fueron seres humanos"
+],
+"obras": [
+"Arcana Coelestia",
+"Del cielo y del infierno (1758)"
+],
+"wiki": "Emanuel Swedenborg"
+},
+{
+"id": "saintgermain",
+"n": "Conde de Saint-Germain",
+"a": "? – 1784",
+"y0": 1691,
+"y1": 1784,
+"lg": {
+"n": "Eckernförde (lugar de muerte)",
+"lat": 54.4697,
+"lon": 9.8381
+},
+"corr": [
+"alq",
+"mason",
+"teos"
+],
+"rol": "Aventurero",
+"res": "Personaje cosmopolita de origen desconocido, músico y químico en las cortes del siglo XVIII. La teosofía lo convirtió después en un Maestro Ascendido inmortal.",
+"cree": [
+"(Atribuido) Elixir de longevidad",
+"(Teosofía) Maestro de la Gran Fraternidad Blanca"
+],
+"obras": [
+"La Très Sainte Trinosophie (atribución dudosa)"
+],
+"wiki": "Conde de Saint-Germain"
+},
+{
+"id": "saintmartin",
+"n": "Louis-Claude de Saint-Martin",
+"a": "1743 – 1803",
+"y0": 1743,
+"y1": 1803,
+"lg": {
+"n": "Amboise",
+"lat": 47.4133,
+"lon": 0.9825
+},
+"corr": [
+"mart"
+],
+"rol": "Filósofo místico",
+"res": "El «Filósofo Desconocido». Discípulo de Martinès de Pasqually, abandonó la teurgia por una vía interior del corazón y tradujo a Böhme al francés.",
+"cree": [
+"El ser humano es un ángel caído que debe reintegrarse",
+"La vía interior supera los ritos externos",
+"El hombre como clave para leer la naturaleza"
+],
+"obras": [
+"Des erreurs et de la vérité",
+"Tableau naturel",
+"L'Homme de désir"
+],
+"wiki": "Louis Claude de Saint-Martin"
+},
+{
+"id": "cagliostro",
+"n": "Alessandro Cagliostro",
+"a": "1743 – 1795",
+"y0": 1743,
+"y1": 1795,
+"lg": {
+"n": "Palermo",
+"lat": 38.1157,
+"lon": 13.3615
+},
+"corr": [
+"mason",
+"alq"
+],
+"rol": "Aventurero y masón",
+"res": "Giuseppe Balsamo recorrió Europa como curandero y fundador de una Masonería Egipcia. Implicado en el asunto del collar, murió preso de la Inquisición en San Leo.",
+"cree": [
+"Masonería egipcia con regeneración física y moral",
+"Admisión de mujeres en logias de adopción"
+],
+"obras": [
+"Rituel de la maçonnerie égyptienne"
+],
+"wiki": "Alessandro Cagliostro"
+},
+{
+"id": "kardec",
+"n": "Allan Kardec",
+"a": "1804 – 1869",
+"y0": 1804,
+"y1": 1869,
+"lg": {
+"n": "Lyon",
+"lat": 45.764,
+"lon": 4.8357
+},
+"corr": [
+"esp"
+],
+"rol": "Pedagogo y codificador",
+"res": "Hippolyte Léon Denizard Rivail compiló respuestas de médiums en El libro de los espíritus (1857). Su espiritismo, muy fuerte en Brasil, es una religión con millones de seguidores.",
+"cree": [
+"Los espíritus enseñan mediante médiums",
+"Reencarnación y progreso moral",
+"Caridad como vía de salvación"
+],
+"obras": [
+"El libro de los espíritus (1857)",
+"El libro de los médiums (1861)"
+],
+"wiki": "Allan Kardec"
+},
+{
+"id": "levi",
+"n": "Éliphas Lévi",
+"a": "1810 – 1875",
+"y0": 1810,
+"y1": 1875,
+"lg": {
+"n": "París",
+"lat": 48.8566,
+"lon": 2.3522
+},
+"corr": [
+"mart",
+"cab",
+"herm"
+],
+"rol": "Ocultista",
+"res": "Alphonse-Louis Constant, ex seminarista y socialista, reinventó la magia como ciencia de la voluntad y la luz astral. Dibujó el Baphomet y unió los arcanos del tarot a las letras hebreas.",
+"cree": [
+"La luz astral es el agente universal",
+"La voluntad educada es el poder del mago",
+"Los 22 arcanos mayores corresponden a las 22 letras hebreas"
+],
+"obras": [
+"Dogme et rituel de la haute magie (1854–56)",
+"Histoire de la magie (1860)"
+],
+"wiki": "Éliphas Lévi"
+},
+{
+"id": "blavatsky",
+"n": "Helena Blavatsky",
+"a": "1831 – 1891",
+"y0": 1831,
+"y1": 1891,
+"lg": {
+"n": "Ekaterinoslav (Dnipró)",
+"lat": 48.4647,
+"lon": 35.0462
+},
+"corr": [
+"teos"
+],
+"rol": "Fundadora de la Sociedad Teosófica",
+"res": "Viajera rusa que fundó en 1875 la Sociedad Teosófica con Olcott. Afirmó recibir enseñanzas de Mahatmas tibetanos; el informe Hodgson (1885) la acusó de fraude.",
+"cree": [
+"Maestros ocultos guían la evolución humana",
+"Una Doctrina Secreta común a todas las religiones",
+"Razas raíz y ciclos cósmicos"
+],
+"obras": [
+"Isis sin velo (1877)",
+"La doctrina secreta (1888)",
+"La voz del silencio"
+],
+"wiki": "Helena Blavatsky"
+},
+{
+"id": "olcott",
+"n": "Henry Steel Olcott",
+"a": "1832 – 1907",
+"y0": 1832,
+"y1": 1907,
+"lg": {
+"n": "Orange, Nueva Jersey",
+"lat": 40.7707,
+"lon": -74.2326
+},
+"corr": [
+"teos"
+],
+"rol": "Cofundador y presidente de la ST",
+"res": "Abogado y coronel que presidió la Sociedad Teosófica, trasladó su sede a Adyar y tuvo un papel clave en el renacimiento budista de Sri Lanka.",
+"cree": [
+"Fraternidad universal sin distinción de credo",
+"El budismo como religión racional"
+],
+"obras": [
+"Catecismo budista (1881)",
+"Old Diary Leaves"
+],
+"wiki": "Henry Steel Olcott"
+},
+{
+"id": "besant",
+"n": "Annie Besant",
+"a": "1847 – 1933",
+"y0": 1847,
+"y1": 1933,
+"lg": {
+"n": "Londres",
+"lat": 51.4613,
+"lon": -0.1383
+},
+"corr": [
+"teos"
+],
+"rol": "Presidenta de la ST",
+"res": "Librepensadora y activista que se convirtió a la teosofía y presidió la Sociedad desde 1907. Promovió a Krishnamurti como futuro Instructor del Mundo y apoyó la autonomía de la India.",
+"cree": [
+"Llegada de un Instructor del Mundo",
+"Clarividencia aplicada al estudio de la materia (química oculta)"
+],
+"obras": [
+"La sabiduría antigua",
+"Química oculta (con Leadbeater)"
+],
+"wiki": "Annie Besant"
+},
+{
+"id": "westcott",
+"n": "William Wynn Westcott",
+"a": "1848 – 1925",
+"y0": 1848,
+"y1": 1925,
+"lg": {
+"n": "Leamington Spa",
+"lat": 52.2852,
+"lon": -1.5201
+},
+"corr": [
+"gd",
+"rosa",
+"mason"
+],
+"rol": "Médico forense y cofundador de la GD",
+"res": "Forense de Londres y rosacruz masónico. Presentó los Manuscritos cifrados y las cartas de la supuesta Anna Sprengel para fundar la Golden Dawn en 1888.",
+"cree": [
+"Continuidad de una tradición rosacruz alemana",
+"Estudio sistemático de la cábala"
+],
+"obras": [
+"Traducción del Séfer Yetsirá (1887)",
+"Numbers: Their Occult Power"
+],
+"wiki": "William Wynn Westcott"
+},
+{
+"id": "mathers",
+"n": "S. L. MacGregor Mathers",
+"a": "1854 – 1918",
+"y0": 1854,
+"y1": 1918,
+"lg": {
+"n": "Londres",
+"lat": 51.545,
+"lon": -0.0553
+},
+"corr": [
+"gd",
+"cab"
+],
+"rol": "Cofundador y jefe de la GD",
+"res": "Desarrolló los rituales y el currículo de la Golden Dawn y tradujo grimorios clave. Tras el cisma de 1900 fundó la Alpha et Omega desde París.",
+"cree": [
+"Los Jefes Secretos dirigen la Orden desde planos sutiles",
+"El grimorio como manual de transformación"
+],
+"obras": [
+"The Kabbalah Unveiled (1887)",
+"La magia sagrada de Abramelín (trad., 1898)",
+"La Llave de Salomón (trad.)"
+],
+"wiki": "Samuel Liddell MacGregor Mathers"
+},
+{
+"id": "moina",
+"n": "Moina Mathers",
+"a": "1865 – 1928",
+"y0": 1865,
+"y1": 1928,
+"lg": {
+"n": "Ginebra",
+"lat": 46.2044,
+"lon": 6.1432
+},
+"corr": [
+"gd"
+],
+"rol": "Artista y maga",
+"res": "Mina Bergson, hermana del filósofo Henri Bergson, fue la primera iniciada de la Golden Dawn y pintó gran parte de su simbología. Dirigió la Alpha et Omega tras la muerte de su marido.",
+"cree": [
+"Arte y visión como herramientas mágicas",
+"Egipto como fuente de los misterios"
+],
+"obras": [
+"Prefacio a The Kabbalah Unveiled (1926)"
+],
+"wiki": "Moina Mathers"
+},
+{
+"id": "papus",
+"n": "Papus",
+"a": "1865 – 1916",
+"y0": 1865,
+"y1": 1916,
+"lg": {
+"n": "A Coruña",
+"lat": 43.3623,
+"lon": -8.4115
+},
+"corr": [
+"mart",
+"cab",
+"astro"
+],
+"rol": "Médico y ocultista",
+"res": "Gérard Encausse, nacido en A Coruña, refundó la Orden Martinista (c. 1891), dirigió la revista L'Initiation y escribió obras divulgativas muy leídas en el mundo hispano.",
+"cree": [
+"El tarot como clave absoluta de la ciencia oculta",
+"Reintegración martinista del ser humano",
+"Ocultismo como ciencia experimental"
+],
+"obras": [
+"Le Tarot des Bohémiens (1889)",
+"Traité méthodique de science occulte (1891)"
+],
+"wiki": "Papus"
+},
+{
+"id": "steiner",
+"n": "Rudolf Steiner",
+"a": "1861 – 1925",
+"y0": 1861,
+"y1": 1925,
+"lg": {
+"n": "Donji Kraljevec, Croacia",
+"lat": 46.3667,
+"lon": 16.6333
+},
+"corr": [
+"antro",
+"teos"
+],
+"rol": "Filósofo y fundador de la antroposofía",
+"res": "Editor de Goethe y secretario de la sección alemana de la Sociedad Teosófica, se separó en 1912–13 para fundar la Sociedad Antroposófica. Construyó el Goetheanum en Dornach.",
+"cree": [
+"Ciencia espiritual con rigor del pensamiento",
+"Cuerpos etérico y astral",
+"Cristo como centro de la evolución"
+],
+"obras": [
+"La filosofía de la libertad (1894)",
+"Teosofía (1904)",
+"La ciencia oculta (1910)"
+],
+"wiki": "Rudolf Steiner"
+},
+{
+"id": "waite",
+"n": "Arthur Edward Waite",
+"a": "1857 – 1942",
+"y0": 1857,
+"y1": 1942,
+"lg": {
+"n": "Brooklyn, Nueva York",
+"lat": 40.6782,
+"lon": -73.9442
+},
+"corr": [
+"gd",
+"rosa",
+"astro"
+],
+"rol": "Erudito y místico",
+"res": "Historiador del ocultismo y miembro de la Golden Dawn, encargó a Pamela Colman Smith el tarot publicado por Rider en 1909, el más influyente del siglo XX.",
+"cree": [
+"Mística cristiana por encima de la magia",
+"El Grial y la masonería como vías de unión"
+],
+"obras": [
+"The Pictorial Key to the Tarot (1910)",
+"The Holy Kabbalah",
+"The Book of Ceremonial Magic"
+],
+"wiki": "Arthur Edward Waite"
+},
+{
+"id": "smith",
+"n": "Pamela Colman Smith",
+"a": "1878 – 1951",
+"y0": 1878,
+"y1": 1951,
+"lg": {
+"n": "Pimlico, Londres",
+"lat": 51.4893,
+"lon": -0.1334
+},
+"corr": [
+"gd",
+"astro"
+],
+"rol": "Ilustradora",
+"res": "Artista de la Golden Dawn que dibujó las 78 cartas del tarot Rider–Waite–Smith, incluidos los arcanos menores con escenas completas, algo poco común entonces.",
+"cree": [
+"Visión sinestésica: pintaba lo que oía en la música"
+],
+"obras": [
+"Tarot Rider–Waite–Smith (1909)"
+],
+"wiki": "Pamela Colman Smith",
+"inf": "Arte"
+},
+{
+"id": "yeats",
+"n": "William Butler Yeats",
+"a": "1865 – 1939",
+"y0": 1865,
+"y1": 1939,
+"lg": {
+"n": "Dublín",
+"lat": 53.3498,
+"lon": -6.2603
+},
+"corr": [
+"gd",
+"teos"
+],
+"rol": "Poeta, Nobel 1923",
+"res": "Pasó por la Sociedad Teosófica y fue miembro activo de la Golden Dawn durante décadas. Con su esposa George practicó escritura automática, de la que nació A Vision.",
+"cree": [
+"Los ciclos históricos y las fases de la luna",
+"El símbolo como puerta a la memoria colectiva"
+],
+"obras": [
+"A Vision (1925)",
+"The Celtic Twilight"
+],
+"wiki": "William Butler Yeats",
+"inf": "Literatura"
+},
+{
+"id": "crowley",
+"n": "Aleister Crowley",
+"a": "1875 – 1947",
+"y0": 1875,
+"y1": 1947,
+"lg": {
+"n": "Royal Leamington Spa",
+"lat": 52.2852,
+"lon": -1.5201
+},
+"corr": [
+"thel",
+"gd",
+"cab"
+],
+"rol": "Mago y fundador de Thelema",
+"res": "Iniciado en la Golden Dawn en 1898, recibió en El Cairo en 1904 el Libro de la Ley. Dirigió la A∴A∴ y la OTO, y la prensa lo llamó «el hombre más perverso del mundo».",
+"cree": [
+"«Haz tu voluntad será toda la Ley»",
+"El eón de Horus sucede a los de Isis y Osiris",
+"Magick: ciencia y arte de producir cambios conforme a la voluntad"
+],
+"obras": [
+"Liber AL vel Legis (1904)",
+"Magick (Liber ABA)",
+"El libro de Thoth (1944)",
+"Diario de un drogadicto"
+],
+"wiki": "Aleister Crowley"
+},
+{
+"id": "reuss",
+"n": "Theodor Reuss",
+"a": "1855 – 1923",
+"y0": 1855,
+"y1": 1923,
+"lg": {
+"n": "Augsburgo",
+"lat": 48.3705,
+"lon": 10.8978
+},
+"corr": [
+"thel",
+"mason"
+],
+"rol": "Jefe de la OTO",
+"res": "Cantante, periodista y masón irregular que dirigió la Ordo Templi Orientis y nombró a Crowley jefe de su rama británica en 1912.",
+"cree": [
+"Masonería de altos grados con un secreto sexual-mágico"
+],
+"obras": [
+"Oriflamme (revista)"
+],
+"wiki": "Theodor Reuss"
+},
+{
+"id": "gurdjieff",
+"n": "G. I. Gurdjieff",
+"a": "c. 1866/77 – 1949",
+"y0": 1872,
+"y1": 1949,
+"lg": {
+"n": "Alexandropol (Guiumri), Armenia",
+"lat": 40.7894,
+"lon": 43.8475
+},
+"corr": [
+"cuarto"
+],
+"rol": "Maestro espiritual",
+"res": "Tras años de viajes por Asia Central, enseñó en Moscú y luego en el Priorato de Fontainebleau-Avon. Sus «movimientos» y su eneagrama siguen practicándose.",
+"cree": [
+"El ser humano vive dormido",
+"Recuerdo de sí y trabajo consciente",
+"Ley del tres y ley del siete"
+],
+"obras": [
+"Relatos de Belcebú a su nieto",
+"Encuentros con hombres notables"
+],
+"wiki": "George Gurdjieff"
+},
+{
+"id": "ouspensky",
+"n": "P. D. Ouspensky",
+"a": "1878 – 1947",
+"y0": 1878,
+"y1": 1947,
+"lg": {
+"n": "Moscú",
+"lat": 55.7558,
+"lon": 37.6173
+},
+"corr": [
+"cuarto"
+],
+"rol": "Matemático y escritor",
+"res": "Autor de Tertium Organum y principal sistematizador del Cuarto Camino, que enseñó en Londres de forma independiente tras romper con Gurdjieff.",
+"cree": [
+"La cuarta dimensión como clave de la conciencia",
+"Recurrencia eterna de la vida"
+],
+"obras": [
+"Tertium Organum (1912)",
+"Fragmentos de una enseñanza desconocida (1947)"
+],
+"wiki": "Piotr Uspenski"
+},
+{
+"id": "jung",
+"n": "Carl Gustav Jung",
+"a": "1875 – 1961",
+"y0": 1875,
+"y1": 1961,
+"lg": {
+"n": "Kesswil, Suiza",
+"lat": 47.5966,
+"lon": 9.3166
+},
+"corr": [
+"psi",
+"alq",
+"gnos"
+],
+"rol": "Psiquiatra",
+"res": "Fundador de la psicología analítica. Leyó la alquimia y la gnosis como mapas del inconsciente y registró en El libro rojo su propia confrontación visionaria.",
+"cree": [
+"Inconsciente colectivo y arquetipos",
+"Individuación como Gran Obra",
+"Sincronicidad (con Wolfgang Pauli)"
+],
+"obras": [
+"Psicología y alquimia (1944)",
+"El libro rojo (pub. 2009)",
+"Mysterium coniunctionis"
+],
+"wiki": "Carl Gustav Jung",
+"inf": "Ciencia"
+},
+{
+"id": "guenon",
+"n": "René Guénon",
+"a": "1886 – 1951",
+"y0": 1886,
+"y1": 1951,
+"lg": {
+"n": "Blois",
+"lat": 47.5861,
+"lon": 1.3359
+},
+"corr": [
+"trad"
+],
+"rol": "Metafísico",
+"res": "Pasó por el martinismo y la iglesia gnóstica antes de criticarlos con dureza. Se instaló en El Cairo en 1930, vivió como musulmán sufí y fundó el tradicionalismo.",
+"cree": [
+"Tradición primordial",
+"Decadencia cíclica del mundo moderno",
+"Iniciación regular frente a pseudo-iniciación"
+],
+"obras": [
+"El teosofismo (1921)",
+"La crisis del mundo moderno (1927)",
+"El reino de la cantidad (1945)"
+],
+"wiki": "René Guénon"
+},
+{
+"id": "fulcanelli",
+"n": "Fulcanelli",
+"a": "fl. 1920s",
+"y0": 1926,
+"y1": null,
+"lg": {
+"n": "París",
+"lat": 48.853,
+"lon": 2.3499
+},
+"corr": [
+"alq"
+],
+"rol": "Alquimista seudónimo",
+"res": "Autor anónimo de El misterio de las catedrales (1926), que lee la escultura gótica como un libro de alquimia. Su identidad es uno de los grandes enigmas del ocultismo.",
+"cree": [
+"Las catedrales son libros de piedra alquímicos",
+"La «cábala fonética» o lengua de los pájaros"
+],
+"obras": [
+"Le Mystère des cathédrales (1926)",
+"Les Demeures philosophales (1930)"
+],
+"wiki": "Fulcanelli"
+},
+{
+"id": "fortune",
+"n": "Dion Fortune",
+"a": "1890 – 1946",
+"y0": 1890,
+"y1": 1946,
+"lg": {
+"n": "Llandudno, Gales",
+"lat": 53.3241,
+"lon": -3.8276
+},
+"corr": [
+"gd"
+],
+"rol": "Ocultista y novelista",
+"res": "Violet Firth se inició en la Alpha et Omega y fundó la Society of the Inner Light. Su Cábala mística es un clásico y vinculó la magia con Glastonbury y la psicología.",
+"cree": [
+"El Árbol de la Vida como psicología del alma",
+"Polaridad mágica entre lo masculino y lo femenino",
+"Glastonbury como centro espiritual de Inglaterra"
+],
+"obras": [
+"La cábala mística (1935)",
+"Autodefensa psíquica (1930)",
+"La sacerdotisa del mar"
+],
+"wiki": "Dion Fortune"
+},
+{
+"id": "regardie",
+"n": "Israel Regardie",
+"a": "1907 – 1985",
+"y0": 1907,
+"y1": 1985,
+"lg": {
+"n": "Londres",
+"lat": 51.5154,
+"lon": -0.0708
+},
+"corr": [
+"gd",
+"thel"
+],
+"rol": "Escritor y psicoterapeuta",
+"res": "Secretario de Crowley y luego miembro de la Stella Matutina. En 1937–40 publicó los rituales de la Golden Dawn, rompiendo el secreto para salvarlos del olvido.",
+"cree": [
+"La magia como psicoterapia",
+"El secreto ritual no debe impedir su preservación"
+],
+"obras": [
+"The Golden Dawn (1937–40)",
+"Un jardín de granadas",
+"El árbol de la vida"
+],
+"wiki": "Israel Regardie"
+},
+{
+"id": "spare",
+"n": "Austin Osman Spare",
+"a": "1886 – 1956",
+"y0": 1886,
+"y1": 1956,
+"lg": {
+"n": "Snow Hill, Londres",
+"lat": 51.5171,
+"lon": -0.1046
+},
+"corr": [
+"caos",
+"thel"
+],
+"rol": "Artista y mago",
+"res": "Dibujante prodigio que creó un método personal de magia con sigilos y el estado de vacuidad «ni-ni». Breve probacionista de la A∴A∴, es el precursor de la magia del caos.",
+"cree": [
+"El sigilo: un deseo convertido en signo y olvidado",
+"El estado de vacío activa el deseo",
+"Atavismo: recuerdos de vidas anteriores"
+],
+"obras": [
+"The Book of Pleasure (1913)",
+"Earth Inferno"
+],
+"wiki": "Austin Osman Spare"
+},
+{
+"id": "parsons",
+"n": "Jack Parsons",
+"a": "1914 – 1952",
+"y0": 1914,
+"y1": 1952,
+"lg": {
+"n": "Los Ángeles",
+"lat": 34.0522,
+"lon": -118.2437
+},
+"corr": [
+"thel"
+],
+"rol": "Ingeniero de cohetes y thelemita",
+"res": "Cofundador del Jet Propulsion Laboratory y de Aerojet, pionero de los combustibles sólidos. Dirigió la Agape Lodge de la OTO y realizó el Babalon Working en 1946.",
+"cree": [
+"Invocación de Babalon para un nuevo eón",
+"Libertad absoluta de la voluntad"
+],
+"obras": [
+"Freedom Is a Two-Edged Sword",
+"The Book of Babalon"
+],
+"wiki": "Jack Parsons",
+"inf": "Ciencia"
+},
+{
+"id": "gardner",
+"n": "Gerald Gardner",
+"a": "1884 – 1964",
+"y0": 1884,
+"y1": 1964,
+"lg": {
+"n": "Blundellsands, Merseyside",
+"lat": 53.4853,
+"lon": -3.0453
+},
+"corr": [
+"wicca"
+],
+"rol": "Funcionario colonial y fundador de la Wicca",
+"res": "Afirmó haber sido iniciado en un aquelarre del New Forest en 1939 y dio a conocer la Wicca en Witchcraft Today (1954). Integró material de Crowley y de la magia ceremonial.",
+"cree": [
+"Diosa y Dios como polaridad sagrada",
+"Supervivencia de un culto pagano antiguo (tesis Murray)",
+"El aquelarre como unidad ritual"
+],
+"obras": [
+"High Magic's Aid (1949)",
+"Witchcraft Today (1954)"
+],
+"wiki": "Gerald Gardner"
+},
+{
+"id": "grant",
+"n": "Kenneth Grant",
+"a": "1924 – 2011",
+"y0": 1924,
+"y1": 2011,
+"lg": {
+"n": "Ilford, Essex",
+"lat": 51.5588,
+"lon": 0.0855
+},
+"corr": [
+"thel",
+"caos"
+],
+"rol": "Escritor y jefe de la OTO tifoniana",
+"res": "Secretario de Crowley en sus últimos años y amigo de Spare. Su Trilogía tifoniana mezcla Thelema, tantra, Lovecraft y ufología.",
+"cree": [
+"Corriente tifoniana y el «lado nocturno» del Árbol",
+"Contacto con inteligencias extraterrestres"
+],
+"obras": [
+"The Magical Revival (1972)",
+"Nightside of Eden (1977)"
+],
+"wiki": "Kenneth Grant"
+},
+{
+"id": "hall",
+"n": "Manly P. Hall",
+"a": "1901 – 1990",
+"y0": 1901,
+"y1": 1990,
+"lg": {
+"n": "Peterborough, Ontario",
+"lat": 44.3091,
+"lon": -78.3197
+},
+"corr": [
+"mason",
+"rosa",
+"herm"
+],
+"rol": "Escritor y conferenciante",
+"res": "Publicó con 27 años The Secret Teachings of All Ages (1928), gran enciclopedia ilustrada del esoterismo, y fundó en Los Ángeles la Philosophical Research Society.",
+"cree": [
+"Todas las tradiciones comparten una sabiduría perenne",
+"Francis Bacon y el proyecto rosacruz de América"
+],
+"obras": [
+"The Secret Teachings of All Ages (1928)",
+"The Lost Keys of Freemasonry"
+],
+"wiki": "Manly P. Hall"
+},
+{
+"id": "rosodeluna",
+"n": "Mario Roso de Luna",
+"a": "1872 – 1931",
+"y0": 1872,
+"y1": 1931,
+"lg": {
+"n": "Logrosán, Cáceres",
+"lat": 39.336,
+"lon": -5.4929
+},
+"corr": [
+"teos"
+],
+"rol": "Astrónomo y teósofo",
+"res": "El «mago rojo de Logrosán», abogado y astrónomo aficionado que descubrió un cometa en 1893. Fue el gran difusor de la teosofía en España y Latinoamérica.",
+"cree": [
+"Unidad entre ciencia, mito y teosofía",
+"Los mitos guardan memoria de civilizaciones perdidas"
+],
+"obras": [
+"El tesoro de los lagos de Somiedo",
+"De gentes del otro mundo",
+"Biblioteca de las maravillas"
+],
+"wiki": "Mario Roso de Luna"
+},
+{
+"id": "bailey",
+"n": "Alice Bailey",
+"a": "1880 – 1949",
+"y0": 1880,
+"y1": 1949,
+"lg": {
+"n": "Mánchester",
+"lat": 53.4808,
+"lon": -2.2426
+},
+"corr": [
+"teos"
+],
+"rol": "Escritora",
+"res": "Teósofa que afirmó escribir al dictado del Maestro Djwal Khul. Su obra difundió la expresión «Nueva Era» y la idea del retorno del Cristo.",
+"cree": [
+"Los siete rayos",
+"Jerarquía espiritual de Maestros",
+"Advenimiento de una Era de Acuario"
+],
+"obras": [
+"Tratado sobre fuego cósmico",
+"La exteriorización de la Jerarquía"
+],
+"wiki": "Alice Bailey"
+},
+{
+"id": "yates",
+"n": "Frances Yates",
+"a": "1899 – 1981",
+"y0": 1899,
+"y1": 1981,
+"lg": {
+"n": "Southsea, Portsmouth",
+"lat": 50.7853,
+"lon": -1.0896
+},
+"corr": [
+"acad"
+],
+"rol": "Historiadora (Instituto Warburg)",
+"res": "Sus estudios sobre Bruno, el arte de la memoria y la Ilustración rosacruz abrieron el esoterismo renacentista a la historia académica, aunque su tesis principal es hoy muy discutida.",
+"cree": [
+"(Tesis) La tradición hermética impulsó la revolución científica"
+],
+"obras": [
+"Giordano Bruno y la tradición hermética (1964)",
+"El arte de la memoria (1966)",
+"La Ilustración rosacruz (1972)"
+],
+"wiki": "Frances Yates"
+},
+{
+"id": "scholem",
+"n": "Gershom Scholem",
+"a": "1897 – 1982",
+"y0": 1897,
+"y1": 1982,
+"lg": {
+"n": "Berlín",
+"lat": 52.52,
+"lon": 13.405
+},
+"corr": [
+"acad",
+"cab"
+],
+"rol": "Historiador de la mística judía",
+"res": "Fundó el estudio académico de la cábala en la Universidad Hebrea de Jerusalén y demostró, entre otras cosas, la autoría medieval del Zóhar.",
+"cree": [
+"(Método) La cábala como fuerza viva de la historia judía"
+],
+"obras": [
+"Las grandes tendencias de la mística judía (1941)",
+"Sabbatai Sevi (1957)"
+],
+"wiki": "Gershom Scholem"
+},
+{
+"id": "apolonio",
+"n": "Apolonio de Tiana",
+"a": "c. 15 – c. 100",
+"y0": 15,
+"y1": 100,
+"lg": {
+"n": "Tiana, Capadocia",
+"lat": 37.83,
+"lon": 34.62
+},
+"corr": [
+"neop"
+],
+"rol": "Filósofo pitagórico y taumaturgo",
+"res": "Sabio itinerante que vivió como un pitagórico estricto: vegetariano, célibe y vestido de lino. Su biografía, escrita por Filóstrato, lo pintó como obrador de milagros, y los paganos lo opusieron a Cristo.",
+"cree": [
+"La vida pura pitagórica como camino a lo divino",
+"El sabio puede ver el futuro y obrar prodigios",
+"Rechazo de los sacrificios sangrientos"
+],
+"obras": [
+"Vida de Apolonio de Tiana (Filóstrato, s. III)",
+"Libro de los secretos de la creación (atribuido, árabe)"
+],
+"wiki": "Apolonio de Tiana"
+},
+{
+"id": "simonmago",
+"n": "Simón el Mago",
+"a": "s. I",
+"y0": 5,
+"y1": 65,
+"lg": {
+"n": "Gitta, Samaria",
+"lat": 32.27,
+"lon": 35.09
+},
+"corr": [
+"gnos"
+],
+"rol": "Mago y gnóstico legendario",
+"res": "Mago samaritano que, según los Hechos de los Apóstoles, quiso comprar a Pedro el poder del Espíritu; de ahí la palabra «simonía». Los Padres de la Iglesia lo convirtieron en el fundador de toda herejía gnóstica.",
+"cree": [
+"Él mismo como «Gran Poder» de Dios",
+"Helena como el Pensamiento divino caído en la materia",
+"Salvación por la gracia, no por la ley"
+],
+"obras": [
+"La Gran Revelación (atribuida, citada por Hipólito)"
+],
+"wiki": "Simón el Mago"
+},
+{
+"id": "valentin",
+"n": "Valentín",
+"a": "c. 100 – c. 160",
+"y0": 100,
+"y1": 160,
+"lg": {
+"n": "Delta del Nilo, Egipto",
+"lat": 31.0,
+"lon": 31.4
+},
+"corr": [
+"gnos"
+],
+"rol": "Maestro gnóstico",
+"res": "Formado en Alejandría, enseñó en Roma y estuvo cerca de ser elegido obispo. Creó el sistema gnóstico más elaborado, con treinta eones y el drama de Sophia. Su escuela fue la más influyente de la gnosis cristiana.",
+"cree": [
+"El Pleroma de treinta eones emanados del Abismo",
+"La caída de Sophia origina el mundo material",
+"Los seres humanos se dividen en espirituales, anímicos y materiales"
+],
+"obras": [
+"Fragmentos (citados por Clemente de Alejandría)",
+"Evangelio de la Verdad (atribuido)"
+],
+"wiki": "Valentín (gnóstico)"
+},
+{
+"id": "porfirio",
+"n": "Porfirio",
+"a": "234 – c. 305",
+"y0": 234,
+"y1": 305,
+"lg": {
+"n": "Tiro, Fenicia",
+"lat": 33.27,
+"lon": 35.2
+},
+"corr": [
+"neop"
+],
+"rol": "Filósofo neoplatónico",
+"res": "Discípulo de Plotino, ordenó y publicó sus escritos como las Enéadas. Escribió contra los cristianos y una introducción a la lógica de Aristóteles que se leyó durante toda la Edad Media.",
+"cree": [
+"El alma se purifica ascendiendo hacia el Uno",
+"La filosofía es superior al rito para salvar el alma",
+"Los oráculos encierran sabiduría divina"
+],
+"obras": [
+"Vida de Plotino",
+"Isagoge",
+"Sobre el antro de las ninfas",
+"Contra los cristianos"
+],
+"wiki": "Porfirio"
+},
+{
+"id": "proclo",
+"n": "Proclo",
+"a": "412 – 485",
+"y0": 412,
+"y1": 485,
+"lg": {
+"n": "Constantinopla",
+"lat": 41.01,
+"lon": 28.98
+},
+"corr": [
+"neop"
+],
+"rol": "Filósofo y teúrgo",
+"res": "Director de la Academia de Atenas y el último gran sistematizador del neoplatonismo. Rezaba al sol tres veces al día y se decía iniciado en todos los cultos. A través del Pseudo-Dionisio, su pensamiento entró en la teología cristiana.",
+"cree": [
+"Toda realidad procede del Uno en tríadas",
+"La teúrgia une el alma con los dioses",
+"Cadenas de simpatía enlazan dioses, astros, piedras y plantas"
+],
+"obras": [
+"Elementos de teología",
+"Teología platónica",
+"Sobre el arte hierático"
+],
+"wiki": "Proclo"
+},
+{
+"id": "jabir",
+"n": "Jābir ibn Hayyān",
+"a": "c. 721 – c. 815",
+"y0": 721,
+"y1": 815,
+"lg": {
+"n": "Tus, Persia",
+"lat": 36.48,
+"lon": 59.52
+},
+"corr": [
+"alq"
+],
+"rol": "Alquimista",
+"res": "Nombre bajo el que circula un enorme corpus árabe de alquimia, en gran parte escrito por varios autores entre los siglos IX y X. En latín fue «Geber», y su teoría de que los metales nacen de azufre y mercurio dominó la alquimia europea.",
+"cree": [
+"Todos los metales se componen de azufre y mercurio",
+"La ciencia de la balanza: el equilibrio numérico de las cualidades",
+"El elixir puede perfeccionar metales y cuerpos"
+],
+"obras": [
+"Libro de los setenta",
+"Libro de las balanzas",
+"Summa perfectionis (pseudo-Geber, latín)"
+],
+"wiki": "Jabir ibn Hayyan"
+},
+{
+"id": "albertomagno",
+"n": "Alberto Magno",
+"a": "c. 1200 – 1280",
+"y0": 1200,
+"y1": 1280,
+"lg": {
+"n": "Lauingen, Suabia",
+"lat": 48.57,
+"lon": 10.43
+},
+"corr": [
+"alq",
+"astro"
+],
+"rol": "Teólogo y naturalista",
+"res": "Fraile dominico, maestro de Tomás de Aquino y el sabio más enciclopédico de su siglo. Estudió minerales, plantas y animales, y le atribuyeron después libros de secretos mágicos y un célebre grimorio popular.",
+"cree": [
+"Las piedras y plantas tienen virtudes ocultas",
+"Los astros influyen en el mundo sublunar sin anular la libertad",
+"La alquimia es una investigación legítima de la naturaleza"
+],
+"obras": [
+"De mineralibus",
+"Speculum astronomiae (atribuido)",
+"El Gran Alberto (grimorio apócrifo)"
+],
+"wiki": "Alberto Magno"
+},
+{
+"id": "rogerbacon",
+"n": "Roger Bacon",
+"a": "c. 1219 – c. 1292",
+"y0": 1219,
+"y1": 1292,
+"lg": {
+"n": "Ilchester, Inglaterra",
+"lat": 51.0,
+"lon": -2.68
+},
+"corr": [
+"alq"
+],
+"rol": "Fraile y filósofo natural",
+"res": "Franciscano de Oxford que defendió la experiencia como fuente de saber y escribió sobre óptica, alquimia y astrología. La leyenda lo convirtió en mago con una cabeza de bronce parlante, y durante siglos se le atribuyó el manuscrito Voynich.",
+"cree": [
+"La ciencia experimental confirma y amplía la razón",
+"La alquimia práctica puede prolongar la vida",
+"Los secretos de la naturaleza deben ocultarse al vulgo"
+],
+"obras": [
+"Opus maius",
+"Epistola de secretis operibus"
+],
+"wiki": "Roger Bacon"
+},
+{
+"id": "arnau",
+"n": "Arnau de Vilanova",
+"a": "c. 1240 – 1311",
+"y0": 1240,
+"y1": 1311,
+"lg": {
+"n": "Valencia",
+"lat": 39.47,
+"lon": -0.38
+},
+"corr": [
+"alq"
+],
+"rol": "Médico y alquimista",
+"res": "Médico de reyes y papas, enseñó en Montpellier y escribió sobre medicina, teología y el fin del mundo. Bajo su nombre circularon muchos tratados alquímicos, entre ellos el Rosarium philosophorum.",
+"cree": [
+"La medicina como arte que restaura el equilibrio natural",
+"La inminente llegada del Anticristo y la reforma de la Iglesia",
+"El oro potable como remedio universal (tratados atribuidos)"
+],
+"obras": [
+"Regimen sanitatis",
+"Rosarium philosophorum (atribuido)"
+],
+"wiki": "Arnau de Vilanova"
+},
+{
+"id": "tritemio",
+"n": "Johannes Trithemius",
+"a": "1462 – 1516",
+"y0": 1462,
+"y1": 1516,
+"lg": {
+"n": "Trittenheim",
+"lat": 49.83,
+"lon": 6.9
+},
+"corr": [
+"herm",
+"astro"
+],
+"rol": "Abad y criptógrafo",
+"res": "Abad benedictino de Sponheim y luego de Würzburg, bibliófilo y maestro de Agrippa. Su Steganographia parecía un manual para invocar ángeles mensajeros, pero era un tratado de criptografía en clave.",
+"cree": [
+"Los ángeles planetarios gobiernan las eras del mundo",
+"La magia natural es legítima y piadosa",
+"El saber debe protegerse con escrituras secretas"
+],
+"obras": [
+"Steganographia (c. 1499)",
+"Polygraphia (1518)",
+"De septem secundeis"
+],
+"wiki": "Johannes Trithemius"
+},
+{
+"id": "maier",
+"n": "Michael Maier",
+"a": "1568 – 1622",
+"y0": 1568,
+"y1": 1622,
+"lg": {
+"n": "Rendsburg, Holstein",
+"lat": 54.3,
+"lon": 9.66
+},
+"corr": [
+"rosa",
+"alq"
+],
+"rol": "Médico y alquimista",
+"res": "Médico de Rodolfo II en Praga y defensor ardiente de los rosacruces. Su Atalanta Fugiens une cincuenta emblemas grabados, epigramas y fugas musicales para enseñar la alquimia con los ojos, el oído y la mente.",
+"cree": [
+"La alquimia está cifrada en los mitos clásicos",
+"La Fraternidad Rosacruz existe y custodia la verdadera sabiduría",
+"El arte reúne imagen, música y palabra"
+],
+"obras": [
+"Atalanta Fugiens (1617)",
+"Symbola aureae mensae (1617)",
+"Themis aurea (1618)"
+],
+"wiki": "Michael Maier"
+},
+{
+"id": "kircher",
+"n": "Athanasius Kircher",
+"a": "1602 – 1680",
+"y0": 1602,
+"y1": 1680,
+"lg": {
+"n": "Geisa, Turingia",
+"lat": 50.72,
+"lon": 9.95
+},
+"corr": [
+"herm",
+"cab"
+],
+"rol": "Jesuita y polímata",
+"res": "Jesuita del Colegio Romano que escribió sobre todo: magnetismo, volcanes, música, China y jeroglíficos. Creyó descifrar la escritura egipcia como un simbolismo hermético, y aunque se equivocó, su obra reunió cábala, hermetismo y ciencia barroca.",
+"cree": [
+"Los jeroglíficos esconden la teología de Hermes",
+"Una armonía magnética une todo el universo",
+"La cábala y Egipto prefiguran el cristianismo"
+],
+"obras": [
+"Oedipus Aegyptiacus (1652–1654)",
+"Mundus subterraneus (1665)",
+"Musurgia universalis (1650)"
+],
+"wiki": "Athanasius Kircher"
+},
+{
+"id": "ashmole",
+"n": "Elias Ashmole",
+"a": "1617 – 1692",
+"y0": 1617,
+"y1": 1692,
+"lg": {
+"n": "Lichfield, Inglaterra",
+"lat": 52.68,
+"lon": -1.83
+},
+"corr": [
+"alq",
+"astro",
+"mason"
+],
+"rol": "Anticuario y alquimista",
+"res": "Coleccionista, astrólogo y alquimista. Es uno de los primeros masones especulativos documentados, iniciado en 1646. Reunió los textos alquímicos ingleses, salvó manuscritos de John Dee y donó sus colecciones a Oxford.",
+"cree": [
+"La alquimia inglesa es una tradición venerable",
+"La astrología electiva para elegir el momento de actuar",
+"La fraternidad masónica como sociedad de sabios"
+],
+"obras": [
+"Theatrum Chemicum Britannicum (1652)",
+"The Institution of the Order of the Garter (1672)"
+],
+"wiki": "Elias Ashmole"
+},
+{
+"id": "pasqually",
+"n": "Martinès de Pasqually",
+"a": "c. 1727 – 1774",
+"y0": 1727,
+"y1": 1774,
+"lg": {
+"n": "Grenoble",
+"lat": 45.19,
+"lon": 5.72
+},
+"corr": [
+"mart",
+"mason"
+],
+"rol": "Teúrgo y fundador de los Élus Coëns",
+"res": "Misterioso taumaturgo que fundó en Francia la Orden de los Caballeros Masones Élus Coëns del Universo. Su teúrgia buscaba restaurar al ser humano en su dignidad original mediante ritos y el contacto con espíritus. Murió en Santo Domingo.",
+"cree": [
+"El ser humano cayó de una condición gloriosa y debe ser reintegrado",
+"Los ritos teúrgicos atraen «pases» de seres espirituales",
+"Una reconciliación final de todos los seres con Dios"
+],
+"obras": [
+"Tratado de la reintegración de los seres"
+],
+"wiki": "Martinez de Pasqually"
+},
+{
+"id": "mesmer",
+"n": "Franz Anton Mesmer",
+"a": "1734 – 1815",
+"y0": 1734,
+"y1": 1815,
+"lg": {
+"n": "Iznang, lago de Constanza",
+"lat": 47.71,
+"lon": 8.95
+},
+"corr": [
+"esp"
+],
+"rol": "Médico (magnetismo animal)",
+"res": "Médico vienés que afirmó curar con un fluido universal, el magnetismo animal. En París sus sesiones con la «cubeta» causaron furor hasta que una comisión real, con Franklin y Lavoisier, atribuyó los efectos a la imaginación. De él vienen la hipnosis y buena parte del espiritismo.",
+"cree": [
+"Un fluido sutil llena el universo y une los cuerpos",
+"La enfermedad es un desequilibrio de ese fluido",
+"El magnetizador puede restablecerlo con pases"
+],
+"obras": [
+"Mémoire sur la découverte du magnétisme animal (1779)"
+],
+"wiki": "Franz Mesmer"
+},
+{
+"id": "courtdegebelin",
+"n": "Antoine Court de Gébelin",
+"a": "1725 – 1784",
+"y0": 1725,
+"y1": 1784,
+"lg": {
+"n": "Nîmes",
+"lat": 43.84,
+"lon": 4.36
+},
+"corr": [
+"herm",
+"mason"
+],
+"rol": "Pastor y erudito",
+"res": "Pastor protestante y masón que buscó en su obra Le Monde primitif la lengua y religión originales de la humanidad. En 1781 afirmó que el tarot era el Libro de Thot de los sacerdotes egipcios: una idea sin fundamento que creó el tarot esotérico.",
+"cree": [
+"Existió una sabiduría primitiva universal",
+"El tarot es un libro egipcio cifrado en imágenes",
+"Los mitos son alegorías agrícolas y astronómicas"
+],
+"obras": [
+"Le Monde primitif (1773–1782)"
+],
+"wiki": "Antoine Court de Gébelin"
+},
+{
+"id": "etteilla",
+"n": "Etteilla",
+"a": "1738 – 1791",
+"y0": 1738,
+"y1": 1791,
+"lg": {
+"n": "París",
+"lat": 48.86,
+"lon": 2.35
+},
+"corr": [
+"herm"
+],
+"rol": "Cartomántico",
+"res": "Jean-Baptiste Alliette, que firmaba con su nombre al revés, fue el primer tarotista profesional. Publicó el primer mazo diseñado para la adivinación y popularizó el origen egipcio del tarot propuesto por Court de Gébelin.",
+"cree": [
+"El tarot es el libro de Thot y contiene toda la sabiduría",
+"Las cartas sirven para leer el destino",
+"El orden original del mazo debía restaurarse"
+],
+"obras": [
+"Manière de se récréer avec le jeu de cartes nommées tarots (1783–1785)",
+"Grand Etteilla (mazo)"
+],
+"wiki": "Etteilla"
+},
+{
+"id": "randolph",
+"n": "Paschal Beverly Randolph",
+"a": "1825 – 1875",
+"y0": 1825,
+"y1": 1875,
+"lg": {
+"n": "Nueva York",
+"lat": 40.71,
+"lon": -74.0
+},
+"corr": [
+"esp",
+"rosa"
+],
+"rol": "Médico y ocultista",
+"res": "Médico afroamericano, médium y escritor, fundó la Fraternitas Rosae Crucis, la orden rosacruz más antigua de Estados Unidos. Sus enseñanzas sobre magia sexual y espejos mágicos influyeron en la Hermetic Brotherhood of Luxor y en la OTO.",
+"cree": [
+"La energía sexual es una fuerza mágica y regeneradora",
+"Los espejos mágicos permiten la clarividencia",
+"El alma progresa tras la muerte"
+],
+"obras": [
+"Eulis! (1874)",
+"Seership! (1868)",
+"Magia Sexualis (póstumo)"
+],
+"wiki": "Paschal Beverly Randolph"
+},
+{
+"id": "kingsford",
+"n": "Anna Kingsford",
+"a": "1846 – 1888",
+"y0": 1846,
+"y1": 1888,
+"lg": {
+"n": "Stratford, Londres",
+"lat": 51.54,
+"lon": 0.0
+},
+"corr": [
+"teos",
+"herm"
+],
+"rol": "Médica y mística",
+"res": "Una de las primeras mujeres inglesas licenciadas en medicina, militante contra la vivisección y vegetariana. Presidió la logia de Londres de la Sociedad Teosófica, la dejó para fundar la Sociedad Hermética y defendió un cristianismo esotérico.",
+"cree": [
+"Un cristianismo esotérico y hermético",
+"Las visiones del sueño como revelaciones",
+"La compasión hacia los animales como deber espiritual"
+],
+"obras": [
+"The Perfect Way (1882, con Edward Maitland)",
+"Clothed with the Sun (1889)"
+],
+"wiki": "Anna Kingsford"
+},
+{
+"id": "guaita",
+"n": "Stanislas de Guaita",
+"a": "1861 – 1897",
+"y0": 1861,
+"y1": 1897,
+"lg": {
+"n": "Tarquimpol, Lorena",
+"lat": 48.78,
+"lon": 6.75
+},
+"corr": [
+"rosa",
+"cab",
+"mart"
+],
+"rol": "Poeta y ocultista",
+"res": "Marqués y poeta convertido al ocultismo por la lectura de Lévi. En 1888 fundó con Papus la Orden Cabalística de la Rosacruz y protagonizó la «guerra de los magos» con el abate Boullan. Murió a los 36 años.",
+"cree": [
+"La cábala como clave de todas las tradiciones",
+"La magia negra existe y debe combatirse",
+"La iniciación es un renacimiento interior"
+],
+"obras": [
+"Au seuil du mystère (1886)",
+"Le Serpent de la Genèse (1891–1897)"
+],
+"wiki": "Stanislas de Guaita"
+},
+{
+"id": "wirth",
+"n": "Oswald Wirth",
+"a": "1860 – 1943",
+"y0": 1860,
+"y1": 1943,
+"lg": {
+"n": "Brienz, Suiza",
+"lat": 46.75,
+"lon": 8.04
+},
+"corr": [
+"mason",
+"herm"
+],
+"rol": "Masón y simbolista",
+"res": "Secretario de Guaita, dibujó bajo su dirección los 22 arcanos de un tarot cabalístico en 1889. Después dedicó su vida al simbolismo masónico y escribió un estudio sobre el tarot que sigue en catálogo.",
+"cree": [
+"El tarot es un libro de imágenes para la meditación",
+"El simbolismo masónico encierra una iniciación real",
+"La alquimia como transformación interior"
+],
+"obras": [
+"Le Tarot des imagiers du Moyen Âge (1927)",
+"Le Livre de l'apprenti (1893)"
+],
+"wiki": "Oswald Wirth"
+},
+{
+"id": "heindel",
+"n": "Max Heindel",
+"a": "1865 – 1919",
+"y0": 1865,
+"y1": 1919,
+"lg": {
+"n": "Aarhus, Dinamarca",
+"lat": 56.16,
+"lon": 10.2
+},
+"corr": [
+"rosa",
+"teos"
+],
+"rol": "Fundador de la Rosicrucian Fellowship",
+"res": "Ingeniero danés emigrado a California que, tras asistir a las conferencias de Steiner, publicó una cosmología rosacruz cristiana. En 1909 fundó la Rosicrucian Fellowship, con sede en Mount Ecclesia, Oceanside.",
+"cree": [
+"La evolución del espíritu a través de periodos cósmicos",
+"El renacimiento y la ley de consecuencia",
+"La astrología como herramienta de curación"
+],
+"obras": [
+"Concepto rosacruz del cosmos (1909)",
+"El mensaje de las estrellas (1918)"
+],
+"wiki": "Max Heindel"
+},
+{
+"id": "case",
+"n": "Paul Foster Case",
+"a": "1884 – 1954",
+"y0": 1884,
+"y1": 1954,
+"lg": {
+"n": "Fairport, Nueva York",
+"lat": 43.1,
+"lon": -77.44
+},
+"corr": [
+"gd",
+"cab"
+],
+"rol": "Fundador de los BOTA",
+"res": "Músico y ocultista estadounidense, miembro de una rama de la Golden Dawn. Fundó los Builders of the Adytum en Los Ángeles y creó un tarot para colorear que enseña la cábala hermética por correspondencia.",
+"cree": [
+"El tarot es un sistema de símbolos que transforma la mente",
+"La cábala hermética como camino de autorrealización",
+"Cada letra hebrea encierra una potencia de la conciencia"
+],
+"obras": [
+"The Tarot: A Key to the Wisdom of the Ages (1947)",
+"The True and Invisible Rosicrucian Order (1927)"
+],
+"wiki": "Paul Foster Case"
+},
+{
+"id": "bardon",
+"n": "Franz Bardon",
+"a": "1909 – 1958",
+"y0": 1909,
+"y1": 1958,
+"lg": {
+"n": "Opava, Silesia",
+"lat": 49.94,
+"lon": 17.9
+},
+"corr": [
+"herm"
+],
+"rol": "Ocultista",
+"res": "Ocultista checo que sobrevivió a un campo nazi y luego fue encarcelado por el régimen comunista, donde murió. Su Iniciación al hermetismo propone un entrenamiento progresivo de la mente, el cuerpo y el alma que se ha vuelto un clásico práctico.",
+"cree": [
+"El equilibrio de los cuatro elementos en el alma",
+"La magia como entrenamiento sistemático de la voluntad",
+"El ser humano es un microcosmos del universo"
+],
+"obras": [
+"Iniciación al hermetismo (1956)",
+"La práctica de la evocación mágica (1956)",
+"La clave de la verdadera cábala (1957)"
+],
+"wiki": "Franz Bardon"
+},
+{
+"id": "cameron",
+"n": "Marjorie Cameron",
+"a": "1922 – 1995",
+"y0": 1922,
+"y1": 1995,
+"lg": {
+"n": "Belle Plaine, Iowa",
+"lat": 41.9,
+"lon": -92.28
+},
+"corr": [
+"thel"
+],
+"rol": "Artista y maga",
+"res": "Artista y actriz que Jack Parsons identificó con la mujer elemental invocada en el Babalon Working de 1946; se casaron ese año. Sus dibujos visionarios y su papel en el cine de Kenneth Anger la convirtieron en un icono de la contracultura.",
+"cree": [
+"Babalon como fuerza divina femenina encarnada",
+"El arte como acto mágico",
+"La Thelema como liberación de la voluntad"
+],
+"obras": [
+"Pinturas y dibujos visionarios",
+"Inauguration of the Pleasure Dome (Anger, 1954; actriz)"
+],
+"wiki": "Marjorie Cameron",
+"inf": "Arte"
+},
+{
+"id": "valiente",
+"n": "Doreen Valiente",
+"a": "1922 – 1999",
+"y0": 1922,
+"y1": 1999,
+"lg": {
+"n": "Mitcham, Londres",
+"lat": 51.4,
+"lon": -0.17
+},
+"corr": [
+"wicca"
+],
+"rol": "Sacerdotisa y escritora",
+"res": "Iniciada por Gardner en 1953, reescribió buena parte del Libro de las Sombras eliminando el material de Crowley. Suya es la Carga de la Diosa, el texto más recitado de la Wicca. Rompió con Gardner en 1957.",
+"cree": [
+"La Diosa y el Dios como polaridad divina",
+"La Rede wiccana: haz lo que quieras si no dañas a nadie",
+"La brujería como religión de la naturaleza"
+],
+"obras": [
+"La Carga de la Diosa",
+"Witchcraft for Tomorrow (1978)",
+"The Rebirth of Witchcraft (1989)"
+],
+"wiki": "Doreen Valiente"
+},
+{
+"id": "krishnamurti",
+"n": "Jiddu Krishnamurti",
+"a": "1895 – 1986",
+"y0": 1895,
+"y1": 1986,
+"lg": {
+"n": "Madanapalle, India",
+"lat": 13.55,
+"lon": 78.5
+},
+"corr": [
+"teos"
+],
+"rol": "Maestro espiritual",
+"res": "Descubierto de niño en Adyar por Leadbeater, la Sociedad Teosófica lo educó como futuro Instructor del Mundo. En 1929 disolvió la orden creada para él y pasó el resto de su vida enseñando que ningún maestro ni organización conduce a la verdad.",
+"cree": [
+"La verdad no se alcanza por ningún camino establecido",
+"La observación sin juicio libera de la mente condicionada",
+"Rechazo de toda autoridad espiritual"
+],
+"obras": [
+"A los pies del Maestro (1910, atribuido)",
+"La libertad primera y última (1954)"
+],
+"wiki": "Jiddu Krishnamurti"
+},
+{
+"id": "evola",
+"n": "Julius Evola",
+"a": "1898 – 1974",
+"y0": 1898,
+"y1": 1974,
+"lg": {
+"n": "Roma",
+"lat": 41.9,
+"lon": 12.5
+},
+"corr": [
+"trad",
+"herm"
+],
+"rol": "Filósofo tradicionalista",
+"res": "Pintor dadaísta, después esoterista del Grupo de Ur y teórico de una «Tradición» aristocrática y antimoderna. Escribió sobre alquimia, tantra y el Grial. Su pensamiento político reaccionario lo ha hecho referencia de la extrema derecha, lo que la investigación señala críticamente.",
+"cree": [
+"La modernidad es una decadencia desde una edad de oro",
+"La alquimia como vía de reintegración espiritual",
+"Una jerarquía espiritual de castas"
+],
+"obras": [
+"La tradición hermética (1931)",
+"Rebelión contra el mundo moderno (1934)",
+"Introducción a la magia (Grupo de Ur, 1927–1929)"
+],
+"wiki": "Julius Evola"
+},
+{
+"id": "faivre",
+"n": "Antoine Faivre",
+"a": "1934 – 2021",
+"y0": 1934,
+"y1": 2021,
+"lg": {
+"n": "Reims",
+"lat": 49.26,
+"lon": 4.03
+},
+"corr": [
+"acad"
+],
+"rol": "Historiador del esoterismo",
+"res": "Titular de la primera cátedra universitaria de esoterismo occidental, en la Sorbona. Definió el esoterismo como una «forma de pensamiento» con seis rasgos: correspondencias, naturaleza viva, imaginación, transmutación, concordancia y transmisión.",
+"cree": [
+"El esoterismo occidental es un objeto histórico legítimo",
+"Seis rasgos definen la forma de pensamiento esotérica",
+"Hay que estudiarlo sin creer ni descalificar"
+],
+"obras": [
+"Accès de l'ésotérisme occidental (1986)",
+"L'ésotérisme (1992)"
+],
+"wiki": "Antoine Faivre"
+},
+{
+"id": "hanegraaff",
+"n": "Wouter J. Hanegraaff",
+"a": "1961 –",
+"y0": 1961,
+"y1": null,
+"lg": {
+"n": "Ámsterdam",
+"lat": 52.37,
+"lon": 4.9
+},
+"corr": [
+"acad"
+],
+"rol": "Historiador del esoterismo",
+"res": "Catedrático en la Universidad de Ámsterdam y primer presidente de la European Society for the Study of Western Esotericism. Su Esotericism and the Academy sostiene que el esoterismo es el «conocimiento rechazado» de la cultura occidental.",
+"cree": [
+"El esoterismo es el saber que la cultura oficial rechazó",
+"La Nueva Era como esoterismo secularizado",
+"El estudio debe ser empírico e histórico"
+],
+"obras": [
+"New Age Religion and Western Culture (1996)",
+"Esotericism and the Academy (2012)"
+],
+"wiki": "Wouter Hanegraaff"
+},
+{
+"id": "doyle",
+"inf": "Literatura",
+"n": "Arthur Conan Doyle",
+"a": "1859 – 1930",
+"y0": 1859,
+"y1": 1930,
+"lg": {
+"n": "Edimburgo",
+"lat": 55.95,
+"lon": -3.19
+},
+"corr": [
+"esp"
+],
+"rol": "Escritor, creador de Sherlock Holmes",
+"res": "El creador del detective más racional de la literatura fue el gran propagandista del espiritismo en el mundo anglosajón. Tras perder a su hijo en la Primera Guerra Mundial, dedicó sus últimos años a dar conferencias por todo el mundo y llegó a defender la autenticidad de las hadas de Cottingley.",
+"cree": [
+"Los espíritus de los muertos se comunican a través de médiums",
+"El espiritismo es una nueva revelación religiosa",
+"Las fotografías de las hadas de Cottingley eran auténticas"
+],
+"obras": [
+"The New Revelation (1918)",
+"The Coming of the Fairies (1922)",
+"The History of Spiritualism (1926)"
+],
+"wiki": "Arthur Conan Doyle"
+},
+{
+"id": "wallace",
+"inf": "Ciencia",
+"n": "Alfred Russel Wallace",
+"a": "1823 – 1913",
+"y0": 1823,
+"y1": 1913,
+"lg": {
+"n": "Usk, Gales",
+"lat": 51.7,
+"lon": -2.9
+},
+"corr": [
+"esp"
+],
+"rol": "Naturalista, codescubridor de la selección natural",
+"res": "Formuló la teoría de la selección natural a la vez que Darwin. Desde 1865 asistió a sesiones espiritistas y defendió públicamente los fenómenos mediúmnicos, convencido de que la evolución no explicaba por sí sola la mente humana.",
+"cree": [
+"Los fenómenos espiritistas son hechos comprobables",
+"Una inteligencia superior guía la evolución humana",
+"La ciencia debe investigar lo sobrenatural sin prejuicios"
+],
+"obras": [
+"On Miracles and Modern Spiritualism (1875)",
+"El archipiélago malayo (1869)"
+],
+"wiki": "Alfred Russel Wallace"
+},
+{
+"id": "crookes",
+"inf": "Ciencia",
+"n": "William Crookes",
+"a": "1832 – 1919",
+"y0": 1832,
+"y1": 1919,
+"lg": {
+"n": "Londres",
+"lat": 51.51,
+"lon": -0.13
+},
+"corr": [
+"esp"
+],
+"rol": "Químico y físico",
+"res": "Descubridor del talio e inventor del tubo de Crookes, presidente de la Royal Society. En la década de 1870 investigó a médiums como Daniel Dunglas Home y Florence Cook y afirmó haber fotografiado el espíritu materializado «Katie King», lo que dañó su reputación científica.",
+"cree": [
+"Existe una «fuerza psíquica» medible",
+"Los fenómenos mediúmnicos merecen estudio de laboratorio",
+"El espíritu sobrevive a la muerte"
+],
+"obras": [
+"Researches in the Phenomena of Spiritualism (1874)"
+],
+"wiki": "William Crookes"
+},
+{
+"id": "mackenzieking",
+"inf": "Política",
+"n": "William Lyon Mackenzie King",
+"a": "1874 – 1950",
+"y0": 1874,
+"y1": 1950,
+"lg": {
+"n": "Berlin (Kitchener), Ontario",
+"lat": 43.45,
+"lon": -80.49
+},
+"corr": [
+"esp"
+],
+"rol": "Primer ministro de Canadá",
+"res": "El primer ministro que más tiempo gobernó Canadá llevaba una vida espiritual secreta: consultaba a médiums, practicaba la mesa giratoria y creía hablar con su madre muerta, con su perro y con estadistas fallecidos. Se supo tras su muerte gracias a sus diarios.",
+"cree": [
+"Los muertos pueden aconsejar a los vivos",
+"Las señales y coincidencias guían las decisiones",
+"La comunicación con su madre difunta"
+],
+"obras": [
+"Diarios (1893–1950, publicados en línea por Library and Archives Canada)"
+],
+"wiki": "William Lyon Mackenzie King"
+},
+{
+"id": "marytodd",
+"inf": "Política",
+"n": "Mary Todd Lincoln",
+"a": "1818 – 1882",
+"y0": 1818,
+"y1": 1882,
+"lg": {
+"n": "Lexington, Kentucky",
+"lat": 38.04,
+"lon": -84.5
+},
+"corr": [
+"esp"
+],
+"rol": "Primera dama de Estados Unidos",
+"res": "Tras la muerte de su hijo Willie en 1862, la esposa de Abraham Lincoln organizó sesiones espiritistas en la Casa Blanca con médiums como Nettie Colburn. Es el caso más célebre de espiritismo en el poder estadounidense.",
+"cree": [
+"El contacto con los hijos fallecidos",
+"Los médiums como mediadores con el más allá"
+],
+"obras": [
+"Cartas (publicadas en 1972)"
+],
+"wiki": "Mary Todd Lincoln"
+},
+{
+"id": "quigley",
+"inf": "Política",
+"n": "Joan Quigley",
+"a": "1927 – 2014",
+"y0": 1927,
+"y1": 2014,
+"lg": {
+"n": "San Francisco",
+"lat": 37.77,
+"lon": -122.42
+},
+"corr": [
+"astro"
+],
+"rol": "Astróloga de la Casa Blanca",
+"res": "Astróloga que, según reveló en 1988 el exjefe de gabinete Donald Regan, aconsejaba a Nancy Reagan sobre las fechas de los viajes y actos del presidente tras el atentado de 1981. Ella misma lo contó en un libro en 1990.",
+"cree": [
+"La astrología electiva para escoger el momento propicio",
+"Las cartas astrales permiten anticipar riesgos"
+],
+"obras": [
+"«What Does Joan Say?» (1990)"
+],
+"wiki": "Joan Quigley"
+},
+{
+"id": "blake",
+"inf": "Arte",
+"n": "William Blake",
+"a": "1757 – 1827",
+"y0": 1757,
+"y1": 1827,
+"lg": {
+"n": "Londres (Soho)",
+"lat": 51.513,
+"lon": -0.136
+},
+"corr": [
+"herm"
+],
+"rol": "Poeta y grabador visionario",
+"res": "Poeta y pintor que decía ver ángeles desde niño. Leyó a Swedenborg, Böhme y Paracelso, asistió en 1789 a la primera conferencia de la Nueva Iglesia swedenborgiana y construyó una mitología propia de dioses, caídas y redenciones.",
+"cree": [
+"La imaginación es la presencia divina en el ser humano",
+"Los contrarios son necesarios para el progreso",
+"Una mitología personal de cuatro «Zoas»"
+],
+"obras": [
+"El matrimonio del cielo y el infierno (1790–1793)",
+"Jerusalén (1804–1820)"
+],
+"wiki": "William Blake"
+},
+{
+"id": "kandinsky",
+"inf": "Arte",
+"n": "Vasili Kandinski",
+"a": "1866 – 1944",
+"y0": 1866,
+"y1": 1944,
+"lg": {
+"n": "Moscú",
+"lat": 55.76,
+"lon": 37.62
+},
+"corr": [
+"teos",
+"antro"
+],
+"rol": "Pintor, pionero de la abstracción",
+"res": "Uno de los inventores de la pintura abstracta. Leyó a Blavatsky, asistió a conferencias de Steiner y tomó de la teosofía la idea de que formas y colores tienen vibraciones espirituales. Su ensayo De lo espiritual en el arte las cita expresamente.",
+"cree": [
+"El arte expresa una «necesidad interior» espiritual",
+"Colores y formas producen vibraciones en el alma",
+"Una nueva época espiritual se acerca"
+],
+"obras": [
+"De lo espiritual en el arte (1911)",
+"Punto y línea sobre el plano (1926)"
+],
+"wiki": "Vasili Kandinski"
+},
+{
+"id": "mondrian",
+"inf": "Arte",
+"n": "Piet Mondrian",
+"a": "1872 – 1944",
+"y0": 1872,
+"y1": 1944,
+"lg": {
+"n": "Amersfoort",
+"lat": 52.16,
+"lon": 5.39
+},
+"corr": [
+"teos"
+],
+"rol": "Pintor del neoplasticismo",
+"res": "Ingresó en la Sociedad Teosófica de los Países Bajos en 1909. Sus cuadrículas de líneas negras y colores primarios buscaban expresar la armonía universal y el equilibrio de los opuestos que había aprendido de la teosofía.",
+"cree": [
+"La realidad esencial es armonía de opuestos",
+"La horizontal y la vertical expresan lo femenino y lo masculino",
+"El arte puede preparar una humanidad espiritual"
+],
+"obras": [
+"Composición con rojo, amarillo y azul (1930)",
+"Le Néo-Plasticisme (1920)"
+],
+"wiki": "Piet Mondrian"
+},
+{
+"id": "afklint",
+"inf": "Arte",
+"n": "Hilma af Klint",
+"a": "1862 – 1944",
+"y0": 1862,
+"y1": 1944,
+"lg": {
+"n": "Solna, Estocolmo",
+"lat": 59.34,
+"lon": 18.03
+},
+"corr": [
+"teos",
+"antro",
+"esp"
+],
+"rol": "Pintora abstracta y médium",
+"res": "Pintó obras abstractas desde 1906, años antes que Kandinski, guiada según ella por espíritus a los que contactaba en sesiones con el grupo De Fem («Las Cinco»). Teósofa y luego antropósofa, pidió que su obra no se mostrara hasta veinte años después de su muerte.",
+"cree": [
+"Los Altos Maestros dictaban sus pinturas",
+"La evolución espiritual de la humanidad",
+"El arte como templo de conocimiento"
+],
+"obras": [
+"Pinturas para el templo (1906–1915)",
+"Los diez mayores (1907)"
+],
+"wiki": "Hilma af Klint"
+},
+{
+"id": "scriabin",
+"inf": "Música",
+"n": "Aleksandr Skriabin",
+"a": "1872 – 1915",
+"y0": 1872,
+"y1": 1915,
+"lg": {
+"n": "Moscú",
+"lat": 55.75,
+"lon": 37.6
+},
+"corr": [
+"teos"
+],
+"rol": "Compositor",
+"res": "Compositor ruso que leyó La doctrina secreta de Blavatsky y se convenció de que su música podía transformar la conciencia de la humanidad. Soñaba con un Mysterium, una obra total de siete días en el Himalaya que acabaría con el mundo tal como lo conocemos.",
+"cree": [
+"La música como acto teúrgico",
+"La sinestesia: cada tono tiene un color",
+"Un éxtasis colectivo final transformaría el mundo"
+],
+"obras": [
+"Prometeo, poema del fuego (1910)",
+"Poema del éxtasis (1908)",
+"Mysterium (inacabado)"
+],
+"wiki": "Aleksandr Skriabin"
+},
+{
+"id": "pessoa",
+"inf": "Literatura",
+"n": "Fernando Pessoa",
+"a": "1888 – 1935",
+"y0": 1888,
+"y1": 1935,
+"lg": {
+"n": "Lisboa",
+"lat": 38.71,
+"lon": -9.14
+},
+"corr": [
+"astro",
+"rosa",
+"thel"
+],
+"rol": "Poeta",
+"res": "El gran poeta portugués levantó cartas astrales de sus heterónimos y escribió sobre rosacrucismo y templarios. Mantuvo correspondencia con Crowley, que lo visitó en Lisboa en 1930; juntos escenificaron su falso suicidio en la Boca do Inferno.",
+"cree": [
+"La astrología como clave del carácter",
+"Una tradición iniciática rosacruz y templaria",
+"El poeta como iniciado"
+],
+"obras": [
+"Mensagem (1934)",
+"Textos esotéricos (póstumos)",
+"Traducción al portugués del «Himno a Pan» de Crowley"
+],
+"wiki": "Fernando Pessoa"
+},
+{
+"id": "page",
+"inf": "Música",
+"n": "Jimmy Page",
+"a": "1944 –",
+"y0": 1944,
+"y1": null,
+"lg": {
+"n": "Heston, Londres",
+"lat": 51.48,
+"lon": -0.38
+},
+"corr": [
+"thel"
+],
+"rol": "Guitarrista de Led Zeppelin",
+"res": "El guitarrista de Led Zeppelin es uno de los grandes coleccionistas de manuscritos de Crowley. Compró Boleskine House en 1970, abrió una librería ocultista en Londres y grabó frases de Crowley en el vinilo de Led Zeppelin III.",
+"cree": [
+"Interés declarado por la obra y la figura de Crowley"
+],
+"obras": [
+"Led Zeppelin III (1970)",
+"Led Zeppelin IV (1971), con sus cuatro símbolos"
+],
+"wiki": "Jimmy Page"
+},
+{
+"id": "bowie",
+"inf": "Música",
+"n": "David Bowie",
+"a": "1947 – 2016",
+"y0": 1947,
+"y1": 2016,
+"lg": {
+"n": "Brixton, Londres",
+"lat": 51.46,
+"lon": -0.115
+},
+"corr": [
+"thel",
+"gd"
+],
+"rol": "Músico",
+"res": "Mencionó a Crowley y a la Golden Dawn en la canción «Quicksand» (1971) y en los años setenta se interesó por la cábala y el ocultismo, una etapa que él mismo describió después como peligrosa. Su último disco, Blackstar, se ha leído en clave esotérica.",
+"cree": [
+"Interés por la cábala y la magia ceremonial en los años setenta"
+],
+"obras": [
+"Hunky Dory (1971)",
+"Station to Station (1976)",
+"Blackstar (2016)"
+],
+"wiki": "David Bowie"
+},
+{
+"id": "anger",
+"inf": "Cine",
+"n": "Kenneth Anger",
+"a": "1927 – 2023",
+"y0": 1927,
+"y1": 2023,
+"lg": {
+"n": "Santa Mónica, California",
+"lat": 34.02,
+"lon": -118.49
+},
+"corr": [
+"thel"
+],
+"rol": "Cineasta",
+"res": "Cineasta experimental y thelemita declarado. Viajó en 1955 a Cefalù para descubrir los frescos de la Abadía de Thelema y concibió sus películas como rituales mágicos. Influyó en el videoclip y el cine underground.",
+"cree": [
+"El cine como invocación mágica",
+"La era de Horus anunciada por Crowley"
+],
+"obras": [
+"Inauguration of the Pleasure Dome (1954)",
+"Scorpio Rising (1963)",
+"Lucifer Rising (1972)",
+"Hollywood Babilonia (1959)"
+],
+"wiki": "Kenneth Anger"
+},
+{
+"id": "moore",
+"inf": "Literatura",
+"n": "Alan Moore",
+"a": "1953 –",
+"y0": 1953,
+"y1": null,
+"lg": {
+"n": "Northampton",
+"lat": 52.24,
+"lon": -0.9
+},
+"corr": [
+"gd",
+"cab",
+"caos"
+],
+"rol": "Guionista de cómic",
+"res": "Autor de Watchmen y V de Vendetta. En 1993, al cumplir cuarenta años, se declaró mago. Su cómic Promethea es un curso ilustrado de cábala hermética y tarot, y defiende que la magia y el arte son lo mismo.",
+"cree": [
+"La magia es arte y el arte es magia",
+"El espacio de las ideas es un territorio real",
+"La cábala como mapa de la conciencia"
+],
+"obras": [
+"Promethea (1999–2005)",
+"From Hell (1989–1996)",
+"The Moon and Serpent Bumper Book of Magic (2024)"
+],
+"wiki": "Alan Moore"
+},
+{
+"id": "morrison",
+"inf": "Literatura",
+"n": "Grant Morrison",
+"a": "1960 –",
+"y0": 1960,
+"y1": null,
+"lg": {
+"n": "Glasgow",
+"lat": 55.86,
+"lon": -4.25
+},
+"corr": [
+"caos"
+],
+"rol": "Guionista de cómic",
+"res": "Guionista de Batman y de The Invisibles, una serie concebida como «hipersigilo»: un sigilo mágico en forma de cómic. En su ensayo «Pop Magic!» divulgó la magia del caos para el gran público.",
+"cree": [
+"Los sigilos funcionan al margen de la creencia",
+"La ficción puede actuar como hechizo",
+"La magia del caos como técnica práctica"
+],
+"obras": [
+"The Invisibles (1994–2000)",
+"«Pop Magic!» (2003)",
+"Supergods (2011)"
+],
+"wiki": "Grant Morrison"
+},
+{
+"id": "porridge",
+"inf": "Música",
+"n": "Genesis P-Orridge",
+"a": "1950 – 2020",
+"y0": 1950,
+"y1": 2020,
+"lg": {
+"n": "Mánchester",
+"lat": 53.48,
+"lon": -2.24
+},
+"corr": [
+"caos"
+],
+"rol": "Músico y artista",
+"res": "Fundador de Throbbing Gristle, pioneros de la música industrial, y de Psychic TV. Creó la red Thee Temple ov Psychick Youth, que difundió entre miles de jóvenes la práctica de sigilos inspirada en Spare y en Burroughs.",
+"cree": [
+"El sigilo sexual como práctica de liberación",
+"La identidad como obra de arte modificable"
+],
+"obras": [
+"Thee Psychick Bible (1994, recopilación)",
+"20 Jazz Funk Greats (Throbbing Gristle, 1979)"
+],
+"wiki": "Genesis P-Orridge"
+},
+{
+"id": "jodorowsky",
+"inf": "Cine",
+"n": "Alejandro Jodorowsky",
+"a": "1929 –",
+"y0": 1929,
+"y1": null,
+"lg": {
+"n": "Tocopilla, Chile",
+"lat": -22.09,
+"lon": -70.2
+},
+"corr": [
+"herm",
+"psi"
+],
+"rol": "Cineasta y tarólogo",
+"res": "Director de El topo y La montaña sagrada, película llena de simbolismo alquímico. En 1997 publicó con Philippe Camoin una restauración del tarot de Marsella y desarrolló la «psicomagia», una terapia con actos simbólicos.",
+"cree": [
+"El tarot como lenguaje del inconsciente, no como adivinación",
+"La psicomagia: curar con actos simbólicos",
+"La película como iniciación"
+],
+"obras": [
+"La montaña sagrada (1973)",
+"La vía del tarot (2004, con Marianne Costa)",
+"Psicomagia (1995)"
+],
+"wiki": "Alejandro Jodorowsky"
+},
+{
+"id": "coelho",
+"inf": "Literatura",
+"n": "Paulo Coelho",
+"a": "1947 –",
+"y0": 1947,
+"y1": null,
+"lg": {
+"n": "Río de Janeiro",
+"lat": -22.91,
+"lon": -43.17
+},
+"corr": [
+"thel",
+"herm"
+],
+"rol": "Novelista",
+"res": "Uno de los autores más vendidos del mundo. En los años setenta se acercó a la Thelema con Raul Seixas; después ingresó en la orden católica-esotérica RAM y relató su iniciación en El peregrino de Compostela. El alquimista lleva la búsqueda alquímica a la novela.",
+"cree": [
+"Cada persona tiene una «leyenda personal»",
+"El universo conspira a favor de quien desea algo",
+"La alquimia como camino de transformación interior"
+],
+"obras": [
+"El peregrino de Compostela (Diario de un mago) (1987)",
+"El alquimista (1988)"
+],
+"wiki": "Paulo Coelho"
+},
+{
+"id": "seixas",
+"inf": "Música",
+"n": "Raul Seixas",
+"a": "1945 – 1989",
+"y0": 1945,
+"y1": 1989,
+"lg": {
+"n": "Salvador de Bahía",
+"lat": -12.97,
+"lon": -38.5
+},
+"corr": [
+"thel"
+],
+"rol": "Músico",
+"res": "Padre del rock brasileño. Con Paulo Coelho compuso «Sociedade Alternativa» (1974), cuyo estribillo repite la ley de Thelema: «Faz o que tu queres, pois é tudo da lei». La dictadura los detuvo brevemente ese año.",
+"cree": [
+"La ley de Thelema como libertad frente al autoritarismo",
+"Una sociedad alternativa sin represión"
+],
+"obras": [
+"Gita (1974)",
+"Krig-ha, Bandolo! (1973)"
+],
+"wiki": "Raul Seixas"
+},
+{
+"id": "carrington",
+"inf": "Arte",
+"n": "Leonora Carrington",
+"a": "1917 – 2011",
+"y0": 1917,
+"y1": 2011,
+"lg": {
+"n": "Clayton Green, Lancashire",
+"lat": 53.72,
+"lon": -2.63
+},
+"corr": [
+"alq",
+"cuarto"
+],
+"rol": "Pintora y escritora surrealista",
+"res": "Surrealista inglesa que vivió en México desde 1942. Su pintura está llena de alquimia, cábala, tarot y mitología celta; asistió a grupos del Cuarto Camino y pintó su propio tarot de arcanos mayores.",
+"cree": [
+"La alquimia como transformación de la conciencia",
+"La mujer como guardiana de un saber mágico",
+"Lo animal y lo sagrado están unidos"
+],
+"obras": [
+"La trompetilla acústica (1974)",
+"Tarot de los arcanos mayores (c. 1955)",
+"El mundo mágico de los mayas (1964)"
+],
+"wiki": "Leonora Carrington"
+},
+{
+"id": "varo",
+"inf": "Arte",
+"n": "Remedios Varo",
+"a": "1908 – 1963",
+"y0": 1908,
+"y1": 1963,
+"lg": {
+"n": "Anglès, Girona",
+"lat": 41.96,
+"lon": 2.64
+},
+"corr": [
+"cuarto",
+"alq"
+],
+"rol": "Pintora surrealista",
+"res": "Pintora catalana exiliada en México. Estudió a Gurdjieff y Ouspensky, la alquimia y la geometría sagrada, y pintó figuras que tejen el mundo, destilan estrellas o viajan hacia el conocimiento.",
+"cree": [
+"El despertar de la conciencia según el Cuarto Camino",
+"La alquimia como imagen del trabajo interior",
+"El ser humano como tejedor del cosmos"
+],
+"obras": [
+"Bordando el manto terrestre (1961)",
+"Creación de las aves (1957)",
+"La llamada (1961)"
+],
+"wiki": "Remedios Varo"
+},
+{
+"id": "xulsolar",
+"inf": "Arte",
+"n": "Xul Solar",
+"a": "1887 – 1963",
+"y0": 1887,
+"y1": 1963,
+"lg": {
+"n": "San Fernando, Buenos Aires",
+"lat": -34.44,
+"lon": -58.56
+},
+"corr": [
+"astro",
+"thel"
+],
+"rol": "Pintor e inventor",
+"res": "Pintor argentino amigo de Borges, astrólogo e inventor de lenguas y de un ajedrez astrológico, el panajedrez. Conoció a Crowley en Francia en 1924 y participó en sus prácticas mágicas, según la investigación sobre sus diarios.",
+"cree": [
+"La astrología como lenguaje universal",
+"Las visiones como acceso a otros planos",
+"Una lengua y un juego que unan todos los saberes"
+],
+"obras": [
+"San Signos (visiones, 1924)",
+"Panajedrez",
+"Pan Tree (1954)"
+],
+"wiki": "Xul Solar"
+},
+{
+"id": "breton",
+"inf": "Literatura",
+"n": "André Breton",
+"a": "1896 – 1966",
+"y0": 1896,
+"y1": 1966,
+"lg": {
+"n": "Tinchebray, Normandía",
+"lat": 48.76,
+"lon": -0.73
+},
+"corr": [
+"herm",
+"alq"
+],
+"rol": "Fundador del surrealismo",
+"res": "El fundador del surrealismo comparó la escritura automática con la Gran Obra alquímica y reivindicó el ocultismo como fuente de rebeldía. Su libro Arcano 17 toma su título del arcano de la Estrella del tarot.",
+"cree": [
+"El surrealismo como «ocultación profunda»",
+"La alquimia del verbo",
+"Un punto del espíritu donde se resuelven los contrarios"
+],
+"obras": [
+"Segundo manifiesto del surrealismo (1930)",
+"Arcano 17 (1944)"
+],
+"wiki": "André Breton"
+},
+{
+"id": "pauli",
+"inf": "Ciencia",
+"n": "Wolfgang Pauli",
+"a": "1900 – 1958",
+"y0": 1900,
+"y1": 1958,
+"lg": {
+"n": "Viena",
+"lat": 48.21,
+"lon": 16.37
+},
+"corr": [
+"psi"
+],
+"rol": "Físico, Premio Nobel 1945",
+"res": "Uno de los fundadores de la física cuántica. Durante veinticinco años mantuvo correspondencia con Jung sobre sueños, arquetipos y sincronicidad, y estudió la polémica entre Kepler y el rosacruz Robert Fludd como choque de dos visiones del mundo.",
+"cree": [
+"Mente y materia podrían ser aspectos de una misma realidad",
+"Los arquetipos influyen en las teorías científicas",
+"La sincronicidad como principio de conexión no causal"
+],
+"obras": [
+"«La influencia de las ideas arquetípicas en las teorías científicas de Kepler» (1952)",
+"Correspondencia con Jung (1932–1958)"
+],
+"wiki": "Wolfgang Pauli"
+},
+{
+"id": "hubbard",
+"inf": "Religión",
+"n": "L. Ron Hubbard",
+"a": "1911 – 1986",
+"y0": 1911,
+"y1": 1986,
+"lg": {
+"n": "Tilden, Nebraska",
+"lat": 42.05,
+"lon": -97.83
+},
+"corr": [
+"thel"
+],
+"rol": "Escritor y fundador de la Cienciología",
+"res": "Antes de fundar la Cienciología, vivió en la casa de Jack Parsons en Pasadena y participó con él en el ritual del Babalon Working en 1946. La sociedad comercial entre ambos terminó ese mismo año en pleito. La Iglesia de la Cienciología ha dado otra versión de este episodio.",
+"cree": [
+"(Etapa thelemita) la magia ritual de Crowley",
+"(Después) la doctrina de la Cienciología"
+],
+"obras": [
+"Dianética (1950)"
+],
+"wiki": "L. Ron Hubbard"
+},
+{
+"id": "ptolomeo",
+"n": "Claudio Ptolomeo",
+"a": "c. 100 – c. 170",
+"y0": 100,
+"y1": 170,
+"lg": {
+"n": "Alejandría, Egipto",
+"lat": 31.2001,
+"lon": 29.9187
+},
+"corr": [
+"astro"
+],
+"rol": "Astrónomo y astrólogo",
+"res": "Sabio griego de Alejandría. Su Almagesto fijó la astronomía geocéntrica y su Tetrabiblos la astrología durante más de mil años. Presentó la astrología como una ciencia natural, aunque conjetural.",
+"cree": [
+"Los astros influyen en la Tierra como la Luna en las mareas",
+"La astrología es una ciencia conjetural, no infalible",
+"Planetas y signos actúan por sus cualidades de calor, frío, humedad y sequedad"
+],
+"obras": [
+"Tetrabiblos",
+"Almagesto",
+"Geografía"
+],
+"wiki": "Claudio Ptolomeo"
+},
+{
+"id": "abumashar",
+"n": "Abu Ma'shar (Albumasar)",
+"a": "787 – 886",
+"y0": 787,
+"y1": 886,
+"lg": {
+"n": "Balj, Afganistán",
+"lat": 36.758,
+"lon": 66.898
+},
+"corr": [
+"astro"
+],
+"rol": "Astrólogo de Bagdad",
+"res": "El astrólogo más influyente del mundo islámico. Trabajó en Bagdad, unió las tradiciones griega, persa e india y difundió la teoría de las grandes conjunciones de Júpiter y Saturno como reloj de la historia. Traducido al latín en el siglo XII, marcó la astrología medieval europea.",
+"cree": [
+"Las conjunciones de Júpiter y Saturno anuncian cambios de religiones y dinastías",
+"La astrología es una ciencia demostrable a partir de la filosofía natural",
+"Toda la sabiduría antigua procede de una revelación común"
+],
+"obras": [
+"Gran introducción a la astrología",
+"Libro de las religiones y las dinastías"
+],
+"wiki": "Albumasar"
+},
+{
+"id": "lilly",
+"n": "William Lilly",
+"a": "1602 – 1681",
+"y0": 1602,
+"y1": 1681,
+"lg": {
+"n": "Diseworth, Inglaterra",
+"lat": 52.81,
+"lon": -1.33
+},
+"corr": [
+"astro"
+],
+"rol": "Astrólogo",
+"res": "El astrólogo más famoso de la Inglaterra del siglo XVII. Sus almanaques fueron superventas durante la guerra civil y su Christian Astrology fue el primer gran manual en inglés. Tras el incendio de Londres de 1666, el Parlamento lo interrogó porque parecía haberlo predicho.",
+"cree": [
+"La astrología horaria responde una pregunta según el cielo del momento en que se formula",
+"Los astros inclinan, pero no obligan",
+"El astrólogo debe vivir con rectitud y piedad"
+],
+"obras": [
+"Christian Astrology (1647)",
+"Monarchy or No Monarchy (1651)"
+],
+"wiki": "William Lilly"
+},
+{
+"id": "alanleo",
+"n": "Alan Leo",
+"a": "1860 – 1917",
+"y0": 1860,
+"y1": 1917,
+"lg": {
+"n": "Westminster, Londres",
+"lat": 51.4975,
+"lon": -0.1357
+},
+"corr": [
+"astro",
+"teos"
+],
+"rol": "Astrólogo teósofo",
+"res": "Considerado el padre de la astrología moderna. Teósofo desde 1890, la reorientó hacia el carácter y el karma y la popularizó con revistas, manuales y miles de horóscopos por correo. Fue procesado por adivinación en 1914 y en 1917.",
+"cree": [
+"El horóscopo describe el carácter y el karma, no un destino fijo",
+"Los signos solares son la base de una astrología para todos",
+"La astrología es una vía de evolución espiritual"
+],
+"obras": [
+"Astrology for All (1899)",
+"How to Judge a Nativity (1903)",
+"Esoteric Astrology (1913)"
+],
+"wiki": "Alan Leo"
+},
+{
+"id": "rudhyar",
+"n": "Dane Rudhyar",
+"a": "1895 – 1985",
+"y0": 1895,
+"y1": 1985,
+"lg": {
+"n": "París, Francia",
+"lat": 48.8566,
+"lon": 2.3522
+},
+"corr": [
+"astro",
+"psi"
+],
+"rol": "Astrólogo y compositor",
+"res": "Compositor francés emigrado a Estados Unidos. Fundó la astrología humanística: la carta natal como mapa del potencial de una persona y no como destino, con ideas de Jung y de la teosofía. Influyó mucho en la Nueva Era.",
+"cree": [
+"La carta natal es la semilla de un potencial que se despliega",
+"La astrología describe ciclos, no causas",
+"La persona puede integrar las energías de su carta"
+],
+"obras": [
+"La astrología de la personalidad (1936)",
+"The Lunation Cycle (1967)"
+],
+"wiki": "Dane Rudhyar"
+},
+{
+"id": "pollack",
+"n": "Rachel Pollack",
+"a": "1945 – 2023",
+"y0": 1945,
+"y1": 2023,
+"lg": {
+"n": "Brooklyn, Nueva York",
+"lat": 40.6782,
+"lon": -73.9442
+},
+"corr": [
+"gd",
+"psi"
+],
+"rol": "Escritora y tarotista",
+"res": "Escritora estadounidense de novelas y cómics. Su 78 grados de sabiduría es el manual moderno de tarot más citado. Continuó Doom Patrol después de Grant Morrison y fue una pionera trans en el cómic.",
+"cree": [
+"El tarot es un viaje de autoconocimiento más que un oráculo",
+"Las cartas son un lenguaje simbólico abierto a nuevas lecturas",
+"El mito y la imaginación son formas de conocimiento"
+],
+"obras": [
+"78 grados de sabiduría (1980–1983)",
+"Doom Patrol (1993–1995)",
+"Unquenchable Fire (1988)"
+],
+"wiki": "Rachel Pollack"
+}
 ]

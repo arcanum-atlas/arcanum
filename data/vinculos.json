@@ -1,170 +1,1048 @@
 {
-"tipos":{
-  "maestro":{"n":"Maestro / discípulo","c":"#f0d27a"},
-  "influencia":{"n":"Influencia","c":"#8f7bd8"},
-  "colabora":{"n":"Colaboración","c":"#4fb59a"},
-  "traduce":{"n":"Traducción / edición","c":"#4fb5c9"},
-  "rival":{"n":"Ruptura / rivalidad","c":"#d9483c"},
-  "familia":{"n":"Familia / pareja","c":"#d48ab0"},
-  "estudia":{"n":"Estudio académico","c":"#9a9384"}
+"tipos": {
+"maestro": {
+"n": "Maestro / discípulo",
+"c": "#f0d27a"
 },
-"v":[
-["pitagoras","plotino","influencia","El neoplatonismo absorbe la mística pitagórica del número"],
-["pitagoras","jamblico","influencia","Jámblico escribe una Vida pitagórica"],
-["plotino","jamblico","influencia","Jámblico estudia con Porfirio, editor de Plotino, y discute su doctrina"],
-["plotino","ficino","traduce","Ficino traduce las Enéadas al latín (1492)"],
-["jamblico","ficino","traduce","Ficino traduce Sobre los misterios"],
-["hermes","ficino","traduce","Ficino traduce el Corpus Hermeticum (1463)"],
-["hermes","zosimo","influencia","Zósimo invoca a Hermes como autoridad alquímica"],
-["ficino","pico","colabora","Ambos en el círculo de los Médici en Florencia"],
-["moises","pico","influencia","Pico lee material zohárico en traducción latina"],
-["abulafia","pico","influencia","Flavio Mitrídates traduce a Abulafia para Pico"],
-["llull","pico","influencia","Pico incorpora el ars combinandi luliano"],
-["pico","agrippa","influencia","Agrippa desarrolla la cábala cristiana de Pico"],
-["ficino","agrippa","influencia","Magia astral de De vita en De occulta philosophia"],
-["llull","agrippa","influencia","Agrippa comenta el Arte de Llull"],
-["llull","bruno","influencia","Bruno escribe varias obras lulianas"],
-["hermes","bruno","influencia","Bruno se presenta como restaurador de la religión egipcia"],
-["agrippa","dee","influencia","Dee poseía y anotaba a Agrippa"],
-["dee","kelley","colabora","Sesiones angélicas 1582–1587; viaje a Praga"],
-["dee","andreae","influencia","La Mónada de Dee aparece en las Bodas químicas"],
-["paracelso","bohme","influencia","Böhme toma la doctrina de las signaturas"],
-["paracelso","fludd","influencia","Fludd, paracelsiano declarado"],
-["andreae","fludd","influencia","Fludd defiende públicamente a los rosacruces"],
-["zosimo","paracelso","influencia","Tradición alquímica greco-egipcia transmitida vía textos árabes y latinos"],
-["paracelso","newton","influencia","Newton estudia la literatura alquímica paracelsiana"],
-["bohme","newton","influencia","Newton anotó obras de Böhme (relación debatida)"],
-["bohme","saintmartin","traduce","Saint-Martin traduce a Böhme al francés"],
-["swedenborg","kardec","influencia","Correspondencias y mundo de los espíritus"],
-["swedenborg","jung","estudia","Jung analiza las visiones de Swedenborg"],
-["saintgermain","cagliostro","influencia","Cagliostro afirmó haber sido iniciado por Saint-Germain (leyenda)"],
-["saintmartin","papus","influencia","Papus refunda la Orden Martinista en su nombre"],
-["levi","papus","influencia","Papus continúa la síntesis de Lévi"],
-["levi","blavatsky","influencia","Isis sin velo cita abundantemente a Lévi"],
-["levi","mathers","influencia","Las correspondencias del tarot de Lévi, revisadas por la GD"],
-["levi","waite","traduce","Waite traduce Dogme et rituel (Transcendental Magic, 1896)"],
-["levi","crowley","influencia","Crowley se creía reencarnación de Lévi"],
-["flamel","fulcanelli","influencia","Fulcanelli dedica páginas a la leyenda de Flamel"],
-["paracelso","fulcanelli","influencia","Misma tradición alquímica"],
-["kardec","blavatsky","rival","Blavatsky criticó el espiritismo, que antes frecuentó"],
-["blavatsky","olcott","colabora","Fundan la Sociedad Teosófica (Nueva York, 1875)"],
-["blavatsky","besant","maestro","Besant la conoce en 1889 y la sucede en el liderazgo"],
-["olcott","besant","colabora","Besant sucede a Olcott como presidenta (1907)"],
-["blavatsky","steiner","influencia","Steiner dirige la sección alemana de la ST"],
-["besant","steiner","rival","Ruptura por el caso Krishnamurti (1912–13)"],
-["blavatsky","bailey","influencia","Bailey continúa la línea teosófica"],
-["blavatsky","rosodeluna","influencia","Roso de Luna traduce y difunde a Blavatsky"],
-["blavatsky","yeats","maestro","Yeats ingresa en la Logia Blavatsky de Londres (1887)"],
-["blavatsky","guenon","rival","Guénon escribe El teosofismo, historia de una pseudorreligión"],
-["blavatsky","hall","influencia","Hall bebe de la síntesis teosófica"],
-["westcott","mathers","colabora","Cofundan la Golden Dawn en 1888"],
-["mathers","moina","familia","Matrimonio desde 1890"],
-["mathers","yeats","maestro","Yeats en la Golden Dawn desde 1890"],
-["mathers","waite","rival","Waite toma una facción de la Orden tras el cisma"],
-["mathers","crowley","maestro","Crowley se inicia en 1898 y apoya a Mathers en 1900"],
-["mathers","crowley","rival","Ruptura en 1904; «guerra mágica»"],
-["waite","smith","colabora","Tarot Rider–Waite–Smith (1909)"],
-["moina","fortune","maestro","Fortune se inicia en la Alpha et Omega"],
-["moina","fortune","rival","Moina expulsa a Fortune por revelar enseñanzas"],
-["reuss","crowley","maestro","Reuss nombra a Crowley jefe de la OTO británica (1912)"],
-["crowley","regardie","maestro","Regardie es su secretario desde 1928"],
-["crowley","spare","colabora","Spare, probacionista de la A∴A∴ (1909)"],
-["crowley","parsons","maestro","Parsons dirige la Agape Lodge bajo su autoridad"],
-["crowley","gardner","influencia","Se conocen en 1947; textos de Crowley en la Wicca"],
-["crowley","grant","maestro","Grant, su secretario en 1945"],
-["spare","grant","influencia","Grant promueve la obra de Spare"],
-["gurdjieff","ouspensky","maestro","San Petersburgo y Moscú, 1915–1918"],
-["paracelso","jung","estudia","Jung, Paracelsica (1942)"],
-["zosimo","jung","estudia","Jung, Las visiones de Zósimo"],
-["andreae","hall","influencia","Hall estudia el proyecto rosacruz"],
-["bruno","yates","estudia","Giordano Bruno y la tradición hermética (1964)"],
-["dee","yates","estudia","La filosofía oculta en la época isabelina"],
-["llull","yates","estudia","Ensayos sobre el arte luliano"],
-["moises","scholem","estudia","Scholem atribuye el Zóhar a Moisés de León"],
-["abulafia","scholem","estudia","Scholem rescata la cábala extática"],
-["luria","scholem","estudia","Scholem estudia la cábala luriánica"],
-["moises","luria","influencia","El Zóhar es la base del sistema luriánico"],
-["hermes","newton","traduce","Newton traduce la Tabla de Esmeralda"],
-["agrippa","mathers","influencia","Los grimorios y sellos de Agrippa en la GD"],
-["dee","mathers","influencia","El enoquiano de Dee entra en el currículo de la GD"],
-["jung","regardie","influencia","Regardie lee la magia en clave junguiana"],
-["pitagoras","apolonio","influencia","Apolonio vive según la regla pitagórica"],
-["plotino","porfirio","maestro","Porfirio es discípulo de Plotino y edita las Enéadas"],
-["porfirio","jamblico","maestro","Jámblico estudia con Porfirio y luego defiende la teúrgia frente a él"],
-["jamblico","proclo","influencia","Proclo adopta la teúrgia de Jámblico"],
-["proclo","ficino","traduce","Ficino traduce y comenta a Proclo"],
-["simonmago","valentin","influencia","Los heresiólogos hacen de Simón el padre de toda la gnosis"],
-["valentin","jung","estudia","Jung estudia a los valentinianos; un códice de Nag Hammadi lleva su nombre"],
-["jabir","rogerbacon","influencia","La teoría azufre-mercurio llega al Occidente latino"],
-["jabir","paracelso","influencia","Paracelso añade la sal al par azufre-mercurio"],
-["albertomagno","agrippa","influencia","Agrippa toma de Alberto las virtudes ocultas de piedras y plantas"],
-["arnau","paracelso","influencia","La medicina alquímica atribuida a Arnau prepara la de Paracelso"],
-["rogerbacon","dee","influencia","Dee colecciona y venera los escritos de Bacon"],
-["tritemio","agrippa","maestro","Agrippa le dedica la primera versión de De occulta philosophia"],
-["tritemio","paracelso","influencia","Paracelso afirma haber estudiado con él"],
-["tritemio","dee","influencia","Dee copia la Steganographia en Amberes en 1563"],
-["maier","fludd","colabora","Ambos defienden a los rosacruces y se conocen en Inglaterra"],
-["maier","newton","influencia","Newton lee y anota sus libros"],
-["kircher","courtdegebelin","influencia","Los dos buscan en Egipto la sabiduría primordial"],
-["dee","ashmole","traduce","Ashmole recupera y conserva manuscritos de Dee"],
-["pasqually","saintmartin","maestro","Saint-Martin es su secretario y discípulo"],
-["mesmer","kardec","influencia","El magnetismo animal prepara el terreno del espiritismo"],
-["courtdegebelin","etteilla","influencia","Etteilla populariza el tarot egipcio de Court de Gébelin"],
-["courtdegebelin","levi","influencia","Lévi une el tarot a las letras hebreas siguiendo la pista egipcia"],
-["etteilla","levi","influencia","Lévi corrige y desprecia el tarot de Etteilla"],
-["randolph","reuss","influencia","Su magia sexual pasa a la OTO"],
-["blavatsky","kingsford","influencia","Kingsford preside la logia de Londres de la ST"],
-["kingsford","mathers","colabora","Mathers le dedica La cábala desvelada"],
-["levi","guaita","influencia","Guaita se convierte al ocultismo leyendo a Lévi"],
-["guaita","papus","colabora","Fundan la Orden Cabalística de la Rosacruz (1888)"],
-["guaita","wirth","colabora","Wirth dibuja el tarot de 22 arcanos bajo su dirección"],
-["levi","wirth","influencia","El tarot de Wirth sigue las correspondencias de Lévi"],
-["steiner","heindel","influencia","Heindel asiste a sus conferencias antes de su Concepto rosacruz"],
-["besant","krishnamurti","maestro","Besant lo proclama Instructor del Mundo"],
-["mathers","case","influencia","Case adapta el sistema de la Golden Dawn en los BOTA"],
-["waite","case","influencia","Case parte del tarot Rider-Waite para crear el suyo"],
-["hermes","bardon","influencia","Bardon titula su método Iniciación al hermetismo"],
-["parsons","cameron","familia","Se casan en 1946 tras el Babalon Working"],
-["crowley","cameron","influencia","Cameron se identifica con la Babalon de Crowley"],
-["gardner","valiente","maestro","Gardner la inicia en 1953; ella reescribe el Libro de las Sombras"],
-["valiente","gardner","rival","Rompe con él en 1957 por las «leyes» de la Wicca"],
-["guenon","evola","influencia","Evola adopta la idea de Tradición de Guénon"],
-["bohme","faivre","estudia","Faivre dedica estudios a la teosofía cristiana de Böhme"],
-["faivre","hanegraaff","colabora","Juntos impulsan el estudio académico del esoterismo occidental"],
-["ficino","hanegraaff","estudia","Hanegraaff estudia el hermetismo renacentista"],
-["yates","hanegraaff","influencia","Hanegraaff revisa críticamente la tesis de Yates"],
-["jamblico","nostradamus","influencia","Las dos primeras cuartetas de las Profecías parafrasean Sobre los misterios"],
-["swedenborg","blake","influencia","Blake lee a Swedenborg y asiste en 1789 a la conferencia de la Nueva Iglesia"],
-["bohme","blake","influencia","Blake reconoce su deuda con Böhme y Paracelso"],
-["crookes","doyle","influencia","Doyle invoca las investigaciones de Crookes como prueba científica"],
-["wallace","doyle","influencia","Doyle cita a Wallace como autoridad científica del espiritismo"],
-["blavatsky","kandinsky","influencia","Kandinski cita a Blavatsky en De lo espiritual en el arte"],
-["steiner","kandinsky","influencia","Kandinski asiste a conferencias de Steiner"],
-["blavatsky","mondrian","influencia","Mondrian ingresa en la Sociedad Teosófica en 1909"],
-["blavatsky","afklint","influencia","Af Klint se forma en la teosofía"],
-["steiner","afklint","influencia","Steiner visita su estudio en 1908; ella se une después a la antroposofía"],
-["blavatsky","scriabin","influencia","Skriabin lee La doctrina secreta y concibe su Mysterium"],
-["crowley","pessoa","colabora","Crowley visita Lisboa en 1930; Pessoa le ayuda a escenificar su falsa muerte"],
-["crowley","page","influencia","Page colecciona sus manuscritos y compra Boleskine"],
-["crowley","bowie","influencia","Bowie lo menciona en «Quicksand» (1971)"],
-["crowley","anger","influencia","Anger, thelemita, filma sus películas como rituales"],
-["cameron","anger","colabora","Actúa en Inauguration of the Pleasure Dome (1954)"],
-["parsons","hubbard","colabora","Realizan juntos el Babalon Working (1946)"],
-["parsons","hubbard","rival","Su sociedad comercial termina en pleito en 1946"],
-["crowley","moore","influencia","Moore incorpora la Thelema y la cábala hermética en Promethea"],
-["spare","morrison","influencia","Morrison adopta el método de sigilos de Spare"],
-["spare","porridge","influencia","Thee Temple ov Psychick Youth difunde los sigilos de Spare"],
-["crowley","seixas","influencia","«Sociedade Alternativa» repite la ley de Thelema"],
-["seixas","coelho","colabora","Componen juntos «Sociedade Alternativa» (1974)"],
-["crowley","coelho","influencia","Coelho se acerca a la Thelema a comienzos de los setenta"],
-["breton","carrington","colabora","Breton la incluye en su Antología del humor negro (1940)"],
-["carrington","varo","colabora","Amigas y cómplices artísticas en el México del exilio"],
-["gurdjieff","carrington","influencia","Carrington asiste a grupos del Cuarto Camino en México"],
-["ouspensky","varo","influencia","Varo estudia a Gurdjieff y Ouspensky"],
-["crowley","xulsolar","colabora","Lo conoce en Francia en 1924 y participa en sus prácticas"],
-["levi","breton","influencia","Breton bebe del ocultismo francés para Arcano 17"],
-["breton","jodorowsky","influencia","Jodorowsky frecuenta a los surrealistas en París en los años cincuenta"],
-["jung","pauli","colabora","Publican juntos Naturerklärung und Psyche (1952)"],
-["fludd","pauli","estudia","Pauli analiza la polémica entre Kepler y Fludd"]
+"influencia": {
+"n": "Influencia",
+"c": "#8f7bd8"
+},
+"colabora": {
+"n": "Colaboración",
+"c": "#4fb59a"
+},
+"traduce": {
+"n": "Traducción / edición",
+"c": "#4fb5c9"
+},
+"rival": {
+"n": "Ruptura / rivalidad",
+"c": "#d9483c"
+},
+"familia": {
+"n": "Familia / pareja",
+"c": "#d48ab0"
+},
+"estudia": {
+"n": "Estudio académico",
+"c": "#9a9384"
+}
+},
+"v": [
+[
+"pitagoras",
+"plotino",
+"influencia",
+"El neoplatonismo absorbe la mística pitagórica del número"
+],
+[
+"pitagoras",
+"jamblico",
+"influencia",
+"Jámblico escribe una Vida pitagórica"
+],
+[
+"plotino",
+"jamblico",
+"influencia",
+"Jámblico estudia con Porfirio, editor de Plotino, y discute su doctrina"
+],
+[
+"plotino",
+"ficino",
+"traduce",
+"Ficino traduce las Enéadas al latín (1492)"
+],
+[
+"jamblico",
+"ficino",
+"traduce",
+"Ficino traduce Sobre los misterios"
+],
+[
+"hermes",
+"ficino",
+"traduce",
+"Ficino traduce el Corpus Hermeticum (1463)"
+],
+[
+"hermes",
+"zosimo",
+"influencia",
+"Zósimo invoca a Hermes como autoridad alquímica"
+],
+[
+"ficino",
+"pico",
+"colabora",
+"Ambos en el círculo de los Médici en Florencia"
+],
+[
+"moises",
+"pico",
+"influencia",
+"Pico lee material zohárico en traducción latina"
+],
+[
+"abulafia",
+"pico",
+"influencia",
+"Flavio Mitrídates traduce a Abulafia para Pico"
+],
+[
+"llull",
+"pico",
+"influencia",
+"Pico incorpora el ars combinandi luliano"
+],
+[
+"pico",
+"agrippa",
+"influencia",
+"Agrippa desarrolla la cábala cristiana de Pico"
+],
+[
+"ficino",
+"agrippa",
+"influencia",
+"Magia astral de De vita en De occulta philosophia"
+],
+[
+"llull",
+"agrippa",
+"influencia",
+"Agrippa comenta el Arte de Llull"
+],
+[
+"llull",
+"bruno",
+"influencia",
+"Bruno escribe varias obras lulianas"
+],
+[
+"hermes",
+"bruno",
+"influencia",
+"Bruno se presenta como restaurador de la religión egipcia"
+],
+[
+"agrippa",
+"dee",
+"influencia",
+"Dee poseía y anotaba a Agrippa"
+],
+[
+"dee",
+"kelley",
+"colabora",
+"Sesiones angélicas 1582–1587; viaje a Praga"
+],
+[
+"dee",
+"andreae",
+"influencia",
+"La Mónada de Dee aparece en las Bodas químicas"
+],
+[
+"paracelso",
+"bohme",
+"influencia",
+"Böhme toma la doctrina de las signaturas"
+],
+[
+"paracelso",
+"fludd",
+"influencia",
+"Fludd, paracelsiano declarado"
+],
+[
+"andreae",
+"fludd",
+"influencia",
+"Fludd defiende públicamente a los rosacruces"
+],
+[
+"zosimo",
+"paracelso",
+"influencia",
+"Tradición alquímica greco-egipcia transmitida vía textos árabes y latinos"
+],
+[
+"paracelso",
+"newton",
+"influencia",
+"Newton estudia la literatura alquímica paracelsiana"
+],
+[
+"bohme",
+"newton",
+"influencia",
+"Newton anotó obras de Böhme (relación debatida)"
+],
+[
+"bohme",
+"saintmartin",
+"traduce",
+"Saint-Martin traduce a Böhme al francés"
+],
+[
+"swedenborg",
+"kardec",
+"influencia",
+"Correspondencias y mundo de los espíritus"
+],
+[
+"swedenborg",
+"jung",
+"estudia",
+"Jung analiza las visiones de Swedenborg"
+],
+[
+"saintgermain",
+"cagliostro",
+"influencia",
+"Cagliostro afirmó haber sido iniciado por Saint-Germain (leyenda)"
+],
+[
+"saintmartin",
+"papus",
+"influencia",
+"Papus refunda la Orden Martinista en su nombre"
+],
+[
+"levi",
+"papus",
+"influencia",
+"Papus continúa la síntesis de Lévi"
+],
+[
+"levi",
+"blavatsky",
+"influencia",
+"Isis sin velo cita abundantemente a Lévi"
+],
+[
+"levi",
+"mathers",
+"influencia",
+"Las correspondencias del tarot de Lévi, revisadas por la GD"
+],
+[
+"levi",
+"waite",
+"traduce",
+"Waite traduce Dogme et rituel (Transcendental Magic, 1896)"
+],
+[
+"levi",
+"crowley",
+"influencia",
+"Crowley se creía reencarnación de Lévi"
+],
+[
+"flamel",
+"fulcanelli",
+"influencia",
+"Fulcanelli dedica páginas a la leyenda de Flamel"
+],
+[
+"paracelso",
+"fulcanelli",
+"influencia",
+"Misma tradición alquímica"
+],
+[
+"kardec",
+"blavatsky",
+"rival",
+"Blavatsky criticó el espiritismo, que antes frecuentó"
+],
+[
+"blavatsky",
+"olcott",
+"colabora",
+"Fundan la Sociedad Teosófica (Nueva York, 1875)"
+],
+[
+"blavatsky",
+"besant",
+"maestro",
+"Besant la conoce en 1889 y la sucede en el liderazgo"
+],
+[
+"olcott",
+"besant",
+"colabora",
+"Besant sucede a Olcott como presidenta (1907)"
+],
+[
+"blavatsky",
+"steiner",
+"influencia",
+"Steiner dirige la sección alemana de la ST"
+],
+[
+"besant",
+"steiner",
+"rival",
+"Ruptura por el caso Krishnamurti (1912–13)"
+],
+[
+"blavatsky",
+"bailey",
+"influencia",
+"Bailey continúa la línea teosófica"
+],
+[
+"blavatsky",
+"rosodeluna",
+"influencia",
+"Roso de Luna traduce y difunde a Blavatsky"
+],
+[
+"blavatsky",
+"yeats",
+"maestro",
+"Yeats ingresa en la Logia Blavatsky de Londres (1887)"
+],
+[
+"blavatsky",
+"guenon",
+"rival",
+"Guénon escribe El teosofismo, historia de una pseudorreligión"
+],
+[
+"blavatsky",
+"hall",
+"influencia",
+"Hall bebe de la síntesis teosófica"
+],
+[
+"westcott",
+"mathers",
+"colabora",
+"Cofundan la Golden Dawn en 1888"
+],
+[
+"mathers",
+"moina",
+"familia",
+"Matrimonio desde 1890"
+],
+[
+"mathers",
+"yeats",
+"maestro",
+"Yeats en la Golden Dawn desde 1890"
+],
+[
+"mathers",
+"waite",
+"rival",
+"Waite toma una facción de la Orden tras el cisma"
+],
+[
+"mathers",
+"crowley",
+"maestro",
+"Crowley se inicia en 1898 y apoya a Mathers en 1900"
+],
+[
+"mathers",
+"crowley",
+"rival",
+"Ruptura en 1904; «guerra mágica»"
+],
+[
+"waite",
+"smith",
+"colabora",
+"Tarot Rider–Waite–Smith (1909)"
+],
+[
+"moina",
+"fortune",
+"maestro",
+"Fortune se inicia en la Alpha et Omega"
+],
+[
+"moina",
+"fortune",
+"rival",
+"Moina expulsa a Fortune por revelar enseñanzas"
+],
+[
+"reuss",
+"crowley",
+"maestro",
+"Reuss nombra a Crowley jefe de la OTO británica (1912)"
+],
+[
+"crowley",
+"regardie",
+"maestro",
+"Regardie es su secretario desde 1928"
+],
+[
+"crowley",
+"spare",
+"colabora",
+"Spare, probacionista de la A∴A∴ (1909)"
+],
+[
+"crowley",
+"parsons",
+"maestro",
+"Parsons dirige la Agape Lodge bajo su autoridad"
+],
+[
+"crowley",
+"gardner",
+"influencia",
+"Se conocen en 1947; textos de Crowley en la Wicca"
+],
+[
+"crowley",
+"grant",
+"maestro",
+"Grant, su secretario en 1945"
+],
+[
+"spare",
+"grant",
+"influencia",
+"Grant promueve la obra de Spare"
+],
+[
+"gurdjieff",
+"ouspensky",
+"maestro",
+"San Petersburgo y Moscú, 1915–1918"
+],
+[
+"paracelso",
+"jung",
+"estudia",
+"Jung, Paracelsica (1942)"
+],
+[
+"zosimo",
+"jung",
+"estudia",
+"Jung, Las visiones de Zósimo"
+],
+[
+"andreae",
+"hall",
+"influencia",
+"Hall estudia el proyecto rosacruz"
+],
+[
+"bruno",
+"yates",
+"estudia",
+"Giordano Bruno y la tradición hermética (1964)"
+],
+[
+"dee",
+"yates",
+"estudia",
+"La filosofía oculta en la época isabelina"
+],
+[
+"llull",
+"yates",
+"estudia",
+"Ensayos sobre el arte luliano"
+],
+[
+"moises",
+"scholem",
+"estudia",
+"Scholem atribuye el Zóhar a Moisés de León"
+],
+[
+"abulafia",
+"scholem",
+"estudia",
+"Scholem rescata la cábala extática"
+],
+[
+"luria",
+"scholem",
+"estudia",
+"Scholem estudia la cábala luriánica"
+],
+[
+"moises",
+"luria",
+"influencia",
+"El Zóhar es la base del sistema luriánico"
+],
+[
+"hermes",
+"newton",
+"traduce",
+"Newton traduce la Tabla de Esmeralda"
+],
+[
+"agrippa",
+"mathers",
+"influencia",
+"Los grimorios y sellos de Agrippa en la GD"
+],
+[
+"dee",
+"mathers",
+"influencia",
+"El enoquiano de Dee entra en el currículo de la GD"
+],
+[
+"jung",
+"regardie",
+"influencia",
+"Regardie lee la magia en clave junguiana"
+],
+[
+"pitagoras",
+"apolonio",
+"influencia",
+"Apolonio vive según la regla pitagórica"
+],
+[
+"plotino",
+"porfirio",
+"maestro",
+"Porfirio es discípulo de Plotino y edita las Enéadas"
+],
+[
+"porfirio",
+"jamblico",
+"maestro",
+"Jámblico estudia con Porfirio y luego defiende la teúrgia frente a él"
+],
+[
+"jamblico",
+"proclo",
+"influencia",
+"Proclo adopta la teúrgia de Jámblico"
+],
+[
+"proclo",
+"ficino",
+"traduce",
+"Ficino traduce y comenta a Proclo"
+],
+[
+"simonmago",
+"valentin",
+"influencia",
+"Los heresiólogos hacen de Simón el padre de toda la gnosis"
+],
+[
+"valentin",
+"jung",
+"estudia",
+"Jung estudia a los valentinianos; un códice de Nag Hammadi lleva su nombre"
+],
+[
+"jabir",
+"rogerbacon",
+"influencia",
+"La teoría azufre-mercurio llega al Occidente latino"
+],
+[
+"jabir",
+"paracelso",
+"influencia",
+"Paracelso añade la sal al par azufre-mercurio"
+],
+[
+"albertomagno",
+"agrippa",
+"influencia",
+"Agrippa toma de Alberto las virtudes ocultas de piedras y plantas"
+],
+[
+"arnau",
+"paracelso",
+"influencia",
+"La medicina alquímica atribuida a Arnau prepara la de Paracelso"
+],
+[
+"rogerbacon",
+"dee",
+"influencia",
+"Dee colecciona y venera los escritos de Bacon"
+],
+[
+"tritemio",
+"agrippa",
+"maestro",
+"Agrippa le dedica la primera versión de De occulta philosophia"
+],
+[
+"tritemio",
+"paracelso",
+"influencia",
+"Paracelso afirma haber estudiado con él"
+],
+[
+"tritemio",
+"dee",
+"influencia",
+"Dee copia la Steganographia en Amberes en 1563"
+],
+[
+"maier",
+"fludd",
+"colabora",
+"Ambos defienden a los rosacruces y se conocen en Inglaterra"
+],
+[
+"maier",
+"newton",
+"influencia",
+"Newton lee y anota sus libros"
+],
+[
+"kircher",
+"courtdegebelin",
+"influencia",
+"Los dos buscan en Egipto la sabiduría primordial"
+],
+[
+"dee",
+"ashmole",
+"traduce",
+"Ashmole recupera y conserva manuscritos de Dee"
+],
+[
+"pasqually",
+"saintmartin",
+"maestro",
+"Saint-Martin es su secretario y discípulo"
+],
+[
+"mesmer",
+"kardec",
+"influencia",
+"El magnetismo animal prepara el terreno del espiritismo"
+],
+[
+"courtdegebelin",
+"etteilla",
+"influencia",
+"Etteilla populariza el tarot egipcio de Court de Gébelin"
+],
+[
+"courtdegebelin",
+"levi",
+"influencia",
+"Lévi une el tarot a las letras hebreas siguiendo la pista egipcia"
+],
+[
+"etteilla",
+"levi",
+"influencia",
+"Lévi corrige y desprecia el tarot de Etteilla"
+],
+[
+"randolph",
+"reuss",
+"influencia",
+"Su magia sexual pasa a la OTO"
+],
+[
+"blavatsky",
+"kingsford",
+"influencia",
+"Kingsford preside la logia de Londres de la ST"
+],
+[
+"kingsford",
+"mathers",
+"colabora",
+"Mathers le dedica La cábala desvelada"
+],
+[
+"levi",
+"guaita",
+"influencia",
+"Guaita se convierte al ocultismo leyendo a Lévi"
+],
+[
+"guaita",
+"papus",
+"colabora",
+"Fundan la Orden Cabalística de la Rosacruz (1888)"
+],
+[
+"guaita",
+"wirth",
+"colabora",
+"Wirth dibuja el tarot de 22 arcanos bajo su dirección"
+],
+[
+"levi",
+"wirth",
+"influencia",
+"El tarot de Wirth sigue las correspondencias de Lévi"
+],
+[
+"steiner",
+"heindel",
+"influencia",
+"Heindel asiste a sus conferencias antes de su Concepto rosacruz"
+],
+[
+"besant",
+"krishnamurti",
+"maestro",
+"Besant lo proclama Instructor del Mundo"
+],
+[
+"mathers",
+"case",
+"influencia",
+"Case adapta el sistema de la Golden Dawn en los BOTA"
+],
+[
+"waite",
+"case",
+"influencia",
+"Case parte del tarot Rider-Waite para crear el suyo"
+],
+[
+"hermes",
+"bardon",
+"influencia",
+"Bardon titula su método Iniciación al hermetismo"
+],
+[
+"parsons",
+"cameron",
+"familia",
+"Se casan en 1946 tras el Babalon Working"
+],
+[
+"crowley",
+"cameron",
+"influencia",
+"Cameron se identifica con la Babalon de Crowley"
+],
+[
+"gardner",
+"valiente",
+"maestro",
+"Gardner la inicia en 1953; ella reescribe el Libro de las Sombras"
+],
+[
+"valiente",
+"gardner",
+"rival",
+"Rompe con él en 1957 por las «leyes» de la Wicca"
+],
+[
+"guenon",
+"evola",
+"influencia",
+"Evola adopta la idea de Tradición de Guénon"
+],
+[
+"bohme",
+"faivre",
+"estudia",
+"Faivre dedica estudios a la teosofía cristiana de Böhme"
+],
+[
+"faivre",
+"hanegraaff",
+"colabora",
+"Juntos impulsan el estudio académico del esoterismo occidental"
+],
+[
+"ficino",
+"hanegraaff",
+"estudia",
+"Hanegraaff estudia el hermetismo renacentista"
+],
+[
+"yates",
+"hanegraaff",
+"influencia",
+"Hanegraaff revisa críticamente la tesis de Yates"
+],
+[
+"jamblico",
+"nostradamus",
+"influencia",
+"Las dos primeras cuartetas de las Profecías parafrasean Sobre los misterios"
+],
+[
+"swedenborg",
+"blake",
+"influencia",
+"Blake lee a Swedenborg y asiste en 1789 a la conferencia de la Nueva Iglesia"
+],
+[
+"bohme",
+"blake",
+"influencia",
+"Blake reconoce su deuda con Böhme y Paracelso"
+],
+[
+"crookes",
+"doyle",
+"influencia",
+"Doyle invoca las investigaciones de Crookes como prueba científica"
+],
+[
+"wallace",
+"doyle",
+"influencia",
+"Doyle cita a Wallace como autoridad científica del espiritismo"
+],
+[
+"blavatsky",
+"kandinsky",
+"influencia",
+"Kandinski cita a Blavatsky en De lo espiritual en el arte"
+],
+[
+"steiner",
+"kandinsky",
+"influencia",
+"Kandinski asiste a conferencias de Steiner"
+],
+[
+"blavatsky",
+"mondrian",
+"influencia",
+"Mondrian ingresa en la Sociedad Teosófica en 1909"
+],
+[
+"blavatsky",
+"afklint",
+"influencia",
+"Af Klint se forma en la teosofía"
+],
+[
+"steiner",
+"afklint",
+"influencia",
+"Steiner visita su estudio en 1908; ella se une después a la antroposofía"
+],
+[
+"blavatsky",
+"scriabin",
+"influencia",
+"Skriabin lee La doctrina secreta y concibe su Mysterium"
+],
+[
+"crowley",
+"pessoa",
+"colabora",
+"Crowley visita Lisboa en 1930; Pessoa le ayuda a escenificar su falsa muerte"
+],
+[
+"crowley",
+"page",
+"influencia",
+"Page colecciona sus manuscritos y compra Boleskine"
+],
+[
+"crowley",
+"bowie",
+"influencia",
+"Bowie lo menciona en «Quicksand» (1971)"
+],
+[
+"crowley",
+"anger",
+"influencia",
+"Anger, thelemita, filma sus películas como rituales"
+],
+[
+"cameron",
+"anger",
+"colabora",
+"Actúa en Inauguration of the Pleasure Dome (1954)"
+],
+[
+"parsons",
+"hubbard",
+"colabora",
+"Realizan juntos el Babalon Working (1946)"
+],
+[
+"parsons",
+"hubbard",
+"rival",
+"Su sociedad comercial termina en pleito en 1946"
+],
+[
+"crowley",
+"moore",
+"influencia",
+"Moore incorpora la Thelema y la cábala hermética en Promethea"
+],
+[
+"spare",
+"morrison",
+"influencia",
+"Morrison adopta el método de sigilos de Spare"
+],
+[
+"spare",
+"porridge",
+"influencia",
+"Thee Temple ov Psychick Youth difunde los sigilos de Spare"
+],
+[
+"crowley",
+"seixas",
+"influencia",
+"«Sociedade Alternativa» repite la ley de Thelema"
+],
+[
+"seixas",
+"coelho",
+"colabora",
+"Componen juntos «Sociedade Alternativa» (1974)"
+],
+[
+"crowley",
+"coelho",
+"influencia",
+"Coelho se acerca a la Thelema a comienzos de los setenta"
+],
+[
+"breton",
+"carrington",
+"colabora",
+"Breton la incluye en su Antología del humor negro (1940)"
+],
+[
+"carrington",
+"varo",
+"colabora",
+"Amigas y cómplices artísticas en el México del exilio"
+],
+[
+"gurdjieff",
+"carrington",
+"influencia",
+"Carrington asiste a grupos del Cuarto Camino en México"
+],
+[
+"ouspensky",
+"varo",
+"influencia",
+"Varo estudia a Gurdjieff y Ouspensky"
+],
+[
+"crowley",
+"xulsolar",
+"colabora",
+"Lo conoce en Francia en 1924 y participa en sus prácticas"
+],
+[
+"levi",
+"breton",
+"influencia",
+"Breton bebe del ocultismo francés para Arcano 17"
+],
+[
+"breton",
+"jodorowsky",
+"influencia",
+"Jodorowsky frecuenta a los surrealistas en París en los años cincuenta"
+],
+[
+"jung",
+"pauli",
+"colabora",
+"Publican juntos Naturerklärung und Psyche (1952)"
+],
+[
+"fludd",
+"pauli",
+"estudia",
+"Pauli analiza la polémica entre Kepler y Fludd"
+],
+[
+"ptolomeo",
+"abumashar",
+"influencia",
+"Abu Ma'shar comenta y amplía el Tetrabiblos"
+],
+[
+"abumashar",
+"albertomagno",
+"influencia",
+"Alberto Magno cita a Albumasar en sus obras sobre los astros"
+],
+[
+"abumashar",
+"rogerbacon",
+"influencia",
+"Roger Bacon adopta la teoría de las grandes conjunciones"
+],
+[
+"ptolomeo",
+"lilly",
+"influencia",
+"Lilly construye su astrología sobre la tradición ptolemaica"
+],
+[
+"lilly",
+"ashmole",
+"colabora",
+"Amigos íntimos; Ashmole conservó sus papeles y su biografía"
+],
+[
+"blavatsky",
+"alanleo",
+"influencia",
+"Leo ingresa en la Sociedad Teosófica en 1890 y hace teosófica la astrología"
+],
+[
+"alanleo",
+"rudhyar",
+"influencia",
+"Rudhyar parte de la astrología del carácter de Leo"
+],
+[
+"jung",
+"rudhyar",
+"influencia",
+"Rudhyar une la astrología con la psicología junguiana"
+],
+[
+"waite",
+"pollack",
+"influencia",
+"78 grados de sabiduría lee carta a carta el tarot de Waite"
+],
+[
+"smith",
+"pollack",
+"influencia",
+"Pollack interpreta las escenas pintadas por Smith"
+],
+[
+"morrison",
+"pollack",
+"influencia",
+"Pollack continúa Doom Patrol tras Morrison"
+],
+[
+"ficino",
+"lilly",
+"influencia",
+"La astrología médica renacentista llega hasta Lilly"
+]
 ]
 }

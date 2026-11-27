@@ -1,0 +1,876 @@
+{
+"palos": {
+"bastos": {
+"n": "Bastos",
+"el": "Fuego",
+"g": "♣",
+"c": "#d9805f",
+"tema": "la voluntad, la energía, la iniciativa y la creatividad",
+"signs": [
+"Aries",
+"Leo",
+"Sagitario"
+]
+},
+"copas": {
+"n": "Copas",
+"el": "Agua",
+"g": "♥",
+"c": "#5fc2c9",
+"tema": "las emociones, el amor, los vínculos y la intuición",
+"signs": [
+"Cáncer",
+"Escorpio",
+"Piscis"
+]
+},
+"espadas": {
+"n": "Espadas",
+"el": "Aire",
+"g": "♠",
+"c": "#9fb0d0",
+"tema": "la mente, la palabra, el conflicto y la verdad",
+"signs": [
+"Libra",
+"Acuario",
+"Géminis"
+]
+},
+"oros": {
+"n": "Oros",
+"el": "Tierra",
+"g": "♦",
+"c": "#d9b25c",
+"tema": "el cuerpo, el trabajo, el dinero y el mundo material",
+"signs": [
+"Capricornio",
+"Tauro",
+"Virgo"
+]
+}
+},
+"cartas": [
+{
+"id": "bastos-1",
+"p": "bastos",
+"r": "As",
+"num": 1,
+"n": "As de Bastos",
+"gd": "Raíz de los Poderes del Fuego",
+"atr": "Raíz del Fuego",
+"sig": "Chispa creativa, comienzo, energía pura, impulso para emprender.",
+"en": "Ace of Wands"
+},
+{
+"id": "bastos-2",
+"p": "bastos",
+"r": "2",
+"num": 2,
+"n": "Dos de Bastos",
+"gd": "Señor del Dominio",
+"atr": "Marte en Aries",
+"dec": [
+"Marte",
+"Aries"
+],
+"sig": "Planificar, dominio, decidir el rumbo con ambición.",
+"en": "Two of Wands"
+},
+{
+"id": "bastos-3",
+"p": "bastos",
+"r": "3",
+"num": 3,
+"n": "Tres de Bastos",
+"gd": "Virtud Establecida",
+"atr": "Sol en Aries",
+"dec": [
+"Sol",
+"Aries"
+],
+"sig": "Expansión, primeros logros, mirar hacia el horizonte.",
+"en": "Three of Wands"
+},
+{
+"id": "bastos-4",
+"p": "bastos",
+"r": "4",
+"num": 4,
+"n": "Cuatro de Bastos",
+"gd": "Obra Perfeccionada",
+"atr": "Venus en Aries",
+"dec": [
+"Venus",
+"Aries"
+],
+"sig": "Celebración, hogar, estabilidad alcanzada.",
+"en": "Four of Wands"
+},
+{
+"id": "bastos-5",
+"p": "bastos",
+"r": "5",
+"num": 5,
+"n": "Cinco de Bastos",
+"gd": "Lucha",
+"atr": "Saturno en Leo",
+"dec": [
+"Saturno",
+"Leo"
+],
+"sig": "Competencia, roces, rivalidad de fuerzas.",
+"en": "Five of Wands"
+},
+{
+"id": "bastos-6",
+"p": "bastos",
+"r": "6",
+"num": 6,
+"n": "Seis de Bastos",
+"gd": "Victoria",
+"atr": "Júpiter en Leo",
+"dec": [
+"Júpiter",
+"Leo"
+],
+"sig": "Triunfo, reconocimiento público, buenas noticias.",
+"en": "Six of Wands"
+},
+{
+"id": "bastos-7",
+"p": "bastos",
+"r": "7",
+"num": 7,
+"n": "Siete de Bastos",
+"gd": "Valor",
+"atr": "Marte en Leo",
+"dec": [
+"Marte",
+"Leo"
+],
+"sig": "Defender la posición, coraje frente a la oposición.",
+"en": "Seven of Wands"
+},
+{
+"id": "bastos-8",
+"p": "bastos",
+"r": "8",
+"num": 8,
+"n": "Ocho de Bastos",
+"gd": "Rapidez",
+"atr": "Mercurio en Sagitario",
+"dec": [
+"Mercurio",
+"Sagitario"
+],
+"sig": "Movimiento rápido, mensajes, acontecimientos que se precipitan.",
+"en": "Eight of Wands"
+},
+{
+"id": "bastos-9",
+"p": "bastos",
+"r": "9",
+"num": 9,
+"n": "Nueve de Bastos",
+"gd": "Gran Fuerza",
+"atr": "Luna en Sagitario",
+"dec": [
+"Luna",
+"Sagitario"
+],
+"sig": "Perseverancia, resistencia, las últimas defensas.",
+"en": "Nine of Wands"
+},
+{
+"id": "bastos-10",
+"p": "bastos",
+"r": "10",
+"num": 10,
+"n": "Diez de Bastos",
+"gd": "Opresión",
+"atr": "Saturno en Sagitario",
+"dec": [
+"Saturno",
+"Sagitario"
+],
+"sig": "Carga excesiva, responsabilidades que abruman.",
+"en": "Ten of Wands"
+},
+{
+"id": "bastos-sota",
+"p": "bastos",
+"r": "Sota",
+"num": 11,
+"n": "Sota de Bastos",
+"gd": "Tierra de Fuego",
+"atr": "Tierra de Fuego",
+"sig": "Entusiasmo, noticias, el aprendiz de un proyecto.",
+"en": "Page of Wands"
+},
+{
+"id": "bastos-caballero",
+"p": "bastos",
+"r": "Caballero",
+"num": 12,
+"n": "Caballero de Bastos",
+"gd": "Fuego de Fuego",
+"atr": "Fuego de Fuego",
+"sig": "Impulso, aventura, acción apasionada y a veces temeraria.",
+"en": "Knight of Wands"
+},
+{
+"id": "bastos-reina",
+"p": "bastos",
+"r": "Reina",
+"num": 13,
+"n": "Reina de Bastos",
+"gd": "Agua de Fuego",
+"atr": "Agua de Fuego",
+"sig": "Confianza, calidez, carisma y determinación.",
+"en": "Queen of Wands"
+},
+{
+"id": "bastos-rey",
+"p": "bastos",
+"r": "Rey",
+"num": 14,
+"n": "Rey de Bastos",
+"gd": "Aire de Fuego",
+"atr": "Aire de Fuego",
+"sig": "Liderazgo, visión, emprendedor que inspira.",
+"en": "King of Wands"
+},
+{
+"id": "copas-1",
+"p": "copas",
+"r": "As",
+"num": 1,
+"n": "As de Copas",
+"gd": "Raíz de los Poderes del Agua",
+"atr": "Raíz del Agua",
+"sig": "Amor nuevo, apertura emocional, abundancia afectiva y espiritual.",
+"en": "Ace of Cups"
+},
+{
+"id": "copas-2",
+"p": "copas",
+"r": "2",
+"num": 2,
+"n": "Dos de Copas",
+"gd": "Señor del Amor",
+"atr": "Venus en Cáncer",
+"dec": [
+"Venus",
+"Cáncer"
+],
+"sig": "Unión, atracción mutua, pacto entre dos.",
+"en": "Two of Cups"
+},
+{
+"id": "copas-3",
+"p": "copas",
+"r": "3",
+"num": 3,
+"n": "Tres de Copas",
+"gd": "Abundancia",
+"atr": "Mercurio en Cáncer",
+"dec": [
+"Mercurio",
+"Cáncer"
+],
+"sig": "Celebración, amistad, alegría compartida.",
+"en": "Three of Cups"
+},
+{
+"id": "copas-4",
+"p": "copas",
+"r": "4",
+"num": 4,
+"n": "Cuatro de Copas",
+"gd": "Placer Combinado",
+"atr": "Luna en Cáncer",
+"dec": [
+"Luna",
+"Cáncer"
+],
+"sig": "Apatía, hastío, una oportunidad que no se ve.",
+"en": "Four of Cups"
+},
+{
+"id": "copas-5",
+"p": "copas",
+"r": "5",
+"num": 5,
+"n": "Cinco de Copas",
+"gd": "Pérdida en el Placer",
+"atr": "Marte en Escorpio",
+"dec": [
+"Marte",
+"Escorpio"
+],
+"sig": "Pérdida, duelo, mirar solo lo que se ha perdido.",
+"en": "Five of Cups"
+},
+{
+"id": "copas-6",
+"p": "copas",
+"r": "6",
+"num": 6,
+"n": "Seis de Copas",
+"gd": "Placer",
+"atr": "Sol en Escorpio",
+"dec": [
+"Sol",
+"Escorpio"
+],
+"sig": "Nostalgia, recuerdos, inocencia y generosidad.",
+"en": "Six of Cups"
+},
+{
+"id": "copas-7",
+"p": "copas",
+"r": "7",
+"num": 7,
+"n": "Siete de Copas",
+"gd": "Éxito Ilusorio",
+"atr": "Venus en Escorpio",
+"dec": [
+"Venus",
+"Escorpio"
+],
+"sig": "Fantasías, ilusiones, demasiadas opciones.",
+"en": "Seven of Cups"
+},
+{
+"id": "copas-8",
+"p": "copas",
+"r": "8",
+"num": 8,
+"n": "Ocho de Copas",
+"gd": "Éxito Abandonado",
+"atr": "Saturno en Piscis",
+"dec": [
+"Saturno",
+"Piscis"
+],
+"sig": "Dejar atrás lo conocido en busca de algo más profundo.",
+"en": "Eight of Cups"
+},
+{
+"id": "copas-9",
+"p": "copas",
+"r": "9",
+"num": 9,
+"n": "Nueve de Copas",
+"gd": "Felicidad Material",
+"atr": "Júpiter en Piscis",
+"dec": [
+"Júpiter",
+"Piscis"
+],
+"sig": "Satisfacción, deseo cumplido.",
+"en": "Nine of Cups"
+},
+{
+"id": "copas-10",
+"p": "copas",
+"r": "10",
+"num": 10,
+"n": "Diez de Copas",
+"gd": "Éxito Perpetuo",
+"atr": "Marte en Piscis",
+"dec": [
+"Marte",
+"Piscis"
+],
+"sig": "Plenitud, armonía familiar y afectiva.",
+"en": "Ten of Cups"
+},
+{
+"id": "copas-sota",
+"p": "copas",
+"r": "Sota",
+"num": 11,
+"n": "Sota de Copas",
+"gd": "Tierra de Agua",
+"atr": "Tierra de Agua",
+"sig": "Sensibilidad, un mensaje afectivo, imaginación.",
+"en": "Page of Cups"
+},
+{
+"id": "copas-caballero",
+"p": "copas",
+"r": "Caballero",
+"num": 12,
+"n": "Caballero de Copas",
+"gd": "Fuego de Agua",
+"atr": "Fuego de Agua",
+"sig": "Romanticismo, una propuesta, seguir al corazón.",
+"en": "Knight of Cups"
+},
+{
+"id": "copas-reina",
+"p": "copas",
+"r": "Reina",
+"num": 13,
+"n": "Reina de Copas",
+"gd": "Agua de Agua",
+"atr": "Agua de Agua",
+"sig": "Compasión, intuición, cuidado emocional.",
+"en": "Queen of Cups"
+},
+{
+"id": "copas-rey",
+"p": "copas",
+"r": "Rey",
+"num": 14,
+"n": "Rey de Copas",
+"gd": "Aire de Agua",
+"atr": "Aire de Agua",
+"sig": "Equilibrio emocional, diplomacia, madurez afectiva.",
+"en": "King of Cups"
+},
+{
+"id": "espadas-1",
+"p": "espadas",
+"r": "As",
+"num": 1,
+"n": "As de Espadas",
+"gd": "Raíz de los Poderes del Aire",
+"atr": "Raíz del Aire",
+"sig": "Claridad, verdad, una decisión que corta lo superfluo.",
+"en": "Ace of Swords"
+},
+{
+"id": "espadas-2",
+"p": "espadas",
+"r": "2",
+"num": 2,
+"n": "Dos de Espadas",
+"gd": "Señor de la Paz Restaurada",
+"atr": "Luna en Libra",
+"dec": [
+"Luna",
+"Libra"
+],
+"sig": "Tregua, indecisión, un equilibrio tenso.",
+"en": "Two of Swords"
+},
+{
+"id": "espadas-3",
+"p": "espadas",
+"r": "3",
+"num": 3,
+"n": "Tres de Espadas",
+"gd": "Pesar",
+"atr": "Saturno en Libra",
+"dec": [
+"Saturno",
+"Libra"
+],
+"sig": "Dolor, separación, desengaño.",
+"en": "Three of Swords"
+},
+{
+"id": "espadas-4",
+"p": "espadas",
+"r": "4",
+"num": 4,
+"n": "Cuatro de Espadas",
+"gd": "Descanso de la Lucha",
+"atr": "Júpiter en Libra",
+"dec": [
+"Júpiter",
+"Libra"
+],
+"sig": "Reposo, recuperación, pausa necesaria.",
+"en": "Four of Swords"
+},
+{
+"id": "espadas-5",
+"p": "espadas",
+"r": "5",
+"num": 5,
+"n": "Cinco de Espadas",
+"gd": "Derrota",
+"atr": "Venus en Acuario",
+"dec": [
+"Venus",
+"Acuario"
+],
+"sig": "Conflicto sin honor, victoria vacía.",
+"en": "Five of Swords"
+},
+{
+"id": "espadas-6",
+"p": "espadas",
+"r": "6",
+"num": 6,
+"n": "Seis de Espadas",
+"gd": "Éxito Ganado",
+"atr": "Mercurio en Acuario",
+"dec": [
+"Mercurio",
+"Acuario"
+],
+"sig": "Transición, alejarse de las dificultades.",
+"en": "Six of Swords"
+},
+{
+"id": "espadas-7",
+"p": "espadas",
+"r": "7",
+"num": 7,
+"n": "Siete de Espadas",
+"gd": "Esfuerzo Inestable",
+"atr": "Luna en Acuario",
+"dec": [
+"Luna",
+"Acuario"
+],
+"sig": "Astucia, estrategia, engaño.",
+"en": "Seven of Swords"
+},
+{
+"id": "espadas-8",
+"p": "espadas",
+"r": "8",
+"num": 8,
+"n": "Ocho de Espadas",
+"gd": "Fuerza Abreviada",
+"atr": "Júpiter en Géminis",
+"dec": [
+"Júpiter",
+"Géminis"
+],
+"sig": "Restricción, sentirse atrapado por los propios pensamientos.",
+"en": "Eight of Swords"
+},
+{
+"id": "espadas-9",
+"p": "espadas",
+"r": "9",
+"num": 9,
+"n": "Nueve de Espadas",
+"gd": "Desesperación y Crueldad",
+"atr": "Marte en Géminis",
+"dec": [
+"Marte",
+"Géminis"
+],
+"sig": "Angustia, insomnio, culpa.",
+"en": "Nine of Swords"
+},
+{
+"id": "espadas-10",
+"p": "espadas",
+"r": "10",
+"num": 10,
+"n": "Diez de Espadas",
+"gd": "Ruina",
+"atr": "Sol en Géminis",
+"dec": [
+"Sol",
+"Géminis"
+],
+"sig": "Final doloroso, tocar fondo para volver a empezar.",
+"en": "Ten of Swords"
+},
+{
+"id": "espadas-sota",
+"p": "espadas",
+"r": "Sota",
+"num": 11,
+"n": "Sota de Espadas",
+"gd": "Tierra de Aire",
+"atr": "Tierra de Aire",
+"sig": "Curiosidad, vigilancia, mente despierta.",
+"en": "Page of Swords"
+},
+{
+"id": "espadas-caballero",
+"p": "espadas",
+"r": "Caballero",
+"num": 12,
+"n": "Caballero de Espadas",
+"gd": "Fuego de Aire",
+"atr": "Fuego de Aire",
+"sig": "Acción decidida, prisa, discusión.",
+"en": "Knight of Swords"
+},
+{
+"id": "espadas-reina",
+"p": "espadas",
+"r": "Reina",
+"num": 13,
+"n": "Reina de Espadas",
+"gd": "Agua de Aire",
+"atr": "Agua de Aire",
+"sig": "Lucidez, independencia, franqueza.",
+"en": "Queen of Swords"
+},
+{
+"id": "espadas-rey",
+"p": "espadas",
+"r": "Rey",
+"num": 14,
+"n": "Rey de Espadas",
+"gd": "Aire de Aire",
+"atr": "Aire de Aire",
+"sig": "Intelecto, juicio, autoridad basada en la razón.",
+"en": "King of Swords"
+},
+{
+"id": "oros-1",
+"p": "oros",
+"r": "As",
+"num": 1,
+"n": "As de Oros",
+"gd": "Raíz de los Poderes del Tierra",
+"atr": "Raíz del Tierra",
+"sig": "Oportunidad material, prosperidad, un proyecto que echa raíces.",
+"en": "Ace of Pentacles"
+},
+{
+"id": "oros-2",
+"p": "oros",
+"r": "2",
+"num": 2,
+"n": "Dos de Oros",
+"gd": "Señor del Cambio Armonioso",
+"atr": "Júpiter en Capricornio",
+"dec": [
+"Júpiter",
+"Capricornio"
+],
+"sig": "Equilibrio, adaptarse, hacer malabares con varias tareas.",
+"en": "Two of Pentacles"
+},
+{
+"id": "oros-3",
+"p": "oros",
+"r": "3",
+"num": 3,
+"n": "Tres de Oros",
+"gd": "Obras Materiales",
+"atr": "Marte en Capricornio",
+"dec": [
+"Marte",
+"Capricornio"
+],
+"sig": "Trabajo en equipo, oficio, maestría reconocida.",
+"en": "Three of Pentacles"
+},
+{
+"id": "oros-4",
+"p": "oros",
+"r": "4",
+"num": 4,
+"n": "Cuatro de Oros",
+"gd": "Poder Terrenal",
+"atr": "Sol en Capricornio",
+"dec": [
+"Sol",
+"Capricornio"
+],
+"sig": "Conservar, control, apego a lo que se tiene.",
+"en": "Four of Pentacles"
+},
+{
+"id": "oros-5",
+"p": "oros",
+"r": "5",
+"num": 5,
+"n": "Cinco de Oros",
+"gd": "Problemas Materiales",
+"atr": "Mercurio en Tauro",
+"dec": [
+"Mercurio",
+"Tauro"
+],
+"sig": "Penuria, exclusión, tiempos difíciles.",
+"en": "Five of Pentacles"
+},
+{
+"id": "oros-6",
+"p": "oros",
+"r": "6",
+"num": 6,
+"n": "Seis de Oros",
+"gd": "Éxito Material",
+"atr": "Luna en Tauro",
+"dec": [
+"Luna",
+"Tauro"
+],
+"sig": "Generosidad, dar y recibir.",
+"en": "Six of Pentacles"
+},
+{
+"id": "oros-7",
+"p": "oros",
+"r": "7",
+"num": 7,
+"n": "Siete de Oros",
+"gd": "Éxito No Realizado",
+"atr": "Saturno en Tauro",
+"dec": [
+"Saturno",
+"Tauro"
+],
+"sig": "Paciencia, esperar la cosecha, evaluar el esfuerzo.",
+"en": "Seven of Pentacles"
+},
+{
+"id": "oros-8",
+"p": "oros",
+"r": "8",
+"num": 8,
+"n": "Ocho de Oros",
+"gd": "Prudencia",
+"atr": "Sol en Virgo",
+"dec": [
+"Sol",
+"Virgo"
+],
+"sig": "Aprendizaje, dedicación, perfeccionar un oficio.",
+"en": "Eight of Pentacles"
+},
+{
+"id": "oros-9",
+"p": "oros",
+"r": "9",
+"num": 9,
+"n": "Nueve de Oros",
+"gd": "Ganancia Material",
+"atr": "Venus en Virgo",
+"dec": [
+"Venus",
+"Virgo"
+],
+"sig": "Autosuficiencia, disfrute de lo logrado.",
+"en": "Nine of Pentacles"
+},
+{
+"id": "oros-10",
+"p": "oros",
+"r": "10",
+"num": 10,
+"n": "Diez de Oros",
+"gd": "Riqueza",
+"atr": "Mercurio en Virgo",
+"dec": [
+"Mercurio",
+"Virgo"
+],
+"sig": "Herencia, legado, estabilidad duradera.",
+"en": "Ten of Pentacles"
+},
+{
+"id": "oros-sota",
+"p": "oros",
+"r": "Sota",
+"num": 11,
+"n": "Sota de Oros",
+"gd": "Tierra de Tierra",
+"atr": "Tierra de Tierra",
+"sig": "Estudio, una oportunidad práctica, ganas de aprender.",
+"en": "Page of Pentacles"
+},
+{
+"id": "oros-caballero",
+"p": "oros",
+"r": "Caballero",
+"num": 12,
+"n": "Caballero de Oros",
+"gd": "Fuego de Tierra",
+"atr": "Fuego de Tierra",
+"sig": "Constancia, trabajo metódico, fiabilidad.",
+"en": "Knight of Pentacles"
+},
+{
+"id": "oros-reina",
+"p": "oros",
+"r": "Reina",
+"num": 13,
+"n": "Reina de Oros",
+"gd": "Agua de Tierra",
+"atr": "Agua de Tierra",
+"sig": "Cuidado práctico, abundancia, sentido común.",
+"en": "Queen of Pentacles"
+},
+{
+"id": "oros-rey",
+"p": "oros",
+"r": "Rey",
+"num": 14,
+"n": "Rey de Oros",
+"gd": "Aire de Tierra",
+"atr": "Aire de Tierra",
+"sig": "Prosperidad, seguridad, éxito material.",
+"en": "King of Pentacles"
+}
+],
+"historia": [
+[
+1440,
+"Naipes de triunfos",
+"En las cortes del norte de Italia se pintan los primeros mazos con 22 triunfos añadidos a la baraja: se usaban para un juego de bazas, no para adivinar."
+],
+[
+1450,
+"Visconti-Sforza",
+"Los mazos de lujo de los duques de Milán, atribuidos a Bonifacio Bembo, son los más antiguos que se conservan casi completos."
+],
+[
+1490,
+"Sola Busca",
+"Primer mazo conocido con todas las cartas numeradas ilustradas con escenas; cuatro siglos después inspiraría a Pamela Colman Smith."
+],
+[
+1650,
+"Tarot de Marsella",
+"Grabadores franceses como Jean Noblet y, en 1760, Nicolas Conver fijan el patrón que leerán los ocultistas."
+],
+[
+1781,
+"El mito egipcio",
+"Antoine Court de Gébelin afirma que el tarot es el libro de Thot. La tesis era falsa, pero nace el tarot ocultista."
+],
+[
+1785,
+"La cartomancia",
+"Etteilla publica el primer manual para echar el tarot y diseña el primer mazo pensado para adivinar."
+],
+[
+1856,
+"Las letras hebreas",
+"Éliphas Lévi relaciona los 22 triunfos con las 22 letras hebreas y el Árbol de la Vida."
+],
+[
+1888,
+"La Golden Dawn",
+"La orden integra el tarot en un sistema de correspondencias con la cábala, la astrología y los elementos, incluidos los decanatos de los arcanos menores."
+],
+[
+1909,
+"Rider-Waite-Smith",
+"Pamela Colman Smith ilustra con escenas las 78 cartas siguiendo a Waite: es el modelo de la mayoría de tarots actuales."
+],
+[
+1944,
+"El libro de Thoth",
+"Crowley publica su manual; la baraja pintada por Frieda Harris saldría en 1969."
+],
+[
+1970,
+"El tarot psicológico",
+"Con la contracultura y Jung, el tarot pasa a leerse como herramienta de autoconocimiento: Pollack, Greer y Jodorowsky."
+],
+[
+1980,
+"La historia académica",
+"Michael Dummett demuestra con documentos el origen italiano y lúdico del tarot y desmonta el mito egipcio."
+]
+]
+}

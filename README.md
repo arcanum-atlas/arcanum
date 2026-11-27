@@ -20,13 +20,15 @@
 - **Conexiones entre figuras**: elige dos figuras y ARCANUM encuentra la cadena más corta de vínculos que las une, la explica paso a paso y la resalta en la red.
 - **Árbol de la Vida interactivo**: las diez sefirot y Daath, con los 22 senderos dibujados a partir de los arcanos. Se pueden etiquetar con letras hebreas, arcanos, astros o números de sendero. Cada sefirá tiene su ficha con nombre divino, arcángel, coro, esfera, color, cartas menores y senderos.
 - **Arcanos mayores del tarot**: los 22 arcanos con su letra hebrea, su atribución astrológica y su sendero en el Árbol de la Vida según la Golden Dawn, más significado, carta invertida, iconografía e historia.
+- **Tarot completo**: los 56 arcanos menores con su título y su decanato según la Golden Dawn (calculados con el orden caldeo), su sefirá y su significado; ocho mazos históricos, de Visconti-Sforza y Sola Busca a Marsella, Etteilla, Wirth, Rider-Waite, Thoth y Dalí; diez manuales, de Court de Gébelin (1781) a Pollack, Greer y Jodorowsky, y una historia del tarot en doce hitos.
+- **Astrología**: rueda zodiacal interactiva; fichas de los 12 signos (dignidades, decanatos, arcano, melotesia y mito), los 10 planetas (domicilio, exaltación, exilio, caída, día, metal, sefirá, arcano y cuadrado mágico), las 12 casas y los 5 aspectos ptolemaicos; historia de Babilonia a la astrología psicológica; siete manuales, del *Tetrabiblos* a Liz Greene, y lo que dice hoy la ciencia.
 - **Biblioteca de textos clave**: 36 obras, del *Corpus Hermeticum* y el *Zóhar* a *Liber AL*, *La doctrina secreta* o *El libro rojo*, con enlaces directos a ediciones escaneadas en Internet Archive, Open Library y Google Libros.
 - **Tabla de correspondencias**: los planetas con su metal, día, sefirá, arcángel, color y arcano; los cuatro elementos y el zodiaco, enlazados con sus símbolos y cartas.
 - **Filtro de época** en el mapa: elige un año y muestra solo las figuras que vivían entonces.
 - **Búsqueda web en tiempo real** en Wikipedia (ES/EN), Wikidata, Internet Archive (textos escaneados), Open Library, Crossref (artículos académicos) y GDELT (noticias, opcional).
 - **Cine, literatura, arte y música**: 65 obras marcadas por el ocultismo, de *Melencolia I* de Durero y *La flauta mágica* a *Nosferatu*, *La montaña sagrada*, *Promethea* o *Station to Station*. Cada ficha explica la influencia, enlaza con sus figuras y textos y dice dónde verla, leerla o escucharla: enlaces directos a Internet Archive, Proyecto Gutenberg o IMSLP cuando es de dominio público, y JustWatch, FilmAffinity, Spotify, Open Library o Wikimedia Commons en los demás casos.
 - **Recorridos guiados**: cinco viajes narrados por el mapa (la cadena hermética, los magos de la Golden Dawn, la vida de Crowley, del espiritismo a la teosofía y lo oculto en las Américas). La voz cuenta cada parada y el mapa vuela a la siguiente. Enlace directo: `#tour=crowley`.
-- **Tirada de tarot**: baraja los 22 arcanos mayores con cuatro tiradas, cartas que se destapan con animación, invertidas opcionales y lectura en voz alta. Se presenta como herramienta de lectura simbólica, no de predicción.
+- **Tirada de tarot**: baraja los 22 arcanos mayores o las 78 cartas con cuatro tiradas, cartas que se destapan con animación, invertidas opcionales y lectura en voz alta. Se presenta como herramienta de lectura simbólica, no de predicción.
 - **Taller de sigilos**: recrea el método de Austin Osman Spare (letras únicas de una intención) y el trazado sobre los siete cuadrados mágicos planetarios de Agrippa, verificados uno a uno. El sigilo se puede descargar en SVG.
 - **Pon a prueba tu saber**: rondas de diez preguntas generadas al azar a partir del atlas (autores, corrientes, siglos, arcanos, lugares, símbolos y obras), con explicación, enlace a la ficha, racha y mejor marca. Teclas 1–4 para responder.
 - **Tus correspondencias**: para una fecha de nacimiento muestra el signo solar, el elemento, el planeta regente y el del día de la semana con sus arcanos, sefirot, metales y colores; la carta de nacimiento según Mary K. Greer, y las figuras del atlas vivas ese año. Se presenta como sistema simbólico histórico y la fecha no sale del dispositivo.
@@ -66,6 +68,8 @@ data/corrientes.json  corrientes y creencias
 data/teorias.json     teorías y debates
 data/cronologia.json  hitos
 data/tarot.json       arcanos mayores
+data/menores.json     arcanos menores, palos e historia del tarot
+data/astrologia.json  signos, planetas, casas, aspectos e historia
 data/textos.json      biblioteca de textos clave
 data/obras.json       cine, literatura, arte y música
 data/recorridos.json  recorridos guiados por el mapa
