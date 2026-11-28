@@ -48,6 +48,15 @@
 - **Compartir**: cada sección tiene su propio enlace (por ejemplo `#ver=carta`, `#ver=simbolos` o `#ver=horas`) y un botón para copiarlo; las fichas también. Al pegar el enlace en WhatsApp o en redes aparece una tarjeta con imagen y descripción.
 - **Bienvenida**: la primera visita muestra una breve guía con accesos directos a las experiencias principales.
 - **Buscador ampliado**: además de figuras y lugares encuentra secciones, términos del glosario y símbolos por su uso (por ejemplo, «fiebre»).
+- **I Ching**: consulta con el método de las tres monedas, línea a línea y con animación, líneas mutables y segundo hexagrama; los 64 hexagramas en la secuencia del rey Wen con resúmenes propios, e historia (Leibniz, Legge, Wilhelm y Jung, Cage, Philip K. Dick).
+- **Runas**: tiradas de 1, 3 o 5 runas del futhark antiguo, con runas invertidas opcionales. Para cada runa se separa lo que dicen los poemas rúnicos de la lectura moderna, y se explica el origen reciente de la adivinación rúnica (List, Blum).
+- **Tus tránsitos**: los aspectos que forman hoy los planetas con tu carta natal guardada, con las fechas de inicio, el momento exacto y el final de cada tránsito, rueda doble y los momentos exactos de los próximos 90 días.
+- **Sinastría**: superpone dos cartas natales en una rueda doble y lista los aspectos cruzados, con los vínculos clásicos explicados.
+- **Calendario exportable**: descarga las fases lunares, los eclipses posibles, los cambios de signo, las retrogradaciones de Mercurio y la rueda del año en un archivo .ics para Google Calendar, iPhone u Outlook (un mes o doce).
+- **Textos originales**: ocho fragmentos traducidos para ARCANUM a partir de originales de dominio público (Tabla de Esmeralda, Poimandres, Corpus Hermeticum XI, Asclepio, Pico, Agrippa, Lévi y el Kybalion), con notas que explican el contexto y enlazan con las fichas.
+- **Lugares que puedes visitar**: qué queda hoy de cada lugar del atlas y cómo visitarlo, con filtro para el mapa y un apartado «Visitarlo hoy» en cada ficha de lugar.
+- **Tu progreso**: grados de la Golden Dawn según los aciertos, racha de días, insignias por los oráculos usados, los textos leídos y las fichas exploradas por época. La prueba permite elegir la categoría de las preguntas.
+- **Mejoras**: los sigilos se trazan con animación, se descargan en PNG e incluyen una fusión de letras al estilo de Spare; las conexiones muestran los grados de separación desde cada figura, el centro de la red y un enlace para compartir el camino (`#ruta=dee,jung`).
 - **Pon a prueba tu saber**: rondas de diez preguntas generadas al azar a partir del atlas (autores, corrientes, siglos, arcanos, lugares, símbolos y obras), con explicación, enlace a la ficha, racha y mejor marca. Teclas 1–4 para responder.
 - **Tus correspondencias**: para una fecha de nacimiento muestra el signo solar, el elemento, el planeta regente y el del día de la semana con sus arcanos, sefirot, metales y colores; la carta de nacimiento según Mary K. Greer, y las figuras del atlas vivas ese año. Se presenta como sistema simbólico histórico y la fecha no sale del dispositivo.
 - **Hallazgo del día**: al abrir la app sin enlace directo aparece cada día una figura, obra, lugar, símbolo o texto distinto.
@@ -80,6 +89,7 @@ css/app.css           sistema visual
 js/app.js             mapa, red, fichas, búsqueda web y cuaderno
 js/sala.js            sala de símbolos interactiva y usos de cada signo
 js/extra.js           carta natal, horas, calendario, geomancia, gematría, glosario, linajes e interfaz
+js/mas.js             I Ching, runas, tránsitos, sinastría, textos originales, lugares visitables y progreso
 js/simbolos.js        símbolos en SVG con significado e historia
 data/personas.json    figuras
 data/vinculos.json    relaciones entre figuras
