@@ -13,7 +13,7 @@
 - **Red de vínculos**, con 157 relaciones entre maestros y discípulos, influencias, traducciones, colaboraciones, rupturas y estudios académicos. Es un grafo de fuerzas que se puede arrastrar, con filtros por tipo de vínculo y por corriente, y un **eje temporal** que ordena a las figuras por época.
 - **Mapa de lugares de interés**: 69 lugares entre santuarios antiguos, sedes de órdenes, residencias, rituales, bibliotecas y enigmas, desde Alejandría y Eleusis hasta Boleskine, Cefalù, Adyar, Pasadena o el Valle de Elqui. También muestra el lugar de nacimiento de cada figura.
 - **20 corrientes** (hermetismo, gnosticismo, cábala, alquimia, rosacrucismo, teosofía, Golden Dawn, Thelema, Wicca, magia del caos…) con sus creencias centrales y textos fundamentales.
-- **Sala de símbolos**: 39 signos dibujados en SVG (pentagrama, Árbol de la Vida, Mónada de Dee, eneagrama, ouroboros, signos planetarios y alquímicos…) con su significado y su historia.
+- **Sala de símbolos**: 39 signos dibujados en SVG (pentagrama, Árbol de la Vida, Mónada de Dee, eneagrama, ouroboros, signos planetarios y alquímicos…). Cada uno explica qué significaba, **para qué se usaba** y cómo y dónde se usaba (amuletos, talismanes planetarios, rituales, laboratorio, logias), y qué es hoy. Se filtran por uso y por tradición, se buscan por texto, se trazan con animación al pasar el ratón, y el juego «Adivina el símbolo» pregunta por su nombre o por su uso.
 - **16 teorías y debates**, cada uno con su estado según la investigación actual (consenso, debatido, refutado o sin resolver): prisca theologia, tesis de Yates, Mahatmas, Priorato de Sión, manuscrito Voynich, origen del tarot…
 - **Cronología** de 84 hitos desde el siglo VI a.C.
 - **Comparar figuras**: dos figuras lado a lado con sus años en común, la distancia entre sus lugares de nacimiento, las corrientes compartidas, su relación o la cadena que las une, las figuras, lugares, teorías y textos comunes, y sus creencias y obras enfrentadas.
@@ -75,6 +75,7 @@ python -m http.server 8000
 index.html            interfaz
 css/app.css           sistema visual
 js/app.js             mapa, red, fichas, búsqueda web y cuaderno
+js/sala.js            sala de símbolos interactiva y usos de cada signo
 js/extra.js           carta natal, horas, calendario, geomancia, gematría, glosario, linajes e interfaz
 js/simbolos.js        símbolos en SVG con significado e historia
 data/personas.json    figuras

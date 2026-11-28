@@ -873,3 +873,59 @@ body.perg .skip{color:#efe6d2}
   .playcap{bottom:96px}
 }
 .pb > .zkv{padding:8px 13px}
+
+/* ─── sala de símbolos interactiva ─── */
+#salaF{display:block;flex-basis:100%;padding:0}
+.sl-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:2px 0 8px}
+.sl-m{display:flex;border:1px solid var(--line-2)}
+.sl-m button{padding:7px 12px;font-size:11px;letter-spacing:.18em;color:var(--txt-dim);border-right:1px solid var(--line)}
+.sl-m button:last-child{border-right:0}
+.sl-m button.on{background:rgba(217,178,92,.14);color:var(--au-hi)}
+#salaQ{flex:1;min-width:180px;max-width:420px;background:rgba(0,0,0,.4);border:1px solid var(--line-2);color:var(--txt);padding:8px 10px;font:inherit;font-size:12px;outline:none}
+#salaQ:focus{border-color:var(--au)}
+.sl-f{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:6px}
+.sl-f>span{font-size:10.5px;letter-spacing:.22em;color:var(--txt-faint);margin-right:6px;min-width:130px}
+.sl-f button{font-size:11px;letter-spacing:.04em;padding:4px 8px;border:1px solid var(--line);color:var(--txt-dim);display:inline-flex;align-items:center;gap:6px}
+.sl-f button:hover{border-color:var(--line-2);color:var(--txt)}
+.sl-f button.on{border-color:var(--au);color:var(--au-hi);background:rgba(217,178,92,.1)}
+.sl-f button i{width:7px;height:7px;border-radius:50%;flex:none}
+.sl-f button i.ug,.ug{width:auto;height:auto;border-radius:0;font-style:normal;font-size:12px;color:var(--au);font-family:"Segoe UI Symbol","Noto Sans Symbols",serif}
+.sy-c{display:flex;justify-content:center;gap:6px;margin-top:5px;font-size:12px;color:var(--au)}
+.sy-c i{font-style:normal;font-family:"Segoe UI Symbol","Noto Sans Symbols",serif}
+.sy-c.big{justify-content:flex-start;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.sym .sx em{display:block;font-style:normal;font-size:10px;letter-spacing:.18em;color:var(--au);margin-bottom:3px}
+.sala-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+svg.sg.draw :is(path,line,circle,polyline,polygon,rect,ellipse):not(.f){stroke-dasharray:1;animation:symDraw 1.5s ease-out both}
+svg.sg.draw .f{animation:symFade 1.5s ease-out both}
+@keyframes symDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes symFade{0%,60%{opacity:0}100%{opacity:1}}
+.ds-img.sym[role=button]{cursor:pointer}
+/* juego */
+.sl-game{display:block}
+.sg-q{max-width:760px;margin:0 auto;padding:6px 0 30px}
+.sg-h h3{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--txt);margin:4px 0 10px}
+.sg-h blockquote{font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--txt);border-left:2px solid var(--au);padding:6px 0 6px 14px;margin-bottom:14px}
+.sg-big{color:var(--au);margin:4px 0 16px}
+.sg-big svg{width:150px;height:150px;display:block}
+.sg-o{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sg-o.sym4{grid-template-columns:repeat(4,1fr)}
+.sg-o .sym{position:relative}
+.sg-n{justify-content:flex-start;padding:12px 14px;font-size:13px;letter-spacing:.04em;color:var(--txt);text-align:left}
+.sg-k{font-size:10px;color:var(--txt-faint);border:1px solid var(--line-2);padding:1px 5px;margin-right:4px}
+.sg-o .sym .sg-k{position:absolute;top:6px;left:6px}
+.sg-o .ok{border-color:var(--gr)!important;background:rgba(79,181,154,.12)!important;color:var(--gr)}
+.sg-o .ko{border-color:var(--rd)!important;background:rgba(217,72,60,.1)!important}
+.sg-o .dim{opacity:.45}
+.sg-r{margin-top:14px;padding:12px 14px;border:1px solid var(--line-2)}
+.sg-r p{font-size:13.5px;line-height:1.6;color:var(--txt-dim)}
+.sg-r p b{color:var(--au-hi)}
+.sg-r .tr-a{padding:10px 0 0;display:flex;gap:8px}
+@media (max-width:820px){ .sg-o.sym4{grid-template-columns:1fr 1fr} .sl-f>span{flex-basis:100%;margin-bottom:2px} .sala-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))} }
+/* la ficha se abre por encima de la sala, el comparador y el árbol, dejándoles sitio */
+.dossier{z-index:34}
+@media (min-width:821px){
+  #app:has(> #dossier:not([hidden])) :is(#sala .sala-grid, #cmpV .cmp-b){padding-right:calc(var(--dw) + 30px)}
+  #app:has(> #dossier:not([hidden])) :is(#sala, #cmpV) .sala-h{padding-right:calc(var(--dw) + 70px)}
+  #app:has(> #dossier:not([hidden])) :is(#sala, #cmpV, #arbolV) .sala-h > .x{right:calc(var(--dw) + 28px)}
+}
+.sg-r .tr-a .btn{flex:none}
