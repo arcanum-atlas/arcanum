@@ -968,7 +968,7 @@ svg.sg.draw .f{animation:symFade 1.5s ease-out both}
 .ich-lines{display:flex;flex-direction:column;gap:5px}
 .ich-l{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--txt-dim);min-height:14px}
 .ich-l .hl{width:90px;height:11px;fill:var(--au);flex:none;animation:hlIn .4s ease-out}
-.ich-l.mv .hl{fill:var(--au-hi);filter:drop-shadow(0 0 4px rgba(243,213,140,.6))}
+.ich-l.mv .hl{fill:var(--au-hi);stroke:var(--au-hi);stroke-width:1}
 .ich-l.mv span{color:var(--au-hi)}
 .ich-l.e{border-bottom:1px dashed var(--line);color:var(--txt-faint);font-size:10px;letter-spacing:.1em}
 @keyframes hlIn{from{opacity:0;transform:scaleX(.3)}to{opacity:1;transform:none}}
@@ -1240,7 +1240,7 @@ body.perg .mf-a,body.perg .mf-b{background:linear-gradient(170deg,#f6efde,#e8dcc
 @keyframes burb{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-60px);opacity:0}}
 .lb-vap{fill:none;stroke:rgba(255,255,255,.5);stroke-width:2;animation:burb 2s infinite}
 .lb-sym{font-size:26px;text-anchor:middle;fill:#f3d58c}
-.lb-stone{fill:#d23a2e;stroke:#f3d58c;stroke-width:2;filter:drop-shadow(0 0 10px #f3a04a);animation:pulso 1.4s infinite alternate}
+.lb-stone{fill:#d23a2e;stroke:#f3d58c;stroke-width:2;animation:pulso 1.4s infinite alternate}
 .lab-p p{font-size:13px;line-height:1.6;color:var(--txt);margin-top:4px}
 .lab-err{color:var(--rd)!important;font-size:12px!important}
 .lab-ops{display:flex;flex-wrap:wrap;gap:6px;padding:8px 13px;align-items:center}
@@ -1260,7 +1260,7 @@ body.perg .mf-a,body.perg .mf-b{background:linear-gradient(170deg,#f6efde,#e8dcc
 .kep{display:flex;flex-direction:column;gap:4px;padding:4px 13px}
 .kep button{text-align:left;border:1px solid var(--line);padding:8px 10px;display:grid;grid-template-columns:1fr;gap:1px;transition:.2s}
 .kep button:hover,.kep button.on{border-color:var(--au);background:rgba(217,178,92,.07)}
-.kep button.on{box-shadow:0 0 18px rgba(217,178,92,.25) inset}
+.kep button.on{background:rgba(217,178,92,.14);border-left:3px solid var(--au)}
 .kep b{font-size:13px;color:var(--txt);font-weight:600}
 .kep span{font-size:12px;color:var(--au)}
 .kep i{font-style:normal;font-size:10.5px;color:var(--txt-faint)}
