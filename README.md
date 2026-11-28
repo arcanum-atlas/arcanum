@@ -45,6 +45,9 @@
 - **La historia en el mapa**: con Época activada, «Reproducir la historia» avanza los años, muestra las figuras vivas y señala cada hito de la cronología en su lugar.
 - **Fragmento del día**: una cita de dominio público en el índice, con su fuente y lectura en voz alta.
 - **Interfaz**: tema pergamino, tamaño de letra de los paneles, modo lectura a pantalla completa, vista previa de enlaces, fichas y tiradas como imagen para compartir, fichas abiertas recientemente y favoritos en el índice, exportación del cuaderno a PDF, interfaz en inglés (los contenidos siguen en español), enlace para saltar al índice, foco visible, movimiento reducido y regiones accesibles.
+- **Compartir**: cada sección tiene su propio enlace (por ejemplo `#ver=carta`, `#ver=simbolos` o `#ver=horas`) y un botón para copiarlo; las fichas también. Al pegar el enlace en WhatsApp o en redes aparece una tarjeta con imagen y descripción.
+- **Bienvenida**: la primera visita muestra una breve guía con accesos directos a las experiencias principales.
+- **Buscador ampliado**: además de figuras y lugares encuentra secciones, términos del glosario y símbolos por su uso (por ejemplo, «fiebre»).
 - **Pon a prueba tu saber**: rondas de diez preguntas generadas al azar a partir del atlas (autores, corrientes, siglos, arcanos, lugares, símbolos y obras), con explicación, enlace a la ficha, racha y mejor marca. Teclas 1–4 para responder.
 - **Tus correspondencias**: para una fecha de nacimiento muestra el signo solar, el elemento, el planeta regente y el del día de la semana con sus arcanos, sefirot, metales y colores; la carta de nacimiento según Mary K. Greer, y las figuras del atlas vivas ese año. Se presenta como sistema simbólico histórico y la fecha no sale del dispositivo.
 - **Hallazgo del día**: al abrir la app sin enlace directo aparece cada día una figura, obra, lugar, símbolo o texto distinto.

@@ -1039,3 +1039,93 @@ bindUI = function(){ _bindUI(); initExtra(); };
 // i18n de la etiqueta de SECC antes de construir el raíl
 if (PREF.lang === "en") SECC.forEach(s => { if (s && EN[s[1]]) s[1] = EN[s[1]]; });
 if (PREF.lang === "en") GRUPOS.forEach(g => { if (EN[g[0]]) g[0] = EN[g[0]]; });
+
+/* ═══════════════ ENLACES A SECCIONES Y COMPARTIR ═══════════════ */
+const SALAS = ["simbolos", "arbol", "comparar"];
+const secOk = id => !!RENDER[id] || SALAS.includes(id);
+function toast(t){
+  let el = $("#toast"); if (!el){ document.body.insertAdjacentHTML("beforeend", `<div class="toast" id="toast" role="status" aria-live="polite"></div>`); el = $("#toast"); }
+  el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2400);
+}
+async function compartir(url, title){
+  if (navigator.share && matchMedia("(pointer: coarse)").matches){ try { await navigator.share({title, url}); return; } catch(e){ if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); toast("Enlace copiado: " + url.replace(/^https?:\/\//, "")); }
+  catch { prompt("Copia este enlace:", url); }
+}
+const baseURL = () => location.origin + location.pathname;
+const secURL = id => baseURL() + "#ver=" + id;
+const _togglePanel2 = togglePanel;
+togglePanel = function(p, force){
+  _togglePanel2(p, force);
+  const on = (p === "simbolos" && !$("#sala").hidden) || (p === "arbol" && !$("#arbolV").hidden) || (S.panel === p && !$("#panel").hidden);
+  if (on && $("#dossier").hidden) history.replaceState(null, "", "#ver=" + p);
+};
+const clearVer = () => { if (location.hash.startsWith("#ver=")) history.replaceState(null, "", location.pathname + location.search); };
+const _closePanel = closePanel;
+closePanel = function(){ _closePanel(); clearVer(); };
+const _closeSala = closeSala;
+closeSala = function(){ _closeSala(); if (location.hash === "#ver=simbolos") clearVer(); };
+const _closeArbol2 = closeArbol;
+closeArbol = function(){ _closeArbol2(); if (location.hash === "#ver=arbol") clearVer(); };
+function verHash(){
+  const m = location.hash.match(/^#ver=([\w-]+)$/);
+  if (m && secOk(m[1])){ togglePanel(m[1], true); return true; }
+  return false;
+}
+const _fromHash = fromHash;
+fromHash = function(){ if (!verHash()) _fromHash(); };
+window.addEventListener("hashchange", () => verHash());
+
+/* ═══════════════ BIENVENIDA ═══════════════ */
+function bienvenida(){
+  if (localStorage.getItem("arcanum.bienv") || location.hash) return;
+  localStorage.setItem("arcanum.hoy", new Date().toISOString().slice(0, 10));
+  const ir = [["recorridos", "Un recorrido narrado", "Viaja por el mapa con voz, de los herméticos a Crowley"], ["simbolos", "La sala de símbolos", "Qué significaba cada signo y para qué se usaba"], ["tirada", "Una tirada de tarot", "Baraja los 78 arcanos y destapa las cartas"], ["cielo", "El cielo de hoy", "La Luna y el Sol ahora mismo, con su simbolismo"], ["carta", "Tu carta natal", "Planetas y ascendente de tu nacimiento"], ["arbol", "El Árbol de la Vida", "Las sefirot y los 22 senderos, animados"]];
+  document.body.insertAdjacentHTML("beforeend", `<div class="bv" id="bv" role="dialog" aria-modal="true" aria-labelledby="bvT"><div class="bv-in">
+    <button class="x" id="bvX" aria-label="Cerrar">✕</button>
+    <span class="lb">BIENVENIDA</span><h2 id="bvT">ARCANUM, atlas de lo oculto</h2>
+    <p>Un mapa para explorar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó. Cada ficha cita sus fuentes y separa la historia documentada de la leyenda.</p>
+    <ul class="bv-t"><li><b>Mapa, red y cronología</b>, arriba: toca cualquier punto para abrir su ficha.</li><li><b>El primer botón</b> de la barra abre el índice de todas las secciones (en el ordenador, también <b>Ctrl + K</b>).</li><li>Las fichas se pueden <b>escuchar</b>, guardar en tu <b>cuaderno</b> y compartir.</li></ul>
+    <div class="bv-g">${ir.map(([id, t, d]) => `<button data-bv="${id}"><span class="ix-i"><svg viewBox="0 0 24 24">${ICON[id] || ""}</svg></span><span><b>${t}</b><i>${d}</i></span></button>`).join("")}</div>
+    <div class="bv-a"><button class="btn pri" id="bvGo">EMPEZAR A EXPLORAR</button><button class="btn" id="bvIdx">VER TODAS LAS SECCIONES</button></div></div></div>`);
+  const bye = () => { localStorage.setItem("arcanum.bienv", "1"); $("#bv")?.remove(); };
+  $("#bvX").onclick = $("#bvGo").onclick = bye;
+  $("#bvIdx").onclick = () => { bye(); openIdx(); };
+  $("#bv").addEventListener("click", e => { if (e.target.id === "bv") bye(); const b = e.target.closest("[data-bv]"); if (b){ bye(); togglePanel(b.dataset.bv, true); } });
+  $("#bv").onkeydown = e => { if (e.key === "Escape") bye(); };
+  setTimeout(() => $("#bvGo")?.focus({preventScroll:true}), 50);
+}
+
+/* ═══════════════ BUSCADOR AMPLIADO ═══════════════ */
+const _findItems = findItems;
+findItems = function(q){
+  const out = _findItems(q), n = norm(q);
+  if (n.length < 2) return out;
+  const secs = SECC.filter(s => s && secOk(s[0]) && norm(s[1] + " " + (DESC[s[0]] || "")).includes(n)).map(s => ({k:"sec", id:s[0], t:s[1].charAt(0) + s[1].slice(1).toLowerCase(), c:"SECCIÓN", s:DESC[s[0]] || ""}));
+  const gl = (D.glo || []).filter(g => norm(g.t + " " + g.v.join(" ")).includes(n)).map(g => ({k:"gl", id:g.t, t:g.t, c:"GLOSARIO", s:s1(g.d)}));
+  const us = typeof SYMU !== "undefined" ? D.sim.filter(s => SYMU[s.id] && !out.some(o => o.k === "s" && o.id === s.id) && norm(SYMU[s.id].u + " " + SYMU[s.id].m).includes(n)).map(s => ({k:"s", id:s.id, t:s.n, c:"SÍMBOLO", s:"uso: " + s1(SYMU[s.id].u)})) : [];
+  return [...secs.slice(0, 3), ...out, ...gl.slice(0, 3), ...us.slice(0, 4)];
+};
+function irItem(o){
+  if (o.k === "sec"){ togglePanel(o.id, true); return true; }
+  if (o.k === "gl"){ GLQ = o.id; togglePanel("glosario", true); return true; }
+  return false;
+}
+const _gpick = gpick;
+gpick = function(i){ const o = gitems[i]; if (o && (o.k === "sec" || o.k === "gl")){ $("#gres").hidden = true; $("#gq").blur(); irItem(o); return; } _gpick(i); };
+const _idxGo = idxGo;
+idxGo = function(b){ if (b?.dataset.ik === "sec" || b?.dataset.ik === "gl"){ closeIdx(); irItem({k:b.dataset.ik, id:b.dataset.iid}); return; } _idxGo(b); };
+
+/* botones de compartir en paneles, fichas y salas */
+const IC_LINK = '<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
+function initShare(){
+  $("#panelX").insertAdjacentHTML("beforebegin", `<button class="x shr" id="panelS" aria-label="Copiar el enlace a esta sección" title="Copiar el enlace a esta sección">${IC_LINK}</button>`);
+  $("#panelS").onclick = () => S.panel && compartir(secURL(S.panel), "ARCANUM · " + $("#panelT").textContent);
+  $("#dsX").insertAdjacentHTML("beforebegin", `<button class="x shr" id="dsS" aria-label="Copiar el enlace a esta ficha" title="Copiar el enlace a esta ficha">${IC_LINK}</button>`);
+  $("#dsS").onclick = () => { const s = S.sel; if (!s) return; compartir(s.k === "w" ? baseURL() : baseURL() + "#" + s.k + "=" + s.id, "ARCANUM · " + ($("#dsB h2")?.textContent || "")); };
+  for (const [x, id] of [["#salaX", "simbolos"], ["#arbolX", "arbol"]]) $(x)?.insertAdjacentHTML("beforebegin", `<button class="x shr sl-sh" data-shs="${id}" aria-label="Copiar el enlace" title="Copiar el enlace">${IC_LINK}</button>`);
+  document.querySelectorAll("[data-shs]").forEach(b => b.onclick = () => compartir(secURL(b.dataset.shs), "ARCANUM"));
+}
+const _bindUI2 = bindUI;
+bindUI = function(){ _bindUI2(); initShare(); bienvenida(); };
+Object.assign(EN, {"SECCIÓN":"SECTION", "GLOSARIO":"GLOSSARY", "BIENVENIDA":"WELCOME", "EMPEZAR A EXPLORAR":"START EXPLORING", "VER TODAS LAS SECCIONES":"SEE ALL SECTIONS", "Copiar el enlace a esta sección":"Copy link to this section", "Copiar el enlace a esta ficha":"Copy link to this entry", "Copiar el enlace":"Copy link"});
