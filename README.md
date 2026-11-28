@@ -48,6 +48,11 @@
 - **Compartir**: cada sección tiene su propio enlace (por ejemplo `#ver=carta`, `#ver=simbolos` o `#ver=horas`) y un botón para copiarlo; las fichas también. Al pegar el enlace en WhatsApp o en redes aparece una tarjeta con imagen y descripción.
 - **Bienvenida**: la primera visita muestra una breve guía con accesos directos a las experiencias principales.
 - **Buscador ampliado**: además de figuras y lugares encuentra secciones, términos del glosario y símbolos por su uso (por ejemplo, «fiebre»).
+- **Conversa con la IA**: preguntas y conversación sobre esoterismo con tres motores a elegir. **Ollama** usa modelos abiertos de razonamiento (DeepSeek-R1, Qwen 3) en tu ordenador, con el razonamiento visible. **Perplexica** investiga en la web y cita sus fuentes. **En el navegador**, un Qwen 3 pequeño funciona con WebGPU, también en el móvil. Antes de responder, la IA consulta las fichas del atlas relacionadas y las cita con enlaces. Instrucciones y `docker-compose` en [`ia/LEEME.md`](ia/LEEME.md).
+- **Clases de investigación**: siete clases sobre fuentes, falsas atribuciones, evaluación de leyendas, linajes, archivos digitales, el enfoque académico y la lectura de imágenes simbólicas, con ejemplos del atlas, un ejercicio y la IA como tutora.
+- **Significado de las cartas**: los 78 arcanos con palabras clave, significado al derecho e invertido, en el amor, en el trabajo y un consejo; carta del día, buscador por ideas y guía para leer palos, números y figuras. Aparece también en las fichas y en la tirada, que puede interpretarse con la IA.
+- **Psicomagia**: los actos simbólicos de Alejandro Jodorowsky, con su origen (teatro pánico, Pachita, tarología, metagenealogía), la estructura de un acto, sus obras y lo que dice la crítica.
+- **Instalable**: se instala en Android, iPhone y ordenador como app (PWA), con icono adaptable, accesos directos y funcionamiento sin conexión; la sección «Instalar en el teléfono» explica cómo hacerlo en cada sistema.
 - **I Ching**: consulta con el método de las tres monedas, línea a línea y con animación, líneas mutables y segundo hexagrama; los 64 hexagramas en la secuencia del rey Wen con resúmenes propios, e historia (Leibniz, Legge, Wilhelm y Jung, Cage, Philip K. Dick).
 - **Runas**: tiradas de 1, 3 o 5 runas del futhark antiguo, con runas invertidas opcionales. Para cada runa se separa lo que dicen los poemas rúnicos de la lectura moderna, y se explica el origen reciente de la adivinación rúnica (List, Blum).
 - **Tus tránsitos**: los aspectos que forman hoy los planetas con tu carta natal guardada, con las fechas de inicio, el momento exacto y el final de cada tránsito, rueda doble y los momentos exactos de los próximos 90 días.
@@ -90,10 +95,13 @@ js/app.js             mapa, red, fichas, búsqueda web y cuaderno
 js/sala.js            sala de símbolos interactiva y usos de cada signo
 js/extra.js           carta natal, horas, calendario, geomancia, gematría, glosario, linajes e interfaz
 js/mas.js             I Ching, runas, tránsitos, sinastría, textos originales, lugares visitables y progreso
+js/ia.js              IA conversacional, clases, significado de las cartas, psicomagia e instalación
+ia/                   IA local: docker-compose (Ollama, Perplexica y puente) y guía
 js/simbolos.js        símbolos en SVG con significado e historia
 data/personas.json    figuras
 data/vinculos.json    relaciones entre figuras
 data/glosario.json    términos del glosario
+data/significados.json significado de las 78 cartas
 data/lugares.json     lugares de interés
 data/corrientes.json  corrientes y creencias
 data/teorias.json     teorías y debates

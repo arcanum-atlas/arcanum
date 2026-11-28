@@ -1,0 +1,38 @@
+# Puente de ARCANUM: añade las cabeceras CORS para que la web pueda usar
+# Ollama y Perplexica, y solo acepta peticiones de ARCANUM y de localhost.
+{
+	admin off
+}
+
+:8787 {
+	@permitido header_regexp Origin ^(https://simonrovi-web\.github\.io|https?://localhost(:\d+)?|https?://127\.0\.0\.1(:\d+)?)$
+
+	header @permitido {
+		Access-Control-Allow-Origin {http.request.header.Origin}
+		Access-Control-Allow-Methods "GET, POST, OPTIONS"
+		Access-Control-Allow-Headers "Content-Type"
+		Access-Control-Allow-Private-Network "true"
+		Access-Control-Max-Age "600"
+		Vary Origin
+	}
+
+	@preflight method OPTIONS
+	respond @preflight 204
+
+	handle_path /ollama/* {
+		reverse_proxy ollama:11434 {
+			header_up Host localhost:11434
+			header_up -Origin
+			flush_interval -1
+		}
+	}
+
+	handle_path /perplexica/* {
+		reverse_proxy perplexica:3000 {
+			header_up -Origin
+			flush_interval -1
+		}
+	}
+
+	respond / "Puente de ARCANUM activo" 200
+}

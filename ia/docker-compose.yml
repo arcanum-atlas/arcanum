@@ -1,0 +1,51 @@
+# ARCANUM · IA local
+# Ollama (modelos abiertos de razonamiento) + Perplexica (investigación web con fuentes)
+# + un pequeño puente (Caddy) que deja que la web de ARCANUM hable con ellos desde tu navegador.
+# Uso: docker compose up -d   (ver ia/LEEME.md)
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: arcanum-ollama
+    volumes:
+      - ollama:/root/.ollama
+    environment:
+      - OLLAMA_ORIGINS=*
+      - OLLAMA_KEEP_ALIVE=30m
+    ports:
+      - "127.0.0.1:11434:11434"
+    restart: unless-stopped
+    # Con tarjeta gráfica NVIDIA, descomenta estas líneas:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  perplexica:
+    image: itzcrazykns1337/perplexica:latest
+    container_name: arcanum-perplexica
+    volumes:
+      - perplexica:/home/perplexica/data
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  puente:
+    image: caddy:2-alpine
+    container_name: arcanum-puente
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    ports:
+      - "127.0.0.1:8787:8787"
+    depends_on:
+      - ollama
+      - perplexica
+    restart: unless-stopped
+
+volumes:
+  ollama:
+  perplexica:
