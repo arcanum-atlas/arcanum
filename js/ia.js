@@ -521,7 +521,7 @@ RENDER.acerca = function(){
 };
 // panel más ancho para la conversación y las lecturas largas
 const _togglePanel4 = togglePanel;
-togglePanel = function(p, force){ _togglePanel4(p, force); $("#panel")?.classList.toggle("ancho", ["ia", "clases", "lecturas", "psicomagia", "significados"].includes(S.panel)); };
+togglePanel = function(p, force){ _togglePanel4(p, force); $("#panel")?.classList.toggle("ancho", ["ia", "clases", "lecturas", "psicomagia", "significados", "laboratorio", "musica", "itinerarios"].includes(S.panel)); };
 const _closePanel4 = closePanel;
 closePanel = function(){ _closePanel4(); $("#panel")?.classList.remove("ancho"); };
 

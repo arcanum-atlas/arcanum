@@ -48,6 +48,11 @@
 - **Compartir**: cada sección tiene su propio enlace (por ejemplo `#ver=carta`, `#ver=simbolos` o `#ver=horas`) y un botón para copiarlo; las fichas también. Al pegar el enlace en WhatsApp o en redes aparece una tarjeta con imagen y descripción.
 - **Bienvenida**: la primera visita muestra una breve guía con accesos directos a las experiencias principales.
 - **Buscador ampliado**: además de figuras y lugares encuentra secciones, términos del glosario y símbolos por su uso (por ejemplo, «fiebre»).
+- **Tarjetas de memoria**: nueve mazos (arcanos, símbolos, glosario, planetas, signos, sefirot, runas, trigramas y figuras) con repetición espaciada al estilo Leitner: lo que aciertas vuelve dentro de 1, 3, 7, 16 y 35 días. Atajos: espacio y 1–3.
+- **Crónicas interactivas**: historias en las que eliges el camino, basadas en hechos: «Praga, 1584» (Dee, Kelley y Rodolfo II) y «Londres, 1888» (la Golden Dawn). Cada escena separa lo documentado de la leyenda, el mapa acompaña el relato y al final hay preguntas.
+- **Laboratorio alquímico**: las doce puertas de George Ripley (1471), con el huevo filosófico animado de la nigredo a la rubedo, en modo guiado o de reto.
+- **Música de las esferas**: escucha el monocordio de Pitágoras, la escala pitagórica y la armonía planetaria de Kepler (1619), comparada con las órbitas reales; incluye una sonificación del cielo de hoy.
+- **Itinerarios de aprendizaje**: siete recorridos paso a paso (tarot, hermetismo, cábala, astrología, magos del Renacimiento, Golden Dawn y método histórico) que combinan fichas, textos, clases, tarjetas, crónicas y la IA.
 - **Conversa con la IA**: preguntas y conversación sobre esoterismo con tres motores a elegir. **Ollama** usa modelos abiertos de razonamiento (DeepSeek-R1, Qwen 3) en tu ordenador, con el razonamiento visible. **Perplexica** investiga en la web y cita sus fuentes. **En el navegador**, un Qwen 3 pequeño funciona con WebGPU, también en el móvil. Antes de responder, la IA consulta las fichas del atlas relacionadas y las cita con enlaces. Instrucciones y `docker-compose` en [`ia/LEEME.md`](ia/LEEME.md).
 - **Clases de investigación**: siete clases sobre fuentes, falsas atribuciones, evaluación de leyendas, linajes, archivos digitales, el enfoque académico y la lectura de imágenes simbólicas, con ejemplos del atlas, un ejercicio y la IA como tutora.
 - **Significado de las cartas**: los 78 arcanos con palabras clave, significado al derecho e invertido, en el amor, en el trabajo y un consejo; carta del día, buscador por ideas y guía para leer palos, números y figuras. Aparece también en las fichas y en la tirada, que puede interpretarse con la IA.
@@ -96,6 +101,7 @@ js/sala.js            sala de símbolos interactiva y usos de cada signo
 js/extra.js           carta natal, horas, calendario, geomancia, gematría, glosario, linajes e interfaz
 js/mas.js             I Ching, runas, tránsitos, sinastría, textos originales, lugares visitables y progreso
 js/ia.js              IA conversacional, clases, significado de las cartas, psicomagia e instalación
+js/aprender.js        tarjetas de memoria, crónicas, laboratorio alquímico, música de las esferas e itinerarios
 ia/                   IA local: docker-compose (Ollama, Perplexica y puente) y guía
 js/simbolos.js        símbolos en SVG con significado e historia
 data/personas.json    figuras
