@@ -15,16 +15,23 @@
 "alq"
 ],
 "rol": "Sabio mítico",
-"res": "Figura legendaria que funde al dios egipcio Thot con el griego Hermes. Se le atribuyeron los textos herméticos, escritos en realidad en el Egipto romano. El Renacimiento lo creyó un sabio contemporáneo de Moisés.",
+"res": "Figura legendaria nacida en el Egipto ptolemaico (siglo III a. C.) de la fusión del dios griego Hermes con Thot, el dios egipcio de la escritura, la sabiduría y la magia, venerado en Hermópolis. Su epíteto, «tres veces grandísimo», procede de una fórmula egipcia de alabanza a Thot. La Antigüedad tardía lo convirtió en un sabio humano, rey o sacerdote de Egipto, autor de miles de libros: el Corpus Hermeticum, el Asclepio y numerosos tratados de astrología, alquimia y magia, escritos en realidad entre los siglos I y III. El islam lo identificó con el profeta Idris, y el Renacimiento lo creyó contemporáneo de Moisés hasta que Isaac Casaubon fechó sus textos en 1614.",
 "cree": [
-"Todo emana de una Mente divina única",
-"Lo de arriba es como lo de abajo",
-"El ser humano puede volverse divino por la gnosis"
+"Dios es uno, Bien y Padre, invisible y a la vez manifiesto en todo",
+"El Nous, la mente divina, salva por el conocimiento (gnosis)",
+"El alma asciende por las siete esferas planetarias hasta la octava",
+"El ser humano es un «gran milagro», microcosmos y puente entre Dios y el mundo",
+"El cosmos es un segundo dios, imagen viva del primero",
+"Para conocer a Dios hay que hacerse semejante a él",
+"Lo de arriba es como lo de abajo (Tabla de Esmeralda, de origen árabe)"
 ],
 "obras": [
-"Corpus Hermeticum",
-"Asclepio",
-"Tabla de Esmeralda (atribuida)"
+"Corpus Hermeticum (17 tratados griegos)",
+"Asclepio o Discurso perfecto (latín)",
+"Fragmentos de Estobeo, como «La virgen del mundo»",
+"Textos de Nag Hammadi, códice VI",
+"Tabla de Esmeralda (atribuida, árabe)",
+"Hermética técnica: astrología, alquimia y magia"
 ],
 "wiki": "Hermes Trismegisto"
 },
@@ -4733,5 +4740,170 @@
 "Salones de la Rosa+Cruz (1892–1897)"
 ],
 "wiki": "Joséphin Péladan"
+},
+{
+"id": "platon",
+"n": "Platón",
+"a": "c. 427 – 347 a. C.",
+"y0": -427,
+"y1": -347,
+"lg": {
+"n": "Atenas",
+"lat": 37.9838,
+"lon": 23.7275
+},
+"corr": [
+"neop"
+],
+"rol": "Filósofo",
+"res": "Discípulo de Sócrates y fundador de la Academia. Su doctrina de las Ideas, del alma inmortal que recuerda lo que vio antes de nacer y, sobre todo, la cosmología del Timeo, con un artesano divino que modela el mundo dotándolo de alma, son la base filosófica de casi todo el esoterismo occidental.",
+"cree": [
+"Las Ideas eternas son la verdadera realidad; el mundo sensible es su copia",
+"El alma es inmortal y conocer es recordar (anamnesis)",
+"El cosmos es un ser vivo con alma, obra de un demiurgo",
+"El mito de Er: las almas eligen su destino entre las esferas"
+],
+"obras": [
+"Fedón",
+"República (mito de Er)",
+"Fedro",
+"Timeo",
+"Banquete"
+],
+"wiki": "Platón"
+},
+{
+"id": "empedocles",
+"n": "Empédocles",
+"a": "c. 490 – 430 a. C.",
+"y0": -490,
+"y1": -430,
+"lg": {
+"n": "Acragante (Agrigento), Sicilia",
+"lat": 37.3111,
+"lon": 13.5765
+},
+"corr": [
+"alq",
+"neop"
+],
+"rol": "Filósofo y taumaturgo",
+"res": "Propuso que todo está hecho de cuatro «raíces», el fuego, el aire, el agua y la tierra, unidas por el Amor y separadas por la Discordia. Esta teoría de los cuatro elementos sostuvo la alquimia, la medicina y la astrología durante dos mil años. Se presentaba como sanador y mago, y la leyenda dice que se arrojó al Etna.",
+"cree": [
+"Cuatro elementos eternos componen todas las cosas",
+"El Amor y la Discordia mueven el cosmos en ciclos",
+"La transmigración de las almas y la purificación"
+],
+"obras": [
+"Sobre la naturaleza (fragmentos)",
+"Purificaciones (fragmentos)"
+],
+"wiki": "Empédocles"
+},
+{
+"id": "cusa",
+"n": "Nicolás de Cusa",
+"a": "1401 – 1464",
+"y0": 1401,
+"y1": 1464,
+"lg": {
+"n": "Kues, Alemania",
+"lat": 49.9167,
+"lon": 7.0667
+},
+"corr": [
+"neop",
+"herm"
+],
+"rol": "Cardenal y filósofo",
+"res": "Defendió que Dios es la «coincidencia de los opuestos», donde lo máximo y lo mínimo se identifican, y que la mente humana solo puede acercarse a él por una «docta ignorancia». Retomó del hermético Libro de los veinticuatro filósofos la imagen de Dios como esfera infinita, e intuyó un universo sin centro fijo que inspiró a Giordano Bruno.",
+"cree": [
+"La coincidencia de los opuestos en Dios",
+"La docta ignorancia",
+"Un universo sin centro ni circunferencia"
+],
+"obras": [
+"La docta ignorancia (1440)",
+"La visión de Dios (1453)"
+],
+"wiki": "Nicolás de Cusa"
+},
+{
+"id": "schelling",
+"n": "Friedrich Schelling",
+"a": "1775 – 1854",
+"y0": 1775,
+"y1": 1854,
+"lg": {
+"n": "Leonberg, Alemania",
+"lat": 48.8001,
+"lon": 9.0128
+},
+"corr": [
+"herm"
+],
+"rol": "Filósofo",
+"res": "Figura central del idealismo alemán y de la «filosofía de la naturaleza», que veía en el mundo natural un espíritu dormido que despierta en el ser humano. A través de Franz von Baader conoció la teosofía de Jakob Böhme, cuya idea de un fondo oscuro en Dios marca su obra madura.",
+"cree": [
+"La naturaleza es espíritu visible y el espíritu, naturaleza invisible",
+"Un fondo oscuro en Dios del que nace la libertad"
+],
+"obras": [
+"Ideas para una filosofía de la naturaleza (1797)",
+"Investigaciones sobre la esencia de la libertad humana (1809)"
+],
+"wiki": "Friedrich Wilhelm Joseph von Schelling"
+},
+{
+"id": "kant",
+"n": "Immanuel Kant",
+"a": "1724 – 1804",
+"y0": 1724,
+"y1": 1804,
+"lg": {
+"n": "Königsberg",
+"lat": 54.7104,
+"lon": 20.4522
+},
+"corr": [
+"acad"
+],
+"rol": "Filósofo",
+"res": "Intrigado por las visiones de Swedenborg, compró sus Arcana coelestia y escribió en 1766 Sueños de un visionario, una sátira que compara la metafísica especulativa con las fantasías de los visionarios. Es el texto fundador de la crítica ilustrada al esoterismo y anticipa su filosofía crítica.",
+"cree": [
+"Los límites de la razón: no podemos conocer lo que está más allá de la experiencia"
+],
+"obras": [
+"Sueños de un visionario explicados por los sueños de la metafísica (1766)",
+"Crítica de la razón pura (1781)"
+],
+"wiki": "Immanuel Kant"
+},
+{
+"id": "bergson",
+"n": "Henri Bergson",
+"a": "1859 – 1941",
+"y0": 1859,
+"y1": 1941,
+"lg": {
+"n": "París",
+"lat": 48.8566,
+"lon": 2.3522
+},
+"corr": [
+"esp",
+"psi"
+],
+"rol": "Filósofo, premio Nobel",
+"res": "Filósofo de la duración y del «impulso vital», premio Nobel de Literatura en 1927. Presidió en 1913 la Society for Psychical Research de Londres, que estudiaba la telepatía y los médiums, y fue hermano de Moina Mathers, cofundadora de la Golden Dawn.",
+"cree": [
+"La duración vivida frente al tiempo de los relojes",
+"El impulso vital (élan vital) que impulsa la evolución"
+],
+"obras": [
+"Materia y memoria (1896)",
+"La evolución creadora (1907)"
+],
+"wiki": "Henri Bergson"
 }
 ]

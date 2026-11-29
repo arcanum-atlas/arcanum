@@ -1007,6 +1007,41 @@
 "y": "1988",
 "ed": "Bompiani",
 "g": "Influyentes"
+},
+"festugiere1944": {
+"a": "Festugière, André-Jean",
+"t": "La Révélation d'Hermès Trismégiste (4 vols.)",
+"y": "1944–1954",
+"ed": "Gabalda",
+"g": "Hermetismo"
+},
+"ebeling2007": {
+"a": "Ebeling, Florian",
+"t": "The Secret History of Hermes Trismegistus: Hermeticism from Ancient to Modern Times",
+"y": "2007",
+"ed": "Cornell University Press",
+"g": "Hermetismo"
+},
+"vandenbroek2000": {
+"a": "Van den Broek, Roelof; Van Heertum, Cis (eds.)",
+"t": "From Poimandres to Jacob Böhme: Gnosis, Hermetism and the Christian Tradition",
+"y": "2000",
+"ed": "In de Pelikaan",
+"g": "Hermetismo"
+},
+"hadot1995": {
+"a": "Hadot, Pierre",
+"t": "Philosophy as a Way of Life",
+"y": "1995",
+"ed": "Blackwell",
+"g": "Platonismo"
+},
+"kingsley1995": {
+"a": "Kingsley, Peter",
+"t": "Ancient Philosophy, Mystery, and Magic: Empedocles and Pythagorean Tradition",
+"y": "1995",
+"ed": "Oxford University Press",
+"g": "Platonismo"
 }
 },
 "corr": {
@@ -1095,7 +1130,9 @@
 "per": {
 "hermes": [
 "fowden1986",
-"copenhaver1992"
+"copenhaver1992",
+"festugiere1944",
+"ebeling2007"
 ],
 "pitagoras": [
 "burkert1972"
@@ -1500,6 +1537,12 @@
 ],
 "nancyreagan": [
 "regan1988"
+],
+"empedocles": [
+"kingsley1995"
+],
+"platon": [
+"hadot1995"
 ]
 },
 "tema": {

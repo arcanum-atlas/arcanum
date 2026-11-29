@@ -9,6 +9,8 @@
 ## Qué incluye
 
 - **114 figuras**, de Pitágoras, Hermes Trismegisto y Simón el Mago a Aleister Crowley, Blavatsky, Jung, Gardner o Doreen Valiente. Cada ficha trae semblanza, creencias, obras, personas vinculadas, lugares, teorías relacionadas y cronología, más el resumen y el retrato que carga **en vivo** desde Wikipedia.
+- **Hermes Trismegisto**: una sección propia en cinco capítulos: quién fue (de Thot a Idris), los textos (los 17 tratados del Corpus Hermeticum, el Asclepio, Estobeo, Nag Hammadi y el Hermes árabe), sus doctrinas con un diagrama interactivo del ascenso del alma por las siete esferas, una cronología de su transmisión y su legado.
+- **Filosofía y esoterismo**: un «río de las ideas» interactivo con quince escuelas, de los presocráticos al siglo XX, que muestra qué recibió cada una y a quién influyó, su huella en el esoterismo, sus figuras y trece conceptos clave. Se suman Platón, Empédocles, Nicolás de Cusa, Schelling, Kant y Bergson.
 - **Personas influyentes**: 33 figuras de fuera del ocultismo que practicaron o tomaron en serio estas ideas, agrupadas por ámbito. En política, Mackenzie King, Mary Todd Lincoln y la astróloga de los Reagan; en ciencia, Newton, Wallace, Crookes, Jung y Pauli. En literatura y arte, Conan Doyle, Pessoa, Breton, Alan Moore, Blake, Kandinski, Mondrian, Hilma af Klint, Leonora Carrington y Remedios Varo. En música y cine, Skriabin, Jimmy Page, Bowie, Raul Seixas, Kenneth Anger y Jodorowsky.
 - **Red de vínculos**, con 157 relaciones entre maestros y discípulos, influencias, traducciones, colaboraciones, rupturas y estudios académicos. Es un grafo de fuerzas que se puede arrastrar, con filtros por tipo de vínculo y por corriente, y un **eje temporal** que ordena a las figuras por época.
 - **Mapa de lugares de interés**: 69 lugares entre santuarios antiguos, sedes de órdenes, residencias, rituales, bibliotecas y enigmas, desde Alejandría y Eleusis hasta Boleskine, Cefalù, Adyar, Pasadena o el Valle de Elqui. También muestra el lugar de nacimiento de cada figura.
@@ -104,6 +106,7 @@ js/mas.js             I Ching, runas, tránsitos, sinastría, textos originales,
 js/ia.js              IA conversacional, clases, significado de las cartas, psicomagia e instalación
 js/aprender.js        tarjetas de memoria, crónicas, laboratorio alquímico, música de las esferas e itinerarios
 js/cultura.js         personas influyentes: implicación, línea del tiempo y filtros
+js/filosofia.js       Hermes Trismegisto en profundidad y filosofía y esoterismo
 ia/                   IA local: docker-compose (Ollama, Perplexica y puente) y guía
 js/simbolos.js        símbolos en SVG con significado e historia
 data/personas.json    figuras
