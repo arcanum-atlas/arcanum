@@ -9,6 +9,10 @@
 ## Qué incluye
 
 - **114 figuras**, de Pitágoras, Hermes Trismegisto y Simón el Mago a Aleister Crowley, Blavatsky, Jung, Gardner o Doreen Valiente. Cada ficha trae semblanza, creencias, obras, personas vinculadas, lugares, teorías relacionadas y cronología, más el resumen y el retrato que carga **en vivo** desde Wikipedia.
+- **Mujeres del esoterismo**: 30 figuras, de María la Judía e Hipatia a las hermanas Fox, Blavatsky, Moina Mathers, Florence Farr, Alexandra David-Néel o Starhawk, y por qué el espiritismo y la teosofía les dieron autoridad.
+- **Esoterismo en América Latina**: el espiritismo de Madero y Sandino, Chico Xavier, la umbanda, la teosofía modernista, el curanderismo de Pachita, Samael Aun Weor y el surrealismo mexicano.
+- **Diálogos con Oriente**: la alquimia china, el karma y los chakras reinterpretados por la teosofía, el budismo, el islam y el sufismo, y la crítica del orientalismo.
+- **Rigor**: cada ficha tiene un enlace para avisar de un error con su fuente, que abre un aviso público en GitHub.
 - **¿Por qué estos saberes?**: para qué servían la astrología, la alquimia, la cábala, el hermetismo, la magia, el tarot, el espiritismo, la teosofía y la psicología profunda; por qué se creían, qué dejaron y qué dice hoy la investigación; por qué se rechazaron desde el siglo XVII, por qué persisten y por qué estudiarlos. Cada una de las 20 corrientes explica además por qué surgió, qué buscaba y qué dejó.
 - **Hermes Trismegisto**: una sección propia en cinco capítulos: quién fue (de Thot a Idris), los textos (los 17 tratados del Corpus Hermeticum, el Asclepio, Estobeo, Nag Hammadi y el Hermes árabe), sus doctrinas con un diagrama interactivo del ascenso del alma por las siete esferas, una cronología de su transmisión y su legado.
 - **Filosofía y esoterismo**: un «río de las ideas» interactivo con quince escuelas, de los presocráticos al siglo XX, que muestra qué recibió cada una y a quién influyó, su huella en el esoterismo, sus figuras y trece conceptos clave. Se suman Platón, Empédocles, Nicolás de Cusa, Schelling, Kant y Bergson.

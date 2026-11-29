@@ -26,6 +26,7 @@ Cada archivo es una ampliación que añade secciones y modifica funciones de los
 | `cultura.js` | Personas influyentes y su implicación |
 | `filosofia.js` | Hermes Trismegisto y filosofía |
 | `porque.js` | ¿Por qué estos saberes? |
+| `contenido.js` | Avisos de error, mujeres, América Latina, Oriente y más textos originales |
 
 ## Cómo se añade una sección
 

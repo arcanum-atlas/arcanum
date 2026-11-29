@@ -1042,6 +1042,41 @@
 "y": "1995",
 "ed": "Oxford University Press",
 "g": "Platonismo"
+},
+"braude1989": {
+"a": "Braude, Ann",
+"t": "Radical Spirits: Spiritualism and Women's Rights in Nineteenth-Century America",
+"y": "1989",
+"ed": "Beacon Press",
+"g": "Espiritismo"
+},
+"dixon2001": {
+"a": "Dixon, Joy",
+"t": "Divine Feminine: Theosophy and Feminism in England",
+"y": "2001",
+"ed": "Johns Hopkins University Press",
+"g": "Teosofía"
+},
+"patai1994": {
+"a": "Patai, Raphael",
+"t": "The Jewish Alchemists: A History and Source Book",
+"y": "1994",
+"ed": "Princeton University Press",
+"g": "Alquimia"
+},
+"dzielska1995": {
+"a": "Dzielska, Maria",
+"t": "Hypatia of Alexandria",
+"y": "1995",
+"ed": "Harvard University Press",
+"g": "Platonismo"
+},
+"navarro2002": {
+"a": "Navarro-Génie, Marco Aurelio",
+"t": "Augusto «César» Sandino: Messiah of Light and Truth",
+"y": "2002",
+"ed": "Syracuse University Press",
+"g": "Espiritismo"
 }
 },
 "corr": {
@@ -1543,6 +1578,30 @@
 ],
 "platon": [
 "hadot1995"
+],
+"fox": [
+"braude1989"
+],
+"britten": [
+"braude1989"
+],
+"farr": [
+"dixon2001"
+],
+"mariajudia": [
+"patai1994"
+],
+"hipatia": [
+"dzielska1995"
+],
+"sandino": [
+"navarro2002"
+],
+"piper": [
+"blum2006"
+],
+"palladino": [
+"blum2006"
 ]
 },
 "tema": {

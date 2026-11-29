@@ -1427,3 +1427,5 @@ body.perg .rio-n.sel rect{fill:#ead9b0}
   .cl{display:inline-flex;align-items:center}
   .chips button{padding-top:6px;padding-bottom:6px}
 }
+.err-r{margin:18px 13px 8px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--txt-faint)} .err-r a{color:var(--txt-dim);text-decoration:underline;text-underline-offset:3px} .err-r a:hover{color:var(--au)}
+.mj-l{border-top:1px solid var(--line);margin-bottom:6px} .mj-l .item{padding-left:0;padding-right:0}

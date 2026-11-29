@@ -4905,5 +4905,419 @@
 "La evolución creadora (1907)"
 ],
 "wiki": "Henri Bergson"
+},
+{
+"id": "hipatia",
+"n": "Hipatia de Alejandría",
+"a": "c. 360 – 415",
+"y0": 360,
+"y1": 415,
+"lg": {
+"n": "Alejandría",
+"lat": 31.2001,
+"lon": 29.9187
+},
+"corr": [
+"neop"
+],
+"rol": "Filósofa y matemática",
+"res": "Dirigió en Alejandría una escuela de filosofía neoplatónica a la que asistían paganos y cristianos, y comentó obras de matemática y astronomía. En 415 fue asesinada por una multitud de cristianos en el contexto de las luchas de poder de la ciudad. Su figura se convirtió en un símbolo de la razón frente al fanatismo.",
+"cree": [
+"El ascenso del alma por la filosofía y las matemáticas",
+"Un neoplatonismo más racional que ritual"
+],
+"obras": [
+"Comentarios a Diofanto y a Apolonio (perdidos)"
+],
+"wiki": "Hipatia"
+},
+{
+"id": "mariajudia",
+"n": "María la Judía",
+"a": "s. I – III",
+"y0": null,
+"y1": null,
+"lg": {
+"n": "Alejandría",
+"lat": 31.2001,
+"lon": 29.9187
+},
+"corr": [
+"alq"
+],
+"rol": "Alquimista",
+"res": "Considerada la primera alquimista conocida; Zósimo de Panópolis la cita con admiración. Se le atribuyen aparatos como el tribikos, un alambique de tres brazos, y el kerotakis, y la tradición le asigna el «baño maría». Su máxima más célebre: «Uno se convierte en dos, dos en tres, y del tercero sale el uno como cuarto».",
+"cree": [
+"La unión de los opuestos, masculino y femenino, en la obra",
+"La importancia de los aparatos y del calor suave"
+],
+"obras": [
+"Fragmentos citados por Zósimo"
+],
+"wiki": "María la Judía"
+},
+{
+"id": "fox",
+"n": "Hermanas Fox",
+"a": "1833/1837 – 1892/1893",
+"y0": 1833,
+"y1": 1893,
+"lg": {
+"n": "Consecon, Ontario",
+"lat": 44.0,
+"lon": -77.53
+},
+"corr": [
+"esp"
+],
+"rol": "Médiums",
+"res": "Margaret y Kate Fox afirmaron en 1848, en Hydesville, comunicarse con un espíritu mediante golpes. Su fama desencadenó el espiritismo moderno. En 1888 Margaret confesó en público que producían los golpes con las articulaciones de los pies, aunque al año siguiente se retractó.",
+"cree": [
+"La comunicación con los espíritus mediante golpes"
+],
+"obras": [
+"Demostraciones públicas desde 1849",
+"Confesión pública (1888)"
+],
+"wiki": "Hermanas Fox"
+},
+{
+"id": "farr",
+"n": "Florence Farr",
+"a": "1860 – 1917",
+"y0": 1860,
+"y1": 1917,
+"lg": {
+"n": "Bromley, Kent",
+"lat": 51.406,
+"lon": 0.015
+},
+"corr": [
+"gd"
+],
+"rol": "Actriz y maga",
+"res": "Actriz de las obras de Ibsen y de Shaw, amiga y colaboradora de Yeats, fue una de las figuras dirigentes de la Golden Dawn en Londres en los años 1890. Escribió sobre magia egipcia y alquimia, y murió en Ceilán, donde dirigía una escuela para niñas.",
+"cree": [
+"La magia como disciplina de la voluntad",
+"La recuperación de la religión egipcia"
+],
+"obras": [
+"Egyptian Magic (1896)",
+"Ritual del Templo de Isis"
+],
+"wiki": "Florence Farr"
+},
+{
+"id": "davidneel",
+"n": "Alexandra David-Néel",
+"a": "1868 – 1969",
+"y0": 1868,
+"y1": 1969,
+"lg": {
+"n": "Saint-Mandé, París",
+"lat": 48.8422,
+"lon": 2.4189
+},
+"corr": [
+"teos"
+],
+"rol": "Exploradora y orientalista",
+"res": "Teósofa y cantante de ópera en su juventud, se convirtió en la gran divulgadora del budismo tibetano en Occidente. En 1924 entró disfrazada en Lhasa, entonces prohibida a los extranjeros. Vivió hasta los cien años.",
+"cree": [
+"El budismo tibetano como vía de conocimiento",
+"Las prácticas del yoga tibetano"
+],
+"obras": [
+"Viaje de una parisina a Lhasa (1927)",
+"Místicos y magos del Tíbet (1929)"
+],
+"wiki": "Alexandra David-Néel"
+},
+{
+"id": "piper",
+"n": "Leonora Piper",
+"a": "1857 – 1950",
+"y0": 1857,
+"y1": 1950,
+"lg": {
+"n": "Nashua, New Hampshire",
+"lat": 42.7654,
+"lon": -71.4676
+},
+"corr": [
+"esp"
+],
+"rol": "Médium",
+"res": "La médium más estudiada de la historia. William James la investigó desde 1885 y la Society for Psychical Research la vigiló durante años, incluso con detectives, sin encontrar fraude. James la consideró su «cuervo blanco»; otros investigadores atribuyeron sus aciertos a la lectura de señales y a la memoria.",
+"cree": [
+"La supervivencia de la personalidad tras la muerte"
+],
+"obras": [
+"Sesiones documentadas por la Society for Psychical Research"
+],
+"wiki": "Leonora Piper"
+},
+{
+"id": "palladino",
+"n": "Eusapia Palladino",
+"a": "1854 – 1918",
+"y0": 1854,
+"y1": 1918,
+"lg": {
+"n": "Minervino Murge, Italia",
+"lat": 41.0833,
+"lon": 16.0833
+},
+"corr": [
+"esp"
+],
+"rol": "Médium",
+"res": "Médium napolitana que convenció a científicos como Cesare Lombroso, Charles Richet o los esposos Curie, ante quienes hacía levitar mesas. Fue sorprendida haciendo trampas varias veces, la más sonada en Estados Unidos en 1909.",
+"cree": [
+"Los fenómenos físicos de la mediumnidad"
+],
+"obras": [
+"Sesiones de París (1905–1906)"
+],
+"wiki": "Eusapia Palladino"
+},
+{
+"id": "hroerich",
+"n": "Helena Roerich",
+"a": "1879 – 1955",
+"y0": 1879,
+"y1": 1955,
+"lg": {
+"n": "San Petersburgo",
+"lat": 59.9311,
+"lon": 30.3609
+},
+"corr": [
+"teos"
+],
+"rol": "Escritora y mística",
+"res": "Tradujo al ruso La doctrina secreta de Blavatsky y, con su marido Nicholas Roerich, fundó la Agni Yoga, una enseñanza que decía recibir de un maestro oriental. Los dos recorrieron Asia central y se instalaron en el Himalaya.",
+"cree": [
+"La Agni Yoga o «yoga del fuego»",
+"Los maestros de la sabiduría"
+],
+"obras": [
+"Agni Yoga (1929)",
+"Cartas de Helena Roerich"
+],
+"wiki": "Helena Roerich"
+},
+{
+"id": "britten",
+"n": "Emma Hardinge Britten",
+"a": "1823 – 1899",
+"y0": 1823,
+"y1": 1899,
+"lg": {
+"n": "Londres",
+"lat": 51.5072,
+"lon": -0.1276
+},
+"corr": [
+"esp",
+"teos"
+],
+"rol": "Médium y oradora",
+"res": "Una de las grandes oradoras del espiritismo, recorrió Estados Unidos, Australia y Nueva Zelanda dando conferencias en trance. Estuvo entre los fundadores de la Sociedad Teosófica en 1875 y escribió la primera gran historia del movimiento espiritista.",
+"cree": [
+"Los siete principios del espiritismo",
+"La unión del espiritismo y el ocultismo"
+],
+"obras": [
+"Modern American Spiritualism (1870)"
+],
+"wiki": "Emma Hardinge Britten"
+},
+{
+"id": "starhawk",
+"n": "Starhawk",
+"a": "1951 –",
+"y0": 1951,
+"y1": null,
+"lg": {
+"n": "Saint Paul, Minnesota",
+"lat": 44.9537,
+"lon": -93.09
+},
+"corr": [
+"wicca"
+],
+"rol": "Escritora y activista",
+"res": "Su libro La danza en espiral (1979) convirtió la brujería neopagana en una espiritualidad de la diosa, feminista y ecologista. Cofundó la comunidad Reclaiming y une ritual y activismo político.",
+"cree": [
+"La diosa y la sacralidad de la naturaleza",
+"La magia como cambio personal y político"
+],
+"obras": [
+"La danza en espiral (1979)",
+"Dreaming the Dark (1982)"
+],
+"wiki": "Starhawk"
+},
+{
+"id": "madero",
+"inf": "Política",
+"n": "Francisco I. Madero",
+"a": "1873 – 1913",
+"y0": 1873,
+"y1": 1913,
+"lg": {
+"n": "Parras, Coahuila",
+"lat": 25.4413,
+"lon": -102.1773
+},
+"corr": [
+"esp"
+],
+"rol": "Presidente de México",
+"res": "Iniciador de la Revolución mexicana y presidente entre 1911 y 1913. Fue un espiritista convencido: creía que los espíritus, entre ellos el de su hermano muerto, lo guiaban, y publicó con el seudónimo de «Bhima» un Manual espírita. Murió asesinado tras el golpe de Victoriano Huerta.",
+"cree": [
+"El espiritismo como camino moral y político",
+"La guía de los espíritus"
+],
+"obras": [
+"La sucesión presidencial en 1910 (1908)",
+"Manual espírita (1911)"
+],
+"wiki": "Francisco I. Madero",
+"imp": "pr"
+},
+{
+"id": "chicoxavier",
+"inf": "Religión",
+"n": "Chico Xavier",
+"a": "1910 – 2002",
+"y0": 1910,
+"y1": 2002,
+"lg": {
+"n": "Pedro Leopoldo, Minas Gerais",
+"lat": -19.6181,
+"lon": -44.0428
+},
+"corr": [
+"esp"
+],
+"rol": "Médium",
+"res": "El médium más famoso de Brasil. Afirmó haber escrito por «psicografía», dictados por espíritus, más de cuatrocientos libros, cuyos derechos donó a la caridad. Es una figura central del espiritismo kardeciano, que en Brasil cuenta con millones de seguidores.",
+"cree": [
+"El espiritismo de Allan Kardec",
+"La caridad como centro de la vida espiritual"
+],
+"obras": [
+"Parnaso de além-túmulo (1932)",
+"Nosso Lar (1944)"
+],
+"wiki": "Chico Xavier",
+"imp": "pr"
+},
+{
+"id": "sandino",
+"inf": "Política",
+"n": "Augusto C. Sandino",
+"a": "1895 – 1934",
+"y0": 1895,
+"y1": 1934,
+"lg": {
+"n": "Niquinohomo, Nicaragua",
+"lat": 11.9047,
+"lon": -86.0944
+},
+"corr": [
+"esp",
+"teos"
+],
+"rol": "Líder revolucionario",
+"res": "Dirigió la resistencia contra la ocupación estadounidense de Nicaragua. En México se adhirió a la Escuela Magnético-Espiritual de la Comuna Universal del vasco Joaquín Trincado, y su ideario mezcló espiritismo, teosofía y antiimperialismo. Fue asesinado por orden de Anastasio Somoza.",
+"cree": [
+"Una misión espiritual de liberación",
+"La fraternidad universal"
+],
+"obras": [
+"Manifiestos y cartas"
+],
+"wiki": "Augusto César Sandino",
+"imp": "mi"
+},
+{
+"id": "zelio",
+"n": "Zélio de Moraes",
+"a": "1891 – 1975",
+"y0": 1891,
+"y1": 1975,
+"lg": {
+"n": "São Gonçalo, Río de Janeiro",
+"lat": -22.8269,
+"lon": -43.0539
+},
+"corr": [
+"esp"
+],
+"rol": "Médium y fundador de la umbanda",
+"res": "Según el relato fundacional de la umbanda, en 1908, durante una sesión espiritista, se manifestó a través de él el espíritu de un indígena, el Caboclo de las Siete Encrucijadas, que anunció una nueva religión abierta a los espíritus de indígenas y esclavos africanos. Los historiadores discuten ese origen único.",
+"cree": [
+"La umbanda: espiritismo, religiones africanas y tradiciones indígenas"
+],
+"obras": [
+"Tienda Espírita Nuestra Señora de la Piedad (1908)"
+],
+"wiki": "Umbanda"
+},
+{
+"id": "samael",
+"n": "Samael Aun Weor",
+"a": "1917 – 1977",
+"y0": 1917,
+"y1": 1977,
+"lg": {
+"n": "Bogotá",
+"lat": 4.711,
+"lon": -74.0721
+},
+"corr": [
+"gnos",
+"thel"
+],
+"rol": "Fundador de un movimiento gnóstico",
+"res": "Víctor Manuel Gómez Rodríguez adoptó este nombre y fundó en los años cincuenta el Movimiento Gnóstico Cristiano Universal, que se extendió por toda América Latina. Su enseñanza combina gnosis, cábala, alquimia sexual y elementos de la teosofía y de Gurdjieff.",
+"cree": [
+"La «revolución de la conciencia»",
+"La alquimia sexual como vía de transformación"
+],
+"obras": [
+"El matrimonio perfecto (1950)"
+],
+"wiki": "Samael Aun Weor"
+},
+{
+"id": "grinberg",
+"inf": "Ciencia",
+"n": "Jacobo Grinberg",
+"a": "1946 – desaparecido en 1994",
+"y0": 1946,
+"y1": null,
+"lg": {
+"n": "Ciudad de México",
+"lat": 19.4326,
+"lon": -99.1332
+},
+"corr": [
+"psi"
+],
+"rol": "Neurofisiólogo",
+"res": "Investigador de la UNAM que intentó estudiar científicamente la conciencia, la meditación y la curación chamánica. Acompañó durante meses a la curandera Pachita, cuyas «operaciones» describió en un libro. Desapareció sin dejar rastro en diciembre de 1994.",
+"cree": [
+"La teoría sintérgica de la conciencia"
+],
+"obras": [
+"Pachita (1987)",
+"La teoría sintérgica (1991)"
+],
+"wiki": "Jacobo Grinberg",
+"imp": "es"
 }
 ]
