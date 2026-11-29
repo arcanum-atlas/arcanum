@@ -5,7 +5,7 @@ ARCANUM es una aplicación web estática (HTML, CSS y JavaScript sin dependencia
 ## Cómo trabajar
 
 1. Edita los archivos de `js/`, `css/app.css` o `data/`.
-2. Ejecuta `python tools/build.py`. Une los scripts en `dist/arcanum.js` y pone su versión en `index.html` y en `sw.js`, de modo que los móviles descarguen la versión nueva.
+2. Ejecuta `python tools/build.py`. Une los scripts en `dist/arcanum.js`, pone su versión en `index.html` y en `sw.js` (para que los móviles descarguen la versión nueva) y, con `tools/paginas.py`, regenera las páginas de cada ficha en `f/`, sus imágenes en `og/` (solo las que cambian), `sitemap.xml` y `robots.txt`.
 3. Abre la app con `?test=1` (por ejemplo, `http://localhost:8791/?test=1`). La prueba de humo de `tests/smoke.js` abre todas las secciones y todas las fichas, revisa la integridad de los datos y muestra un informe en una esquina de la pantalla y en la consola.
 
 Nunca edites `dist/arcanum.js` a mano.
@@ -27,6 +27,7 @@ Cada archivo es una ampliación que añade secciones y modifica funciones de los
 | `filosofia.js` | Hermes Trismegisto y filosofía |
 | `porque.js` | ¿Por qué estos saberes? |
 | `contenido.js` | Avisos de error, mujeres, América Latina, Oriente y más textos originales |
+| `galeria.js` | Galería de grabados, audioguías, examen y diploma, páginas por ficha e inglés |
 
 ## Cómo se añade una sección
 

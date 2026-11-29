@@ -42,5 +42,7 @@ def main():
     sw.write_text(t, encoding="utf8", newline="\r\n")
     kb = len(cuerpo.encode()) / 1024
     print(f"dist/arcanum.js · {kb:.0f} KB · versión {h} · {len(ORDEN)} archivos")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("paginas", RAIZ / "tools" / "paginas.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); m.main()
 
 if __name__ == "__main__": main()

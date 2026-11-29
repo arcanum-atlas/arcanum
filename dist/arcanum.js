@@ -6392,3 +6392,46 @@ insignias = function(){
   ins.push(["Diplomado", "Supera el examen de un itinerario", u.some(k => k.startsWith("diploma:")), "✦"], ["Contemplativo", "Mira diez grabados de la galería", u.filter(k => k.startsWith("gal:")).length >= 10, "◉"]);
   return ins;
 };
+
+/* ═══════════════ PÁGINAS PROPIAS DE CADA FICHA ═══════════════ */
+// Cada ficha tiene una página estática en f/ con su imagen para compartir; el botón de compartir la usa
+let PAGINAS = new Set();
+fetch("f/index.json").then(r => r.ok ? r.json() : []).then(a => { PAGINAS = new Set(a); }).catch(() => {});
+const urlFicha = (k, id) => PAGINAS.has(`${k}-${id}`) ? `${baseURL()}f/${k}-${id}.html` : `${baseURL()}#${k}=${id}`;
+const _bindUI7 = bindUI;
+bindUI = function(){
+  _bindUI7();
+  const b = $("#dsS"); if (!b) return;
+  b.onclick = () => { const s = S.sel; if (!s) return; compartir(s.k === "w" ? baseURL() : urlFicha(s.k, s.id), "ARCANUM · " + ($("#dsB h2")?.textContent || "")); };
+};
+
+/* ═══════════════ INGLÉS: WIKIPEDIA EN INGLÉS Y DESCRIPCIONES ═══════════════ */
+// En la interfaz en inglés, las fichas cargan el resumen de la Wikipedia inglesa (vía los enlaces entre idiomas)
+const EN_TIT = new Map();
+async function tituloEN(es){
+  if (EN_TIT.has(es)) return EN_TIT.get(es);
+  try {
+    const j = await fetch(`https://es.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(es)}&redirects=1&prop=langlinks&lllang=en&format=json&origin=*`).then(r => r.json());
+    const t = Object.values(j.query.pages)[0]?.langlinks?.[0]?.["*"] || null;
+    EN_TIT.set(es, t); return t;
+  } catch { return null; }
+}
+const _wikiInto = wikiInto;
+wikiInto = async function(title, sel, img, pid, lang){
+  if (PREF.lang === "en" && (!lang || lang === "es")){ const t = await tituloEN(title); if (t) return _wikiInto(t, sel, img, pid, "en"); }
+  return _wikiInto(title, sel, img, pid, lang);
+};
+Object.assign(EN_DESC, {
+  iching:"Throw the coins and consult the 64 hexagrams", runas:"Draw runes of the Elder Futhark and learn their history", transitos:"Which of today's planets touch your birth chart, and until when",
+  sinastria:"Two birth charts overlaid, with their aspects", lecturas:"Fragments of original texts, translated with notes", visitar:"What remains of each place and how to visit it",
+  progreso:"Your grade, your badges and the eras you have explored", significados:"All 78 cards: upright, reversed, love, work and advice", psicomagia:"Jodorowsky's symbolic acts: origins, method and criticism",
+  ia:"Ask and talk about esotericism with an open model", clases:"Seven classes to research with method, with the AI as tutor", instalar:"Take ARCANUM with you as an app, offline",
+  memoria:"Spaced-repetition cards: arcana, symbols, signs, runes…", cronicas:"Stories where you choose: Prague 1584 and London 1888", laboratorio:"The twelve gates of the Great Work, from black to red",
+  musica:"Hear Pythagoras and Kepler's planetary harmony", itinerarios:"Step-by-step study paths for every topic", hermes:"The Egyptian god who became the father of esotericism",
+  filosofia:"The philosophical schools behind esoteric ideas, in an interactive river", porque:"What these knowledges were for, why they were believed and why study them",
+  mujeres:"Mediums, theosophists, magicians, alchemists and artists", latam:"Spiritism and politics, Umbanda, curanderismo, Theosophy and literature",
+  oriente:"China, India, Buddhism and Islam in Western esotericism", galeria:"Great esoteric engravings, read on three levels", examen:"The final exam of each path, with a diploma",
+  influyentes:"Rulers, scientists, writers, artists and musicians drawn to the occult"
+});
+const _ajustes = RENDER.ajustes;
+RENDER.ajustes = function(){ _ajustes(); if (PREF.lang === "en") $("#panelB")?.insertAdjacentHTML("beforeend", `<p class="hint">In English, the interface and the descriptions are translated, and every entry loads its summary from the English Wikipedia. The curated texts of the atlas are written in Spanish.</p>`); };
