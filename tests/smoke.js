@@ -47,6 +47,8 @@
   Object.entries(CRON).forEach(([id, C]) => Object.entries(C.esc).forEach(([e, E]) => { E.ch.forEach(([, to]) => to === "fin" || C.esc[to] || mal(`crónica ${id}.${e}`, "escena " + to)); (E.go || []).forEach(g => enlace(`crónica ${id}.${e}`, g)); }));
   HM_LINEA.forEach(l => l[2] && enlace("Hermes", l[2]));
   ESC.forEach(e => e[6].forEach(id => IDX.p[id] || mal("escuela " + e[0], "figura " + id)));
+  GAL.forEach(g => g[8].forEach(go => enlace("galería " + g[0], go)));
+  ITIN.forEach(([id]) => prueba("examen " + id, () => { exaNuevo(id); if (EXA.q.length < 6) throw new Error("solo " + EXA.q.length + " preguntas"); }));
   Object.keys(MAZOS).forEach(d => prueba("mazo " + d, () => { if (!MAZOS[d][2]().length) throw new Error("vacío"); }));
   // 4. informe
   const ok = !fallos.length;
