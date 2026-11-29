@@ -513,7 +513,6 @@ const _acerca3 = RENDER.acerca;
 RENDER.acerca = function(){
   _acerca3();
   const ab = $("#panelB .about"); if (!ab) return;
-  [...ab.querySelectorAll("h3")].filter(h => /^(Novedades|Lo último)$/.test(h.textContent)).forEach(h => { h.nextElementSibling?.remove(); h.remove(); });
   const nm = id => SECC.find(s => s && s[0] === id)?.[1] || id;
   ab.insertAdjacentHTML("afterbegin", `<h3>Todo ARCANUM</h3><p>Ocho áreas, de lo histórico a lo práctico. Toca cualquier sección para abrirla.</p>
     <div class="ab-map">${GRUPOS.map(([g, ids]) => `<div><b>${esc(g)}</b>${ids.filter(id => RENDER[id] || SALAS.includes(id)).map(id => `<button class="cl" data-abp="${id}">${esc(nm(id).charAt(0) + nm(id).slice(1).toLowerCase())}</button>`).join("")}</div>`).join("")}</div>`);
@@ -521,7 +520,9 @@ RENDER.acerca = function(){
 };
 // panel más ancho para la conversación y las lecturas largas
 const _togglePanel4 = togglePanel;
-togglePanel = function(p, force){ _togglePanel4(p, force); $("#panel")?.classList.toggle("ancho", ["ia", "clases", "lecturas", "psicomagia", "significados", "laboratorio", "musica", "itinerarios", "influyentes"].includes(S.panel)); };
+// paneles de lectura o trabajo que necesitan más anchura (cada ampliación añade los suyos)
+const ANCHO = new Set(["ia", "clases", "lecturas", "psicomagia", "significados", "laboratorio", "musica", "itinerarios", "influyentes"]);
+togglePanel = function(p, force){ _togglePanel4(p, force); $("#panel")?.classList.toggle("ancho", ANCHO.has(S.panel)); };
 const _closePanel4 = closePanel;
 closePanel = function(){ _closePanel4(); $("#panel")?.classList.remove("ancho"); };
 

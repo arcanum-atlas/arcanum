@@ -942,8 +942,6 @@ Object.assign(ICON, {
   ajustes:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'
 });
 Object.assign(RENDER, {carta:renderCarta, horas:renderHoras, calendario:renderCalendario, mazos:renderMazos, geomancia:renderGeomancia, gematria:renderGematria, diario:renderDiario, linajes:renderLinajes, glosario:renderGlosario, ajustes:renderAjustes});
-const _acerca = RENDER.acerca;
-RENDER.acerca = function(){ _acerca(); $("#panelB .about")?.insertAdjacentHTML("afterbegin", `<h3>Novedades</h3><p>Carta natal con planetas y ascendente, horas planetarias, calendario lunar y de fiestas, árbol de la vida animado (el rayo y la serpiente), geomancia, gematría, diario de tiradas, comparador de mazos históricos, glosario, linajes de maestros, la historia animada sobre el mapa (Época → Reproducir), fragmento del día, tema pergamino, modo lectura, vista previa de enlaces, compartir fichas como imagen, exportar el cuaderno a PDF e interfaz en inglés. Todo está en el índice (Ctrl + K).</p>`); };
 
 let KBD = false;
 document.addEventListener("keydown", e => { if (e.key === "Tab" || e.key === "Enter" || e.key === " ") KBD = true; }, true);

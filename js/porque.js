@@ -167,7 +167,6 @@ DESC.porque = "Para qué servían estos saberes, por qué se creyeron, por qué 
 ICON.porque = '<circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 3.9 2.5c-.7.3-1.2.9-1.2 1.6v.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>';
 RENDER.porque = renderPorque;
 (() => { const s = GRUPOS.find(g => g[1].includes("filosofia")); if (s) s[1].unshift("porque"); })();
-const _togglePanel6 = togglePanel;
-togglePanel = function(p, force){ _togglePanel6(p, force); if (S.panel === "porque") $("#panel")?.classList.add("ancho"); };
+ANCHO.add("porque");
 SUGER.splice(0, 0, "¿Por qué personas como Newton o Kepler practicaron la alquimia y la astrología?");
 ITIN.find(x => x[0] === "metodo")?.[3].unshift(["¿Por qué estos saberes?", "sec:porque"]);

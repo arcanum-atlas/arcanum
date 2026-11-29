@@ -95,6 +95,10 @@ python -m http.server 8000
 # abrir http://localhost:8000
 ```
 
+## Desarrollo
+
+Los scripts de `js/` se unen en `dist/arcanum.js` con `python tools/build.py`. Abre la app con `?test=1` para ejecutar la prueba de humo, que abre todas las secciones y fichas y revisa los datos. Los detalles están en [ARQUITECTURA.md](ARQUITECTURA.md).
+
 ## Estructura
 
 ```

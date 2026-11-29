@@ -742,8 +742,6 @@ const _bibRender = RENDER.biblioteca;
 RENDER.biblioteca = function(){ _bibRender(); $("#panelB").insertAdjacentHTML("afterbegin", `<button class="item lec-cta" data-lecs="1"><span class="av bk">❦</span><span class="tx"><b>Leer textos originales</b><span>${LECT.length} fragmentos traducidos con notas: Tabla de Esmeralda, Poimandres, Pico, Agrippa…</span></span></button>`); $("#panelB [data-lecs]").onclick = () => { LEC = null; togglePanel("lecturas", true); }; };
 const _cartaOut = cartaOut;
 cartaOut = function(){ _cartaOut(); const a = $("#cnR .ds-acts"); if (a && CN.f){ a.insertAdjacentHTML("beforeend", `<button class="btn" data-sec3="transitos">VER MIS TRÁNSITOS</button><button class="btn" data-sec3="sinastria">COMPARAR CON OTRA PERSONA</button>`); a.querySelectorAll("[data-sec3]").forEach(b => b.onclick = e => { e.stopPropagation(); togglePanel(b.dataset.sec3, true); }); } };
-const _acerca2 = RENDER.acerca;
-RENDER.acerca = function(){ _acerca2(); $("#panelB .about")?.insertAdjacentHTML("afterbegin", `<h3>Lo último</h3><p>I Ching con las tres monedas, runas del futhark antiguo, tránsitos sobre tu carta natal, sinastría entre dos personas, calendario exportable a Google o iPhone, textos originales traducidos con notas, lugares que se pueden visitar hoy, grados e insignias, sigilos animados descargables en PNG y grados de separación en la red.</p>`); };
 const _fromHash3 = fromHash;
 fromHash = function(){ if (!rutaHash()) _fromHash3(); };
 window.addEventListener("hashchange", () => rutaHash());

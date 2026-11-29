@@ -256,8 +256,7 @@ Object.assign(ICON, {
   filosofia:'<path d="M4 20h16M5.5 20V10M9.5 20V10M14.5 20V10M18.5 20V10M3 10h18L12 4z"/>'});
 Object.assign(RENDER, {hermes:renderHermes, filosofia:renderFilosofia});
 (() => { const s = GRUPOS.find(g => g[1].includes("arbol")); if (s) s[1].unshift("filosofia", "hermes"); })();
-const _togglePanel5 = togglePanel;
-togglePanel = function(p, force){ _togglePanel5(p, force); if (["hermes", "filosofia"].includes(S.panel)) $("#panel")?.classList.add("ancho"); };
+ANCHO.add("hermes").add("filosofia");
 // la ficha de Hermes enlaza con la sección
 const _open5 = open;
 open = function(k, id, fly){
