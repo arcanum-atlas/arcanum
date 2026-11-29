@@ -1418,3 +1418,12 @@ body.perg .rio-n.sel rect{fill:#ead9b0}
 .pq-c dt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-faint);margin-top:8px}
 .pq-c dd{margin:2px 0 0;font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--txt)}
 @media (min-width:821px){ #panel.ancho:has(.hm){width:min(640px, calc(100vw - var(--rail) - 40px))} }
+/* ─── auditoría: lectura y objetivos táctiles ─── */
+.hint,.about p,.ds-sec p,.corr p,.lec-p,.cla-p,.cr-t{text-wrap:pretty}
+.legend span{letter-spacing:.04em}
+@media (pointer:coarse){
+  .x{min-width:40px;min-height:40px;display:inline-grid;place-items:center}
+  .lg,.btn,.chips button,.cl{min-height:36px}
+  .cl{display:inline-flex;align-items:center}
+  .chips button{padding-top:6px;padding-bottom:6px}
+}

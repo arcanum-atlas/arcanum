@@ -20,7 +20,7 @@
   const enlace = (donde, go) => { cuenta.enlaces++; if (!existe(go)) mal(donde, "enlace roto " + go); };
   // 1. secciones
   for (const s of SECC.filter(Boolean)){ prueba("sección " + s[0], () => { togglePanel(s[0], true); if (!RENDER[s[0]] && !SALAS.includes(s[0])) throw new Error("sin función de dibujo"); }); cuenta.secciones++; }
-  closePanel(); closeSala?.(); closeArbol?.();
+  closePanel(); closeSala?.(); closeArbol?.(); closeCmp?.();
   // 2. fichas
   const tipos = {p:D.per, l:D.lug.l, s:D.sim, t:D.teo.t, a:D.tar, x:D.tex, o:D.obr, n:D.men.cartas, f:D.sef};
   for (const [k, arr] of Object.entries(tipos)) for (const o of arr){ prueba(`ficha ${k}:${o.id}`, () => open(k, o.id)); cuenta.fichas++; }
