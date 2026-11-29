@@ -6643,3 +6643,112 @@ RENDER.hermes = renderHermes;
 const _insignias4 = insignias;
 insignias = function(){ const ins = _insignias4(); ins.push(["Observador", "Descubre los detalles de cinco grabados", Object.keys(PROG.usos).filter(k => k.startsWith("det:")).length >= 5, "⌕"]); return ins; };
 DESC.galeria = `${GAL.length} grabados por temas, con puntos de detalle que se pueden tocar`;
+
+/* ═══════════════ MÁS PUNTOS DE DETALLE ═══════════════ */
+Object.assign(DETALLES, {
+  fludd:[[50, 9, "Dios en la nube", "El nombre de Dios en hebreo (el Tetragrámaton) brilla en una nube: el origen de todo.", "sec:arbol"],
+    [47, 17, "La cadena de oro", "Una cadena baja de la mano de Dios a la mano de la Naturaleza: la cadena del ser, que une todos los niveles del cosmos."],
+    [50, 29, "La Naturaleza", "Una mujer desnuda, de pie entre las esferas, es el alma del mundo que gobierna lo que está debajo de ella.", "sec:filosofia"],
+    [51, 46, "El mono de la Naturaleza", "Un mono sentado sobre la Tierra, unido a la Naturaleza por otra cadena: es el arte humano, que imita lo que ella produce."],
+    [52, 62, "Las artes liberales", "Un anillo con los oficios y las artes humanas: medicina, astronomía, agricultura o pintura, todas imitaciones de la naturaleza."],
+    [52, 67, "Minerales, plantas y animales", "Los reinos de la naturaleza, en anillos ordenados de lo más bajo a lo más alto."],
+    [52, 78, "Las esferas", "La Luna, Mercurio, Venus, el Sol, Marte, Júpiter, Saturno y el cielo de las estrellas fijas: el cosmos de Ptolomeo.", "sec:astrologia"],
+    [14, 46, "Los coros de ángeles", "El anillo exterior, lleno de figuras entre llamas, es el cielo empíreo, morada de los ángeles."]],
+  khunrath:[[50, 11, "La inscripción del friso", "Una máxima de Cicerón: ningún hombre fue grande sin un soplo divino. La sabiduría se recibe de lo alto."],
+    [17, 31, "El oratorio", "Una tienda con un altar y un libro abierto: el lugar de la oración, sin la que el alquimista no puede obtener nada."],
+    [24, 56, "El orante", "El propio Khunrath, arrodillado ante el altar, con los brazos abiertos."],
+    [48, 73, "La mesa de los instrumentos", "Laúdes, violas y partituras sobre la mesa central: la música santa, que según una inscripción ahuyenta la tristeza y a los malos espíritus.", "sec:musica"],
+    [80, 74, "El laboratorio", "El horno, el atanor, y los aparatos de destilación: el lugar del trabajo con la materia.", "sec:laboratorio"],
+    [86, 34, "Los frascos", "Estantes con vasijas y redomas: los materiales del alquimista."],
+    [46, 19, "La lámpara", "Una lámpara en forma de estrella cuelga sobre el centro de la sala, entre la oración y el trabajo."],
+    [48, 45, "La perspectiva", "La sala se abre hacia un fondo luminoso, como un templo: el laboratorio es también un lugar sagrado."]],
+  agrippa:[[50, 8, "Marte en la cabeza", "Cada planeta ocupa un punto del cuerpo. Marte, el de la fuerza y la voluntad, rige la cabeza."],
+    [9, 35, "Venus en la mano izquierda", "La mano izquierda, la del afecto, corresponde a Venus."],
+    [91, 37, "Júpiter en la mano derecha", "La mano derecha, la de la autoridad y la bendición, corresponde a Júpiter."],
+    [23, 83, "Mercurio en el pie izquierdo", "Mercurio, el mensajero, en el pie que pone en movimiento."],
+    [79, 83, "Saturno en el pie derecho", "Saturno, el planeta más lento y pesado, en el pie, lo más cercano a la tierra."],
+    [50, 40, "El Sol en el ombligo", "El Sol, centro del cosmos, ocupa el centro del cuerpo.", "z:p-sol"],
+    [50, 55, "La Luna en los genitales", "La Luna, que gobierna la generación y los ciclos, en el lugar de la fecundidad.", "z:p-luna"]],
+  templo:[[50, 5, "El nombre de Dios", "El Tetragrámaton hebreo brilla en las nubes, en el oriente, de donde viene la luz."],
+    [27, 16, "La fecha de 1604", "Según la Fama Fraternitatis, el año en que los hermanos abrieron la tumba de Christian Rosenkreutz, conservada intacta durante 120 años.", "lec:fama"],
+    [50, 19, "La banderola", "«Collegium Fraternitatis»: el colegio de la fraternidad, y debajo la palabra «Fama», el título del primer manifiesto."],
+    [69, 32, "Las alas", "El templo tiene alas: puede trasladarse, y nadie sabe dónde está."],
+    [40, 55, "Jesús lo es todo", "Una inscripción en el edificio dice «Jesus nobis omnia»: los rosacruces se presentaban como reformadores cristianos.", "t:rosacruz"],
+    [46, 84, "Las ruedas", "También tiene ruedas: es un colegio invisible y móvil, inalcanzable para quien lo busca sin estar preparado."],
+    [50, 98, "Oriente y occidente", "Arriba se lee «Oriens» y abajo «Occidens»: la luz de la sabiduría llega desde el oriente."]]
+});
+
+/* ═══════════════ JUEGO: ENCUENTRA EL DETALLE ═══════════════ */
+const JG = {on:false, id:null, orden:[], i:0, ok:0, res:null, last:null};
+function jgEmpezar(){ const id = GAL[GV.i][0]; Object.assign(JG, {on:true, id, orden:shuf(DETALLES[id].map((_, k) => k)).slice(0, 6), i:0, ok:0, res:null, last:null}); DET.on = false; DET.i = null; renderGaleria(); }
+const _renderGal2 = renderGaleria;
+renderGaleria = function(){
+  _renderGal2();
+  if (GV.i == null) { JG.on = false; return; }
+  const g = GAL[GV.i], dets = DETALLES[g[0]]; if (!dets) return;
+  const cap = $("#panelB .gal-f figcaption");
+  if (!JG.on || JG.id !== g[0]){
+    JG.on = false;
+    cap?.insertAdjacentHTML("beforeend", ` · <button class="cl" data-jg="1">Jugar: encuentra el detalle</button>`);
+    $("#panelB [data-jg]")?.addEventListener("click", e => { e.stopPropagation(); jgEmpezar(); });
+    return;
+  }
+  // modo juego: sin puntos, con una pregunta y la imagen como blanco
+  $("#panelB .gal-dc")?.remove(); $("#panelB .gal-v > .fnote")?.remove();
+  const st = $("#panelB .gal-st"), fin = JG.i >= JG.orden.length, d = !fin && dets[JG.orden[JG.i]];
+  if (JG.last) st.insertAdjacentHTML("beforeend", `<span class="jg-mk ${JG.last.ok ? "ok" : "ko"}" style="left:${JG.last.x}%;top:${JG.last.y}%"></span>${JG.last.ok ? "" : `<span class="gal-p on jg-sol" style="left:${JG.last.sx}%;top:${JG.last.sy}%">✓</span>`}`);
+  $("#panelB .gal-f").insertAdjacentHTML("afterend", `<div class="jg" aria-live="polite">${fin
+    ? `<b>${JG.ok} de ${JG.orden.length}</b><p>${JG.ok === JG.orden.length ? "Ojo de iniciado: los has encontrado todos." : JG.ok >= JG.orden.length / 2 ? "Buena vista. Repite para mejorar." : "Mira de nuevo la lectura guiada y vuelve a intentarlo."}</p><div class="jg-b"><button class="btn pri" data-jgr="1">Otra ronda</button><button class="btn" data-jgx="1">Ver los detalles</button></div>`
+    : `<span class="lb">ENCUENTRA ${JG.i + 1} / ${JG.orden.length} · ACIERTOS ${JG.ok}</span><b>Toca en la imagen: ${esc(d[2])}</b>${JG.res ? `<p class="${JG.res.ok ? "jg-ok" : "jg-ko"}">${JG.res.ok ? "¡Bien visto!" : "No era ahí: está marcado con ✓."} ${esc(JG.res.t)}</p>` : `<p>Pista: ${esc(d[3].split(/[.:]/)[0])}.</p>`}<div class="jg-b"><button class="btn" data-jgx="1">Salir del juego</button></div>`}</div>`);
+  const img = st.querySelector("img");
+  st.querySelector(".gal-z").onclick = e => {
+    e.preventDefault(); e.stopPropagation(); if (JG.i >= JG.orden.length) return;
+    const r = img.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+    const t = dets[JG.orden[JG.i]], dx = (x - t[0]) * r.width / 100, dy = (y - t[1]) * r.height / 100, ok = Math.hypot(dx, dy) <= Math.max(34, r.width * .09);
+    if (ok) JG.ok++;
+    JG.res = {ok, t:t[3]}; JG.last = {x, y, ok, sx:t[0], sy:t[1]}; JG.i++;
+    if (JG.i >= JG.orden.length){ progReg("juego:" + JG.id); if (JG.ok === JG.orden.length) progReg("juego-perfecto"); }
+    renderGaleria();
+  };
+  $("#panelB .jg").addEventListener("click", e => {
+    const b = e.target.closest("[data-jgr],[data-jgx]"); if (!b) return; e.stopPropagation();
+    if (b.dataset.jgr) jgEmpezar(); else { JG.on = false; DET.on = true; renderGaleria(); }
+  });
+};
+RENDER.galeria = renderGaleria;
+const _insignias5 = insignias;
+insignias = function(){ const ins = _insignias5(); ins.push(["Ojo de iniciado", "Encuentra todos los detalles de un grabado", (PROG.usos["juego-perfecto"] || 0) > 0, "◎"]); return ins; };
+
+/* ═══════════════ CARTAS ILUSTRADAS (RIDER-WAITE, 1909) ═══════════════ */
+const CARTA_IL = {on:localStorage.getItem("arcanum.cartasIl") !== "0"};
+const rwsImg = (id, w = 300) => { const f = mazoImgs(id).find(x => /Rider/.test(x.d))?.f; return f ? cfile(f, w) : null; };
+const _renderTirada5 = renderTirada;
+renderTirada = function(){
+  _renderTirada5();
+  const ch = $("#panelB .chips");
+  if (ch && !ch.querySelector("[data-cil]")) ch.insertAdjacentHTML("beforeend", `<button class="${CARTA_IL.on ? "on" : ""}" data-cil="1">Cartas ilustradas · Rider-Waite 1909</button>`);
+  ch?.querySelector("[data-cil]")?.addEventListener("click", e => { e.stopPropagation(); CARTA_IL.on = !CARTA_IL.on; localStorage.setItem("arcanum.cartasIl", CARTA_IL.on ? "1" : "0"); renderTirada(); });
+  if (!CARTA_IL.on) return;
+  document.querySelectorAll("#panelB .tir-c").forEach(el => {
+    const c = TIR.cards[+el.dataset.ci], src = c && rwsImg(c.id, 360), fr = el.querySelector(".tir-front"); if (!src || !fr) return;
+    const n = cardOf(c.id)?.n || "";
+    fr.classList.add("il"); fr.dataset.dib = fr.innerHTML;
+    fr.innerHTML = `<img src="${src}" alt="${esc(n)}, Rider-Waite 1909" decoding="async">`;
+    fr.querySelector("img").onerror = () => { fr.classList.remove("il"); fr.innerHTML = fr.dataset.dib; };
+  });
+};
+RENDER.tirada = renderTirada;
+const _renderSig5 = renderSignificados;
+renderSignificados = function(){
+  _renderSig5();
+  if (!CARTA_IL.on) return;
+  document.querySelectorAll("#panelB .sg-c").forEach(d => {
+    const src = rwsImg(d.dataset.id, 120), h = d.querySelector(".sg-h"); if (!src || !h) return;
+    h.classList.add("il"); h.innerHTML = `<img src="${src}" alt="" loading="lazy" decoding="async">`;
+  });
+  const hoy = $("#panelB [data-sg]"), src = hoy && rwsImg(hoy.dataset.sg, 160);
+  if (src) hoy.querySelector(".av").outerHTML = `<span class="av sg-il"><img src="${src}" alt="" decoding="async"></span>`;
+};
+RENDER.significados = renderSignificados;
+
+ANCHO.add("tirada");

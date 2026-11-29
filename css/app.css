@@ -1486,3 +1486,21 @@ body.perg .rio-n.sel rect{fill:#ead9b0}
 .gal-f.zoom .gal-st{width:auto}
 .gal-f.zoom .gal-st .gal-z{overflow:auto;max-height:80vh}
 .gal-f.zoom .gal-st .gal-z img{max-height:none;max-width:none;width:auto}
+/* ─── juego del detalle y cartas ilustradas ─── */
+.jg{margin:0 0 14px;padding:12px 14px;border:1px solid var(--au);background:rgba(217,178,92,.07)}
+.jg .lb{display:block;margin-bottom:4px}
+.jg b{font-family:var(--serif);font-size:21px;color:var(--au-hi);line-height:1.2;display:block}
+.jg p{font-family:var(--serif);font-size:16px;line-height:1.5;margin:6px 0 0}
+.jg .jg-ok{color:#7fd1a8}.jg .jg-ko{color:#e8a39b}
+.jg-b{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.gal-st:has(+ *) .gal-z{cursor:crosshair}
+.jg-mk{position:absolute;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;pointer-events:none}
+.jg-mk.ok{background:#4fb59a}.jg-mk.ko{background:var(--rd)}
+.jg-sol{pointer-events:none}
+.tir-front.il{padding:0;background:#000;overflow:hidden;border-radius:4px}
+.tir-front.il img{width:100%;height:100%;object-fit:cover;display:block}
+.sg-h.il{padding:0;border:0;background:none}
+.sg-h.il img{width:34px;height:56px;object-fit:cover;display:block;border:1px solid var(--line)}
+.sg-c summary:has(.sg-h.il){grid-template-columns:38px 1fr}
+.sg-il{padding:0!important;overflow:hidden;width:44px!important;height:72px!important}
+.sg-il img{width:100%;height:100%;object-fit:cover;display:block}
