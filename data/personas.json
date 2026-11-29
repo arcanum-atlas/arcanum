@@ -612,7 +612,8 @@
 "Observations upon the Prophecies"
 ],
 "wiki": "Isaac Newton",
-"inf": "Ciencia"
+"inf": "Ciencia",
+"imp": "pr"
 },
 {
 "id": "swedenborg",
@@ -1050,7 +1051,8 @@
 "Tarot Rider–Waite–Smith (1909)"
 ],
 "wiki": "Pamela Colman Smith",
-"inf": "Arte"
+"inf": "Arte",
+"imp": "mi"
 },
 {
 "id": "yeats",
@@ -1078,7 +1080,8 @@
 "The Celtic Twilight"
 ],
 "wiki": "William Butler Yeats",
-"inf": "Literatura"
+"inf": "Literatura",
+"imp": "mi"
 },
 {
 "id": "crowley",
@@ -1218,7 +1221,8 @@
 "Mysterium coniunctionis"
 ],
 "wiki": "Carl Gustav Jung",
-"inf": "Ciencia"
+"inf": "Ciencia",
+"imp": "es"
 },
 {
 "id": "guenon",
@@ -1383,7 +1387,8 @@
 "The Book of Babalon"
 ],
 "wiki": "Jack Parsons",
-"inf": "Ciencia"
+"inf": "Ciencia",
+"imp": "pr"
 },
 {
 "id": "gardner",
@@ -2268,7 +2273,8 @@
 "Inauguration of the Pleasure Dome (Anger, 1954; actriz)"
 ],
 "wiki": "Marjorie Cameron",
-"inf": "Arte"
+"inf": "Arte",
+"imp": "pr"
 },
 {
 "id": "valiente",
@@ -2435,7 +2441,8 @@
 "The Coming of the Fairies (1922)",
 "The History of Spiritualism (1926)"
 ],
-"wiki": "Arthur Conan Doyle"
+"wiki": "Arthur Conan Doyle",
+"imp": "pr"
 },
 {
 "id": "wallace",
@@ -2463,7 +2470,8 @@
 "On Miracles and Modern Spiritualism (1875)",
 "El archipiélago malayo (1869)"
 ],
-"wiki": "Alfred Russel Wallace"
+"wiki": "Alfred Russel Wallace",
+"imp": "pr"
 },
 {
 "id": "crookes",
@@ -2490,7 +2498,8 @@
 "obras": [
 "Researches in the Phenomena of Spiritualism (1874)"
 ],
-"wiki": "William Crookes"
+"wiki": "William Crookes",
+"imp": "es"
 },
 {
 "id": "mackenzieking",
@@ -2517,7 +2526,8 @@
 "obras": [
 "Diarios (1893–1950, publicados en línea por Library and Archives Canada)"
 ],
-"wiki": "William Lyon Mackenzie King"
+"wiki": "William Lyon Mackenzie King",
+"imp": "pr"
 },
 {
 "id": "marytodd",
@@ -2543,7 +2553,8 @@
 "obras": [
 "Cartas (publicadas en 1972)"
 ],
-"wiki": "Mary Todd Lincoln"
+"wiki": "Mary Todd Lincoln",
+"imp": "pr"
 },
 {
 "id": "quigley",
@@ -2569,7 +2580,8 @@
 "obras": [
 "«What Does Joan Say?» (1990)"
 ],
-"wiki": "Joan Quigley"
+"wiki": "Joan Quigley",
+"imp": "pr"
 },
 {
 "id": "blake",
@@ -2597,7 +2609,8 @@
 "El matrimonio del cielo y el infierno (1790–1793)",
 "Jerusalén (1804–1820)"
 ],
-"wiki": "William Blake"
+"wiki": "William Blake",
+"imp": "in"
 },
 {
 "id": "kandinsky",
@@ -2626,7 +2639,8 @@
 "De lo espiritual en el arte (1911)",
 "Punto y línea sobre el plano (1926)"
 ],
-"wiki": "Vasili Kandinski"
+"wiki": "Vasili Kandinski",
+"imp": "in"
 },
 {
 "id": "mondrian",
@@ -2654,7 +2668,8 @@
 "Composición con rojo, amarillo y azul (1930)",
 "Le Néo-Plasticisme (1920)"
 ],
-"wiki": "Piet Mondrian"
+"wiki": "Piet Mondrian",
+"imp": "mi"
 },
 {
 "id": "afklint",
@@ -2684,7 +2699,8 @@
 "Pinturas para el templo (1906–1915)",
 "Los diez mayores (1907)"
 ],
-"wiki": "Hilma af Klint"
+"wiki": "Hilma af Klint",
+"imp": "pr"
 },
 {
 "id": "scriabin",
@@ -2713,7 +2729,8 @@
 "Poema del éxtasis (1908)",
 "Mysterium (inacabado)"
 ],
-"wiki": "Aleksandr Skriabin"
+"wiki": "Aleksandr Skriabin",
+"imp": "in"
 },
 {
 "id": "pessoa",
@@ -2744,7 +2761,8 @@
 "Textos esotéricos (póstumos)",
 "Traducción al portugués del «Himno a Pan» de Crowley"
 ],
-"wiki": "Fernando Pessoa"
+"wiki": "Fernando Pessoa",
+"imp": "pr"
 },
 {
 "id": "page",
@@ -2770,7 +2788,8 @@
 "Led Zeppelin III (1970)",
 "Led Zeppelin IV (1971), con sus cuatro símbolos"
 ],
-"wiki": "Jimmy Page"
+"wiki": "Jimmy Page",
+"imp": "es"
 },
 {
 "id": "bowie",
@@ -2798,7 +2817,8 @@
 "Station to Station (1976)",
 "Blackstar (2016)"
 ],
-"wiki": "David Bowie"
+"wiki": "David Bowie",
+"imp": "in"
 },
 {
 "id": "anger",
@@ -2827,7 +2847,8 @@
 "Lucifer Rising (1972)",
 "Hollywood Babilonia (1959)"
 ],
-"wiki": "Kenneth Anger"
+"wiki": "Kenneth Anger",
+"imp": "pr"
 },
 {
 "id": "moore",
@@ -2858,7 +2879,8 @@
 "From Hell (1989–1996)",
 "The Moon and Serpent Bumper Book of Magic (2024)"
 ],
-"wiki": "Alan Moore"
+"wiki": "Alan Moore",
+"imp": "pr"
 },
 {
 "id": "morrison",
@@ -2887,7 +2909,8 @@
 "«Pop Magic!» (2003)",
 "Supergods (2011)"
 ],
-"wiki": "Grant Morrison"
+"wiki": "Grant Morrison",
+"imp": "pr"
 },
 {
 "id": "porridge",
@@ -2914,7 +2937,8 @@
 "Thee Psychick Bible (1994, recopilación)",
 "20 Jazz Funk Greats (Throbbing Gristle, 1979)"
 ],
-"wiki": "Genesis P-Orridge"
+"wiki": "Genesis P-Orridge",
+"imp": "pr"
 },
 {
 "id": "jodorowsky",
@@ -2944,7 +2968,8 @@
 "La vía del tarot (2004, con Marianne Costa)",
 "Psicomagia (1995)"
 ],
-"wiki": "Alejandro Jodorowsky"
+"wiki": "Alejandro Jodorowsky",
+"imp": "pr"
 },
 {
 "id": "coelho",
@@ -2973,7 +2998,8 @@
 "El peregrino de Compostela (Diario de un mago) (1987)",
 "El alquimista (1988)"
 ],
-"wiki": "Paulo Coelho"
+"wiki": "Paulo Coelho",
+"imp": "pr"
 },
 {
 "id": "seixas",
@@ -3000,7 +3026,8 @@
 "Gita (1974)",
 "Krig-ha, Bandolo! (1973)"
 ],
-"wiki": "Raul Seixas"
+"wiki": "Raul Seixas",
+"imp": "in"
 },
 {
 "id": "carrington",
@@ -3030,7 +3057,8 @@
 "Tarot de los arcanos mayores (c. 1955)",
 "El mundo mágico de los mayas (1964)"
 ],
-"wiki": "Leonora Carrington"
+"wiki": "Leonora Carrington",
+"imp": "in"
 },
 {
 "id": "varo",
@@ -3060,7 +3088,8 @@
 "Creación de las aves (1957)",
 "La llamada (1961)"
 ],
-"wiki": "Remedios Varo"
+"wiki": "Remedios Varo",
+"imp": "in"
 },
 {
 "id": "xulsolar",
@@ -3090,7 +3119,8 @@
 "Panajedrez",
 "Pan Tree (1954)"
 ],
-"wiki": "Xul Solar"
+"wiki": "Xul Solar",
+"imp": "pr"
 },
 {
 "id": "breton",
@@ -3119,7 +3149,8 @@
 "Segundo manifiesto del surrealismo (1930)",
 "Arcano 17 (1944)"
 ],
-"wiki": "André Breton"
+"wiki": "André Breton",
+"imp": "in"
 },
 {
 "id": "pauli",
@@ -3147,7 +3178,8 @@
 "«La influencia de las ideas arquetípicas en las teorías científicas de Kepler» (1952)",
 "Correspondencia con Jung (1932–1958)"
 ],
-"wiki": "Wolfgang Pauli"
+"wiki": "Wolfgang Pauli",
+"imp": "es"
 },
 {
 "id": "hubbard",
@@ -3173,7 +3205,8 @@
 "obras": [
 "Dianética (1950)"
 ],
-"wiki": "L. Ron Hubbard"
+"wiki": "L. Ron Hubbard",
+"imp": "pr"
 },
 {
 "id": "ptolomeo",
@@ -3342,5 +3375,1363 @@
 "Unquenchable Fire (1988)"
 ],
 "wiki": "Rachel Pollack"
+},
+{
+"id": "rodolfo2",
+"inf": "Política",
+"n": "Rodolfo II de Habsburgo",
+"a": "1552 – 1612",
+"y0": 1552,
+"y1": 1612,
+"lg": {
+"n": "Viena",
+"lat": 48.2082,
+"lon": 16.3738
+},
+"corr": [
+"alq",
+"astro",
+"herm"
+],
+"rol": "Emperador del Sacro Imperio",
+"res": "Trasladó la corte a Praga en 1583 y la convirtió en el mayor centro de alquimia, astrología y ciencia de Europa. Acogió a Tycho Brahe, Johannes Kepler, John Dee y Edward Kelley, tenía laboratorios en el castillo y reunió una Kunstkammer legendaria de maravillas naturales y artificiales.",
+"cree": [
+"La alquimia como clave para desvelar los secretos de la naturaleza",
+"La astrología como guía de gobierno",
+"El coleccionismo como espejo del cosmos"
+],
+"obras": [
+"Kunstkammer de Praga",
+"Tablas rudolfinas (1627), encargadas a Kepler"
+],
+"wiki": "Rodolfo II del Sacro Imperio Romano Germánico",
+"imp": "me"
+},
+{
+"id": "isabel1",
+"inf": "Política",
+"n": "Isabel I de Inglaterra",
+"a": "1533 – 1603",
+"y0": 1533,
+"y1": 1603,
+"lg": {
+"n": "Greenwich",
+"lat": 51.4826,
+"lon": 0.0077
+},
+"corr": [
+"astro",
+"herm"
+],
+"rol": "Reina de Inglaterra",
+"res": "John Dee eligió con criterios astrológicos la fecha de su coronación, el 15 de enero de 1559, y fue su consejero en matemáticas, navegación y derecho a las nuevas tierras. La reina lo visitó en Mortlake y escuchó sus explicaciones sobre la Monas hieroglyphica.",
+"cree": [
+"Interés por la astrología y la alquimia como saberes de corte"
+],
+"obras": [
+"Coronación del 15 de enero de 1559, fecha elegida por Dee"
+],
+"wiki": "Isabel I de Inglaterra",
+"imp": "co"
+},
+{
+"id": "catalina",
+"inf": "Política",
+"n": "Catalina de Médici",
+"a": "1519 – 1589",
+"y0": 1519,
+"y1": 1589,
+"lg": {
+"n": "Florencia",
+"lat": 43.7696,
+"lon": 11.2558
+},
+"corr": [
+"astro"
+],
+"rol": "Reina de Francia",
+"res": "Llamó a Nostradamus a la corte en 1555 tras leer sus profecías, le encargó los horóscopos de sus hijos y lo nombró médico real. Protegió también al astrólogo florentino Cosimo Ruggieri. La columna Médicis, junto a la actual Bolsa de Comercio de París, se ha asociado por tradición a sus observaciones astrológicas.",
+"cree": [
+"La astrología como herramienta de gobierno y de protección dinástica"
+],
+"obras": [
+"Columna Médicis, París (1574)"
+],
+"wiki": "Catalina de Médici",
+"imp": "co"
+},
+{
+"id": "wallaceh",
+"inf": "Política",
+"n": "Henry A. Wallace",
+"a": "1888 – 1965",
+"y0": 1888,
+"y1": 1965,
+"lg": {
+"n": "Orient, Iowa",
+"lat": 41.2047,
+"lon": -94.4183
+},
+"corr": [
+"teos"
+],
+"rol": "Vicepresidente de Estados Unidos",
+"res": "Vicepresidente de Franklin D. Roosevelt entre 1941 y 1945. Fue discípulo del pintor y místico Nicholas Roerich, al que escribía cartas llenas de simbolismo esotérico, las llamadas «cartas del gurú». Su publicación por la prensa en 1948 dañó su candidatura presidencial.",
+"cree": [
+"La teosofía y la Agni Yoga de los Roerich",
+"Una política guiada por ideales espirituales"
+],
+"obras": [
+"Cartas a Nicholas Roerich (década de 1930)"
+],
+"wiki": "Henry A. Wallace",
+"imp": "pr"
+},
+{
+"id": "nancyreagan",
+"inf": "Política",
+"n": "Nancy Reagan",
+"a": "1921 – 2016",
+"y0": 1921,
+"y1": 2016,
+"lg": {
+"n": "Nueva York",
+"lat": 40.7128,
+"lon": -74.006
+},
+"corr": [
+"astro"
+],
+"rol": "Primera dama de Estados Unidos",
+"res": "Tras el atentado contra Ronald Reagan en 1981, consultó durante años a la astróloga Joan Quigley para elegir las fechas de los viajes, discursos y reuniones del presidente. Lo reveló en 1988 el jefe de gabinete Donald Regan en sus memorias.",
+"cree": [
+"La astrología como protección frente al peligro"
+],
+"obras": [
+"Consultas con Joan Quigley (1981–1988)"
+],
+"wiki": "Nancy Reagan",
+"imp": "co"
+},
+{
+"id": "lopezrega",
+"inf": "Política",
+"n": "José López Rega",
+"a": "1916 – 1989",
+"y0": 1916,
+"y1": 1989,
+"lg": {
+"n": "Buenos Aires",
+"lat": -34.6037,
+"lon": -58.3816
+},
+"corr": [
+"astro",
+"esp"
+],
+"rol": "Político argentino",
+"res": "Secretario personal de Juan Domingo Perón y ministro de Bienestar Social, conocido como «el Brujo» por su dedicación al esoterismo y la astrología, sobre los que publicó libros. Organizó la Triple A, el grupo parapolicial responsable de cientos de asesinatos políticos en 1973–1975. Murió en prisión preventiva.",
+"cree": [
+"Esoterismo y astrología aplicados a la política"
+],
+"obras": [
+"Astrología esotérica (1962)"
+],
+"wiki": "José López Rega",
+"imp": "pr"
+},
+{
+"id": "kepler",
+"inf": "Ciencia",
+"n": "Johannes Kepler",
+"a": "1571 – 1630",
+"y0": 1571,
+"y1": 1630,
+"lg": {
+"n": "Weil der Stadt",
+"lat": 48.75,
+"lon": 8.87
+},
+"corr": [
+"astro",
+"neop"
+],
+"rol": "Astrónomo y matemático",
+"res": "Descubrió las leyes del movimiento planetario y fue a la vez astrólogo: elaboró horóscopos y calendarios con pronósticos para ganarse la vida y defendió una astrología reformada, basada en los aspectos y no en los signos. Fue matemático imperial de Rodolfo II. En Harmonices mundi (1619) buscó la música de las esferas y halló su tercera ley.",
+"cree": [
+"Una astrología reformada y geométrica",
+"La armonía matemática del cosmos",
+"El Sol como imagen de Dios"
+],
+"obras": [
+"Mysterium cosmographicum (1596)",
+"De fundamentis astrologiae certioribus (1601)",
+"Harmonices mundi (1619)"
+],
+"wiki": "Johannes Kepler",
+"imp": "pr"
+},
+{
+"id": "tycho",
+"inf": "Ciencia",
+"n": "Tycho Brahe",
+"a": "1546 – 1601",
+"y0": 1546,
+"y1": 1601,
+"lg": {
+"n": "Knutstorp, Escania",
+"lat": 55.98,
+"lon": 13.1
+},
+"corr": [
+"astro",
+"alq"
+],
+"rol": "Astrónomo",
+"res": "Construyó en la isla de Hven el observatorio de Uraniborg, con un laboratorio alquímico en el sótano, y reunió las observaciones más precisas de su tiempo. Elaboraba horóscopos para el rey de Dinamarca y preparaba remedios paracelsianos. Acabó en Praga como astrónomo de Rodolfo II, donde contrató a Kepler.",
+"cree": [
+"La alquimia como «astronomía terrestre»",
+"La astrología natural basada en la observación"
+],
+"obras": [
+"De nova stella (1573)",
+"Astronomiae instauratae mechanica (1598)"
+],
+"wiki": "Tycho Brahe",
+"imp": "pr"
+},
+{
+"id": "galileo",
+"inf": "Ciencia",
+"n": "Galileo Galilei",
+"a": "1564 – 1642",
+"y0": 1564,
+"y1": 1642,
+"lg": {
+"n": "Pisa",
+"lat": 43.7228,
+"lon": 10.4017
+},
+"corr": [
+"astro"
+],
+"rol": "Astrónomo y físico",
+"res": "Como profesor de matemáticas enseñaba astrología médica y levantaba horóscopos por encargo. En 1609 calculó el del gran duque Fernando I de Médici y le pronosticó una larga vida; el duque murió semanas después. Sus descubrimientos con el telescopio contribuyeron después a minar la cosmología en que se basaba la astrología.",
+"cree": [
+"La astrología médica como parte de la enseñanza de las matemáticas"
+],
+"obras": [
+"Horóscopos de sus hijas y de mecenas",
+"Sidereus nuncius (1610)"
+],
+"wiki": "Galileo Galilei",
+"imp": "pr"
+},
+{
+"id": "boyle",
+"inf": "Ciencia",
+"n": "Robert Boyle",
+"a": "1627 – 1691",
+"y0": 1627,
+"y1": 1691,
+"lg": {
+"n": "Lismore, Irlanda",
+"lat": 52.137,
+"lon": -7.931
+},
+"corr": [
+"alq"
+],
+"rol": "Químico y filósofo natural",
+"res": "Considerado uno de los padres de la química moderna, practicó la alquimia toda su vida y buscó la transmutación de los metales. En 1689 consiguió que el Parlamento derogara la ley de 1404 que prohibía «multiplicar» oro y plata. Lawrence Principe reconstruyó su búsqueda de la piedra filosofal a partir de sus manuscritos.",
+"cree": [
+"La transmutación de los metales es posible",
+"La alquimia puede probar la existencia del mundo espiritual"
+],
+"obras": [
+"El químico escéptico (1661)",
+"Dialogue on the Transmutation of Metals (inédito)"
+],
+"wiki": "Robert Boyle",
+"imp": "pr"
+},
+{
+"id": "edison",
+"inf": "Ciencia",
+"n": "Thomas Edison",
+"a": "1847 – 1931",
+"y0": 1847,
+"y1": 1931,
+"lg": {
+"n": "Milan, Ohio",
+"lat": 41.297,
+"lon": -82.605
+},
+"corr": [
+"teos",
+"esp"
+],
+"rol": "Inventor",
+"res": "Se afilió a la Sociedad Teosófica en 1878, tres años después de su fundación. En 1920 declaró a la prensa que trabajaba en un aparato capaz de comunicarse con los muertos, si sobrevivía algo de la personalidad; nunca se encontró rastro de él.",
+"cree": [
+"Curiosidad por la supervivencia de la personalidad tras la muerte"
+],
+"obras": [
+"Entrevista sobre el «teléfono espiritual» (Scientific American, 1920)"
+],
+"wiki": "Thomas Alva Edison",
+"imp": "mi"
+},
+{
+"id": "pcurie",
+"inf": "Ciencia",
+"n": "Pierre Curie",
+"a": "1859 – 1906",
+"y0": 1859,
+"y1": 1906,
+"lg": {
+"n": "París",
+"lat": 48.8566,
+"lon": 2.3522
+},
+"corr": [
+"esp"
+],
+"rol": "Físico, premio Nobel",
+"res": "Con Marie Curie asistió entre 1905 y 1906 a las sesiones de la médium italiana Eusapia Palladino, organizadas por el Instituto General Psicológico de París, y las estudió con instrumentos como un fenómeno físico por explicar. Poco antes de morir escribió que esos fenómenos le parecían reales.",
+"cree": [
+"Los fenómenos mediúmnicos merecen estudio experimental"
+],
+"obras": [
+"Notas de las sesiones con Eusapia Palladino (1905–1906)"
+],
+"wiki": "Pierre Curie",
+"imp": "es"
+},
+{
+"id": "wjames",
+"inf": "Ciencia",
+"n": "William James",
+"a": "1842 – 1910",
+"y0": 1842,
+"y1": 1910,
+"lg": {
+"n": "Nueva York",
+"lat": 40.7128,
+"lon": -74.006
+},
+"corr": [
+"esp",
+"psi"
+],
+"rol": "Filósofo y psicólogo",
+"res": "Padre de la psicología estadounidense y fundador de la Sociedad Americana de Investigación Psíquica (1885). Estudió durante años a la médium Leonora Piper, la única que, según él, demostraba un conocimiento inexplicable. Su libro sobre la experiencia religiosa influyó en el estudio de la mística.",
+"cree": [
+"La experiencia religiosa y mística debe estudiarse con seriedad",
+"El «cuervo blanco»: basta un médium auténtico para refutar que todos son fraudes"
+],
+"obras": [
+"Las variedades de la experiencia religiosa (1902)"
+],
+"wiki": "William James",
+"imp": "es"
+},
+{
+"id": "goethe",
+"inf": "Literatura",
+"n": "Johann Wolfgang von Goethe",
+"a": "1749 – 1832",
+"y0": 1749,
+"y1": 1832,
+"lg": {
+"n": "Fráncfort del Meno",
+"lat": 50.1109,
+"lon": 8.6821
+},
+"corr": [
+"alq",
+"herm",
+"mason"
+],
+"rol": "Poeta y naturalista",
+"res": "Convaleciente de una grave enfermedad en 1768–1769, leyó con la pietista Susanna von Klettenberg a Paracelso y tratados alquímicos, e hizo experimentos en un pequeño laboratorio. Ingresó en la masonería en 1780. Fausto, el mago que pacta con el diablo, es la gran obra que recoge esa herencia.",
+"cree": [
+"La naturaleza como un todo vivo y orgánico",
+"La transformación interior como obra alquímica"
+],
+"obras": [
+"Fausto (1808 y 1832)",
+"La metamorfosis de las plantas (1790)"
+],
+"wiki": "Johann Wolfgang von Goethe",
+"imp": "es"
+},
+{
+"id": "balzac",
+"inf": "Literatura",
+"n": "Honoré de Balzac",
+"a": "1799 – 1850",
+"y0": 1799,
+"y1": 1850,
+"lg": {
+"n": "Tours",
+"lat": 47.3941,
+"lon": 0.6848
+},
+"corr": [
+"mart"
+],
+"rol": "Novelista",
+"res": "Lector apasionado de Swedenborg y de Louis-Claude de Saint-Martin, escribió dos «novelas filosóficas» místicas: Louis Lambert, sobre un joven visionario, y Séraphîta, sobre un ser andrógino que asciende a la condición de ángel. Séraphîta inspiró después a Schoenberg y a Strindberg.",
+"cree": [
+"Las correspondencias entre el mundo natural y el espiritual",
+"El andrógino como ser perfecto"
+],
+"obras": [
+"Louis Lambert (1832)",
+"Séraphîta (1835)"
+],
+"wiki": "Honoré de Balzac",
+"imp": "in"
+},
+{
+"id": "hugo",
+"inf": "Literatura",
+"n": "Victor Hugo",
+"a": "1802 – 1885",
+"y0": 1802,
+"y1": 1885,
+"lg": {
+"n": "Besanzón",
+"lat": 47.2378,
+"lon": 6.0241
+},
+"corr": [
+"esp"
+],
+"rol": "Poeta y novelista",
+"res": "Exiliado en la isla de Jersey, celebró entre 1853 y 1855 más de cien sesiones de mesas giratorias en las que creyó conversar con su hija Léopoldine, ahogada en 1843, y con Shakespeare, Dante, Jesucristo o «la Sombra del sepulcro». Las actas se conservan y se publicaron en el siglo XX.",
+"cree": [
+"La comunicación con los muertos",
+"La metempsicosis y la redención de todos los seres"
+],
+"obras": [
+"Les Tables tournantes de Jersey (actas, publicadas en 1923)",
+"Las contemplaciones (1856)"
+],
+"wiki": "Victor Hugo",
+"imp": "pr"
+},
+{
+"id": "baudelaire",
+"inf": "Literatura",
+"n": "Charles Baudelaire",
+"a": "1821 – 1867",
+"y0": 1821,
+"y1": 1867,
+"lg": {
+"n": "París",
+"lat": 48.8566,
+"lon": 2.3522
+},
+"corr": [
+"herm"
+],
+"rol": "Poeta",
+"res": "Su soneto «Correspondencias», de Las flores del mal (1857), convierte en poética la doctrina de Swedenborg: «La Naturaleza es un templo» donde perfumes, colores y sonidos se responden. Fue la base del simbolismo literario.",
+"cree": [
+"Las correspondencias entre los sentidos y el mundo espiritual"
+],
+"obras": [
+"Las flores del mal (1857)",
+"Los paraísos artificiales (1860)"
+],
+"wiki": "Charles Baudelaire",
+"imp": "in"
+},
+{
+"id": "nerval",
+"inf": "Literatura",
+"n": "Gérard de Nerval",
+"a": "1808 – 1855",
+"y0": 1808,
+"y1": 1855,
+"lg": {
+"n": "París",
+"lat": 48.8566,
+"lon": 2.3522
+},
+"corr": [
+"herm",
+"cab"
+],
+"rol": "Poeta",
+"res": "Su prosa visionaria Aurélia y los sonetos de Las quimeras mezclan mitología, cábala, iluminismo y, según muchos lectores, imágenes del tarot, como «la Torre abolida» de «El desdichado». Viajó a Oriente y se interesó por los iluminados del siglo XVIII.",
+"cree": [
+"El sueño como «segunda vida»",
+"El sincretismo de todas las religiones"
+],
+"obras": [
+"Las quimeras (1854)",
+"Aurélia (1855)",
+"Los iluminados (1852)"
+],
+"wiki": "Gérard de Nerval",
+"imp": "in"
+},
+{
+"id": "machen",
+"inf": "Literatura",
+"n": "Arthur Machen",
+"a": "1863 – 1947",
+"y0": 1863,
+"y1": 1947,
+"lg": {
+"n": "Caerleon, Gales",
+"lat": 51.61,
+"lon": -2.957
+},
+"corr": [
+"gd"
+],
+"rol": "Escritor de lo sobrenatural",
+"res": "Entró en la Golden Dawn en 1899, tras la muerte de su esposa, animado por su amigo A. E. Waite. Sus relatos sobre fuerzas antiguas ocultas bajo el paisaje galés influyeron en Lovecraft y en toda la literatura de terror.",
+"cree": [
+"Lo sagrado y lo terrible ocultos en el mundo cotidiano"
+],
+"obras": [
+"El gran dios Pan (1894)",
+"Los tres impostores (1895)",
+"La colina de los sueños (1907)"
+],
+"wiki": "Arthur Machen",
+"imp": "mi"
+},
+{
+"id": "blackwood",
+"inf": "Literatura",
+"n": "Algernon Blackwood",
+"a": "1869 – 1951",
+"y0": 1869,
+"y1": 1951,
+"lg": {
+"n": "Shooter's Hill, Kent",
+"lat": 51.468,
+"lon": 0.067
+},
+"corr": [
+"gd",
+"teos"
+],
+"rol": "Escritor de lo sobrenatural",
+"res": "Estudió teosofía y budismo en su juventud y entró en la Golden Dawn en 1900. Su detective de lo oculto, John Silence, y relatos como «Los sauces» llevaron al terror una visión de la naturaleza habitada por fuerzas antiguas.",
+"cree": [
+"La naturaleza como presencia viva y numinosa",
+"La reencarnación y los estados expandidos de conciencia"
+],
+"obras": [
+"John Silence (1908)",
+"Los sauces (1907)",
+"El wendigo (1910)"
+],
+"wiki": "Algernon Blackwood",
+"imp": "mi"
+},
+{
+"id": "meyrink",
+"inf": "Literatura",
+"n": "Gustav Meyrink",
+"a": "1868 – 1932",
+"y0": 1868,
+"y1": 1932,
+"lg": {
+"n": "Viena",
+"lat": 48.2082,
+"lon": 16.3738
+},
+"corr": [
+"teos",
+"alq",
+"cab"
+],
+"rol": "Novelista",
+"res": "Según contó, una noticia leída en 1891, cuando pensaba en suicidarse, lo llevó al ocultismo. Fundó en Praga la logia teosófica «De la Estrella Azul», practicó el yoga y la alquimia, y llevó la cábala y la Praga mágica a su novela El Gólem, un éxito enorme en 1915.",
+"cree": [
+"La transformación interior como alquimia",
+"El yoga y la vía iniciática"
+],
+"obras": [
+"El Gólem (1915)",
+"El ángel de la ventana de Occidente (1927), sobre John Dee"
+],
+"wiki": "Gustav Meyrink",
+"imp": "pr"
+},
+{
+"id": "cwilliams",
+"inf": "Literatura",
+"n": "Charles Williams",
+"a": "1886 – 1945",
+"y0": 1886,
+"y1": 1945,
+"lg": {
+"n": "Londres",
+"lat": 51.5072,
+"lon": -0.1276
+},
+"corr": [
+"gd",
+"rosa"
+],
+"rol": "Novelista y poeta",
+"res": "Miembro de la Fellowship of the Rosy Cross de A. E. Waite durante unos diez años, y amigo de J. R. R. Tolkien y C. S. Lewis en el grupo de los Inklings. Sus «thrillers espirituales» tratan del tarot original, del Santo Grial o de la piedra de Salomón.",
+"cree": [
+"La «coinherencia»: todas las almas se sostienen unas a otras",
+"El simbolismo cristiano del Grial y del tarot"
+],
+"obras": [
+"Guerra en el cielo (1930)",
+"El mayor triunfo (1932), sobre el tarot"
+],
+"wiki": "Charles Williams (escritor británico)",
+"imp": "mi"
+},
+{
+"id": "borges",
+"inf": "Literatura",
+"n": "Jorge Luis Borges",
+"a": "1899 – 1986",
+"y0": 1899,
+"y1": 1986,
+"lg": {
+"n": "Buenos Aires",
+"lat": -34.6037,
+"lon": -58.3816
+},
+"corr": [
+"cab",
+"gnos"
+],
+"rol": "Escritor",
+"res": "Estudió y reescribió durante toda su vida la cábala, el gnosticismo, Swedenborg y la alquimia, como fuentes de ideas literarias más que de fe. El Aleph, la biblioteca infinita o el Gólem nacen de esas lecturas. Fue amigo íntimo de Xul Solar.",
+"cree": [
+"El universo como libro o laberinto",
+"Interés intelectual, no creyente, por las tradiciones esotéricas"
+],
+"obras": [
+"Una vindicación de la cábala (1932)",
+"Ficciones (1944)",
+"El Aleph (1949)"
+],
+"wiki": "Jorge Luis Borges",
+"imp": "es"
+},
+{
+"id": "lugones",
+"inf": "Literatura",
+"n": "Leopoldo Lugones",
+"a": "1874 – 1938",
+"y0": 1874,
+"y1": 1938,
+"lg": {
+"n": "Villa de María del Río Seco, Córdoba",
+"lat": -29.9,
+"lon": -63.72
+},
+"corr": [
+"teos"
+],
+"rol": "Poeta",
+"res": "Militó en la Sociedad Teosófica de Buenos Aires a finales del siglo XIX y escribió en sus revistas. Su libro de relatos Las fuerzas extrañas termina con un «Ensayo de una cosmogonía en diez lecciones» de inspiración teosófica.",
+"cree": [
+"La teosofía como síntesis de ciencia, religión y filosofía"
+],
+"obras": [
+"Las fuerzas extrañas (1906)"
+],
+"wiki": "Leopoldo Lugones",
+"imp": "mi"
+},
+{
+"id": "dario",
+"inf": "Literatura",
+"n": "Rubén Darío",
+"a": "1867 – 1916",
+"y0": 1867,
+"y1": 1916,
+"lg": {
+"n": "Metapa, Nicaragua",
+"lat": 12.73,
+"lon": -86.12
+},
+"corr": [
+"teos",
+"esp",
+"neop"
+],
+"rol": "Poeta",
+"res": "El gran renovador del modernismo se sintió atraído por la teosofía, el pitagorismo y el espiritismo, a cuyas sesiones asistió. En sus poemas aparecen la música de las esferas, el número sagrado y la armonía del cosmos.",
+"cree": [
+"El poeta como intérprete de la armonía universal",
+"El misterio de lo que hay tras la muerte"
+],
+"obras": [
+"Prosas profanas (1896)",
+"Cantos de vida y esperanza (1905)"
+],
+"wiki": "Rubén Darío",
+"imp": "in"
+},
+{
+"id": "mistral",
+"inf": "Literatura",
+"n": "Gabriela Mistral",
+"a": "1889 – 1957",
+"y0": 1889,
+"y1": 1957,
+"lg": {
+"n": "Vicuña, valle de Elqui",
+"lat": -30.03,
+"lon": -70.71
+},
+"corr": [
+"teos"
+],
+"rol": "Poeta, premio Nobel",
+"res": "En su juventud en el norte de Chile se acercó a la teosofía y al budismo, que marcaron sus primeros poemas; después volvió a un cristianismo personal. Fue la primera persona latinoamericana en recibir el Nobel de Literatura (1945).",
+"cree": [
+"La espiritualidad de la naturaleza",
+"Una búsqueda religiosa abierta"
+],
+"obras": [
+"Desolación (1922)",
+"Tala (1938)"
+],
+"wiki": "Gabriela Mistral",
+"imp": "in"
+},
+{
+"id": "valleinclan",
+"inf": "Literatura",
+"n": "Ramón del Valle-Inclán",
+"a": "1866 – 1936",
+"y0": 1866,
+"y1": 1936,
+"lg": {
+"n": "Vilanova de Arousa",
+"lat": 42.564,
+"lon": -8.828
+},
+"corr": [
+"teos",
+"gnos"
+],
+"rol": "Escritor",
+"res": "En La lámpara maravillosa, sus «ejercicios espirituales» de estética, mezcla la teosofía, la gnosis, el pitagorismo y la mística española para explicar el arte como una vía de conocimiento del eterno presente.",
+"cree": [
+"El arte como contemplación de lo eterno",
+"El número y la armonía como claves del mundo"
+],
+"obras": [
+"La lámpara maravillosa (1916)"
+],
+"wiki": "Ramón María del Valle-Inclán",
+"imp": "in"
+},
+{
+"id": "hesse",
+"inf": "Literatura",
+"n": "Hermann Hesse",
+"a": "1877 – 1962",
+"y0": 1877,
+"y1": 1962,
+"lg": {
+"n": "Calw",
+"lat": 48.714,
+"lon": 8.74
+},
+"corr": [
+"psi",
+"gnos"
+],
+"rol": "Novelista, premio Nobel",
+"res": "Tras una crisis en 1916 se psicoanalizó con Josef Bernhard Lang, discípulo de Jung, y conoció al propio Jung. Demian presenta a Abraxas, el dios gnóstico que une el bien y el mal; sus novelas posteriores exploran la búsqueda espiritual de Oriente y Occidente.",
+"cree": [
+"La individuación como camino espiritual",
+"La unión de los opuestos"
+],
+"obras": [
+"Demian (1919)",
+"Siddhartha (1922)",
+"El lobo estepario (1927)",
+"El juego de los abalorios (1943)"
+],
+"wiki": "Hermann Hesse",
+"imp": "in"
+},
+{
+"id": "huxley",
+"inf": "Literatura",
+"n": "Aldous Huxley",
+"a": "1894 – 1963",
+"y0": 1894,
+"y1": 1963,
+"lg": {
+"n": "Godalming",
+"lat": 51.186,
+"lon": -0.615
+},
+"corr": [
+"trad"
+],
+"rol": "Escritor",
+"res": "Autor de Un mundo feliz, dedicó su madurez a la mística comparada: La filosofía perenne reúne textos de todas las tradiciones como expresión de una sola verdad. Experimentó con la mescalina y el LSD como vía de conocimiento.",
+"cree": [
+"Una «filosofía perenne» común a todas las religiones",
+"Las sustancias psicodélicas como puertas de la percepción"
+],
+"obras": [
+"La filosofía perenne (1945)",
+"Las puertas de la percepción (1954)"
+],
+"wiki": "Aldous Huxley",
+"imp": "es"
+},
+{
+"id": "pkdick",
+"inf": "Literatura",
+"n": "Philip K. Dick",
+"a": "1928 – 1982",
+"y0": 1928,
+"y1": 1982,
+"lg": {
+"n": "Chicago",
+"lat": 41.8781,
+"lon": -87.6298
+},
+"corr": [
+"gnos"
+],
+"rol": "Novelista",
+"res": "Decidió parte de la trama de El hombre en el castillo consultando el I Ching. Tras unas visiones en febrero y marzo de 1974 escribió miles de páginas, la Exégesis, en las que las interpretaba en clave gnóstica, y novelas como VALIS.",
+"cree": [
+"El mundo como una prisión ilusoria, al modo gnóstico",
+"Una inteligencia divina que se comunica con los humanos"
+],
+"obras": [
+"El hombre en el castillo (1962)",
+"VALIS (1981)",
+"Exégesis (2011)"
+],
+"wiki": "Philip K. Dick",
+"imp": "pr"
+},
+{
+"id": "rawilson",
+"inf": "Literatura",
+"n": "Robert Anton Wilson",
+"a": "1932 – 2007",
+"y0": 1932,
+"y1": 2007,
+"lg": {
+"n": "Brooklyn, Nueva York",
+"lat": 40.6782,
+"lon": -73.9442
+},
+"corr": [
+"thel",
+"caos"
+],
+"rol": "Escritor",
+"res": "Con Robert Shea escribió la trilogía Illuminatus!, sátira de las teorías de la conspiración que popularizó el discordianismo. Practicó la magia de Crowley y la contó en Cosmic Trigger; es un precursor de la magia del caos.",
+"cree": [
+"El «agnosticismo de modelos»: ninguna creencia es la realidad",
+"La magia como técnica para cambiar la propia mente"
+],
+"obras": [
+"Illuminatus! (1975)",
+"Cosmic Trigger (1977)"
+],
+"wiki": "Robert Anton Wilson",
+"imp": "pr"
+},
+{
+"id": "lovecraft",
+"inf": "Literatura",
+"n": "H. P. Lovecraft",
+"a": "1890 – 1937",
+"y0": 1890,
+"y1": 1937,
+"lg": {
+"n": "Providence",
+"lat": 41.824,
+"lon": -71.4128
+},
+"corr": [
+"caos"
+],
+"rol": "Escritor de terror",
+"res": "Materialista convencido, nunca practicó la magia. Pero el Necronomicon, el grimorio ficticio de sus relatos, y sus dioses primigenios fueron adoptados por ocultistas como Kenneth Grant y por la magia del caos, y se publicaron varios «Necronomicones» falsos.",
+"cree": [
+"Un cosmos indiferente y aterrador"
+],
+"obras": [
+"La llamada de Cthulhu (1928)",
+"En las montañas de la locura (1936)"
+],
+"wiki": "H. P. Lovecraft",
+"imp": "in"
+},
+{
+"id": "eco",
+"inf": "Literatura",
+"n": "Umberto Eco",
+"a": "1932 – 2016",
+"y0": 1932,
+"y1": 2016,
+"lg": {
+"n": "Alessandria",
+"lat": 44.9133,
+"lon": 8.615
+},
+"corr": [
+"acad"
+],
+"rol": "Semiólogo y novelista",
+"res": "En El péndulo de Foucault tres editores inventan por juego un gran plan templario que acaba atrapándolos: una sátira de la mentalidad conspirativa y ocultista. Como ensayista analizó la «semiosis hermética», el hábito de ver significados ocultos en todo.",
+"cree": [
+"Crítica de la sobreinterpretación esotérica",
+"El placer y el peligro del pensamiento analógico"
+],
+"obras": [
+"El péndulo de Foucault (1988)",
+"Los límites de la interpretación (1990)"
+],
+"wiki": "Umberto Eco",
+"imp": "es"
+},
+{
+"id": "durer",
+"inf": "Arte",
+"n": "Alberto Durero",
+"a": "1471 – 1528",
+"y0": 1471,
+"y1": 1528,
+"lg": {
+"n": "Núremberg",
+"lat": 49.4521,
+"lon": 11.0767
+},
+"corr": [
+"herm",
+"neop",
+"astro"
+],
+"rol": "Pintor y grabador",
+"res": "Su grabado Melencolia I (1514) incluye el cuadrado mágico de Júpiter, que según la tradición contrarrestaba la influencia de Saturno. Erwin Panofsky y Frances Yates lo leyeron a partir de la filosofía oculta de Agrippa y de la idea del genio melancólico saturnino.",
+"cree": [
+"La melancolía saturnina como signo del genio"
+],
+"obras": [
+"Melencolia I (1514)",
+"Mapas celestes (1515)"
+],
+"wiki": "Alberto Durero",
+"imp": "in"
+},
+{
+"id": "dali",
+"inf": "Arte",
+"n": "Salvador Dalí",
+"a": "1904 – 1989",
+"y0": 1904,
+"y1": 1989,
+"lg": {
+"n": "Figueres",
+"lat": 42.2667,
+"lon": 2.9617
+},
+"corr": [
+"alq",
+"cab"
+],
+"rol": "Pintor",
+"res": "Se interesó por la alquimia, la cábala y la ciencia moderna, que mezcló en su «misticismo nuclear». Hizo la serie de grabados Alquimia de los filósofos (1976) y un tarot completo, el Tarot Dalí (1984).",
+"cree": [
+"La pintura como transmutación alquímica",
+"La unión de ciencia y misticismo"
+],
+"obras": [
+"Alquimia de los filósofos (1976)",
+"Tarot Dalí (1984)"
+],
+"wiki": "Salvador Dalí",
+"imp": "in"
+},
+{
+"id": "roerich",
+"inf": "Arte",
+"n": "Nicholas Roerich",
+"a": "1874 – 1947",
+"y0": 1874,
+"y1": 1947,
+"lg": {
+"n": "San Petersburgo",
+"lat": 59.9311,
+"lon": 30.3609
+},
+"corr": [
+"teos"
+],
+"rol": "Pintor y místico",
+"res": "Con su esposa Helena, traductora de La doctrina secreta al ruso, fundó la Agni Yoga, una síntesis teosófica. Dirigió expediciones por Asia central en busca de Shambhala, pintó miles de paisajes del Himalaya y promovió el Pacto Roerich (1935) para proteger el patrimonio cultural en las guerras.",
+"cree": [
+"Shambhala y los maestros ocultos de Oriente",
+"El arte como vía de evolución espiritual"
+],
+"obras": [
+"Pinturas del Himalaya",
+"Pacto Roerich (1935)"
+],
+"wiki": "Nicholas Roerich",
+"imp": "pr"
+},
+{
+"id": "kupka",
+"inf": "Arte",
+"n": "František Kupka",
+"a": "1871 – 1957",
+"y0": 1871,
+"y1": 1957,
+"lg": {
+"n": "Opočno",
+"lat": 50.267,
+"lon": 16.115
+},
+"corr": [
+"teos",
+"esp"
+],
+"rol": "Pintor",
+"res": "En su juventud se ganó la vida como médium espiritista en Praga y Viena, y estudió teosofía. Fue uno de los primeros pintores abstractos: sus discos de colores buscaban una «música» visual de las realidades invisibles.",
+"cree": [
+"El color como vibración espiritual",
+"La existencia de un mundo invisible perceptible por el artista"
+],
+"obras": [
+"Amorfa. Fuga en dos colores (1912)"
+],
+"wiki": "František Kupka",
+"imp": "pr"
+},
+{
+"id": "delville",
+"inf": "Arte",
+"n": "Jean Delville",
+"a": "1867 – 1953",
+"y0": 1867,
+"y1": 1953,
+"lg": {
+"n": "Lovaina",
+"lat": 50.8798,
+"lon": 4.7005
+},
+"corr": [
+"teos",
+"rosa"
+],
+"rol": "Pintor simbolista",
+"res": "Expuso en los Salones de la Rosa+Cruz de Péladan y fue miembro destacado de la Sociedad Teosófica en Bélgica. Sus cuadros, como Los tesoros de Satán, representan la ascensión del alma y la lucha entre materia y espíritu.",
+"cree": [
+"El arte idealista como iniciación",
+"La evolución del alma según la teosofía"
+],
+"obras": [
+"Los tesoros de Satán (1895)",
+"La escuela de Platón (1898)"
+],
+"wiki": "Jean Delville",
+"imp": "mi"
+},
+{
+"id": "beuys",
+"inf": "Arte",
+"n": "Joseph Beuys",
+"a": "1921 – 1986",
+"y0": 1921,
+"y1": 1986,
+"lg": {
+"n": "Krefeld",
+"lat": 51.3388,
+"lon": 6.5853
+},
+"corr": [
+"antro"
+],
+"rol": "Artista",
+"res": "Leyó a Rudolf Steiner desde joven y le dedicó conferencias; su idea de la «escultura social», según la cual toda persona es un artista que da forma a la sociedad, procede en buena parte de la antroposofía. Sus acciones con fieltro, grasa y miel tienen un tono chamánico.",
+"cree": [
+"La «escultura social»: toda persona es un artista",
+"El calor y la energía como materiales espirituales"
+],
+"obras": [
+"Cómo explicar los cuadros a una liebre muerta (1965)",
+"7000 robles (1982)"
+],
+"wiki": "Joseph Beuys",
+"imp": "in"
+},
+{
+"id": "yklein",
+"inf": "Arte",
+"n": "Yves Klein",
+"a": "1928 – 1962",
+"y0": 1928,
+"y1": 1962,
+"lg": {
+"n": "Niza",
+"lat": 43.7102,
+"lon": 7.262
+},
+"corr": [
+"rosa"
+],
+"rol": "Artista",
+"res": "Desde 1948 estudió la Cosmogonía rosacruz de Max Heindel y fue miembro por correspondencia de la Rosicrucian Fellowship. Su azul inmaterial, sus monocromos y su obsesión por el vacío y la levitación se han leído desde esa formación esotérica.",
+"cree": [
+"El espacio y el vacío como lo espiritual",
+"La era del espíritu anunciada por los rosacruces"
+],
+"obras": [
+"IKB 191 (1962)",
+"El salto al vacío (1960)"
+],
+"wiki": "Yves Klein",
+"imp": "es"
+},
+{
+"id": "colquhoun",
+"inf": "Arte",
+"n": "Ithell Colquhoun",
+"a": "1906 – 1988",
+"y0": 1906,
+"y1": 1988,
+"lg": {
+"n": "Shillong, India",
+"lat": 25.5788,
+"lon": 91.8933
+},
+"corr": [
+"gd",
+"alq"
+],
+"rol": "Pintora surrealista",
+"res": "Pintora del grupo surrealista inglés y ocultista practicante: perteneció a varias órdenes herederas de la Golden Dawn y a grupos druidas, y escribió la primera biografía de Mathers. Su obra explora la alquimia, la cábala y los lugares sagrados de Cornualles.",
+"cree": [
+"La pintura como operación alquímica",
+"Lo sagrado de la tierra y sus lugares"
+],
+"obras": [
+"Escila (1938)",
+"Sword of Wisdom (1975), biografía de Mathers"
+],
+"wiki": "Ithell Colquhoun",
+"imp": "pr"
+},
+{
+"id": "satie",
+"inf": "Música",
+"n": "Erik Satie",
+"a": "1866 – 1925",
+"y0": 1866,
+"y1": 1925,
+"lg": {
+"n": "Honfleur",
+"lat": 49.4194,
+"lon": 0.233
+},
+"corr": [
+"rosa"
+],
+"rol": "Compositor",
+"res": "Fue compositor oficial de la orden rosacruz de Joséphin Péladan, para la que escribió las Sonneries de la Rose+Croix (1892). Rompió con él y fundó su propia iglesia de un solo fiel, la «Iglesia Metropolitana de Arte de Jesús Conductor».",
+"cree": [
+"El arte como culto",
+"La música de la Rosa+Cruz"
+],
+"obras": [
+"Gymnopédies (1888)",
+"Sonneries de la Rose+Croix (1892)"
+],
+"wiki": "Erik Satie",
+"imp": "mi"
+},
+{
+"id": "holst",
+"inf": "Música",
+"n": "Gustav Holst",
+"a": "1874 – 1934",
+"y0": 1874,
+"y1": 1934,
+"lg": {
+"n": "Cheltenham",
+"lat": 51.8994,
+"lon": -2.0783
+},
+"corr": [
+"astro",
+"teos"
+],
+"rol": "Compositor",
+"res": "Estudió sánscrito y astrología, que conoció por el escritor Clifford Bax, y levantaba horóscopos a sus amigos. Su suite Los planetas (1914–1916) retrata el carácter astrológico de cada planeta, con subtítulos que recuerdan los capítulos de los libros de Alan Leo, como «Marte, el portador de la guerra».",
+"cree": [
+"El carácter astrológico de cada planeta"
+],
+"obras": [
+"Los planetas (1914–1916)",
+"Himnos del Rig Veda (1907–1908)"
+],
+"wiki": "Gustav Holst",
+"imp": "pr"
+},
+{
+"id": "sunra",
+"inf": "Música",
+"n": "Sun Ra",
+"a": "1914 – 1993",
+"y0": 1914,
+"y1": 1993,
+"lg": {
+"n": "Birmingham, Alabama",
+"lat": 33.5186,
+"lon": -86.8104
+},
+"corr": [
+"teos",
+"herm"
+],
+"rol": "Músico de jazz",
+"res": "Leyó a Blavatsky, la egiptología esotérica y los libros ocultistas de la biblioteca de Birmingham, y construyó una mitología propia: decía venir de Saturno. Su Arkestra unió el jazz de vanguardia con la ciencia ficción y el antiguo Egipto, y es una de las raíces del afrofuturismo.",
+"cree": [
+"Una sabiduría egipcia perdida",
+"El cosmos como destino de la humanidad"
+],
+"obras": [
+"Space Is the Place (1972)",
+"The Heliocentric Worlds of Sun Ra (1965)"
+],
+"wiki": "Sun Ra",
+"imp": "in"
+},
+{
+"id": "ozzy",
+"inf": "Música",
+"n": "Ozzy Osbourne",
+"a": "1948 – 2025",
+"y0": 1948,
+"y1": 2025,
+"lg": {
+"n": "Aston, Birmingham",
+"lat": 52.4994,
+"lon": -1.8829
+},
+"corr": [
+"thel"
+],
+"rol": "Cantante",
+"res": "Con Black Sabbath convirtió la imaginería oscura y ocultista en una seña del heavy metal, aunque el grupo la usaba como estética más que como práctica. En solitario dedicó a Crowley la canción «Mr. Crowley» (1980).",
+"cree": [
+"Uso estético del ocultismo, sin práctica conocida"
+],
+"obras": [
+"Black Sabbath (1970)",
+"Mr. Crowley (1980)"
+],
+"wiki": "Ozzy Osbourne",
+"imp": "in"
+},
+{
+"id": "dickinson",
+"inf": "Música",
+"n": "Bruce Dickinson",
+"a": "1958 –",
+"y0": 1958,
+"y1": null,
+"lg": {
+"n": "Worksop",
+"lat": 53.3017,
+"lon": -1.124
+},
+"corr": [
+"thel",
+"alq"
+],
+"rol": "Cantante de Iron Maiden",
+"res": "Lector de Crowley y de Blake, grabó el disco The Chemical Wedding (1998), inspirado en la alquimia y en las bodas químicas rosacruces, y escribió el guion de la película homónima (2008) sobre la reencarnación de Crowley.",
+"cree": [
+"Interés por Crowley, la alquimia y Blake"
+],
+"obras": [
+"The Chemical Wedding (1998)",
+"Chemical Wedding (película, 2008)"
+],
+"wiki": "Bruce Dickinson",
+"imp": "in"
+},
+{
+"id": "fellini",
+"inf": "Cine",
+"n": "Federico Fellini",
+"a": "1920 – 1993",
+"y0": 1920,
+"y1": 1993,
+"lg": {
+"n": "Rímini",
+"lat": 44.0678,
+"lon": 12.5695
+},
+"corr": [
+"psi",
+"esp"
+],
+"rol": "Cineasta",
+"res": "Fue amigo del vidente turinés Gustavo Rol, consultaba el I Ching, se psicoanalizó con el junguiano Ernst Bernhard y anotó sus sueños durante treinta años en el Libro de los sueños. Giulietta de los espíritus (1965) se inspira en parte en las sesiones de espiritismo a las que asistió.",
+"cree": [
+"Los sueños como guía creativa",
+"Lo paranormal como misterio abierto"
+],
+"obras": [
+"Giulietta de los espíritus (1965)",
+"El libro de los sueños (publicado en 2007)"
+],
+"wiki": "Federico Fellini",
+"imp": "pr"
+},
+{
+"id": "peladan",
+"n": "Joséphin Péladan",
+"a": "1858 – 1918",
+"y0": 1858,
+"y1": 1918,
+"lg": {
+"n": "Lyon",
+"lat": 45.764,
+"lon": 4.8357
+},
+"corr": [
+"rosa",
+"cab"
+],
+"rol": "Escritor y fundador de órdenes",
+"res": "Se hacía llamar «Sâr». Cofundó en 1888 con Stanislas de Guaita la Orden Cabalística de la Rosa-Cruz, rompió con ella y creó su Orden de la Rosa-Cruz Católica. Entre 1892 y 1897 organizó en París los Salones de la Rosa+Cruz, que reunieron a los pintores simbolistas y tuvieron como compositor a Erik Satie.",
+"cree": [
+"El arte idealista como religión",
+"El catolicismo esotérico y la tradición rosacruz"
+],
+"obras": [
+"La decadencia latina (ciclo de novelas, 1884–1925)",
+"Salones de la Rosa+Cruz (1892–1897)"
+],
+"wiki": "Joséphin Péladan"
 }
 ]

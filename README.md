@@ -48,6 +48,7 @@
 - **Compartir**: cada sección tiene su propio enlace (por ejemplo `#ver=carta`, `#ver=simbolos` o `#ver=horas`) y un botón para copiarlo; las fichas también. Al pegar el enlace en WhatsApp o en redes aparece una tarjeta con imagen y descripción.
 - **Bienvenida**: la primera visita muestra una breve guía con accesos directos a las experiencias principales.
 - **Buscador ampliado**: además de figuras y lugares encuentra secciones, términos del glosario y símbolos por su uso (por ejemplo, «fiebre»).
+- **Personas influyentes**: 80 figuras de la política, la ciencia, la literatura, el arte, la música y el cine que se acercaron al esoterismo, de Rodolfo II, Isabel I, Kepler, Tycho Brahe y Boyle a Goethe, Victor Hugo, Baudelaire, Yeats, Borges, Lugones, Gabriela Mistral, Valle-Inclán, Hesse, Satie, Holst, Kandinsky, Dalí, Fellini, Sun Ra y Bowie. Cada una lleva su grado de implicación (practicante, miembro de una orden, estudioso, inspiración, consultante o mecenas), con línea del tiempo, filtros, buscador, vínculos con los ocultistas que conocieron, un mazo de tarjetas, preguntas propias y un itinerario.
 - **Tarjetas de memoria**: nueve mazos (arcanos, símbolos, glosario, planetas, signos, sefirot, runas, trigramas y figuras) con repetición espaciada al estilo Leitner: lo que aciertas vuelve dentro de 1, 3, 7, 16 y 35 días. Atajos: espacio y 1–3.
 - **Crónicas interactivas**: historias en las que eliges el camino, basadas en hechos: «Praga, 1584» (Dee, Kelley y Rodolfo II) y «Londres, 1888» (la Golden Dawn). Cada escena separa lo documentado de la leyenda, el mapa acompaña el relato y al final hay preguntas.
 - **Laboratorio alquímico**: las doce puertas de George Ripley (1471), con el huevo filosófico animado de la nigredo a la rubedo, en modo guiado o de reto.
@@ -102,6 +103,7 @@ js/extra.js           carta natal, horas, calendario, geomancia, gematría, glos
 js/mas.js             I Ching, runas, tránsitos, sinastría, textos originales, lugares visitables y progreso
 js/ia.js              IA conversacional, clases, significado de las cartas, psicomagia e instalación
 js/aprender.js        tarjetas de memoria, crónicas, laboratorio alquímico, música de las esferas e itinerarios
+js/cultura.js         personas influyentes: implicación, línea del tiempo y filtros
 ia/                   IA local: docker-compose (Ollama, Perplexica y puente) y guía
 js/simbolos.js        símbolos en SVG con significado e historia
 data/personas.json    figuras

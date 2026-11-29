@@ -1,7 +1,7 @@
 /* ARCANUM · service worker
    Red primero para lo propio; sin conexión sirve la última copia. Lo externo (APIs, Wikipedia) no se toca. */
-const CACHE = "arcanum-v19";
-const BASE = ["./", "index.html", "css/app.css", "js/app.js", "js/extra.js", "js/sala.js", "js/mas.js", "js/ia.js", "js/aprender.js", "js/simbolos.js", "manifest.webmanifest",
+const CACHE = "arcanum-v20";
+const BASE = ["./", "index.html", "css/app.css", "js/app.js", "js/extra.js", "js/sala.js", "js/mas.js", "js/ia.js", "js/aprender.js", "js/cultura.js", "js/simbolos.js", "manifest.webmanifest",
   "data/world.json", "data/personas.json", "data/vinculos.json", "data/lugares.json",
   "data/corrientes.json", "data/teorias.json", "data/cronologia.json", "data/tarot.json", "data/textos.json", "data/sefirot.json", "data/fuentes.json", "data/obras.json", "data/recorridos.json", "data/menores.json", "data/astrologia.json", "data/glosario.json", "data/significados.json", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-192.png", "icons/icon-maskable-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });

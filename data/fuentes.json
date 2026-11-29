@@ -902,6 +902,111 @@
 "y": "1980–1983",
 "ed": "Aquarian Press",
 "g": "Tarot"
+},
+"evans1973": {
+"a": "Evans, R. J. W.",
+"t": "Rudolf II and His World: A Study in Intellectual History, 1576–1612",
+"y": "1973",
+"ed": "Clarendon Press",
+"g": "Influyentes"
+},
+"principe1998": {
+"a": "Principe, Lawrence M.",
+"t": "The Aspiring Adept: Robert Boyle and His Alchemical Quest",
+"y": "1998",
+"ed": "Princeton University Press",
+"g": "Alquimia"
+},
+"caspar1959": {
+"a": "Caspar, Max",
+"t": "Kepler",
+"y": "1959",
+"ed": "Abelard-Schuman",
+"g": "Influyentes"
+},
+"thoren1990": {
+"a": "Thoren, Victor E.",
+"t": "The Lord of Uraniborg: A Biography of Tycho Brahe",
+"y": "1990",
+"ed": "Cambridge University Press",
+"g": "Influyentes"
+},
+"orledge1990": {
+"a": "Orledge, Robert",
+"t": "Satie the Composer",
+"y": "1990",
+"ed": "Cambridge University Press",
+"g": "Influyentes"
+},
+"szwed1997": {
+"a": "Szwed, John F.",
+"t": "Space Is the Place: The Lives and Times of Sun Ra",
+"y": "1997",
+"ed": "Pantheon",
+"g": "Influyentes"
+},
+"sutin1989": {
+"a": "Sutin, Lawrence",
+"t": "Divine Invasions: A Life of Philip K. Dick",
+"y": "1989",
+"ed": "Harmony Books",
+"g": "Influyentes"
+},
+"klibansky1964": {
+"a": "Klibansky, Raymond; Panofsky, Erwin; Saxl, Fritz",
+"t": "Saturn and Melancholy",
+"y": "1964",
+"ed": "Nelson",
+"g": "Renacimiento"
+},
+"culver2000": {
+"a": "Culver, John C.; Hyde, John",
+"t": "American Dreamer: The Life and Times of Henry A. Wallace",
+"y": "2000",
+"ed": "W. W. Norton",
+"g": "Influyentes"
+},
+"ripellino1973": {
+"a": "Ripellino, Angelo Maria",
+"t": "Praga magica",
+"y": "1973",
+"ed": "Einaudi",
+"g": "Influyentes"
+},
+"holst1938": {
+"a": "Holst, Imogen",
+"t": "Gustav Holst: A Biography",
+"y": "1938",
+"ed": "Oxford University Press",
+"g": "Influyentes"
+},
+"hugo1923": {
+"a": "Simon, Gustave (ed.)",
+"t": "Chez Victor Hugo: Les tables tournantes de Jersey",
+"y": "1923",
+"ed": "Louis Conard",
+"g": "Espiritismo"
+},
+"blum2006": {
+"a": "Blum, Deborah",
+"t": "Ghost Hunters: William James and the Search for Scientific Proof of Life After Death",
+"y": "2006",
+"ed": "Penguin Press",
+"g": "Espiritismo"
+},
+"decter1989": {
+"a": "Decter, Jacqueline",
+"t": "Nicholas Roerich: The Life and Art of a Russian Master",
+"y": "1989",
+"ed": "Park Street Press",
+"g": "Teosofía"
+},
+"eco1988": {
+"a": "Eco, Umberto",
+"t": "Il pendolo di Foucault",
+"y": "1988",
+"ed": "Bompiani",
+"g": "Influyentes"
 }
 },
 "corr": {
@@ -1339,6 +1444,62 @@
 "pollack": [
 "pollack1980",
 "farley2009"
+],
+"rodolfo2": [
+"evans1973",
+"ripellino1973"
+],
+"kepler": [
+"caspar1959",
+"evans1973"
+],
+"tycho": [
+"thoren1990"
+],
+"boyle": [
+"principe1998"
+],
+"satie": [
+"orledge1990"
+],
+"peladan": [
+"orledge1990"
+],
+"sunra": [
+"szwed1997"
+],
+"pkdick": [
+"sutin1989"
+],
+"durer": [
+"klibansky1964"
+],
+"wallaceh": [
+"culver2000"
+],
+"roerich": [
+"decter1989"
+],
+"meyrink": [
+"ripellino1973"
+],
+"holst": [
+"holst1938"
+],
+"hugo": [
+"hugo1923"
+],
+"wjames": [
+"blum2006"
+],
+"pcurie": [
+"blum2006"
+],
+"eco": [
+"eco1988"
+],
+"nancyreagan": [
+"regan1988"
 ]
 },
 "tema": {
