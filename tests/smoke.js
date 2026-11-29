@@ -48,6 +48,8 @@
   HM_LINEA.forEach(l => l[2] && enlace("Hermes", l[2]));
   ESC.forEach(e => e[6].forEach(id => IDX.p[id] || mal("escuela " + e[0], "figura " + id)));
   GAL.forEach(g => g[8].forEach(go => enlace("galería " + g[0], go)));
+  Object.entries(DETALLES).forEach(([id, ds]) => { if (!GAL.some(g => g[0] === id)) mal("detalles", "grabado " + id); ds.forEach(d => { if (d[4]) enlace("detalle " + id, d[4]); if (d[0] < 0 || d[0] > 100 || d[1] < 0 || d[1] > 100) mal("detalle " + id, "fuera de la imagen"); }); });
+  GAL.forEach(g => GAL_TEMA[g[0]] || mal("galería", "sin tema " + g[0]));
   ITIN.forEach(([id]) => prueba("examen " + id, () => { exaNuevo(id); if (EXA.q.length < 6) throw new Error("solo " + EXA.q.length + " preguntas"); }));
   Object.keys(MAZOS).forEach(d => prueba("mazo " + d, () => { if (!MAZOS[d][2]().length) throw new Error("vacío"); }));
   // 4. informe

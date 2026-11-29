@@ -28,6 +28,7 @@ Cada archivo es una ampliación que añade secciones y modifica funciones de los
 | `porque.js` | ¿Por qué estos saberes? |
 | `contenido.js` | Avisos de error, mujeres, América Latina, Oriente y más textos originales |
 | `galeria.js` | Galería de grabados, audioguías, examen y diploma, páginas por ficha e inglés |
+| `ilustra.js` | Más grabados, temas, puntos de detalle e ilustraciones en fichas, crónicas y Hermes |
 
 ## Cómo se añade una sección
 

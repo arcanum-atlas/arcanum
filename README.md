@@ -9,7 +9,7 @@
 ## Qué incluye
 
 - **114 figuras**, de Pitágoras, Hermes Trismegisto y Simón el Mago a Aleister Crowley, Blavatsky, Jung, Gardner o Doreen Valiente. Cada ficha trae semblanza, creencias, obras, personas vinculadas, lugares, teorías relacionadas y cronología, más el resumen y el retrato que carga **en vivo** desde Wikipedia.
-- **Galería de grabados**: trece imágenes de dominio público (Melencolia I, el grabado Flammarion, Khunrath, Fludd, la Atalanta fugiens, el Splendor Solis, el Rosarium, la Mónada de Dee, el Bafomet de Lévi, Michelspacher y el rollo de Ripley), con lectura en tres niveles, ampliación y lectura en voz alta.
+- **Galería de grabados**: 28 imágenes de dominio público en cinco temas (alquimia, cosmos y astrología, cábala y magia, hermetismo y rosacruces, arte y tarot), de Melencolia I y el Hermes de Siena al Splendor Solis, el árbol de las sefirot de Ricius, Arcimboldo, Blake o Hilma af Klint, con lectura en tres niveles, ampliación y lectura en voz alta. Cinco grabados tienen puntos de detalle que se tocan para descubrir cada símbolo, y las fichas, las crónicas y la sección de Hermes muestran sus ilustraciones.
 - **Audioguías y examen**: cada itinerario se puede escuchar y termina con un examen de ocho preguntas y un diploma descargable.
 - **Una página por ficha**: 404 páginas estáticas (`f/`) con su imagen para compartir (`og/`), datos estructurados, `sitemap.xml` y `robots.txt`, para que los buscadores y las redes muestren cada figura, lugar, carta o texto.
 - **Inglés**: con la interfaz en inglés, las fichas cargan el resumen de la Wikipedia inglesa y todas las secciones tienen su descripción traducida.
