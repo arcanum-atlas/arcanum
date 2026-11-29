@@ -21,12 +21,14 @@ def main():
     sobrantes = sorted({p.stem for p in (RAIZ / "js").glob("*.js")} - set(ORDEN))
     if sobrantes: sys.exit(f"Hay scripts sin incluir en ORDEN: {', '.join(sobrantes)}")
     cuerpo = '"use strict";\n/* ARCANUM · archivo generado por tools/build.py: no lo edites a mano, edita js/ */' + "".join(partes)
-    h = hashlib.sha1(cuerpo.encode()).hexdigest()[:10]
+    css = leer(RAIZ / "css" / "app.css")
+    h = hashlib.sha1((cuerpo + css).encode()).hexdigest()[:10]
     (RAIZ / "dist").mkdir(exist_ok=True)
     (RAIZ / "dist" / "arcanum.js").write_text(cuerpo, encoding="utf8", newline="\n")
 
     idx = RAIZ / "index.html"; s = leer(idx)
     bloque = f'<!-- js -->\n<script src="dist/arcanum.js?v={h}"></script>\n<script>if (/[?&]test=1/.test(location.search)){{ const t = document.createElement("script"); t.src = "tests/smoke.js?v={h}"; document.body.appendChild(t); }}</script>\n<!-- /js -->'
+    s = re.sub(r'href="css/app\.css(\?v=[^"]*)?"', f'href="css/app.css?v={h}"', s)
     s2, n = re.subn(r"<!-- js -->.*?<!-- /js -->", bloque, s, flags=re.S)
     if not n:
         s2, n = re.subn(r'(<script src="js/[^"]+"></script>\n?)+', bloque + "\n", s, count=1)
