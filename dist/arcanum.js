@@ -335,8 +335,8 @@ function drawMap(){
     ctx.strokeText(lb.t, lb.x, lb.y); ctx.fillText(lb.t, lb.x, lb.y);
   }
 }
-function pickMap(sx, sy){
-  let best = null, bd = 14 * 14;
+function pickMap(sx, sy, dedo){
+  let best = null, bd = dedo ? 22 * 22 : 14 * 14;
   for (const l of mapPlaces()){
     const [x, y] = toS(mx(l.lon), my(l.lat)); const d = (x-sx)**2 + (y-sy)**2;
     if (d < bd){ bd = d; best = {k:"l", id:l.id}; }
@@ -468,11 +468,11 @@ function drawGraph(){
   }
   ctx.globalAlpha = 1; ctx.textAlign = "left";
 }
-function pickGraph(sx, sy){
+function pickGraph(sx, sy, dedo){
   let best = null, bd = Infinity;
   for (const n of G.nodes){
     if (!gVisible(n)) continue;
-    const [x, y] = gS(n.x, n.y), r = n.r * Math.max(.6, Math.min(G.k, 1.8)) + 4;
+    const [x, y] = gS(n.x, n.y), r = n.r * Math.max(.6, Math.min(G.k, 1.8)) + (dedo ? 14 : 4);
     const d = (x-sx)**2 + (y-sy)**2;
     if (d < r*r && d < bd){ bd = d; best = n; }
   }
@@ -486,14 +486,23 @@ function centerNode(id){
 }
 
 /* ───────────── interacción en el lienzo ───────────── */
-const ptrs = new Map(); let pan = null, moved = false, pinch = null;
+const ptrs = new Map(); let pan = null, moved = false, pinch = null, gesto = false, p0 = null;
+// tolerancia antes de que un toque se convierta en arrastre: un dedo nunca está quieto del todo
+const umbral = e => e.pointerType === "touch" ? 10 : 4;
 cv.addEventListener("pointerdown", e => {
-  cv.setPointerCapture(e.pointerId);
-  ptrs.set(e.pointerId, [e.offsetX, e.offsetY]); moved = false;
-  if (ptrs.size === 2){ const [a, b] = [...ptrs.values()]; pinch = {d:Math.hypot(a[0]-b[0], a[1]-b[1]), z:S.view === "mapa" ? M.z : G.k}; pan = null; return; }
+  try { cv.setPointerCapture(e.pointerId); } catch {}
+  ptrs.set(e.pointerId, [e.offsetX, e.offsetY]);
+  if (ptrs.size === 1){ moved = false; gesto = false; p0 = [e.offsetX, e.offsetY]; }
+  if (ptrs.size >= 2){
+    // dos dedos: zoom. Nada de este gesto cuenta como toque, y se suelta cualquier nodo agarrado
+    gesto = true; moved = true; G.drag = null; pan = null;
+    const [a, b] = [...ptrs.values()];
+    pinch = {d:Math.hypot(a[0]-b[0], a[1]-b[1]) || 1, z:S.view === "mapa" ? M.z : G.k};
+    return;
+  }
   if (S.view === "red"){
-    const n = pickGraph(e.offsetX, e.offsetY);
-    if (n){ G.drag = {n}; reheat(.3); return; }
+    const n = pickGraph(e.offsetX, e.offsetY, e.pointerType === "touch");
+    if (n){ G.drag = {n, armado:false}; return; }
   }
   pan = {x:e.offsetX, y:e.offsetY, cx:M.cx, cy:M.cy, gx:G.x, gy:G.y};
   cv.classList.add("drag"); M.fly = null;
@@ -501,30 +510,40 @@ cv.addEventListener("pointerdown", e => {
 cv.addEventListener("pointermove", e => {
   const x = e.offsetX, y = e.offsetY;
   if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [x, y]);
-  if (pinch && ptrs.size === 2){
-    const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0]-b[0], a[1]-b[1]);
-    if (S.view === "mapa"){ M.z = pinch.z * d / pinch.d; clampMap(); } else G.k = Math.max(.25, Math.min(4, pinch.z * d / pinch.d));
+  if (pinch && ptrs.size >= 2){
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]), mx0 = (a[0] + b[0]) / 2, my0 = (a[1] + b[1]) / 2;
+    // el punto entre los dedos se queda quieto mientras se acerca o se aleja
+    if (S.view === "mapa"){ const [wx, wy] = toW(mx0, my0); M.z = pinch.z * d / pinch.d; clampMap(); M.fly = null; const [nx, ny] = toW(mx0, my0); M.cx += wx - nx; M.cy += wy - ny; clampMap(); }
+    else { const [wx, wy] = gW(mx0, my0); G.k = Math.max(.25, Math.min(4, pinch.z * d / pinch.d)); const [nx, ny] = gW(mx0, my0); G.x += nx - wx; G.y += ny - wy; }
     dirty = true; return;
   }
-  if (G.drag){ const [wx, wy] = gW(x, y); G.drag.n.x = wx; G.drag.n.y = wy; moved = true; reheat(.25); return; }
+  if (gesto) return;   // queda un dedo tras el zoom: se ignora hasta soltarlo
+  const lejos = p0 && Math.hypot(x - p0[0], y - p0[1]) > umbral(e);
+  if (G.drag){
+    if (!G.drag.armado){ if (!lejos) return; G.drag.armado = true; moved = true; reheat(.3); }
+    const [wx, wy] = gW(x, y); G.drag.n.x = wx; G.drag.n.y = wy; reheat(.25); return;
+  }
   if (pan){
+    if (!moved && !lejos) return;
+    moved = true;
     const dx = x - pan.x, dy = y - pan.y;
-    if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
     if (S.view === "mapa"){ M.cx = pan.cx - dx / msc(); M.cy = pan.cy - dy / msc(); clampMap(); }
     else { G.x = pan.gx + dx / G.k; G.y = pan.gy + dy / G.k; }
     dirty = true; return;
   }
-  hover(x, y);
+  if (e.pointerType !== "touch") hover(x, y);
 });
 const endPtr = e => {
   ptrs.delete(e.pointerId);
   if (ptrs.size < 2) pinch = null;
+  if (ptrs.size){ return; }               // aún quedan dedos en la pantalla
   const wasDrag = G.drag; G.drag = null;
-  if (!moved && e.type === "pointerup"){
-    if (S.view === "mapa"){ const h = pickMap(e.offsetX, e.offsetY); if (h) open(h.k, h.id); }
-    else if (S.view === "red"){ const n = wasDrag?.n || pickGraph(e.offsetX, e.offsetY); if (n) open("p", n.id); }
+  if (!moved && !gesto && e.type === "pointerup"){
+    const t = e.pointerType === "touch";
+    if (S.view === "mapa"){ const h = pickMap(e.offsetX, e.offsetY, t); if (h) open(h.k, h.id); }
+    else if (S.view === "red"){ const n = wasDrag?.n || pickGraph(e.offsetX, e.offsetY, t); if (n) open("p", n.id); }
   }
-  pan = null; cv.classList.remove("drag");
+  pan = null; gesto = false; cv.classList.remove("drag");
 };
 cv.addEventListener("pointerup", endPtr);
 cv.addEventListener("pointercancel", endPtr);
