@@ -5,7 +5,7 @@
 }
 
 :8787 {
-	@permitido header_regexp Origin ^(https://simonrovi-web\.github\.io|https?://localhost(:\d+)?|https?://127\.0\.0\.1(:\d+)?)$
+	@permitido header_regexp Origin ^(https://arcanum-atlas\.github\.io|https?://localhost(:\d+)?|https?://127\.0\.0\.1(:\d+)?)$
 
 	header @permitido {
 		Access-Control-Allow-Origin {http.request.header.Origin}

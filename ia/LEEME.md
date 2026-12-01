@@ -47,10 +47,10 @@ El «puente» (Caddy, puerto 8787) solo acepta peticiones de la web de ARCANUM y
 2. Permite que ARCANUM se conecte. En Windows, en PowerShell:
 
    ```
-   setx OLLAMA_ORIGINS "https://simonrovi-web.github.io"
+   setx OLLAMA_ORIGINS "https://arcanum-atlas.github.io"
    ```
 
-   En macOS: `launchctl setenv OLLAMA_ORIGINS "https://simonrovi-web.github.io"`. Después, cierra Ollama y vuelve a abrirlo.
+   En macOS: `launchctl setenv OLLAMA_ORIGINS "https://arcanum-atlas.github.io"`. Después, cierra Ollama y vuelve a abrirlo.
 3. Descarga un modelo: `ollama pull qwen3:8b`
 4. En ARCANUM, elige el motor **Ollama** con la dirección `http://localhost:11434`.
 

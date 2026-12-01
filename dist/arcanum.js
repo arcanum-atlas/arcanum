@@ -1,6 +1,6 @@
 "use strict";
 /* ARCANUM · archivo generado por tools/build.py: no lo edites a mano, edita js/ */
-const SITIO = {"web": "https://simonrovi-web.github.io/arcanum/", "repo": "https://github.com/simonrovi-web/arcanum"};
+const SITIO = {"web": "https://arcanum-atlas.github.io/arcanum/", "repo": "https://github.com/arcanum-atlas/arcanum"};
 const SITIO_CORTO = SITIO.web.replace(/^https?:\/\//, "").replace(/\/$/, "");
 /* ════════════════ js/simbolos.js ════════════════ */
 /* ARCANUM · símbolos dibujados en SVG (viewBox 0 0 100 100) */
