@@ -772,7 +772,7 @@ const RENDER = {
       <h3>Fuentes</h3><p>Cada ficha termina con sus <strong>fuentes</strong>: estudios académicos de referencia, fuentes primarias cuando las hay y el artículo de Wikipedia que se consulta en vivo. El panel <strong>Bibliografía</strong> reúne todas las referencias, con enlaces a WorldCat y Google Libros y la lista de fichas que cita cada una. Los vínculos y los hitos remiten a las fichas de sus figuras.</p>
       <h3>Obras</h3><p>El panel <strong>Cine, literatura, arte y música</strong> reúne películas, novelas, poemas, cómics, pinturas, barajas de tarot, discos y óperas marcados por estas ideas. Cada ficha explica la influencia, enlaza con sus figuras y ofrece dónde verla, leerla o escucharla: enlaces directos cuando la obra es de dominio público y plataformas legales en los demás casos.</p>
       <h3>Recorridos, tirada y sigilos</h3><p>Los <strong>recorridos guiados</strong> son viajes narrados por el mapa: la voz cuenta cada parada y el mapa vuela a la siguiente. La <strong>tirada de tarot</strong> baraja los arcanos mayores para leerlos como símbolos. El <strong>taller de sigilos</strong> recrea los métodos históricos de Agrippa y de Austin Osman Spare.</p>
-      <h3>Navegar</h3><p>El primer botón de la barra lateral abre el <strong>índice</strong> con todas las secciones agrupadas y un buscador (también con Ctrl + K). Las fichas tienen botones de <strong>atrás y adelante</strong> para recorrer lo que has ido abriendo. <strong>El cielo de hoy</strong> calcula en tu dispositivo la posición del Sol y la fase y el signo de la Luna.</p>
+      <h3>Navegar</h3><p>El primer botón de la barra lateral (en el teléfono, la pestaña <strong>Índice</strong>) abre el <strong>índice</strong> con todas las secciones agrupadas y un buscador (también con Ctrl + K). Las fichas tienen botones de <strong>atrás y adelante</strong> para recorrer lo que has ido abriendo. <strong>El cielo de hoy</strong> calcula en tu dispositivo la posición del Sol y la fase y el signo de la Luna.</p>
       <h3>Tarot y astrología</h3><p>El panel de <strong>tarot</strong> reúne los 78 arcanos (los menores con los decanatos y las figuras de la Golden Dawn), los mazos históricos, los manuales y la historia del tarot. El de <strong>astrología</strong> presenta signos, planetas, casas y aspectos en una rueda interactiva, con su historia, sus manuales y lo que dice hoy la ciencia.</p>
       <h3>Juegos y descubrimientos</h3><p><strong>Pon a prueba tu saber</strong> genera rondas de diez preguntas a partir del atlas (teclas 1–4 para responder). <strong>Tus correspondencias</strong> muestra, para una fecha de nacimiento, el signo, el planeta, los arcanos y las sefirot que le asignaba la tradición, como sistema simbólico histórico. Cada día, al abrir la app, aparece un <strong>hallazgo del día</strong>.</p>
       <h3>Escuchar</h3><p>Cada ficha y cada comparación se pueden <strong>escuchar</strong> con el botón del altavoz. Se leen con las voces en español del dispositivo, sin enviar nada fuera. El reproductor permite pausar, saltar de sección, cambiar la velocidad y la voz. El botón <strong>Aa</strong> agranda la letra de las fichas.</p>
@@ -3546,9 +3546,9 @@ function bienvenida(){
   const ir = [["recorridos", "Un recorrido narrado", "Viaja por el mapa con voz, de los herméticos a Crowley"], ["simbolos", "La sala de símbolos", "Qué significaba cada signo y para qué se usaba"], ["tirada", "Una tirada de tarot", "Baraja los 78 arcanos y destapa las cartas"], ["cielo", "El cielo de hoy", "La Luna y el Sol ahora mismo, con su simbolismo"], ["carta", "Tu carta natal", "Planetas y ascendente de tu nacimiento"], ["arbol", "El Árbol de la Vida", "Las sefirot y los 22 senderos, animados"]];
   document.body.insertAdjacentHTML("beforeend", `<div class="bv" id="bv" role="dialog" aria-modal="true" aria-labelledby="bvT"><div class="bv-in">
     <button class="x" id="bvX" aria-label="Cerrar">✕</button>
-    <span class="lb">BIENVENIDA</span><h2 id="bvT">ARCANUM, atlas de lo oculto</h2>
+    <h2 id="bvT">ARCANUM, atlas de lo oculto</h2>
     <p>Un mapa para explorar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó. Cada ficha cita sus fuentes y separa la historia documentada de la leyenda.</p>
-    <ul class="bv-t"><li><b>Mapa, red y cronología</b>, arriba: toca cualquier punto para abrir su ficha.</li><li><b>El primer botón</b> de la barra abre el índice de todas las secciones (en el ordenador, también <b>Ctrl + K</b>).</li><li>Las fichas se pueden <b>escuchar</b>, guardar en tu <b>cuaderno</b> y compartir.</li></ul>
+    <ul class="bv-t">${matchMedia("(max-width: 820px)").matches ? `<li><b>Mapa, Red y Tiempo</b>, en la barra de abajo: toca cualquier punto para abrir su ficha y arrastra la ficha para ampliarla o cerrarla.</li><li><b>Índice</b> reúne todas las secciones, y la lupa de arriba busca en todo el atlas.</li>` : `<li><b>Mapa, red y cronología</b>, arriba: toca cualquier punto para abrir su ficha.</li><li><b>El primer botón</b> de la barra abre el índice de todas las secciones (también con <b>Ctrl + K</b>).</li>`}<li>Las fichas se pueden <b>escuchar</b>, guardar en tu <b>cuaderno</b> y compartir.</li></ul>
     <div class="bv-g">${ir.map(([id, t, d]) => `<button data-bv="${id}"><span class="ix-i"><svg viewBox="0 0 24 24">${ICON[id] || ""}</svg></span><span><b>${t}</b><i>${d}</i></span></button>`).join("")}</div>
     <div class="bv-a"><button class="btn pri" id="bvGo">EMPEZAR A EXPLORAR</button><button class="btn" id="bvIdx">VER TODAS LAS SECCIONES</button></div></div></div>`);
   const bye = () => { localStorage.setItem("arcanum.bienv", "1"); $("#bv")?.remove(); };
@@ -7084,3 +7084,94 @@ RENDER.viajes = renderViajes;
 (() => { const g = GRUPOS.find(g => g[1].includes("lugares")); if (g) g[1].splice(g[1].indexOf("lugares") + 1, 0, "viajes"); })();
 const _insignias7 = insignias;
 insignias = function(){ const ins = _insignias7(); ins.push(["Trotamundos", "Sigue tres viajes de los magos", Object.keys(PROG.usos).filter(k => k.startsWith("viaje:")).length >= 3, "✈"]); return ins; };
+
+/* ════════════════ js/movil.js ════════════════ */
+/* ARCANUM · interfaz para teléfono: cabecera compacta, barra de pestañas inferior y paneles como hojas deslizables.
+   Se carga al final. Todo lo visual está en css/app.css, bajo «interfaz de teléfono». */
+"use strict";
+
+const MOVIL = matchMedia("(max-width: 820px)");
+// secciones que acompañan al mapa: se abren a media altura para que el mapa siga a la vista
+const MEDIA_SECC = new Set(["viajes", "lugares", "visita", "recorridos"]);
+
+const TABS = [
+  ["mapa", "Mapa", '<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>'],
+  ["red", "Red", '<circle cx="5.5" cy="6" r="2.2"/><circle cx="18.5" cy="7.5" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.5 7l9 .4M6.6 8l4.4 8M17.4 9.4L13 16.2"/>'],
+  ["crono", "Tiempo", '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>'],
+  ["todo", "Índice", '<rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/>'],
+  ["cuaderno", "Cuaderno", '<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 12h6"/>']
+];
+
+function tabActiva(){
+  const ix = $("#idx"); if (ix && !ix.hidden) return "todo";
+  if (S.panel === "cuaderno") return "cuaderno";
+  return S.view;
+}
+function tabSync(){
+  const a = tabActiva();
+  document.querySelectorAll("#tabs button").forEach(b => { const on = b.dataset.t === a; b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "page" : "false"); });
+}
+// cierra todo lo que tapa el mapa: paneles, fichas y salas
+function despejar(){
+  if (S.panel) closePanel();
+  if (!$("#dossier").hidden) $("#dsX").click();
+  ["#idx", "#sala", "#arbolV", "#cmpV"].forEach(s => { const el = $(s); if (el && !el.hidden) (s === "#idx" ? closeIdx() : $(s + " .x")?.click()); });
+}
+
+(() => {
+  // barra de pestañas
+  $("#app").insertAdjacentHTML("beforeend", `<nav class="tabs" id="tabs" aria-label="Navegación principal">${TABS.map(([t, n, ic]) => `<button data-t="${t}"><span class="tb-i"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${t === "cuaderno" ? '<span class="badge" id="tbBadge" hidden></span>' : ""}</span><span class="tb-n">${n}</span></button>`).join("")}</nav>`);
+  $("#tabs").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return; const t = b.dataset.t;
+    document.body.classList.remove("busca");
+    if (t === "todo") { if ($("#idx").hidden){ despejar(); openIdx(); } else closeIdx(); }
+    else if (t === "cuaderno") { if (S.panel === "cuaderno") closePanel(); else { despejar(); togglePanel("cuaderno", true); } }
+    else { despejar(); if (S.view !== t) setView(t); }
+    tabSync();
+  });
+
+  // buscador plegable en la cabecera
+  $(".hud").insertAdjacentHTML("beforeend", `<button class="hb-q" id="hbQ" aria-label="Buscar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="hb-x"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`);
+  const q = $("#gq"), hb = $("#hbQ");
+  const busca = on => { document.body.classList.toggle("busca", on); hb.setAttribute("aria-expanded", on); hb.setAttribute("aria-label", on ? "Cerrar la búsqueda" : "Buscar"); if (on) setTimeout(() => q.focus(), 20); else { q.blur(); $("#gres").hidden = true; } };
+  hb.addEventListener("click", () => busca(!document.body.classList.contains("busca")));
+  q.addEventListener("keydown", e => { if (e.key === "Escape") busca(false); });
+  $("#gres").addEventListener("click", () => setTimeout(() => busca(false), 50));
+
+  // el globo del cuaderno también en la pestaña
+  const nb = $("#nbBadge"), tb = $("#tbBadge");
+  if (nb && tb) new MutationObserver(() => { tb.hidden = nb.hidden; tb.textContent = nb.textContent; }).observe(nb, {attributes:true, childList:true, characterData:true, subtree:true});
+
+  // hojas deslizables: arrastra la cabecera para ampliar, reducir o cerrar
+  const hoja = (el, cerrar) => {
+    const h = el.querySelector(".ph"); let y0 = null, dy = 0;
+    h.insertAdjacentHTML("afterbegin", `<button class="ph-g" aria-label="Ampliar o reducir el panel"></button>`);
+    h.querySelector(".ph-g").addEventListener("click", e => { e.stopPropagation(); el.classList.toggle("media"); dirty = true; });
+    h.addEventListener("pointerdown", e => { if (!MOVIL.matches || (e.target.closest("button,a,input") && !e.target.closest(".ph-g"))) return; y0 = e.clientY; dy = 0; el.style.transition = "none"; });
+    addEventListener("pointermove", e => { if (y0 == null) return; dy = e.clientY - y0; el.style.transform = `translateY(${Math.max(-40, dy)}px)`; });
+    addEventListener("pointerup", () => {
+      if (y0 == null) return; y0 = null; el.style.transition = ""; el.style.transform = "";
+      if (dy > 90) { if (el.classList.contains("media")) cerrar(); else el.classList.add("media"); }
+      else if (dy < -50) el.classList.remove("media");
+      dirty = true;
+    });
+  };
+  hoja($("#panel"), () => closePanel());
+  hoja($("#dossier"), () => $("#dsX").click());
+
+  // mantener la pestaña activa al día
+  const _setView = setView; setView = function(v){ _setView(v); tabSync(); };
+  const _openIdx = openIdx; openIdx = function(){ _openIdx(); tabSync(); if (MOVIL.matches) setTimeout(() => $("#idxQ")?.blur(), 40); };
+  const _closeIdx = closeIdx; closeIdx = function(){ _closeIdx(); tabSync(); };
+  const _toggleM = togglePanel; togglePanel = function(p, force){ $("#panel").classList.toggle("media", MEDIA_SECC.has(p)); _toggleM(p, force); tabSync(); };
+  const _closeM = closePanel; closePanel = function(){ _closeM(); $("#panel").classList.remove("media"); tabSync(); };
+  const _openM = open; open = function(k, id, fly){
+    const media = MOVIL.matches && S.view === "mapa" && k === "l";
+    $("#dossier").classList.toggle("media", media);
+    const r = _openM(k, id, fly);
+    // con la ficha a media altura, el lugar debe caer en la franja de mapa que queda a la vista
+    if (media && M.fly){ const arriba = $(".hud").getBoundingClientRect().bottom, vy = (arriba + innerHeight * .46) / 2, c = cv.getBoundingClientRect(); M.fly.y1 -= (vy - (c.top + c.bottom) / 2) / (Math.max(W, 600) * M.fly.z1); }
+    return r;
+  };
+  tabSync();
+})();
