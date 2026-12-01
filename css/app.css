@@ -1580,6 +1580,14 @@ body.rm .ct-mazo.anim .tir-back{animation:none}
 .vj-l li p{margin:4px 0 6px 24px;line-height:1.55}
 .vj-ctl{flex-wrap:wrap}
 
+/* ─── contadores de la cabecera como accesos ─── */
+button.met{cursor:pointer;text-align:right;transition:background-color .2s}
+button.met:hover{background:rgba(217,178,92,.08)}
+button.met:hover span{color:var(--txt-dim)}
+button.met:focus-visible{outline:1px solid var(--au);outline-offset:-1px}
+.ph > .vz svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ph > .vz:hover,.ph > .vz.on{color:var(--au-hi)}
+
 /* ─── instalar en el ordenador ─── */
 .hud-inst{flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line-2);color:var(--au-hi);font-size:11px;letter-spacing:.22em;transition:background-color .2s,border-color .2s}
 .hud-inst svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}

@@ -1,6 +1,6 @@
 /* ARCANUM · service worker
    Red primero para lo propio; sin conexión sirve la última copia. Lo externo (APIs, Wikipedia) no se toca. */
-const CACHE = "arcanum-da91c6ae44";
+const CACHE = "arcanum-e9696d2bcc";
 const BASE = ["./", "index.html", "css/app.css", "dist/arcanum.js", "manifest.webmanifest",
   "data/world.json", "data/personas.json", "data/vinculos.json", "data/lugares.json",
   "data/corrientes.json", "data/teorias.json", "data/cronologia.json", "data/tarot.json", "data/textos.json", "data/sefirot.json", "data/fuentes.json", "data/obras.json", "data/recorridos.json", "data/menores.json", "data/astrologia.json", "data/glosario.json", "data/significados.json", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-192.png", "icons/icon-maskable-512.png"];

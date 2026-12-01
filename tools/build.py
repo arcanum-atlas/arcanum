@@ -8,7 +8,7 @@ El orden importa, porque cada ampliación modifica funciones y tablas de las ant
 import hashlib, json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-ORDEN = ["simbolos", "app", "extra", "sala", "mas", "ia", "aprender", "cultura", "filosofia", "porque", "contenido", "galeria", "ilustra", "consulta", "viajes", "movil"]
+ORDEN = ["simbolos", "app", "extra", "sala", "mas", "ia", "aprender", "cultura", "filosofia", "porque", "contenido", "galeria", "ilustra", "consulta", "viajes", "movil", "accesos"]
 
 def leer(p): return p.read_text(encoding="utf8").replace("\r\n", "\n")
 
