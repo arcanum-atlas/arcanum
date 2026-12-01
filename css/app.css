@@ -1580,6 +1580,17 @@ body.rm .ct-mazo.anim .tir-back{animation:none}
 .vj-l li p{margin:4px 0 6px 24px;line-height:1.55}
 .vj-ctl{flex-wrap:wrap}
 
+/* ─── instalar en el ordenador ─── */
+.hud-inst{flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line-2);color:var(--au-hi);font-size:11px;letter-spacing:.22em;transition:background-color .2s,border-color .2s}
+.hud-inst svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hud-inst:hover{background:rgba(217,178,92,.12);border-color:var(--au)}
+.hud-inst:focus-visible{outline:1px solid var(--au);outline-offset:2px}
+.inst-p > p{margin-top:4px;font-size:12.5px;line-height:1.65;color:var(--txt-dim)}
+.inst-av{border:1px solid var(--line);padding:10px 12px;margin:4px 13px 10px}
+@media (min-width:821px){ .inst-bar{left:auto;right:16px;bottom:52px;width:min(400px,calc(100% - 32px))} }
+@media (max-width:1100px) and (min-width:821px){ .hud-inst span{display:none} .hud-inst{padding:7px 9px} }
+@media (max-width:1440px){ .mets .met:nth-child(n+4){display:none} }
+
 /* ═══════════════ INTERFAZ DE TELÉFONO ═══════════════
    Cabecera de una fila, barra de pestañas inferior con nombre y paneles como hojas que se arrastran. */
 .tabs,.hb-q,.ph-g{display:none}
@@ -1592,7 +1603,7 @@ body.rm .ct-mazo.anim .tir-back{animation:none}
   .brand{flex:1;min-width:0;gap:10px}
   .brand svg{width:28px;height:28px}
   .brand h1{font-size:21px;letter-spacing:.3em}
-  .views{display:none}
+  .views,.hud-inst{display:none!important}
   .gsearch{display:none;order:0;flex:1;flex-basis:auto}
   .hb-q{display:grid;place-items:center;flex:none;width:44px;height:44px;color:var(--txt-dim)}
   .hb-q svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}

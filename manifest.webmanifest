@@ -20,6 +20,10 @@
     {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
     {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ],
+  "screenshots": [
+    {"src": "icons/captura-ancha.webp", "sizes": "1024x700", "type": "image/webp", "form_factor": "wide", "label": "El mapa con la ficha de John Dee"},
+    {"src": "icons/captura-estrecha.webp", "sizes": "390x844", "type": "image/webp", "form_factor": "narrow", "label": "La ficha de John Dee en el teléfono"}
+  ],
   "shortcuts": [
     {"name": "Conversar con la IA", "short_name": "IA", "url": "./?app=1#ver=ia", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "Tirada de tarot", "short_name": "Tirada", "url": "./?app=1#ver=tirada", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},

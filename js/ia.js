@@ -14,26 +14,41 @@ async function instalar(){
   if (INST){ INST.prompt(); const r = await INST.userChoice; if (r.outcome === "accepted") INST = null; instUI(); return; }
   togglePanel("instalar", true);
 }
-function instUI(){ if (S.panel === "instalar") renderInstalar(); }
+function instUI(){
+  if (S.panel === "instalar") renderInstalar();
+  const b = $("#hudInst"); if (b) b.hidden = esApp() || localStorage.getItem("arcanum.inst") === "ok" && !INST;
+  if (INST && !matchMedia("(pointer: coarse)").matches) setTimeout(instBar, 1500);
+}
 function renderInstalar(){
-  const ok = esApp(), ios = esIOS(), and = esAndroid();
+  const ok = esApp(), ios = esIOS(), and = esAndroid(), pc = !ios && !and && !matchMedia("(pointer: coarse)").matches;
+  const mac = /Macintosh/.test(navigator.userAgent), firefox = /Firefox\//.test(navigator.userAgent), safari = /Safari\//.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent);
+  const bloquePC = `<div class="grp"><span>EN EL ORDENADOR</span></div>
+    <div class="pad2 inst">
+      <div class="inst-p"><b>Windows, macOS, Linux o ChromeOS con Chrome o Edge</b><ol><li>Abre <code>${SITIO_CORTO}</code>.</li><li>Pulsa <b>Instalar ARCANUM</b> en esta sección o en la cabecera, o el icono de instalar <span class="ios-sh" aria-hidden="true">⊕</span> a la derecha de la barra de direcciones.</li><li>Confirma. ARCANUM se abre en su propia ventana y queda en el menú Inicio, el escritorio o el Dock, y en Windows puedes anclarla a la barra de tareas.</li></ol></div>
+      <div class="inst-p"><b>Mac con Safari 17 o posterior</b><ol><li>Abre la página en Safari.</li><li>Menú <b>Archivo</b> → <b>Añadir al Dock</b>.</li></ol></div>
+      <div class="inst-p"><b>Firefox</b><p>Firefox para ordenador no instala aplicaciones web: abre ARCANUM en Chrome o Edge para instalarla.</p></div>
+      <p class="hint">Para desinstalarla: en la ventana de la app, menú <b>⋮</b> → <b>Desinstalar ARCANUM</b>; en el Mac, quítala del Dock y de la carpeta Aplicaciones.</p>
+    </div>`;
+  const avisoPC = pc && !ok && !INST ? `<p class="hint inst-av">${firefox ? "Estás en Firefox, que no instala aplicaciones web en el ordenador: abre esta página en Chrome o Edge." : safari && mac ? "En Safari: menú Archivo → Añadir al Dock." : "Si no ves el botón de instalar, mira el icono a la derecha de la barra de direcciones o el menú del navegador. Si ya la instalaste, ábrela desde el menú Inicio o el escritorio."}</p>` : "";
   $("#panelB").innerHTML = `<p class="hint">ARCANUM es una aplicación web: se instala desde el navegador, ocupa muy poco (unos 3 MB), se abre a pantalla completa con su propio icono y funciona sin conexión con todo lo que ya hayas visitado. No pasa por ninguna tienda de aplicaciones.</p>
     ${ok ? `<div class="nat-hero"><span class="lb">ESTADO</span><h3>✓ Ya la estás usando como app</h3><p>Se actualiza sola cada vez que la abres con conexión.</p></div>` :
-      INST ? `<div class="ds-acts tir-acts"><button class="btn pri" id="instGo">INSTALAR ARCANUM</button></div>` : ""}
+      INST ? `<div class="ds-acts tir-acts"><button class="btn pri" id="instGo">INSTALAR ARCANUM</button></div>` : avisoPC}
+    ${pc ? bloquePC : ""}
     <div class="grp"><span>${ios ? "EN TU IPHONE O IPAD" : and ? "EN TU ANDROID" : "EN EL TELÉFONO"}</span></div>
     <div class="pad2 inst">
       ${!ios ? `<div class="inst-p"><b>Android (Chrome, Edge, Samsung Internet)</b><ol><li>Abre <code>${SITIO_CORTO}</code>.</li><li>Toca el botón <b>Instalar ARCANUM</b> de esta sección o, si no aparece, el menú <b>⋮</b> → <b>Instalar aplicación</b> (o «Añadir a pantalla de inicio»).</li><li>Confirma. El icono aparecerá junto a tus otras apps.</li></ol></div>` : ""}
       <div class="inst-p"><b>iPhone y iPad (Safari)</b><ol><li>Abre la página en <b>Safari</b> (en iOS 16.4 o posterior también sirven Chrome y Edge).</li><li>Toca el botón <b>Compartir</b> <span class="ios-sh" aria-hidden="true">⬆︎</span>.</li><li>Elige <b>Añadir a pantalla de inicio</b> y luego <b>Añadir</b>.</li></ol></div>
-      ${ios ? "" : `<div class="inst-p"><b>Ordenador (Chrome o Edge)</b><ol><li>Pulsa el icono de instalar que aparece a la derecha de la barra de direcciones, o el menú → <b>Instalar ARCANUM</b>.</li></ol></div>`}
     </div>
+    ${pc || ios || and ? "" : bloquePC}
     <div class="grp"><span>QUÉ FUNCIONA SIN CONEXIÓN</span></div>
     <p class="hint">El atlas, las fichas, el tarot, las tiradas, la astrología, el I Ching, las runas, los textos y tus notas. Necesitan internet la búsqueda en la web, los resúmenes en vivo de Wikipedia, las imágenes de los mazos y la IA (salvo el modelo descargado en el navegador).</p>
     <div class="grp"><span>ACCESOS DIRECTOS</span></div>
-    <p class="hint">Si mantienes pulsado el icono de la app en Android o en el ordenador, aparecen accesos directos a la IA, la tirada, el cielo de hoy y el significado de las cartas.</p>`;
+    <p class="hint">Si mantienes pulsado el icono de la app en Android, o haces clic derecho en él en el ordenador, aparecen accesos directos a la IA, la tirada, el cielo de hoy y el significado de las cartas.</p>`;
   $("#instGo") && ($("#instGo").onclick = instalar);
 }
 function instBar(){
-  if (esApp() || !matchMedia("(pointer: coarse)").matches || !localStorage.getItem("arcanum.bienv")) return;
+  if (esApp() || !localStorage.getItem("arcanum.bienv") || $("#instBar")) return;
+  if (!matchMedia("(pointer: coarse)").matches && !INST) return;   // en el ordenador, solo si el navegador puede instalarla
   const t = +localStorage.getItem("arcanum.instNo") || 0; if (Date.now() - t < 14 * 864e5) return;
   document.body.insertAdjacentHTML("beforeend", `<div class="inst-bar" id="instBar" role="dialog" aria-label="Instalar ARCANUM"><img src="icons/icon-192.png" alt=""><span><b>Instala ARCANUM</b><i>A pantalla completa y sin conexión</i></span><button class="btn pri" id="instB">INSTALAR</button><button class="x" id="instX" aria-label="Ahora no">✕</button></div>`);
   $("#instB").onclick = () => { $("#instBar")?.remove(); instalar(); };
@@ -480,14 +495,14 @@ insignias = function(){
 };
 
 /* ═══════════════ COHERENCIA: ÍNDICE, RAÍL, ACERCA ═══════════════ */
-const NUEVAS2 = [["significados", "SIGNIFICADO DE LAS CARTAS"], ["psicomagia", "PSICOMAGIA"], ["ia", "CONVERSA CON LA IA"], ["clases", "CLASES DE INVESTIGACIÓN"], ["instalar", "INSTALAR EN EL TELÉFONO"]];
-Object.assign(EN, {"SIGNIFICADO DE LAS CARTAS":"CARD MEANINGS", "PSICOMAGIA":"PSYCHOMAGIC", "CONVERSA CON LA IA":"TALK WITH THE AI", "CLASES DE INVESTIGACIÓN":"RESEARCH CLASSES", "INSTALAR EN EL TELÉFONO":"INSTALL ON YOUR PHONE",
+const NUEVAS2 = [["significados", "SIGNIFICADO DE LAS CARTAS"], ["psicomagia", "PSICOMAGIA"], ["ia", "CONVERSA CON LA IA"], ["clases", "CLASES DE INVESTIGACIÓN"], ["instalar", "INSTALAR LA APP"]];
+Object.assign(EN, {"SIGNIFICADO DE LAS CARTAS":"CARD MEANINGS", "PSICOMAGIA":"PSYCHOMAGIC", "CONVERSA CON LA IA":"TALK WITH THE AI", "CLASES DE INVESTIGACIÓN":"RESEARCH CLASSES", "INSTALAR LA APP":"INSTALL THE APP",
   "ENVIAR":"SEND", "DETENER":"STOP", "PREGUNTAR A LA IA":"ASK THE AI", "PRACTICAR CON LA IA":"PRACTISE WITH THE AI", "MARCAR COMO COMPLETADA":"MARK AS DONE", "INSTALAR ARCANUM":"INSTALL ARCANUM", "INSTALAR":"INSTALL",
   "QUÉ SIGNIFICA HOY":"WHAT IT MEANS TODAY", "Al derecho":"Upright", "Invertida":"Reversed", "En el amor":"In love", "En el trabajo":"At work", "Consejo":"Advice", "FUENTES":"SOURCES", "FICHAS CONSULTADAS":"ENTRIES CONSULTED",
   "Explorar":"Explore", "Saberes":"Knowledge", "Tarot":"Tarot", "Cielo y tiempo":"Sky and time", "Oráculos y prácticas":"Oracles and practices", "Textos y obras":"Texts and works", "Aprender":"Learn", "Herramientas":"Tools"});
 SECC.push(...NUEVAS2.map(([id, t]) => [id, PREF.lang === "en" && EN[t] ? EN[t] : t]));
 Object.assign(DESC, {significados:"Las 78 cartas: al derecho, invertidas, en el amor, el trabajo y un consejo", psicomagia:"Los actos simbólicos de Jodorowsky: origen, método y crítica",
-  ia:"Pregunta y conversa sobre el esoterismo con un modelo abierto", clases:"Siete clases para investigar con método, con la IA como tutora", instalar:"Llévate ARCANUM como app, con icono y sin conexión"});
+  ia:"Pregunta y conversa sobre el esoterismo con un modelo abierto", clases:"Siete clases para investigar con método, con la IA como tutora", instalar:"ARCANUM como app en el teléfono o el ordenador, con icono y sin conexión"});
 Object.assign(ICON, {
   significados:'<rect x="5" y="3" width="11" height="17" rx="1"/><path d="M8.5 8h4M8.5 11h4M8.5 14h2.5"/><path d="M18 6.5l2 .5-3.5 14-5-1.3"/>',
   psicomagia:'<path d="M12 3a6 6 0 0 1 6 6c0 4-3 5-3 8H9c0-3-3-4-3-8a6 6 0 0 1 6-6z"/><path d="M9.5 20.5h5M12 9v4M10 11h4"/>',
@@ -531,6 +546,9 @@ bindUI = function(){
   _bindUI4();
   fetch("data/significados.json").then(r => r.json()).then(s => { D.sig = s; if (S.panel === "significados") renderSignificados(); }).catch(() => {});
   setTimeout(instBar, 2500);
+  $(".hud").insertAdjacentHTML("beforeend", `<button class="hud-inst" id="hudInst" aria-label="Instalar ARCANUM en este ordenador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>INSTALAR</span></button>`);
+  $("#hudInst").onclick = instalar;
+  instUI();
   if (S.panel === "ia") iaComprobar();
 };
 const _renderIA0 = renderIA;
