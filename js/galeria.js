@@ -201,7 +201,7 @@ function diploma(cv, nombre, it, ok, n){
   x.fillStyle = claro; x.font = "600 52px 'Cormorant Garamond', Georgia, serif"; x.fillText("«" + it + "»", W / 2, 730);
   x.fillStyle = tinta; x.font = "26px 'Cormorant Garamond', Georgia, serif"; x.fillText(`y ha superado su examen con ${ok} de ${n} aciertos`, W / 2, 800);
   const f = new Date().toLocaleDateString("es", {day:"numeric", month:"long", year:"numeric"});
-  x.fillStyle = "#a99d84"; x.font = "22px 'IBM Plex Mono', monospace"; x.fillText(f.toUpperCase(), W / 2, 930); x.fillText("SIMONROVI-WEB.GITHUB.IO/ARCANUM", W / 2, 970);
+  x.fillStyle = "#a99d84"; x.font = "22px 'IBM Plex Mono', monospace"; x.fillText(f.toUpperCase(), W / 2, 930); x.fillText(SITIO_CORTO.toUpperCase(), W / 2, 970);
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */

@@ -5,7 +5,7 @@ Uso (desde la carpeta del proyecto):  python tools/build.py
 Los archivos de js/ son la fuente: se editan allí y después se ejecuta este script.
 El orden importa, porque cada ampliación modifica funciones y tablas de las anteriores.
 """
-import hashlib, pathlib, re, sys
+import hashlib, json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 ORDEN = ["simbolos", "app", "extra", "sala", "mas", "ia", "aprender", "cultura", "filosofia", "porque", "contenido", "galeria", "ilustra", "consulta", "viajes", "movil"]
@@ -20,7 +20,8 @@ def main():
         partes.append(f"\n/* ════════════════ js/{n}.js ════════════════ */\n" + leer(f).strip() + "\n")
     sobrantes = sorted({p.stem for p in (RAIZ / "js").glob("*.js")} - set(ORDEN))
     if sobrantes: sys.exit(f"Hay scripts sin incluir en ORDEN: {', '.join(sobrantes)}")
-    cuerpo = '"use strict";\n/* ARCANUM · archivo generado por tools/build.py: no lo edites a mano, edita js/ */' + "".join(partes)
+    sitio = json.loads(leer(RAIZ / "sitio.json"))
+    cuerpo = '"use strict";\n/* ARCANUM · archivo generado por tools/build.py: no lo edites a mano, edita js/ */\n' + f"const SITIO = {json.dumps(sitio, ensure_ascii=False)};\n" + 'const SITIO_CORTO = SITIO.web.replace(/^https?:\\/\\//, "").replace(/\\/$/, "");' + "".join(partes)
     css = leer(RAIZ / "css" / "app.css")
     h = hashlib.sha1((cuerpo + css).encode()).hexdigest()[:10]
     (RAIZ / "dist").mkdir(exist_ok=True)
@@ -29,6 +30,9 @@ def main():
     idx = RAIZ / "index.html"; s = leer(idx)
     bloque = f'<!-- js -->\n<script src="dist/arcanum.js?v={h}"></script>\n<script>if (/[?&]test=1/.test(location.search)){{ const t = document.createElement("script"); t.src = "tests/smoke.js?v={h}"; document.body.appendChild(t); }}</script>\n<!-- /js -->'
     s = re.sub(r'href="css/app\.css(\?v=[^"]*)?"', f'href="css/app.css?v={h}"', s)
+    # la dirección pública sale de sitio.json
+    s = re.sub(r'(<meta property="og:url" content=")[^"]*"', lambda m: m.group(1) + sitio["web"] + '"', s)
+    s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"', lambda m: m.group(1) + sitio["web"] + 'icons/og.png"', s)
     s2, n = re.subn(r"<!-- js -->.*?<!-- /js -->", bloque, s, flags=re.S)
     if not n:
         s2, n = re.subn(r'(<script src="js/[^"]+"></script>\n?)+', bloque + "\n", s, count=1)

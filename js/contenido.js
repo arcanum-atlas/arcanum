@@ -3,7 +3,7 @@
 "use strict";
 
 /* ═══════════════ RIGOR: AVISAR DE UN ERROR Y MÉTODO ═══════════════ */
-const REPO = "https://github.com/simonrovi-web/arcanum";
+const REPO = SITIO.repo;
 function urlError(k, id, titulo){
   const t = `Error en la ficha «${titulo}» (${k}:${id})`;
   const b = `Ficha: ${titulo}\nEnlace: ${location.origin}${location.pathname}#${k}=${id}\n\n¿Qué dato es incorrecto?\n\n¿Cuál sería el correcto y en qué fuente se apoya?\n`;

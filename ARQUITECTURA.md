@@ -64,3 +64,7 @@ Todo lo personal se guarda en `localStorage` del navegador, con el prefijo `arca
 ## IA local
 
 La carpeta `ia/` contiene un `docker-compose.yml` con Ollama, Perplexica y un puente Caddy que añade las cabeceras CORS. Véase `ia/LEEME.md`.
+
+## Dirección pública
+
+`sitio.json` guarda la dirección de la web (`web`) y la del repositorio (`repo`). `tools/build.py` la inyecta en el script como `SITIO` (y `SITIO_CORTO`, sin protocolo), y la usa para los metadatos de `index.html`; `tools/paginas.py` la usa para las páginas de `f/`, el sitemap y el robots. Para mudar ARCANUM a otro dominio basta con cambiar `sitio.json` y ejecutar `python tools/build.py`. Fuera de ese flujo quedan `ia/LEEME.md` e `ia/Caddyfile`, que nombran el origen permitido para Ollama.

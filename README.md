@@ -1,6 +1,6 @@
 # ARCANUM
 
-**Atlas de investigación del ocultismo.** Un visor a pantalla completa para estudiar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó. Es proyecto hermano de [NEREO](https://github.com/simonrovi-web/nereo).
+**Atlas de investigación del ocultismo.** Un visor a pantalla completa para estudiar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó.
 
 🜍 **App en vivo:** https://simonrovi-web.github.io/arcanum/
 

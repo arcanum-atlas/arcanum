@@ -173,7 +173,7 @@ async function consultaImagen(){
   x.fillStyle = gris; x.font = "18px 'IBM Plex Mono', monospace"; x.fillText("EL CONSEJO DE LA TIRADA", W2 / 2, y);
   x.fillStyle = claro; x.font = "italic 36px 'Cormorant Garamond', Georgia, serif"; const pal = L.consejo.s.c.split(" "), lin = [""]; pal.forEach(w => { const t = (lin[lin.length - 1] + " " + w).trim(); if (x.measureText(t).width > W2 - 200) lin.push(w); else lin[lin.length - 1] = t; });
   lin.slice(0, 3).forEach((l, k) => x.fillText(l, W2 / 2, y + 50 + k * 44));
-  x.fillStyle = gris; x.font = "18px 'IBM Plex Mono', monospace"; x.fillText("ARCANUM · SIMONROVI-WEB.GITHUB.IO/ARCANUM", W2 / 2, H2 - 70);
+  x.fillStyle = gris; x.font = "18px 'IBM Plex Mono', monospace"; x.fillText("ARCANUM · " + SITIO_CORTO.toUpperCase(), W2 / 2, H2 - 70);
   return new Promise(ok => cv.toBlob(ok, "image/png"));
 }
 const _renderConsulta = renderConsulta;

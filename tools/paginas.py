@@ -7,7 +7,7 @@ Las imágenes solo se regeneran si cambia su texto.
 import hashlib, html, json, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-BASE = "https://simonrovi-web.github.io/arcanum/"
+BASE = json.loads((RAIZ / "sitio.json").read_text(encoding="utf8"))["web"]   # dirección pública, en sitio.json
 FUENTES = pathlib.Path("C:/Windows/Fonts")
 
 def cargar(n): return json.loads((RAIZ / "data" / f"{n}.json").read_text(encoding="utf8"))

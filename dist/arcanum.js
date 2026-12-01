@@ -1,5 +1,7 @@
 "use strict";
 /* ARCANUM · archivo generado por tools/build.py: no lo edites a mano, edita js/ */
+const SITIO = {"web": "https://simonrovi-web.github.io/arcanum/", "repo": "https://github.com/simonrovi-web/arcanum"};
+const SITIO_CORTO = SITIO.web.replace(/^https?:\/\//, "").replace(/\/$/, "");
 /* ════════════════ js/simbolos.js ════════════════ */
 /* ARCANUM · símbolos dibujados en SVG (viewBox 0 0 100 100) */
 (function(){
@@ -4634,7 +4636,7 @@ function renderInstalar(){
       INST ? `<div class="ds-acts tir-acts"><button class="btn pri" id="instGo">INSTALAR ARCANUM</button></div>` : ""}
     <div class="grp"><span>${ios ? "EN TU IPHONE O IPAD" : and ? "EN TU ANDROID" : "EN EL TELÉFONO"}</span></div>
     <div class="pad2 inst">
-      ${!ios ? `<div class="inst-p"><b>Android (Chrome, Edge, Samsung Internet)</b><ol><li>Abre <code>simonrovi-web.github.io/arcanum</code>.</li><li>Toca el botón <b>Instalar ARCANUM</b> de esta sección o, si no aparece, el menú <b>⋮</b> → <b>Instalar aplicación</b> (o «Añadir a pantalla de inicio»).</li><li>Confirma. El icono aparecerá junto a tus otras apps.</li></ol></div>` : ""}
+      ${!ios ? `<div class="inst-p"><b>Android (Chrome, Edge, Samsung Internet)</b><ol><li>Abre <code>${SITIO_CORTO}</code>.</li><li>Toca el botón <b>Instalar ARCANUM</b> de esta sección o, si no aparece, el menú <b>⋮</b> → <b>Instalar aplicación</b> (o «Añadir a pantalla de inicio»).</li><li>Confirma. El icono aparecerá junto a tus otras apps.</li></ol></div>` : ""}
       <div class="inst-p"><b>iPhone y iPad (Safari)</b><ol><li>Abre la página en <b>Safari</b> (en iOS 16.4 o posterior también sirven Chrome y Edge).</li><li>Toca el botón <b>Compartir</b> <span class="ios-sh" aria-hidden="true">⬆︎</span>.</li><li>Elige <b>Añadir a pantalla de inicio</b> y luego <b>Añadir</b>.</li></ol></div>
       ${ios ? "" : `<div class="inst-p"><b>Ordenador (Chrome o Edge)</b><ol><li>Pulsa el icono de instalar que aparece a la derecha de la barra de direcciones, o el menú → <b>Instalar ARCANUM</b>.</li></ol></div>`}
     </div>
@@ -4850,7 +4852,7 @@ function renderIA(){
     if (b.dataset.nuevo){ if (IAX.busy) iaParar(); CHAT.length = 0; chatSave(); renderIA(); return; }
     if (b.dataset.exp){ descargar(new Blob(["# Conversación con la IA · ARCANUM\n\n" + CHAT.map(m => (m.r === "user" ? "**Pregunta:** " : "**Respuesta:** ") + m.t + (m.src?.length ? "\n\nFuentes:\n" + m.src.map(s => "- " + s.u).join("\n") : "")).join("\n\n")], {type:"text/markdown"}), "conversacion-arcanum.md"); return; }
     if (b.dataset.sec){ togglePanel(b.dataset.sec, true); return; }
-    if (b.dataset.guia){ window.open("https://github.com/simonrovi-web/arcanum/blob/main/ia/LEEME.md", "_blank", "noopener"); return; }
+    if (b.dataset.guia){ window.open(SITIO.repo + "/blob/main/ia/LEEME.md", "_blank", "noopener"); return; }
     if (b.dataset.tutoff){ IA.tutor = null; renderIA(); return; }
     if (b.dataset.test){ iaComprobar(true); return; }
     if (b.dataset.wl){ wlCargar().catch(() => {}); return; }
@@ -6044,7 +6046,7 @@ ITIN.find(x => x[0] === "metodo")?.[3].unshift(["¿Por qué estos saberes?", "se
 "use strict";
 
 /* ═══════════════ RIGOR: AVISAR DE UN ERROR Y MÉTODO ═══════════════ */
-const REPO = "https://github.com/simonrovi-web/arcanum";
+const REPO = SITIO.repo;
 function urlError(k, id, titulo){
   const t = `Error en la ficha «${titulo}» (${k}:${id})`;
   const b = `Ficha: ${titulo}\nEnlace: ${location.origin}${location.pathname}#${k}=${id}\n\n¿Qué dato es incorrecto?\n\n¿Cuál sería el correcto y en qué fuente se apoya?\n`;
@@ -6394,7 +6396,7 @@ function diploma(cv, nombre, it, ok, n){
   x.fillStyle = claro; x.font = "600 52px 'Cormorant Garamond', Georgia, serif"; x.fillText("«" + it + "»", W / 2, 730);
   x.fillStyle = tinta; x.font = "26px 'Cormorant Garamond', Georgia, serif"; x.fillText(`y ha superado su examen con ${ok} de ${n} aciertos`, W / 2, 800);
   const f = new Date().toLocaleDateString("es", {day:"numeric", month:"long", year:"numeric"});
-  x.fillStyle = "#a99d84"; x.font = "22px 'IBM Plex Mono', monospace"; x.fillText(f.toUpperCase(), W / 2, 930); x.fillText("SIMONROVI-WEB.GITHUB.IO/ARCANUM", W / 2, 970);
+  x.fillStyle = "#a99d84"; x.font = "22px 'IBM Plex Mono', monospace"; x.fillText(f.toUpperCase(), W / 2, 930); x.fillText(SITIO_CORTO.toUpperCase(), W / 2, 970);
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
@@ -7073,7 +7075,7 @@ async function consultaImagen(){
   x.fillStyle = gris; x.font = "18px 'IBM Plex Mono', monospace"; x.fillText("EL CONSEJO DE LA TIRADA", W2 / 2, y);
   x.fillStyle = claro; x.font = "italic 36px 'Cormorant Garamond', Georgia, serif"; const pal = L.consejo.s.c.split(" "), lin = [""]; pal.forEach(w => { const t = (lin[lin.length - 1] + " " + w).trim(); if (x.measureText(t).width > W2 - 200) lin.push(w); else lin[lin.length - 1] = t; });
   lin.slice(0, 3).forEach((l, k) => x.fillText(l, W2 / 2, y + 50 + k * 44));
-  x.fillStyle = gris; x.font = "18px 'IBM Plex Mono', monospace"; x.fillText("ARCANUM · SIMONROVI-WEB.GITHUB.IO/ARCANUM", W2 / 2, H2 - 70);
+  x.fillStyle = gris; x.font = "18px 'IBM Plex Mono', monospace"; x.fillText("ARCANUM · " + SITIO_CORTO.toUpperCase(), W2 / 2, H2 - 70);
   return new Promise(ok => cv.toBlob(ok, "image/png"));
 }
 const _renderConsulta = renderConsulta;
