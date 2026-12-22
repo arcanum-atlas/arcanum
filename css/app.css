@@ -1715,3 +1715,11 @@ button.met:focus-visible{outline:1px solid var(--au);outline-offset:-1px}
 .pu-l b{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--txt);line-height:1.2}
 .pu-n{flex:none;width:28px;height:28px;border:1px solid var(--au);border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--au-hi)}
 @media (max-width:820px){ .bv-in .pu-g button{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:12px} .bv-in .pu-g .ix-i{grid-row:span 2} .bv-in .pu-g b{margin-top:0} }
+
+/* crónicas: ilustración y sonido */
+.cr-il{display:block;width:100%;height:auto;margin:6px 0 14px;border:1px solid var(--line-2)}
+.cr-son{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 10px;margin:0 0 6px;border:1px solid var(--line-2);font-size:12px;color:var(--txt-dim)}
+.cr-son:hover,.cr-son.on{border-color:var(--au);color:var(--au-hi)}
+.cr-d p{font-family:var(--serif);font-size:17px;font-weight:500;line-height:1.45}
+@keyframes ilNiebla{from{transform:translateX(-14px)}to{transform:translateX(14px)}} @keyframes ilAgua{50%{opacity:.25}} @keyframes ilLuz{0%,100%{opacity:1}40%{opacity:.7}60%{opacity:.95}80%{opacity:.6}}
+@media (prefers-reduced-motion:no-preference){ .il-niebla{animation:ilNiebla 14s ease-in-out infinite alternate} .il-agua{animation:ilAgua 5s ease-in-out infinite} .il-luz{animation:ilLuz 2.4s linear infinite} }

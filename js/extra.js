@@ -1083,7 +1083,7 @@ const ENTRADAS = {
     ["sec:recorridos", "Haz un recorrido narrado", "El mapa vuela de parada en parada con voz"],
     ["sec:cuaderno", "Guarda lo que encuentres", "Tu cuaderno, con notas y exportación"]]},
   aprender:{n:"Aprender", d:"Historias, itinerarios y juegos para empezar de cero", ic:"itinerarios", pasos:[
-    ["cro:praga", "Vive una historia", "Praga, 1584: elige el camino de Dee y Kelley"],
+    ["cro:chiloe", "Vive una historia", "Chiloé, 1880: dicta sentencia en el proceso a los brujos"],
     ["sec:itinerarios", "Sigue un itinerario", "Tarot, cábala, astrología o hermetismo, paso a paso"],
     ["sec:simbolos", "Descifra los símbolos", "Qué significaba cada signo y para qué se usaba"],
     ["sec:prueba", "Ponte a prueba", "Diez preguntas sobre el atlas"]]},

@@ -29,6 +29,7 @@ Cada archivo es una ampliación que añade secciones y modifica funciones de los
 | `contenido.js` | Avisos de error, mujeres, América Latina, Oriente y más textos originales |
 | `galeria.js` | Galería de grabados, audioguías, examen y diploma, páginas por ficha e inglés |
 | `consulta.js` | Consulta de tarot guiada |
+| `chiloe.js` | Crónica «Chiloé, 1880», ilustraciones (`IL`) y sonido ambiente (`AMB`) de las crónicas |
 | `respaldo.js` | Copia de seguridad: al añadir una clave personal a `localStorage`, añádela también a `RP` |
 | `ilustra.js` | Más grabados, temas, puntos de detalle e ilustraciones en fichas, crónicas y Hermes |
 

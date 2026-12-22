@@ -4,11 +4,11 @@ el sitemap.xml y el robots.txt, para que los buscadores y las redes vean cada fi
 Uso:  python tools/paginas.py      (tools/build.py lo ejecuta al final)
 Las imágenes solo se regeneran si cambia su texto.
 """
-import hashlib, html, json, math, pathlib, re, sys
+import hashlib, html, json, math, os, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = json.loads((RAIZ / "sitio.json").read_text(encoding="utf8"))["web"]   # dirección pública, en sitio.json
-FUENTES = pathlib.Path("C:/Windows/Fonts")
+FUENTES = pathlib.Path(os.environ.get("ARCANUM_FUENTES", "C:/Windows/Fonts"))
 
 GRUPO = {"p": "Figuras", "l": "Lugares", "t": "Teorías y debates", "x": "Textos", "a": "Arcanos mayores", "n": "Arcanos menores"}
 

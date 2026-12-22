@@ -1175,6 +1175,55 @@
 "y": "2019",
 "ed": "Debate",
 "g": "Influyentes"
+},
+"ferrer1904": {
+"a": "Ferrer, Pedro Lautaro",
+"t": "Historia general de la medicina en Chile, tomo I",
+"y": "1904",
+"ed": "Talca",
+"g": "América"
+},
+"catepillan2019": {
+"a": "Catepillan Tessi, Tomás",
+"t": "La República de la Raza. Política indígena y brujería en el Chile del siglo XIX",
+"y": "2019",
+"ed": "Trashumante, 13",
+"g": "América"
+},
+"rojas2002": {
+"a": "Rojas Flores, Gonzalo",
+"t": "Reyes sobre la tierra. Brujería y chamanismo en una cultura insular: Chiloé entre los siglos XVIII y XX",
+"y": "2002",
+"ed": "Santiago",
+"g": "América"
+},
+"valenzuela2014": {
+"a": "Valenzuela, Fernando A.",
+"t": "Brujería y performatividad del Tribunal de la Raza Indígena en Chiloé",
+"y": "2014",
+"ed": "Universum, 29 (1)",
+"g": "América"
+},
+"hernandez2015": {
+"a": "Hernández, Joaquín",
+"t": "Imponiendo la civilización: justicia y prensa en el juicio a los brujos de Chiloé (1880-1881)",
+"y": "s. f.",
+"ed": "Universidad de Buenos Aires (ponencia)",
+"g": "América"
+},
+"dash2013": {
+"a": "Dash, Mike",
+"t": "Into the Cave of Chile’s Witches",
+"y": "2013",
+"ed": "Smithsonian Magazine",
+"g": "América"
+},
+"sagredo2008": {
+"a": "Sagredo Baeza, Rafael",
+"t": "Navegación científica en el Mar del Sur. El piloto Moraleda (1772-1810)",
+"y": "2008",
+"ed": "Revista de Historia Iberoamericana, 1 (1)",
+"g": "América"
 }
 },
 "corr": {
@@ -1258,6 +1307,11 @@
 "acad": [
 "hanegraaff2012",
 "faivre1994"
+],
+"amer": [
+"rojas2002",
+"catepillan2019",
+"valenzuela2014"
 ]
 },
 "per": {
@@ -1732,6 +1786,19 @@
 ],
 "lopezrega": [
 "larraquy2019"
+],
+"conuecar": [
+"ferrer1904",
+"catepillan2019",
+"dash2013"
+],
+"quinchen": [
+"ferrer1904",
+"catepillan2019"
+],
+"moraleda": [
+"sagredo2008",
+"ferrer1904"
 ]
 },
 "tema": {

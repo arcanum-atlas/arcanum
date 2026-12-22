@@ -5319,5 +5319,79 @@
 ],
 "wiki": "Jacobo Grinberg",
 "imp": "es"
+},
+{
+"id": "conuecar",
+"n": "Mateo Coñuecar",
+"a": "c. 1811 – después de 1881",
+"y0": 1811,
+"y1": null,
+"lg": {
+"n": "Chiloé (lugar exacto sin documentar)",
+"lat": -42.36,
+"lon": -73.45
+},
+"corr": [
+"amer"
+],
+"rol": "Campesino, dirigente de la Recta Provincia",
+"res": "Campesino chilote y uno de los dirigentes de la Recta Provincia, la organización indígena que el Estado chileno juzgó en 1880 como sociedad de brujos. Su declaración es la descripción más detallada que tenemos de ella. Fue condenado a tres años por asociación ilícita y absuelto en apelación en 1881.",
+"cree": [
+"(Según su declaración) Los brujos aprendieron de un libro que Moraleda regaló a la Chillpila",
+"(Según su declaración) La organización tenía una casa subterránea en Quicaví",
+"(Según su declaración) Un juramento obligaba a guardar los secretos y cumplir las sentencias"
+],
+"obras": [
+"Declaración en el proceso de Ancud (1880)"
+],
+"wiki": "Recta Provincia"
+},
+{
+"id": "quinchen",
+"n": "Aurora Quinchén",
+"a": "c. 1840 – después de 1881",
+"y0": 1840,
+"y1": null,
+"lg": {
+"n": "Chiloé (lugar exacto sin documentar)",
+"lat": -42.24,
+"lon": -73.4
+},
+"corr": [
+"amer"
+],
+"rol": "Dirigente de la Recta Provincia en Quicaví",
+"res": "Al morir su marido, José Chodil, ocupó su lugar al frente de la Recta Provincia en Quicaví, hasta que hacia 1879 fue apartada del cargo. Procesada en 1880, fue condenada a tres años por asociación ilícita y absuelta en apelación en 1881.",
+"cree": [
+"(Según el proceso) El chayanco, una piedra cristalina, permitía reconocer a los brujos"
+],
+"obras": [
+"Declaración en el proceso de Ancud (1880)"
+],
+"wiki": "Recta Provincia"
+},
+{
+"id": "moraleda",
+"n": "José de Moraleda",
+"a": "1750 – 1810",
+"y0": 1750,
+"y1": 1810,
+"lg": {
+"n": "Pasajes, Guipúzcoa",
+"lat": 43.325,
+"lon": -1.92
+},
+"corr": [
+"amer"
+],
+"rol": "Piloto y cartógrafo (hechicero en la leyenda)",
+"res": "Marino español que levantó mapas de Chiloé y la Patagonia entre 1786 y 1796. La tradición chilota lo convirtió en hechicero: vencido en un duelo de magia por la Chillpila, le habría regalado el libro del que nació la brujería de la isla. No hay prueba de ese encuentro.",
+"cree": [
+"(Atribuido por la leyenda) Un libro de hechicería entregado a la Chillpila"
+],
+"obras": [
+"Viaje de reconocimiento de las islas de Chiloé (1786)"
+],
+"wiki": "José de Moraleda y Montero"
 }
 ]
