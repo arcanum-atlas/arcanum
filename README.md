@@ -65,7 +65,7 @@
 - **Buscador ampliado**: además de figuras y lugares encuentra secciones, términos del glosario y símbolos por su uso (por ejemplo, «fiebre»).
 - **Personas influyentes**: 80 figuras de la política, la ciencia, la literatura, el arte, la música y el cine que se acercaron al esoterismo, de Rodolfo II, Isabel I, Kepler, Tycho Brahe y Boyle a Goethe, Victor Hugo, Baudelaire, Yeats, Borges, Lugones, Gabriela Mistral, Valle-Inclán, Hesse, Satie, Holst, Kandinsky, Dalí, Fellini, Sun Ra y Bowie. Cada una lleva su grado de implicación (practicante, miembro de una orden, estudioso, inspiración, consultante o mecenas), con línea del tiempo, filtros, buscador, vínculos con los ocultistas que conocieron, un mazo de tarjetas, preguntas propias y un itinerario.
 - **Tarjetas de memoria**: nueve mazos (arcanos, símbolos, glosario, planetas, signos, sefirot, runas, trigramas y figuras) con repetición espaciada al estilo Leitner: lo que aciertas vuelve dentro de 1, 3, 7, 16 y 35 días. Atajos: espacio y 1–3.
-- **Crónicas interactivas**: historias en las que eliges el camino, basadas en hechos: «Chiloé, 1880» (el proceso a los brujos, con ilustraciones y sonido ambiente), «Praga, 1584» (Dee, Kelley y Rodolfo II) y «Londres, 1888» (la Golden Dawn). Cada escena separa lo documentado de la leyenda, el mapa acompaña el relato y al final hay preguntas.
+- **Crónicas interactivas**: historias en las que eliges el camino, basadas en hechos: «Chiloé, 1880» (el proceso a los brujos), «Praga, 1584» (Dee, Kelley y Rodolfo II) y «Londres, 1888» (la Golden Dawn). Todas llevan ilustraciones y un sonido ambiente opcional. Cada escena separa lo documentado de la leyenda, el mapa acompaña el relato y al final hay preguntas.
 - **Laboratorio alquímico**: las doce puertas de George Ripley (1471), con el huevo filosófico animado de la nigredo a la rubedo, en modo guiado o de reto.
 - **Música de las esferas**: escucha el monocordio de Pitágoras, la escala pitagórica y la armonía planetaria de Kepler (1619), comparada con las órbitas reales; incluye una sonificación del cielo de hoy.
 - **Itinerarios de aprendizaje**: siete recorridos paso a paso (tarot, hermetismo, cábala, astrología, magos del Renacimiento, Golden Dawn y método histórico) que combinan fichas, textos, clases, tarjetas, crónicas y la IA.
@@ -163,3 +163,7 @@ Para añadir una figura o un lugar basta con editar el JSON correspondiente.
 ---
 
 Un proyecto de **NOVA AUDIOVISUAL**.
+
+## Tipografías
+
+Cormorant Garamond e IBM Plex Mono se sirven desde `fonts/` (licencia SIL Open Font License, ver `fonts/LICENCIA.txt`), así que la app se ve igual sin conexión y no pide nada a Google Fonts.

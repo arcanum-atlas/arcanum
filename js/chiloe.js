@@ -89,6 +89,22 @@ const IL = {
   alba:["Amanecer sobre el canal, con un bote que cruza", `<rect width="400" height="200" fill="#2a2338"/><path fill="#5c3a42" d="M0 62h400v50H0z" opacity=".55"/><path fill="#b56b3c" d="M0 92h400v26H0z" opacity=".5"/><circle cx="214" cy="116" r="22" fill="#f3c777"/><circle cx="214" cy="116" r="48" fill="#f3c777" opacity=".12"/>${ilCerro(126, "#1e1929", .7)}<path fill="#17131f" d="M0 126h400v74H0z"/>${ilAgua(136, "#f3c777")}<path stroke="#f3c777" stroke-width="1.4" opacity=".6" d="M196 134h36M202 144h26M198 156h34M206 168h18"/><g fill="#08060b"><path d="M96 152c18 10 58 10 76 0l-8 14h-60z"/>${ilMano(122, 130, "#08060b")}${ilMano(148, 132, "#08060b")}</g><path stroke="#08060b" stroke-width="2.4" d="m112 142-26 26"/><g fill="none" stroke="#08060b" stroke-width="1.6" stroke-linecap="round"><path d="M290 54q7-6 12 0q6-6 12 0M322 70q5-5 9 0q5-5 9 0"/></g>`]
 };
 
+Object.assign(IL, {
+  rio:["Una casa junto al Támesis entre la niebla", `<rect width="400" height="200" fill="#1c1f2b"/><path fill="#2b2f3f" d="M0 40h400v70H0z" opacity=".6"/>${ilCerro(116, "#1a1d28", .5)}<path fill="#0f1119" d="M206 122V84l26-20 26 20 22-16 24 16v38z"/><path fill="#0a0b11" d="M200 86l32-26 32 26zM252 86l28-22 28 22zM240 50h9v16h-9zM288 52h8v14h-8z"/><path fill="#f0b95a" d="M224 94h10v12h-10zM274 96h9v11h-9z"/><path fill="#11141d" d="M0 122h400v78H0z"/><g stroke="#0a0b11" stroke-width="3" stroke-linecap="round"><path d="M340 124V66M340 88l-16-18M340 80l18-20M340 98l14-10"/></g>${ilNiebla(112)}${ilNiebla(128)}${ilAgua(142, "#8fa0b8")}<path fill="#06070b" d="M70 158c16 9 52 9 68 0l-7 13H77z"/><g fill="#06070b">${ilMano(98, 138, "#06070b")}</g>`],
+  espejo:["Un espejo de obsidiana entre dos velas, sobre una mesa con tablas de letras", `<rect width="400" height="200" fill="#110d18"/><circle cx="200" cy="96" r="104" fill="#f0b95a" opacity=".06"/><path fill="#2c1d16" d="M0 150h400v50H0z"/><path fill="#3a271d" d="M0 146h400v7H0z"/><circle cx="200" cy="92" r="46" fill="#050408" stroke="#6d5730" stroke-width="2.5"/><path fill="none" stroke="#c9b9e8" stroke-width="1.4" opacity=".55" d="M170 74c8-14 24-22 40-20"/><g class="il-niebla" fill="none" stroke="#b9a6e6" stroke-width="1.6" opacity=".4"><path d="M182 104c8-12 16 8 24-4s10-10 14-4"/></g><path fill="#6d5730" d="M192 137h16v11h-16z"/><g fill="#e6d6ac"><path d="M104 104h10v42h-10zM286 112h10v34h-10z"/></g><g class="il-luz"><path fill="#ffe2a0" d="M109 84c-8 10-3 18 0 18s8-8 0-18zM291 92c-8 10-3 18 0 18s8-8 0-18z"/></g><circle cx="109" cy="94" r="24" fill="#f0b95a" opacity=".14"/><circle cx="291" cy="102" r="24" fill="#f0b95a" opacity=".14"/><path fill="#e2d3a9" d="m138 160 52-4 6 22-60 4z"/><g stroke="#6b5636" stroke-width=".8"><path d="m139 166 53-4M138 172l56-4M150 159l-1 22M162 158v22M174 157l2 22"/></g>`],
+  torre:["Una figura desciende con una cuerda desde la torre de un castillo", `<rect width="400" height="200" fill="#12142a"/><circle cx="96" cy="44" r="15" fill="#e9dcb8"/><circle cx="96" cy="44" r="32" fill="#e9dcb8" opacity=".07"/>${ilCerro(150, "#1a1c36", 1)}<path fill="#0b0b16" d="M226 200V56h60v144z"/><path fill="#07070f" d="M220 58V44h10v7h9v-7h10v7h13v-7h10v7h9v-7h10v14zM286 112h114v88H286z"/><path fill="#07070f" d="M286 112v-9h10v5h10v-5h12v5h10v-5h12v5h10v-5h12v5h12v-5h12v5h14v4z"/><path fill="#f0b95a" d="M249 72h12v17h-12z"/><path stroke="#c9b48a" stroke-width="1.4" d="M249 88C236 104 214 116 212 158"/><g fill="#04040a"><circle cx="216" cy="122" r="6"/><path d="M209 128h11l3 20-4 14h-4l-1-13-4 13h-4l2-18z"/></g>${ilNiebla(172)}`],
+  carta:["Una carta con sello de lacre sobre hojas cifradas", `<rect width="400" height="200" fill="#241812"/><g stroke="#1a110c" stroke-width="2"><path d="M0 48h400M0 104h400M0 158h400"/></g><g transform="rotate(-7 150 100)"><path fill="#d2c094" d="M66 34h132v142H66z"/><g fill="none" stroke="#5b4526" stroke-width="1.6" stroke-linecap="round">${[52, 70, 88, 106, 124, 142, 160].map((y, i) => `<path d="M80 ${y}l5-7 4 7M96 ${y - 7}v8h7M110 ${y}a4 4 0 1 1 7 0M126 ${y - 7}l8 7M142 ${y}v-8l7 4M158 ${y - 6}h8M${i % 2 ? 176 : 172} ${y}l5-8"/>`).join("")}</g></g><g transform="rotate(6 262 112)"><path fill="#efe4c6" d="M186 66h152v94H186z"/><path fill="none" stroke="#b9a57a" stroke-width="1.4" d="m186 66 76 54 76-54M186 160l58-52M338 160l-58-52"/><circle cx="262" cy="120" r="15" fill="#8d2019"/><circle cx="262" cy="120" r="10" fill="none" stroke="#c2564a" stroke-width="1.4"/><path fill="none" stroke="#e2a49a" stroke-width="1.4" d="M262 113v14M255 120h14"/></g>`],
+  templo:["Un templo con dos columnas, una negra y otra blanca, y un altar entre ellas", `<rect width="400" height="200" fill="#120f1c"/><path fill="#c9a55a" opacity=".1" d="M200 0 96 200h208z"/><path fill="#1f1a2c" d="M0 162h400v38H0z"/><g fill="#2c263c"><path d="M40 162h40l-26 38H0v-6zM120 162h40l-10 38H92zM200 162h40l10 38h-58zM280 162h40l26 38h-56z"/></g><path fill="#050409" stroke="#6b6280" stroke-width="1.2" d="M116 44h28v122h-28z"/><path fill="#e2dccb" d="M256 44h28v122h-28z"/><path fill="#6b6280" d="M110 38h40v8h-40zM110 160h40v8h-40z"/><path fill="#b7ae97" d="M250 38h40v8h-40zM250 160h40v8h-40z"/><circle cx="200" cy="48" r="13" fill="none" stroke="#f3d58c" stroke-width="1.6"/><path fill="none" stroke="#f3d58c" stroke-width="1.6" d="m200 32 14 24h-28z"/><path fill="#2a2036" stroke="#6b6280" d="M180 126h40v40h-40z"/><path fill="#8d2019" d="M190 116h20v10h-20z"/><g class="il-luz"><path fill="#ffe2a0" d="M200 96c-8 10-3 18 0 18s8-8 0-18z"/></g><g fill="#08060d">${ilMano(66, 124, "#08060d")}${ilMano(334, 124, "#08060d")}</g>`],
+  calle:["Una calle de Londres de noche, con farolas de gas y niebla", `<rect width="400" height="200" fill="#1a1a24"/><path fill="#0e0e16" d="M0 0h96v200H0zM312 0h88v200h-88z"/><path fill="#14141e" d="M96 34h54v110H96zM258 26h54v118h-54z"/><g fill="#f0b95a"><path d="M18 40h14v22H18zM56 92h14v22H56zM114 60h9v14h-9zM280 52h9v14h-9zM336 58h14v22h-14zM370 110h14v22h-14z" opacity=".8"/></g><path fill="#11111a" d="M96 144h216l88 56H0z"/><g stroke="#050509" stroke-width="3"><path d="M132 160V76M272 156V84"/></g><g><circle cx="132" cy="68" r="30" fill="#f3d58c" opacity=".14"/><circle cx="272" cy="77" r="24" fill="#f3d58c" opacity=".14"/><path fill="#f3d58c" d="M127 60h10l-2 16h-6zM268 70h8l-2 14h-4z"/></g>${ilNiebla(120)}${ilNiebla(146)}<g fill="#050509"><path d="M194 178c-3-30 0-46 10-46s14 16 11 46z"/><circle cx="204" cy="124" r="7"/><path d="M196 120h16v-3h-4v-10h-8v10h-4z"/></g>`],
+  asalto:["Una figura con máscara negra ante una puerta con el número 36", `<rect width="400" height="200" fill="#15121b"/><path fill="#211b28" d="M0 0h400v176H0z"/><g stroke="#17131d" stroke-width="1.4"><path d="M0 30h400M0 60h400M0 90h400M0 120h400M0 150h400"/></g><path fill="#0d0a11" d="M218 22h92v154h-92z"/><path fill="#3b1c1a" d="M226 30h76v146h-76z"/><g fill="none" stroke="#5e302c" stroke-width="1.6"><path d="M234 40h26v50h-26zM268 40h26v50h-26zM234 102h26v62h-26zM268 102h26v62h-26z"/></g><circle cx="293" cy="98" r="3.4" fill="#d9b25c"/><text x="264" y="19" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="16" fill="#d9b25c">36</text><path fill="#0a080d" d="M0 176h400v24H0z"/><path fill="#1d3323" d="M104 196c-6-70 6-112 34-112s42 42 36 112z"/><path fill="#c9a08a" d="M126 58h24v26h-24z"/><path fill="#050408" d="M122 56c0-22 32-22 32 0l-2 16h-28z"/><path fill="#e9dcb8" d="M129 62h7v4h-7zM141 62h7v4h-7z"/><path fill="none" stroke="#d9b25c" stroke-width="2.6" d="M138 102v26M128 111h20"/><circle cx="138" cy="111" r="3" fill="#a8352b"/><path fill="#d8d2c4" d="m176 128 26-8 2 4-26 9z"/><path fill="#5a3f22" d="m168 128 9-2 2 8-9 2z"/>`]
+});
+// ilustraciones y ambiente de las otras crónicas; las escenas que ya muestran un grabado lo conservan
+const IL_OTRAS = {
+  praga:{a:[, "sala"], a2:["rio", "mar"], b:["espejo", "sala"], b2:["espejo", "sala"], c:[, "sala"], c2:[, "sala"], d:[, "fuego"], e:["espejo", "viento"], f:["rio", "lluvia"], g:["torre", "viento"]},
+  londres:{a:[, "sala"], a2:["carta", "lluvia"], b:[, "sala"], c:["templo", "sala"], c2:[, "sala"], d:["calle", "lluvia"], e:["calle", "viento"], f:["asalto", "lluvia"]}
+};
+for (const [id, es] of Object.entries(IL_OTRAS)) for (const [e, [il, amb]] of Object.entries(es)){ if (il) CRON[id].esc[e].il = il; CRON[id].esc[e].amb = amb; }
+
 /* ═══════════════ SONIDO AMBIENTE ═══════════════ */
 // ruido filtrado y osciladores: no descarga nada. Empieza apagado y solo suena mientras hay una crónica abierta
 const AMB = {
@@ -96,6 +112,7 @@ const AMB = {
   lluvia:[["highpass", 2600, .4, .085, .05], ["lowpass", 260, .5, .28, .08]],
   viento:[["bandpass", 420, 2.2, .5, .07], ["bandpass", 900, 4, .14, .13]],
   cueva:[["lowpass", 150, .8, .55, .04]],
+  fuego:[["lowpass", 320, .5, .3, .21], ["bandpass", 1900, .5, .03, .6]],
   sala:[["lowpass", 220, .4, .1, .05], ["highpass", 3600, .3, .02, .09]]
 };
 const SON = {on:false, tipo:null, g:null, nodos:[], tm:0, vig:0};
@@ -120,6 +137,14 @@ function sonGota(){
   o.connect(g).connect(SON.g); o.start(t); o.stop(t + .4);
   SON.tm = setTimeout(sonGota, 900 + Math.random() * 3200);
 }
+function sonChispa(){   // chisporroteo de la leña en el horno del alquimista
+  if (SON.tipo !== "fuego" || !SON.g) return;
+  const c = actx(), s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + .01;
+  s.buffer = sonRuido(c); f.type = "bandpass"; f.frequency.value = 1400 + Math.random() * 2600; f.Q.value = 3;
+  g.gain.setValueAtTime(.12 + Math.random() * .3, t); g.gain.exponentialRampToValueAtTime(.0001, t + .03 + Math.random() * .05);
+  s.connect(f).connect(g).connect(SON.g); s.start(t, Math.random() * 4, .1);
+  SON.tm = setTimeout(sonChispa, 60 + Math.random() * 420);
+}
 function sonPoner(tipo){
   if (!SON.on || !AMB[tipo] || SON.tipo === tipo) return;
   sonParar(1.4);
@@ -131,6 +156,7 @@ function sonPoner(tipo){
     l.connect(lg).connect(v.gain); s.connect(fl).connect(v).connect(g); s.start(0, Math.random() * 4); l.start(); SON.nodos.push(s, l);
   }
   if (tipo === "cueva") SON.tm = setTimeout(sonGota, 900);
+  if (tipo === "fuego") SON.tm = setTimeout(sonChispa, 500);
   SON.vig = setInterval(() => { if (S.panel !== "cronicas" || !CR.id || CR.e === "fin" || document.hidden) sonParar(); }, 500);
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && SON.on && S.panel === "cronicas" && CR.id) sonPoner(CRON[CR.id].esc[CR.e]?.amb); });

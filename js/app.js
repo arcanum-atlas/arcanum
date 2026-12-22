@@ -592,7 +592,7 @@ const RENDER = {
     const st = D.teo.estados;
     $("#panelB").innerHTML = `<p class="hint">Hipótesis, leyendas y debates del campo, con lo que dice hoy la investigación.</p>
       <div class="chips">${Object.entries(st).map(([k, s]) => `<span class="chip"><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join("")}</div>` +
-      D.teo.t.map(t => `<div class="teo" data-id="${t.id}"><span class="st" style="color:${st[t.st].c};border-color:${st[t.st].c}">${esc(st[t.st].n.toUpperCase())}</span><h3>${esc(t.n)}</h3><p>${esc(t.tesis)}</p></div>`).join("");
+      D.teo.t.map(t => `<div class="teo" data-id="${t.id}"><span class="st" style="--c:${st[t.st].c};border-color:${st[t.st].c}">${esc(st[t.st].n.toUpperCase())}</span><h3>${esc(t.n)}</h3><p>${esc(t.tesis)}</p></div>`).join("");
     $("#panelB").onclick = e => { const d = e.target.closest(".teo"); if (d) open("t", d.dataset.id); };
   },
   tarot(){
@@ -601,7 +601,7 @@ const RENDER = {
     if (TTAB === "mayores") body = `<p class="hint">Los 22 arcanos mayores con su letra hebrea, su atribución astrológica y su sendero en el Árbol de la Vida según la Golden Dawn.</p><div class="tgrid">${D.tar.map(a => `<button class="tcard" data-go="a:${a.id}">${tcard(a)}</button>`).join("")}</div>`;
     if (TTAB === "menores") body = `<p class="hint">Los 56 arcanos menores en cuatro palos, uno por elemento. La Golden Dawn asignó a cada carta numerada un decanato del zodiaco y a cada figura una combinación de elementos.</p>` +
       Object.entries(D.men.palos).map(([k, P]) => `<div class="grp"><span style="color:${P.c}">${PALO_G[k]} ${esc(P.n.toUpperCase())} · ${esc(P.el.toUpperCase())}</span></div><p class="hint" style="padding-top:0">${esc(P.tema.charAt(0).toUpperCase() + P.tema.slice(1))}.</p><div class="tgrid mg">${D.men.cartas.filter(m => m.p === k).map(m => `<button class="tcard sm" data-go="n:${m.id}">${mcard(m)}</button>`).join("")}</div>`).join("");
-    if (TTAB === "mazos") body = `<p class="hint">Los mazos que marcaron la historia del tarot, del juego de corte renacentista a las barajas ocultistas.</p>` + D.obr.filter(o => o.t === "mazo").map(o => `<button class="item" data-go="o:${o.id}"><span class="av ob" style="color:${OT.mazo.c}">${OT.mazo.g}</span><span class="tx"><b>${esc(o.n)}</b><span>${o.y} · ${esc(o.au)}</span></span></button>`).join("");
+    if (TTAB === "mazos") body = `<p class="hint">Los mazos que marcaron la historia del tarot, del juego de corte renacentista a las barajas ocultistas.</p>` + D.obr.filter(o => o.t === "mazo").map(o => `<button class="item" data-go="o:${o.id}"><span class="av ob" style="--ac:${OT.mazo.c}">${OT.mazo.g}</span><span class="tx"><b>${esc(o.n)}</b><span>${o.y} · ${esc(o.au)}</span></span></button>`).join("");
     if (TTAB === "manuales") body = `<p class="hint">Los libros que enseñaron a leer el tarot, del mito egipcio de 1781 a los manuales psicológicos actuales, y la historia académica.</p>` + D.tex.filter(x => x.man === "tarot").sort((a, b) => a.y - b.y).map(x => `<button class="item" data-go="x:${x.id}"><span class="av bk">${esc(x.n[0])}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.f)} · ${esc(x.au)}</span></span></button>`).join("");
     if (TTAB === "historia") body = `<div class="ahist">${D.men.historia.map(([y, t, x]) => `<div class="ah"><b>${yr(y)}</b><div><h4>${esc(t)}</h4><p>${esc(x)}</p></div></div>`).join("")}</div>`;
     $("#panelB").innerHTML = `<div class="chips">${TT.map(([k, n]) => `<button class="${TTAB === k ? "on" : ""}" data-tt2="${k}">${n}</button>`).join("")}</div>${body}
@@ -734,8 +734,8 @@ function dsLugar(id, B){
   const l = IDX.l[id], c = D.lug.cats[l.cat];
   $("#dsT").textContent = "LUGAR";
   const ev = D.cro.filter(e => e[3] === id);
-  B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg" style="font-size:30px;color:${c.c}">◆</div><div class="ds-t">
-      <div class="ds-tag" style="color:${c.c}">${esc(c.n.toUpperCase())}</div><h2>${esc(l.n)}</h2>
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg" style="font-size:30px;--ac:${c.c}">◆</div><div class="ds-t">
+      <div class="ds-tag" style="--tc:${c.c}">${esc(c.n.toUpperCase())}</div><h2>${esc(l.n)}</h2>
       <div class="sub">${esc(l.pais)} · ${esc(l.era)}<br>${l.lat.toFixed(3)}°, ${l.lon.toFixed(3)}°</div></div></div>` +
     sec("DESCRIPCIÓN", `<p>${esc(l.res)}</p>`) +
     sec("CORRIENTES", l.corr.length && `<div class="chips">${l.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
@@ -763,7 +763,7 @@ function dsSimbolo(id, B){
 function dsTeoria(id, B){
   const t = IDX.t[id], st = D.teo.estados[t.st];
   $("#dsT").textContent = "TEORÍA";
-  B.innerHTML = `<div class="ds-hero" style="display:block"><span class="st" style="color:${st.c};border-color:${st.c}">${esc(st.n.toUpperCase())}</span>
+  B.innerHTML = `<div class="ds-hero" style="display:block"><span class="st" style="--c:${st.c};border-color:${st.c}">${esc(st.n.toUpperCase())}</span>
       <div class="ds-t"><h2 style="margin-top:9px">${esc(t.n)}</h2></div></div>` +
     sec("LA TESIS", `<p>${esc(t.tesis)}</p>`) +
     sec("QUÉ DICE LA INVESTIGACIÓN", `<p>${esc(t.prueba)}</p>`) +
@@ -1385,7 +1385,7 @@ function renderObras(){
     const os = D.obr.filter(o => (!OF || o.t === OF) && (!OPD || o.pd) && (!q || norm(o.n + " " + (o.ori || "") + " " + o.au + " " + o.p.map(p => IDX.p[p]?.n || "").join(" ")).includes(q)));
     const tipos = OF ? [OF] : Object.keys(OT);
     $("#olist").innerHTML = tipos.map(t => { const xs = os.filter(o => o.t === t); return xs.length ? `<div class="grp"><span>${OT[t].n.toUpperCase()} · ${xs.length}</span></div>` + xs.map(o =>
-      `<button class="item${S.sel?.k === "o" && S.sel.id === o.id ? " on" : ""}" data-id="${o.id}"><span class="av ob" style="color:${OT[o.t].c}">${OT[o.t].g}</span><span class="tx"><b>${esc(o.n)}</b><span>${o.y} · ${esc(o.au)}${o.pd ? " · gratis" : ""}</span></span><span class="dot" style="background:${OT[o.t].c}"></span></button>`).join("") : ""; }).join("") || `<p class="hint">Ninguna obra coincide.</p>`;
+      `<button class="item${S.sel?.k === "o" && S.sel.id === o.id ? " on" : ""}" data-id="${o.id}"><span class="av ob" style="--ac:${OT[o.t].c}">${OT[o.t].g}</span><span class="tx"><b>${esc(o.n)}</b><span>${o.y} · ${esc(o.au)}${o.pd ? " · gratis" : ""}</span></span><span class="dot" style="background:${OT[o.t].c}"></span></button>`).join("") : ""; }).join("") || `<p class="hint">Ninguna obra coincide.</p>`;
   };
   list();
   $("#oq").oninput = e => { OQ = e.target.value; list(); };
@@ -1400,7 +1400,7 @@ function dsObra(id, B){
   $("#dsT").textContent = T.n.toUpperCase();
   const figs = o.p.map(p => IDX.p[p]).filter(Boolean), txs = o.x.map(x => IDX.x[x]).filter(Boolean);
   const rel = D.obr.filter(r => r.id !== id && (r.p.some(p => o.p.includes(p)) || r.x.some(x => o.x.includes(x)))).slice(0, 6);
-  B.innerHTML = `<div class="ds-hero"><div class="ds-img ob" id="dsImg" style="color:${T.c}">${T.g}</div><div class="ds-t">
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img ob" id="dsImg" style="--ac:${T.c}">${T.g}</div><div class="ds-t">
       <div class="ds-tag">${esc(T.n.toUpperCase())} · ${o.y}</div>${o.pd ? `<span class="inf-tag">DOMINIO PÚBLICO · GRATIS</span>` : ""}<h2>${esc(o.n)}</h2>
       <div class="sub">${o.ori && o.ori !== o.n ? `<i>${esc(o.ori)}</i><br>` : ""}${esc(o.au)}</div></div></div>` +
     sec("DE QUÉ TRATA", `<p>${esc(o.res)}</p>`) +
@@ -1758,7 +1758,7 @@ function zWheel(){
 function renderAstro(){
   const A = D.astro, TABS = [["signos", "Signos"], ["planetas", "Planetas"], ["casas", "Casas"], ["aspectos", "Aspectos"], ["historia", "Historia"], ["manuales", "Manuales"]];
   let body = "";
-  if (ATAB === "signos") body = A.signos.map(s => `<button class="item" data-go="z:s-${s.id}"><span class="av zav" style="color:${EL_C[s.el]}">${s.g}</span><span class="tx"><b>${esc(s.n)}</b><span>${esc(s.fechas)} · ${esc(s.el)} · ${esc(s.mod)} · rige ${esc(s.reg)}</span></span><span class="dot" style="background:${EL_C[s.el]}"></span></button>`).join("");
+  if (ATAB === "signos") body = A.signos.map(s => `<button class="item" data-go="z:s-${s.id}"><span class="av zav" style="--ac:${EL_C[s.el]}">${s.g}</span><span class="tx"><b>${esc(s.n)}</b><span>${esc(s.fechas)} · ${esc(s.el)} · ${esc(s.mod)} · rige ${esc(s.reg)}</span></span><span class="dot" style="background:${EL_C[s.el]}"></span></button>`).join("");
   if (ATAB === "planetas") body = A.planetas.map(p => `<button class="item" data-go="z:p-${p.id}"><span class="av zav">${p.g}</span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.clave)}</span></span></button>`).join("");
   if (ATAB === "casas") body = `<p class="hint">La carta se divide en doce casas a partir del ascendente, el grado que sale por el horizonte este en el momento del nacimiento. Los nombres latinos proceden de la tradición medieval.</p>` + A.casas.map(c => `<button class="item" data-go="z:h-${c.num}"><span class="av zav">${roman(c.num)}</span><span class="tx"><b>Casa ${roman(c.num)} · ${esc(c.lat)}</b><span>${esc(c.sig)}</span></span></button>`).join("");
   if (ATAB === "aspectos") body = `<p class="hint">Los aspectos son los ángulos entre planetas. Los cinco ptolemaicos dividen el círculo por 1, 2, 3, 4 y 6. El orbe es el margen de grados admitido.</p>` + A.aspectos.map(a => `<div class="asp"><span class="asp-g">${a.g}</span><div><b>${esc(a.n)} · ${a.ang}°</b><span class="asp-n">${esc(a.nat)} · orbe ${esc(a.orbe)}</span><p>${esc(a.sig)}</p></div>${aspSVG(a.ang)}</div>`).join("");
@@ -1795,7 +1795,7 @@ function dsAstro(id, B){
     const s = A.signos.find(x => x.id === k), i = A.signos.indexOf(s);
     const decs = D.men.cartas.filter(m => m.dec && m.dec[1] === s.n);
     $("#dsT").textContent = "SIGNO DEL ZODIACO";
-    h = `<div class="ds-hero"><div class="ds-img zimg" style="color:${EL_C[s.el]}">${s.g}</div><div class="ds-t"><div class="ds-tag">${esc(s.el.toUpperCase())} · ${esc(s.mod.toUpperCase())} · ${esc(s.pol.toUpperCase())}</div><h2>${esc(s.n)}</h2><div class="sub">${esc(s.fechas)} (aproximado)</div></div></div>` +
+    h = `<div class="ds-hero"><div class="ds-img zimg" style="--ac:${EL_C[s.el]}">${s.g}</div><div class="ds-t"><div class="ds-tag">${esc(s.el.toUpperCase())} · ${esc(s.mod.toUpperCase())} · ${esc(s.pol.toUpperCase())}</div><h2>${esc(s.n)}</h2><div class="sub">${esc(s.fechas)} (aproximado)</div></div></div>` +
       sec("CLAVES", `<p>${esc(s.clave)}.</p>`) +
       sec("DIGNIDADES", kv([["Regente tradicional", zPB(s.reg)], ["Regente moderno", s.regm !== s.reg ? zPB(s.regm) : ""], ["Exaltación", zPB(s.exal)], ["Exilio", zPB(s.det)], ["Caída", zPB(s.caida)]]) + `<p class="fnote">Un planeta está fuerte en su domicilio y su exaltación, y débil en el exilio (el signo opuesto) y la caída.</p>`) +
       sec("TAROT", kv([["Arcano mayor", aB(s.arc)], ["Decanatos", decs.map(m => `<button class="cl" data-go="n:${m.id}">${esc(m.n)}</button> <span class="fnote">(${esc(m.dec[0])})</span>`).join("<br>")]])) +
@@ -2011,7 +2011,7 @@ function dsWeb(key, B){
   const [lang, ...rest] = key.split(":"), title = rest.join(":");
   $("#dsT").textContent = "WIKIPEDIA · " + lang.toUpperCase();
   const url = `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
-  B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg">W</div><div class="ds-t"><div class="ds-tag" style="color:var(--cy)">RESULTADO WEB</div><h2>${esc(title)}</h2></div></div>` +
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg">W</div><div class="ds-t"><div class="ds-tag" style="--tc:var(--cy)">RESULTADO WEB</div><h2>${esc(title)}</h2></div></div>` +
     sec("RESUMEN · EN VIVO", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
     `<div class="ds-acts"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">ABRIR ARTÍCULO ↗</a><button class="btn" data-web="${esc(title)}">BUSCAR MÁS FUENTES</button>${saveBtn("w", key, title, url)}</div>`;
   bindDs(B);

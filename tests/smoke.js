@@ -44,7 +44,7 @@
   ITIN.forEach(([id, , , ps]) => ps.forEach(([, go]) => enlace("itinerario " + id, go)));
   CLASES.forEach(c => c.ej.forEach(([go]) => enlace("clase " + c.id, go)));
   LECT.forEach(l => Object.values(l.notas).flat().forEach(([, go]) => go && enlace("lectura " + l.id, go)));
-  Object.entries(CRON).forEach(([id, C]) => Object.entries(C.esc).forEach(([e, E]) => { E.ch.forEach(([, to]) => to === "fin" || C.esc[to] || mal(`crónica ${id}.${e}`, "escena " + to)); (E.go || []).forEach(g => enlace(`crónica ${id}.${e}`, g)); }));
+  Object.entries(CRON).forEach(([id, C]) => Object.entries(C.esc).forEach(([e, E]) => { if (E.il && !IL[E.il]) mal(`crónica ${id}.${e}`, "ilustración " + E.il); if (E.amb && !AMB[E.amb]) mal(`crónica ${id}.${e}`, "ambiente " + E.amb); E.ch.forEach(([, to]) => to === "fin" || C.esc[to] || mal(`crónica ${id}.${e}`, "escena " + to)); (E.go || []).forEach(g => enlace(`crónica ${id}.${e}`, g)); }));
   HM_LINEA.forEach(l => l[2] && enlace("Hermes", l[2]));
   ESC.forEach(e => e[6].forEach(id => IDX.p[id] || mal("escuela " + e[0], "figura " + id)));
   GAL.forEach(g => g[8].forEach(go => enlace("galería " + g[0], go)));
