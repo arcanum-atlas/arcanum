@@ -717,7 +717,7 @@ const RENDER = {
         const n = D.per.filter(p => p.corr.includes(c.id)).length;
         return `<div class="corr"><h3><i style="background:${c.c}"></i>${esc(c.n)}</h3><div class="era">${esc(c.era)} · ${n} FIGURAS</div><p>${esc(c.res)}</p>
         <ul>${c.cree.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-        <p style="margin-top:7px;font-size:11px;color:var(--txt-faint)">Textos: ${c.textos.map(esc).join(" · ")}</p>
+        <p style="margin-top:7px;font-size:16px;color:var(--txt-dim)">Textos: ${c.textos.map(esc).join(" · ")}</p>
         <p class="fnote">Fuentes: ${(D.fu.corr[c.id] || []).map(k => { const r = D.fu.refs[k]; return `<button class="cl" data-biblio="1" title="${esc(citeTxt(r))}">${esc(r.a.split(/[,;(]/)[0] + " (" + r.y + ")")}</button>`; }).join(" · ")} · <a href="${wikiURL(c.wiki)}" target="_blank" rel="noopener">Wikipedia ↗</a></p>
         <div class="acts"><button class="btn" data-red="${c.id}">VER EN LA RED</button><button class="btn" data-fig="${c.id}">FIGURAS</button><button class="btn" data-web="${esc(c.n)}">BUSCAR EN LA WEB</button><button class="btn${inNb("c", c.id) ? " saved" : ""}" data-save="${c.id}">${inNb("c", c.id) ? "GUARDADO" : "GUARDAR"}</button></div></div>`;
       }).join("");
@@ -857,9 +857,9 @@ function dsPersona(id, B){
     sec("SEMBLANZA", `<p>${esc(p.res)}</p>`) +
     sec("CREENCIAS Y DOCTRINAS", `<ul>${p.cree.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`) +
     sec("OBRAS", `<ul>${p.obras.map(x => `<li><i>${esc(x)}</i></li>`).join("")}</ul>`) +
-    sec(`PERSONAS VINCULADAS · ${links.length}`, links.map(([a, b, t, note]) => {
+    sec(`PERSONAS VINCULADAS · ${links.length}`, links.map(([a, b, t, note, fte]) => {
       const o = IDX.p[a === id ? b : a], dir = t === "maestro" ? (a === id ? "discípulo" : "maestro") : t === "influencia" ? (a === id ? "influyó en" : "influido por") : t === "traduce" ? (a === id ? "traducido por" : "tradujo a") : D.vin.tipos[t].n.toLowerCase();
-      return `<button class="link" data-go="p:${o.id}" title="${esc(note)}"><span class="k" style="background:${D.vin.tipos[t].c}"></span><b>${esc(o.n)}</b><i>${esc(dir)} · ${esc(note)}</i></button>`;
+      return `<button class="link" data-go="p:${o.id}" title="${esc(note)}"><span class="k" style="background:${D.vin.tipos[t].c}"></span><b>${esc(o.n)}</b><i>${esc(dir)} · ${esc(note)}${D.fu.refs[fte] ? `<em class="lk-f">Fuente: ${esc(D.fu.refs[fte].a.split(/[,(]/)[0].trim())}, ${esc(D.fu.refs[fte].y)}</em>` : ""}</i></button>`;
     }).join("")) +
     sec("EN LA BIBLIOTECA", txs.map(x => `<button class="link" data-go="x:${x.id}"><span class="k" style="background:${IDX.c[x.corr[0]].c}"></span><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
     sec("EN EL CINE, LA LITERATURA Y EL ARTE", obraLinks(D.obr.filter(o => o.p.includes(id)))) +
@@ -2385,7 +2385,7 @@ function gsearch(q){
   gsel = 0;
   box.innerHTML = gitems.map((o, i) => o.k === "web"
     ? `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i class="web">WEB</i><b>Buscar «${esc(o.t)}» en la web en tiempo real →</b></button>`
-    : `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i>${o.c}</i><b>${esc(o.t)}</b><span style="color:var(--txt-faint);font-size:11px">${esc(o.s)}</span></button>`).join("");
+    : `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i>${o.c}</i><b>${esc(o.t)}</b><span style="color:var(--txt-faint);font-size:12px">${esc(o.s)}</span></button>`).join("");
   box.hidden = false;
 }
 function gpick(i){
@@ -3560,24 +3560,67 @@ const _fromHash = fromHash;
 fromHash = function(){ if (!verHash()) _fromHash(); };
 window.addEventListener("hashchange", () => verHash());
 
-/* ═══════════════ BIENVENIDA ═══════════════ */
+/* ═══════════════ BIENVENIDA Y «POR DÓNDE EMPEZAR» ═══════════════ */
+// tres puertas de entrada según lo que busca la persona; cada paso usa los mismos destinos que los itinerarios (irPaso)
+const ENTRADAS = {
+  investigar:{n:"Investigar", d:"Figuras, lugares y relaciones, con sus fuentes", ic:"figuras", pasos:[
+    ["p:dee", "Abre una ficha", "John Dee: quién fue, con quién se relacionó y dónde"],
+    ["sec:conexiones", "Une a dos figuras", "Encuentra la cadena de vínculos más corta entre ellas"],
+    ["sec:recorridos", "Haz un recorrido narrado", "El mapa vuela de parada en parada con voz"],
+    ["sec:cuaderno", "Guarda lo que encuentres", "Tu cuaderno, con notas y exportación"]]},
+  aprender:{n:"Aprender", d:"Historias, itinerarios y juegos para empezar de cero", ic:"itinerarios", pasos:[
+    ["cro:praga", "Vive una historia", "Praga, 1584: elige el camino de Dee y Kelley"],
+    ["sec:itinerarios", "Sigue un itinerario", "Tarot, cábala, astrología o hermetismo, paso a paso"],
+    ["sec:simbolos", "Descifra los símbolos", "Qué significaba cada signo y para qué se usaba"],
+    ["sec:prueba", "Ponte a prueba", "Diez preguntas sobre el atlas"]]},
+  consultar:{n:"Consultar", d:"Tarot, carta natal y oráculos, como lectura simbólica", ic:"tirada", pasos:[
+    ["sec:consulta", "Haz una consulta de tarot", "De tu pregunta a la lectura, con las 78 cartas"],
+    ["sec:carta", "Calcula tu carta natal", "Planetas y ascendente; nada sale de tu dispositivo"],
+    ["sec:cielo", "Mira el cielo de hoy", "La Luna y el Sol ahora mismo, con su simbolismo"],
+    ["sec:iching", "Pregunta al I Ching", "Tres monedas y 64 hexagramas"]]}
+};
+let ENTRADA = null;
+const puertasHTML = () => `<div class="pu-g">${Object.entries(ENTRADAS).map(([id, p]) => `<button data-pu="${id}"><span class="ix-i"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[p.ic] || ""}</svg></span><b>${p.n}</b><i>${p.d}</i></button>`).join("")}</div>`;
+const pasosHTML = id => `<ol class="pu-l">${ENTRADAS[id].pasos.map(([go, t, d], i) => `<li><button data-pg="${go}"><span class="pu-n">${i + 1}</span><span><b>${t}</b><i>${d}</i></span></button></li>`).join("")}</ol>`;
+function renderEmpezar(){
+  const B = $("#panelB");
+  B.innerHTML = ENTRADA ? `<div class="pu"><button class="cl" data-pu="">← Volver</button><h2>${ENTRADAS[ENTRADA].n}</h2>${pasosHTML(ENTRADA)}</div>`
+    : `<div class="pu"><h2>¿Qué te trae por aquí?</h2><p>Elige una puerta y te propongo cuatro primeros pasos.</p>${puertasHTML()}</div>`;
+  B.onclick = e => {
+    const b = e.target.closest("[data-pu],[data-pg]"); if (!b) return;
+    if (b.dataset.pg){ irPaso(b.dataset.pg); return; }
+    ENTRADA = b.dataset.pu || null; renderEmpezar(); B.scrollTop = 0;
+  };
+}
 function bienvenida(){
   if (localStorage.getItem("arcanum.bienv") || location.hash) return;
   localStorage.setItem("arcanum.hoy", new Date().toISOString().slice(0, 10));
-  const ir = [["recorridos", "Un recorrido narrado", "Viaja por el mapa con voz, de los herméticos a Crowley"], ["simbolos", "La sala de símbolos", "Qué significaba cada signo y para qué se usaba"], ["tirada", "Una tirada de tarot", "Baraja los 78 arcanos y destapa las cartas"], ["cielo", "El cielo de hoy", "La Luna y el Sol ahora mismo, con su simbolismo"], ["carta", "Tu carta natal", "Planetas y ascendente de tu nacimiento"], ["arbol", "El Árbol de la Vida", "Las sefirot y los 22 senderos, animados"]];
-  document.body.insertAdjacentHTML("beforeend", `<div class="bv" id="bv" role="dialog" aria-modal="true" aria-labelledby="bvT"><div class="bv-in">
-    <button class="x" id="bvX" aria-label="Cerrar">✕</button>
-    <h2 id="bvT">ARCANUM, atlas de lo oculto</h2>
-    <p>Un mapa para explorar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó. Cada ficha cita sus fuentes y separa la historia documentada de la leyenda.</p>
-    <ul class="bv-t">${matchMedia("(max-width: 820px)").matches ? `<li><b>Mapa, Red y Tiempo</b>, en la barra de abajo: toca cualquier punto para abrir su ficha y arrastra la ficha para ampliarla o cerrarla.</li><li><b>Índice</b> reúne todas las secciones, y la lupa de arriba busca en todo el atlas.</li>` : `<li><b>Mapa, red y cronología</b>, arriba: toca cualquier punto para abrir su ficha.</li><li><b>El primer botón</b> de la barra abre el índice de todas las secciones (también con <b>Ctrl + K</b>).</li>`}<li>Las fichas se pueden <b>escuchar</b>, guardar en tu <b>cuaderno</b> y compartir.</li></ul>
-    <div class="bv-g">${ir.map(([id, t, d]) => `<button data-bv="${id}"><span class="ix-i"><svg viewBox="0 0 24 24">${ICON[id] || ""}</svg></span><span><b>${t}</b><i>${d}</i></span></button>`).join("")}</div>
-    <div class="bv-a"><button class="btn pri" id="bvGo">EMPEZAR A EXPLORAR</button><button class="btn" id="bvIdx">VER TODAS LAS SECCIONES</button></div></div></div>`);
-  const bye = () => { localStorage.setItem("arcanum.bienv", "1"); $("#bv")?.remove(); };
-  $("#bvX").onclick = $("#bvGo").onclick = bye;
-  $("#bvIdx").onclick = () => { bye(); openIdx(); };
-  $("#bv").addEventListener("click", e => { if (e.target.id === "bv") bye(); const b = e.target.closest("[data-bv]"); if (b){ bye(); togglePanel(b.dataset.bv, true); } });
-  $("#bv").onkeydown = e => { if (e.key === "Escape") bye(); };
-  setTimeout(() => $("#bvGo")?.focus({preventScroll:true}), 50);
+  const antes = document.activeElement;
+  document.body.insertAdjacentHTML("beforeend", `<div class="bv" id="bv" role="dialog" aria-modal="true" aria-labelledby="bvT"><div class="bv-in"><button class="x" id="bvX" aria-label="Cerrar">✕</button><div id="bvC"></div></div></div>`);
+  const C = $("#bvC"), bye = () => { localStorage.setItem("arcanum.bienv", "1"); $("#bv")?.remove(); antes?.focus?.({preventScroll:true}); };
+  const pinta = id => {
+    C.innerHTML = id ? `<button class="cl" data-pu="">← Volver</button><h2 id="bvT">${ENTRADAS[id].n}</h2><p>Cuatro primeros pasos. Los encontrarás siempre en el índice, en «Por dónde empezar».</p>${pasosHTML(id)}`
+      : `<h2 id="bvT">ARCANUM, atlas de lo oculto</h2>
+        <p>Un mapa para explorar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó. Separa la historia documentada de la leyenda.</p>
+        <p class="pu-q">¿Qué te trae por aquí?</p>${puertasHTML()}
+        <div class="bv-a"><button class="btn" id="bvGo">IR DIRECTO AL MAPA</button><button class="btn" id="bvIdx">VER TODAS LAS SECCIONES</button></div>`;
+    C.parentElement.scrollTop = 0; C.querySelector(id ? "[data-pg]" : ".pu-g [data-pu]")?.focus({preventScroll:true});
+  };
+  $("#bv").addEventListener("click", e => {
+    if (e.target.id === "bv") return bye();
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "bvX" || b.id === "bvGo") return bye();
+    if (b.id === "bvIdx"){ bye(); openIdx(); return; }
+    if (b.dataset.pg){ bye(); irPaso(b.dataset.pg); return; }
+    if (b.dataset.pu != null) pinta(b.dataset.pu);
+  });
+  $("#bv").onkeydown = e => {
+    if (e.key === "Escape"){ e.stopPropagation(); bye(); return; }
+    if (e.key !== "Tab") return;
+    const f = [...$("#bv").querySelectorAll("button")], i = f.indexOf(document.activeElement);   // el foco no sale del diálogo
+    if (e.shiftKey ? i <= 0 : i === f.length - 1){ e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  };
+  pinta("");
 }
 
 /* ═══════════════ BUSCADOR AMPLIADO ═══════════════ */
@@ -7270,3 +7313,184 @@ vozBuild = function(src){ return src === "panel" ? vozPanel() : _vozBuildP(src);
   const _closeV = closePanel;
   closePanel = function(){ if (VOZ.src === "panel") vozStop(); _closeV(); };
 })();
+
+/* ════════════════ js/respaldo.js ════════════════ */
+/* ARCANUM · copia de seguridad: guarda en un archivo todo lo personal y lo restaura en este u otro dispositivo.
+   Se carga después de accesos.js. Los datos no salen del navegador: la copia es un archivo que descarga la persona. */
+"use strict";
+
+/* ═══════════════ QUÉ ENTRA EN LA COPIA ═══════════════ */
+// Cada clave tiene una función que reconstruye el dato con la forma esperada: lo que no encaja se descarta,
+// de modo que un archivo dañado o manipulado no puede romper la app. Las claves del dispositivo
+// (voces descargadas, instalación, motor de IA) no se copian.
+const RP_CLAVE = /^(?!__proto__$|constructor$|prototype$)[^<>"'`&]{1,160}$/;
+const rpT = (v, n = 20000) => typeof v === "string" ? v.slice(0, n) : "";
+const rpN = v => typeof v === "number" && isFinite(v) ? v : 0;
+const rpO = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+const rpA = (v, f) => Array.isArray(v) ? v.map(f).filter(Boolean) : [];
+const rpId = v => typeof v === "string" && RP_CLAVE.test(v) ? v : "";
+const rpWeb = u => /^https?:\/\//i.test(u || "") ? rpT(u, 2000) : "";
+const rpMapa = (v, f) => Object.fromEntries(Object.entries(rpO(v)).filter(([k]) => RP_CLAVE.test(k)).map(([k, x]) => [k, f(x)]));
+const rpFecha = v => /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "";
+const rpHora = v => /^\d{2}:\d{2}$/.test(v) ? v : "12:00";
+function rpCiudad(c){
+  if (!c || typeof c !== "object" || typeof c.lat !== "number" || typeof c.lon !== "number" || Math.abs(c.lat) > 90 || Math.abs(c.lon) > 180) return null;
+  try { new Intl.DateTimeFormat("es", {timeZone:c.tz}); } catch { return null; }
+  return {n:rpT(c.n, 80), lat:c.lat, lon:c.lon, tz:rpT(c.tz, 60)};
+}
+function rpNota(n){
+  n = rpO(n); if (!KN[n.k] || typeof n.id !== "string" || !n.id) return null;
+  const o = {k:n.k, id:rpT(n.id, 2000), t:rpT(n.t, 500), note:rpT(n.note), ts:rpN(n.ts)};
+  if (n.k === "w"){ o.u = rpWeb(n.u); if (!o.u) return null; }
+  else if (IDX[n.k] && n.k !== "z" && !IDX[n.k][n.id]) return null;
+  return o;
+}
+const RP = {
+  "arcanum.nb": v => rpA(v, rpNota),
+  "arcanum.diario": v => rpA(v, e => { e = rpO(e); const cards = rpA(e.cards, c => cardOf(c?.id) ? {id:c.id, pos:rpT(c.pos, 80), inv:!!c.inv} : null); return cards.length ? {ts:rpN(e.ts), t:rpT(e.t, 60), cards, note:rpT(e.note)} : null; }),
+  "arcanum.carta": v => ({f:rpFecha(rpO(v).f), h:rpHora(rpO(v).h), c:rpCiudad(rpO(v).c), hu:rpO(v).hu !== false}),
+  "arcanum.sin": v => { v = rpO(v); return {na:rpT(v.na, 30), n:rpT(v.n, 30), f:rpFecha(v.f), h:rpHora(v.h), c:rpCiudad(v.c), hu:v.hu !== false}; },
+  "arcanum.city": rpCiudad,
+  "arcanum.prog": v => { v = rpO(v); return {ok:rpN(v.ok), rondas:rpN(v.rondas), perf:rpN(v.perf), dias:rpA(v.dias, d => typeof d === "number" ? d : rpId(d)), usos:rpMapa(v.usos, rpN), vistos:rpA(v.vistos, rpId)}; },
+  "arcanum.mem": v => rpMapa(v, s => ({b:rpN(rpO(s).b), due:rpN(rpO(s).due), n:rpN(rpO(s).n)})),
+  "arcanum.itin": v => rpMapa(v, x => typeof x === "number" ? rpN(x) : !!x),
+  "arcanum.chat": v => rpA(v, m => { m = rpO(m); if (m.r !== "user" && m.r !== "assistant") return null;
+    const o = {r:m.r, t:rpT(m.t)}; if (m.th) o.th = rpT(m.th); if (m.err) o.err = true; if (m.mot) o.mot = rpT(m.mot, 120);
+    if (m.refs) o.refs = rpA(m.refs, rpId); if (m.src) o.src = rpA(m.src, s => rpWeb(s?.u) && {u:rpWeb(s.u), t:rpT(s.t, 300)}); return o; }).slice(-40),
+  "arcanum.rec": v => rpA(v, r => { r = rpO(r); return KN[r.k] && rpId(r.id) ? {k:r.k, id:r.id, t:rpT(r.t, 200), c:KN[r.k]} : null; }).slice(0, 8),
+  "arcanum.pref": v => { v = rpO(v); return {tema:v.tema === "perg" ? "perg" : "noche", letra:[.92, 1, 1.12, 1.25].includes(v.letra) ? v.letra : 1, mov:["on", "off"].includes(v.mov) ? v.mov : "auto", pv:v.pv !== false, lang:v.lang === "en" ? "en" : "es"}; }
+};
+// claves que se guardan como texto simple
+const RP_TXT = {"arcanum.nombre":v => rpT(v, 80), "arcanum.qbest":v => /^\d{1,3}$/.test(v) ? v : null, "arcanum.gl":v => /^[01]$/.test(v) ? v : null, "arcanum.cartasIl":v => /^[01]$/.test(v) ? v : null};
+const RP_TODAS = [...Object.keys(RP), ...Object.keys(RP_TXT)];
+const RP_PREVIA = "arcanum.previa", RP_FECHA = "arcanum.copia";
+
+function rpLeer(){
+  const d = {};
+  for (const k of RP_TODAS){
+    const s = localStorage.getItem(k); if (s == null) continue;
+    if (RP_TXT[k]) d[k] = s; else try { d[k] = JSON.parse(s); } catch { /* dato ilegible: no se copia */ }
+  }
+  return d;
+}
+function rpValidar(txt){
+  let j; try { j = JSON.parse(txt); } catch { throw new Error("El archivo no se puede leer. Elige una copia guardada desde ARCANUM (termina en .json)."); }
+  if (rpO(j).app !== "arcanum" || !rpO(j.datos)) throw new Error("Este archivo no es una copia de ARCANUM.");
+  if (!(j.v >= 1)) throw new Error("La copia no indica su versión y no se puede restaurar.");
+  if (j.v > 1) throw new Error("La copia se hizo con una versión más nueva de ARCANUM. Recarga la app para actualizarla e inténtalo de nuevo.");
+  const d = {};
+  for (const k of RP_TODAS){
+    if (!Object.hasOwn(rpO(j.datos), k)) continue;
+    const v = (RP[k] || RP_TXT[k])(j.datos[k]); if (v != null) d[k] = v;
+  }
+  if (!Object.keys(d).length) throw new Error("La copia está vacía.");
+  return {fecha:rpT(j.fecha, 40), d};
+}
+// sustituye todo lo personal; si algo falla (por ejemplo, falta espacio) deja las cosas como estaban
+function rpAplicar(d){
+  const antes = Object.fromEntries(RP_TODAS.map(k => [k, localStorage.getItem(k)]));
+  const poner = m => RP_TODAS.forEach(k => { if (m[k] == null) localStorage.removeItem(k); });
+  try {
+    poner(d);
+    for (const k of RP_TODAS) if (d[k] != null) localStorage.setItem(k, RP_TXT[k] ? d[k] : JSON.stringify(d[k]));
+  } catch (e){
+    RP_TODAS.forEach(k => localStorage.removeItem(k));
+    for (const k of RP_TODAS) if (antes[k] != null) localStorage.setItem(k, antes[k]);
+    throw new Error("No hay espacio suficiente en este navegador. No se ha cambiado nada.");
+  }
+}
+function rpResumen(d){
+  const p = rpO(d["arcanum.prog"]), n = (k, s, pl) => { const c = Array.isArray(d[k]) ? d[k].length : Object.keys(rpO(d[k])).length; return `${c} ${c === 1 ? s : pl}`; };
+  return [["Cuaderno", n("arcanum.nb", "ficha", "fichas")], ["Diario de tiradas", n("arcanum.diario", "tirada", "tiradas")],
+    ["Carta natal", rpO(d["arcanum.carta"]).f ? "guardada" : "sin guardar"], ["Sinastría", rpO(d["arcanum.sin"]).f ? "guardada" : "sin guardar"],
+    ["Progreso", `${rpN(p.ok)} aciertos · ${rpA(p.vistos, x => x).length} fichas vistas`],
+    ["Tarjetas de memoria", n("arcanum.mem", "estudiada", "estudiadas")], ["Itinerarios", n("arcanum.itin", "paso", "pasos")],
+    ["Conversación con la IA", n("arcanum.chat", "mensaje", "mensajes")]];
+}
+
+/* ═══════════════ PANEL ═══════════════ */
+let RP_PEND = null, RP_ERR = "";
+const rpDia = v => { const t = new Date(v); return isNaN(t) ? "fecha desconocida" : t.toLocaleString(PREF.lang === "en" ? "en" : "es", {dateStyle:"long", timeStyle:"short"}); };
+function rpGuardar(){
+  const ahora = new Date(), blob = new Blob([JSON.stringify({app:"arcanum", v:1, fecha:ahora.toISOString(), datos:rpLeer()}, null, 1)], {type:"application/json"});
+  descargar(blob, `arcanum-copia-${diaLocal(ahora)}.json`);
+  localStorage.setItem(RP_FECHA, ahora.toISOString()); toast("Copia guardada en tus descargas"); renderRespaldo();
+}
+const diaLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function rpRecargar(msg){ sessionStorage.setItem("arcanum.aviso", msg); history.replaceState(null, "", "#ver=respaldo"); location.reload(); }
+function renderRespaldo(){
+  const hoy = rpResumen(rpLeer()), ult = localStorage.getItem(RP_FECHA), P = RP_PEND, sus = P && rpResumen(P.d);
+  const B = $("#panelB");
+  B.innerHTML = `<p class="hint">Tu cuaderno, tu diario y tu progreso viven solo en este navegador: si borras sus datos o cambias de teléfono, se pierden. Guarda una copia en un archivo y restáurala cuando la necesites.</p>
+    ${RP_ERR ? `<p class="rp-err" role="alert">${esc(RP_ERR)}</p>` : ""}
+    ${P ? `<div class="rp-p"><span class="lb">COPIA ELEGIDA</span><b>${esc(rpDia(P.fecha))}</b>
+        <table class="rp-t"><thead><tr><th scope="col"></th><th scope="col">Ahora</th><th scope="col">En la copia</th></tr></thead><tbody>${hoy.map(([n, v], i) => `<tr><th scope="row">${n}</th><td>${esc(v)}</td><td class="${v !== sus[i][1] ? "dif" : ""}">${esc(sus[i][1])}</td></tr>`).join("")}</tbody></table>
+        <p>Restaurar sustituye lo que tienes ahora por lo que hay en la copia. Podrás deshacerlo.</p>
+        <div class="rp-a"><button class="btn pri" id="rpSi">RESTAURAR ESTA COPIA</button><button class="btn" id="rpNo">CANCELAR</button></div></div>`
+    : `<div class="grp"><span>LO QUE HAY EN ESTE NAVEGADOR</span></div>
+      <table class="rp-t pad"><tbody>${hoy.map(([n, v]) => `<tr><th scope="row">${n}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
+      <div class="rp-a pad"><button class="btn pri" id="rpG">GUARDAR COPIA</button><button class="btn" id="rpE">RESTAURAR UNA COPIA</button></div>
+      <p class="hint">${ult ? `Última copia: ${esc(rpDia(ult))}.` : "Todavía no has guardado ninguna copia."}</p>
+      ${localStorage.getItem(RP_PREVIA) ? `<div class="rp-p"><p>Has restaurado una copia. Si no era la que querías, puedes volver a lo que tenías antes.</p><div class="rp-a"><button class="btn" id="rpU">DESHACER LA RESTAURACIÓN</button></div></div>` : ""}
+      <p class="hint">El archivo no va cifrado e incluye tus notas y, si las guardaste, fechas de nacimiento: guárdalo en un lugar privado. No incluye las voces descargadas ni la configuración de la IA.</p>`}
+    <input type="file" id="rpF" accept=".json,application/json" hidden aria-label="Archivo de la copia">`;
+  const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+  B.onclick = B.oninput = null;
+  on("#rpG", rpGuardar);
+  on("#rpE", () => $("#rpF").click());
+  $("#rpF").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    RP_PEND = null; RP_ERR = "";
+    try { if (f.size > 12e6) throw new Error("El archivo es demasiado grande para ser una copia de ARCANUM."); RP_PEND = rpValidar(await f.text()); }
+    catch (err){ RP_ERR = err.message; }
+    if (S.panel === "respaldo"){ renderRespaldo(); $("#panelB").scrollTop = 0; }
+  };
+  on("#rpNo", () => { RP_PEND = null; renderRespaldo(); });
+  on("#rpSi", () => {
+    try {
+      const previa = JSON.stringify(rpLeer());
+      rpAplicar(P.d);
+      try { localStorage.setItem(RP_PREVIA, previa); }
+      catch { rpAplicar(JSON.parse(previa)); throw new Error("No hay espacio suficiente para poder deshacer el cambio. No se ha cambiado nada."); }
+      rpRecargar("Copia restaurada");
+    } catch (err){ RP_PEND = null; RP_ERR = err.message; renderRespaldo(); }
+  });
+  on("#rpU", () => {
+    if (!confirm("¿Volver a lo que tenías antes de restaurar? Se perderá lo que hayas guardado desde entonces.")) return;
+    try { rpAplicar(JSON.parse(localStorage.getItem(RP_PREVIA))); localStorage.removeItem(RP_PREVIA); rpRecargar("Se ha deshecho la restauración"); }
+    catch (err){ RP_ERR = err.message; renderRespaldo(); }
+  });
+}
+
+/* ═══════════════ INTEGRACIÓN ═══════════════ */
+Object.assign(EN, {"COPIA DE SEGURIDAD":"BACKUP", "GUARDAR COPIA":"SAVE A BACKUP", "RESTAURAR UNA COPIA":"RESTORE A BACKUP", "RESTAURAR ESTA COPIA":"RESTORE THIS BACKUP", "CANCELAR":"CANCEL", "DESHACER LA RESTAURACIÓN":"UNDO THE RESTORE", "LO QUE HAY EN ESTE NAVEGADOR":"WHAT IS IN THIS BROWSER"});
+EN_DESC.respaldo = "Save your notebook, diary and progress to a file, and restore them";
+SECC.push(["respaldo", PREF.lang === "en" ? EN["COPIA DE SEGURIDAD"] : "COPIA DE SEGURIDAD"]);
+DESC.respaldo = PREF.lang === "en" ? EN_DESC.respaldo : "Guarda tu cuaderno, diario y progreso en un archivo, y restáuralos";
+ICON.respaldo = '<path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>';
+RENDER.respaldo = renderRespaldo;
+(() => { const g = GRUPOS.find(g => g[1].includes("cuaderno")); if (g) g[1].splice(g[1].indexOf("cuaderno") + 1, 0, "respaldo"); })();
+// «Por dónde empezar» (renderEmpezar, en extra.js)
+EN["POR DÓNDE EMPEZAR"] = "WHERE TO START"; EN_DESC.empezar = "Three ways in: research, learn or consult";
+SECC.push(["empezar", PREF.lang === "en" ? EN["POR DÓNDE EMPEZAR"] : "POR DÓNDE EMPEZAR"]);
+DESC.empezar = PREF.lang === "en" ? EN_DESC.empezar : "Tres puertas de entrada: investigar, aprender o consultar";
+ICON.empezar = '<path d="M5 21V4.5L14 2v20z"/><path d="M14 4.5h5V21h-5M3 21h18M11 11.5v1.5"/>';
+RENDER.empezar = renderEmpezar;
+GRUPOS[0][1].unshift("empezar");
+// acceso desde el cuaderno, el diario y los ajustes
+const rpAcceso = f => function(){
+  f();
+  if ($("#panelB [data-rp]")) return;
+  const b = document.createElement("div"); b.className = "chips";
+  b.innerHTML = `<button data-rp="1">${PREF.lang === "en" ? EN["COPIA DE SEGURIDAD"] : "COPIA DE SEGURIDAD"}</button>`;
+  b.firstChild.onclick = e => { e.stopPropagation(); togglePanel("respaldo", true); };
+  $("#panelB").append(b);
+};
+(() => {
+  const nb = renderNb, di = renderDiario, aj = renderAjustes;
+  renderNb = rpAcceso(nb); renderDiario = rpAcceso(di); renderAjustes = rpAcceso(aj);
+  // RENDER llama a unas por su nombre y guarda otras ya ampliadas: rpAcceso no repite el botón
+  for (const id of ["cuaderno", "diario", "ajustes"]) RENDER[id] = rpAcceso(RENDER[id]);
+})();
+// aviso tras recargar
+(() => { const m = sessionStorage.getItem("arcanum.aviso"); if (m){ sessionStorage.removeItem("arcanum.aviso"); setTimeout(() => toast(m), 900); } })();

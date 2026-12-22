@@ -1074,24 +1074,67 @@ const _fromHash = fromHash;
 fromHash = function(){ if (!verHash()) _fromHash(); };
 window.addEventListener("hashchange", () => verHash());
 
-/* ═══════════════ BIENVENIDA ═══════════════ */
+/* ═══════════════ BIENVENIDA Y «POR DÓNDE EMPEZAR» ═══════════════ */
+// tres puertas de entrada según lo que busca la persona; cada paso usa los mismos destinos que los itinerarios (irPaso)
+const ENTRADAS = {
+  investigar:{n:"Investigar", d:"Figuras, lugares y relaciones, con sus fuentes", ic:"figuras", pasos:[
+    ["p:dee", "Abre una ficha", "John Dee: quién fue, con quién se relacionó y dónde"],
+    ["sec:conexiones", "Une a dos figuras", "Encuentra la cadena de vínculos más corta entre ellas"],
+    ["sec:recorridos", "Haz un recorrido narrado", "El mapa vuela de parada en parada con voz"],
+    ["sec:cuaderno", "Guarda lo que encuentres", "Tu cuaderno, con notas y exportación"]]},
+  aprender:{n:"Aprender", d:"Historias, itinerarios y juegos para empezar de cero", ic:"itinerarios", pasos:[
+    ["cro:praga", "Vive una historia", "Praga, 1584: elige el camino de Dee y Kelley"],
+    ["sec:itinerarios", "Sigue un itinerario", "Tarot, cábala, astrología o hermetismo, paso a paso"],
+    ["sec:simbolos", "Descifra los símbolos", "Qué significaba cada signo y para qué se usaba"],
+    ["sec:prueba", "Ponte a prueba", "Diez preguntas sobre el atlas"]]},
+  consultar:{n:"Consultar", d:"Tarot, carta natal y oráculos, como lectura simbólica", ic:"tirada", pasos:[
+    ["sec:consulta", "Haz una consulta de tarot", "De tu pregunta a la lectura, con las 78 cartas"],
+    ["sec:carta", "Calcula tu carta natal", "Planetas y ascendente; nada sale de tu dispositivo"],
+    ["sec:cielo", "Mira el cielo de hoy", "La Luna y el Sol ahora mismo, con su simbolismo"],
+    ["sec:iching", "Pregunta al I Ching", "Tres monedas y 64 hexagramas"]]}
+};
+let ENTRADA = null;
+const puertasHTML = () => `<div class="pu-g">${Object.entries(ENTRADAS).map(([id, p]) => `<button data-pu="${id}"><span class="ix-i"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[p.ic] || ""}</svg></span><b>${p.n}</b><i>${p.d}</i></button>`).join("")}</div>`;
+const pasosHTML = id => `<ol class="pu-l">${ENTRADAS[id].pasos.map(([go, t, d], i) => `<li><button data-pg="${go}"><span class="pu-n">${i + 1}</span><span><b>${t}</b><i>${d}</i></span></button></li>`).join("")}</ol>`;
+function renderEmpezar(){
+  const B = $("#panelB");
+  B.innerHTML = ENTRADA ? `<div class="pu"><button class="cl" data-pu="">← Volver</button><h2>${ENTRADAS[ENTRADA].n}</h2>${pasosHTML(ENTRADA)}</div>`
+    : `<div class="pu"><h2>¿Qué te trae por aquí?</h2><p>Elige una puerta y te propongo cuatro primeros pasos.</p>${puertasHTML()}</div>`;
+  B.onclick = e => {
+    const b = e.target.closest("[data-pu],[data-pg]"); if (!b) return;
+    if (b.dataset.pg){ irPaso(b.dataset.pg); return; }
+    ENTRADA = b.dataset.pu || null; renderEmpezar(); B.scrollTop = 0;
+  };
+}
 function bienvenida(){
   if (localStorage.getItem("arcanum.bienv") || location.hash) return;
   localStorage.setItem("arcanum.hoy", new Date().toISOString().slice(0, 10));
-  const ir = [["recorridos", "Un recorrido narrado", "Viaja por el mapa con voz, de los herméticos a Crowley"], ["simbolos", "La sala de símbolos", "Qué significaba cada signo y para qué se usaba"], ["tirada", "Una tirada de tarot", "Baraja los 78 arcanos y destapa las cartas"], ["cielo", "El cielo de hoy", "La Luna y el Sol ahora mismo, con su simbolismo"], ["carta", "Tu carta natal", "Planetas y ascendente de tu nacimiento"], ["arbol", "El Árbol de la Vida", "Las sefirot y los 22 senderos, animados"]];
-  document.body.insertAdjacentHTML("beforeend", `<div class="bv" id="bv" role="dialog" aria-modal="true" aria-labelledby="bvT"><div class="bv-in">
-    <button class="x" id="bvX" aria-label="Cerrar">✕</button>
-    <h2 id="bvT">ARCANUM, atlas de lo oculto</h2>
-    <p>Un mapa para explorar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó. Cada ficha cita sus fuentes y separa la historia documentada de la leyenda.</p>
-    <ul class="bv-t">${matchMedia("(max-width: 820px)").matches ? `<li><b>Mapa, Red y Tiempo</b>, en la barra de abajo: toca cualquier punto para abrir su ficha y arrastra la ficha para ampliarla o cerrarla.</li><li><b>Índice</b> reúne todas las secciones, y la lupa de arriba busca en todo el atlas.</li>` : `<li><b>Mapa, red y cronología</b>, arriba: toca cualquier punto para abrir su ficha.</li><li><b>El primer botón</b> de la barra abre el índice de todas las secciones (también con <b>Ctrl + K</b>).</li>`}<li>Las fichas se pueden <b>escuchar</b>, guardar en tu <b>cuaderno</b> y compartir.</li></ul>
-    <div class="bv-g">${ir.map(([id, t, d]) => `<button data-bv="${id}"><span class="ix-i"><svg viewBox="0 0 24 24">${ICON[id] || ""}</svg></span><span><b>${t}</b><i>${d}</i></span></button>`).join("")}</div>
-    <div class="bv-a"><button class="btn pri" id="bvGo">EMPEZAR A EXPLORAR</button><button class="btn" id="bvIdx">VER TODAS LAS SECCIONES</button></div></div></div>`);
-  const bye = () => { localStorage.setItem("arcanum.bienv", "1"); $("#bv")?.remove(); };
-  $("#bvX").onclick = $("#bvGo").onclick = bye;
-  $("#bvIdx").onclick = () => { bye(); openIdx(); };
-  $("#bv").addEventListener("click", e => { if (e.target.id === "bv") bye(); const b = e.target.closest("[data-bv]"); if (b){ bye(); togglePanel(b.dataset.bv, true); } });
-  $("#bv").onkeydown = e => { if (e.key === "Escape") bye(); };
-  setTimeout(() => $("#bvGo")?.focus({preventScroll:true}), 50);
+  const antes = document.activeElement;
+  document.body.insertAdjacentHTML("beforeend", `<div class="bv" id="bv" role="dialog" aria-modal="true" aria-labelledby="bvT"><div class="bv-in"><button class="x" id="bvX" aria-label="Cerrar">✕</button><div id="bvC"></div></div></div>`);
+  const C = $("#bvC"), bye = () => { localStorage.setItem("arcanum.bienv", "1"); $("#bv")?.remove(); antes?.focus?.({preventScroll:true}); };
+  const pinta = id => {
+    C.innerHTML = id ? `<button class="cl" data-pu="">← Volver</button><h2 id="bvT">${ENTRADAS[id].n}</h2><p>Cuatro primeros pasos. Los encontrarás siempre en el índice, en «Por dónde empezar».</p>${pasosHTML(id)}`
+      : `<h2 id="bvT">ARCANUM, atlas de lo oculto</h2>
+        <p>Un mapa para explorar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó. Separa la historia documentada de la leyenda.</p>
+        <p class="pu-q">¿Qué te trae por aquí?</p>${puertasHTML()}
+        <div class="bv-a"><button class="btn" id="bvGo">IR DIRECTO AL MAPA</button><button class="btn" id="bvIdx">VER TODAS LAS SECCIONES</button></div>`;
+    C.parentElement.scrollTop = 0; C.querySelector(id ? "[data-pg]" : ".pu-g [data-pu]")?.focus({preventScroll:true});
+  };
+  $("#bv").addEventListener("click", e => {
+    if (e.target.id === "bv") return bye();
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "bvX" || b.id === "bvGo") return bye();
+    if (b.id === "bvIdx"){ bye(); openIdx(); return; }
+    if (b.dataset.pg){ bye(); irPaso(b.dataset.pg); return; }
+    if (b.dataset.pu != null) pinta(b.dataset.pu);
+  });
+  $("#bv").onkeydown = e => {
+    if (e.key === "Escape"){ e.stopPropagation(); bye(); return; }
+    if (e.key !== "Tab") return;
+    const f = [...$("#bv").querySelectorAll("button")], i = f.indexOf(document.activeElement);   // el foco no sale del diálogo
+    if (e.shiftKey ? i <= 0 : i === f.length - 1){ e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  };
+  pinta("");
 }
 
 /* ═══════════════ BUSCADOR AMPLIADO ═══════════════ */

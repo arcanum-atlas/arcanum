@@ -575,7 +575,7 @@ const RENDER = {
         const n = D.per.filter(p => p.corr.includes(c.id)).length;
         return `<div class="corr"><h3><i style="background:${c.c}"></i>${esc(c.n)}</h3><div class="era">${esc(c.era)} · ${n} FIGURAS</div><p>${esc(c.res)}</p>
         <ul>${c.cree.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-        <p style="margin-top:7px;font-size:11px;color:var(--txt-faint)">Textos: ${c.textos.map(esc).join(" · ")}</p>
+        <p style="margin-top:7px;font-size:16px;color:var(--txt-dim)">Textos: ${c.textos.map(esc).join(" · ")}</p>
         <p class="fnote">Fuentes: ${(D.fu.corr[c.id] || []).map(k => { const r = D.fu.refs[k]; return `<button class="cl" data-biblio="1" title="${esc(citeTxt(r))}">${esc(r.a.split(/[,;(]/)[0] + " (" + r.y + ")")}</button>`; }).join(" · ")} · <a href="${wikiURL(c.wiki)}" target="_blank" rel="noopener">Wikipedia ↗</a></p>
         <div class="acts"><button class="btn" data-red="${c.id}">VER EN LA RED</button><button class="btn" data-fig="${c.id}">FIGURAS</button><button class="btn" data-web="${esc(c.n)}">BUSCAR EN LA WEB</button><button class="btn${inNb("c", c.id) ? " saved" : ""}" data-save="${c.id}">${inNb("c", c.id) ? "GUARDADO" : "GUARDAR"}</button></div></div>`;
       }).join("");
@@ -715,9 +715,9 @@ function dsPersona(id, B){
     sec("SEMBLANZA", `<p>${esc(p.res)}</p>`) +
     sec("CREENCIAS Y DOCTRINAS", `<ul>${p.cree.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`) +
     sec("OBRAS", `<ul>${p.obras.map(x => `<li><i>${esc(x)}</i></li>`).join("")}</ul>`) +
-    sec(`PERSONAS VINCULADAS · ${links.length}`, links.map(([a, b, t, note]) => {
+    sec(`PERSONAS VINCULADAS · ${links.length}`, links.map(([a, b, t, note, fte]) => {
       const o = IDX.p[a === id ? b : a], dir = t === "maestro" ? (a === id ? "discípulo" : "maestro") : t === "influencia" ? (a === id ? "influyó en" : "influido por") : t === "traduce" ? (a === id ? "traducido por" : "tradujo a") : D.vin.tipos[t].n.toLowerCase();
-      return `<button class="link" data-go="p:${o.id}" title="${esc(note)}"><span class="k" style="background:${D.vin.tipos[t].c}"></span><b>${esc(o.n)}</b><i>${esc(dir)} · ${esc(note)}</i></button>`;
+      return `<button class="link" data-go="p:${o.id}" title="${esc(note)}"><span class="k" style="background:${D.vin.tipos[t].c}"></span><b>${esc(o.n)}</b><i>${esc(dir)} · ${esc(note)}${D.fu.refs[fte] ? `<em class="lk-f">Fuente: ${esc(D.fu.refs[fte].a.split(/[,(]/)[0].trim())}, ${esc(D.fu.refs[fte].y)}</em>` : ""}</i></button>`;
     }).join("")) +
     sec("EN LA BIBLIOTECA", txs.map(x => `<button class="link" data-go="x:${x.id}"><span class="k" style="background:${IDX.c[x.corr[0]].c}"></span><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
     sec("EN EL CINE, LA LITERATURA Y EL ARTE", obraLinks(D.obr.filter(o => o.p.includes(id)))) +
@@ -2243,7 +2243,7 @@ function gsearch(q){
   gsel = 0;
   box.innerHTML = gitems.map((o, i) => o.k === "web"
     ? `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i class="web">WEB</i><b>Buscar «${esc(o.t)}» en la web en tiempo real →</b></button>`
-    : `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i>${o.c}</i><b>${esc(o.t)}</b><span style="color:var(--txt-faint);font-size:11px">${esc(o.s)}</span></button>`).join("");
+    : `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i>${o.c}</i><b>${esc(o.t)}</b><span style="color:var(--txt-faint);font-size:12px">${esc(o.s)}</span></button>`).join("");
   box.hidden = false;
 }
 function gpick(i){

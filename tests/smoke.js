@@ -33,7 +33,7 @@
     if (p.y0 != null && p.y1 != null && p.y1 < p.y0) mal("figura " + p.id, "muere antes de nacer");
     if (Math.abs(p.lg.lat) > 90 || Math.abs(p.lg.lon) > 180) mal("figura " + p.id, "coordenadas imposibles"); });
   const vistos = new Set();
-  D.vin.v.forEach(([a, b, t]) => { if (!IDX.p[a] || !IDX.p[b]) mal("vínculo", `${a} → ${b}`); if (!D.vin.tipos[t]) mal("vínculo", "tipo " + t);
+  D.vin.v.forEach(([a, b, t, , fte]) => { if (fte && !D.fu.refs[fte]) mal("vínculo", "fuente " + fte); if (!IDX.p[a] || !IDX.p[b]) mal("vínculo", `${a} → ${b}`); if (!D.vin.tipos[t]) mal("vínculo", "tipo " + t);
     const k = [a, b].sort().join("|") + t; if (vistos.has(k)) mal("vínculo", "repetido " + a + " · " + b); vistos.add(k); });
   D.lug.l.forEach(l => l.p.forEach(id => IDX.p[id] || mal("lugar " + l.id, "figura " + id)));
   D.tex.forEach(x => x.p.forEach(id => IDX.p[id] || mal("texto " + x.id, "figura " + id)));
