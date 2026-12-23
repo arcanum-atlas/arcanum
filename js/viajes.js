@@ -96,18 +96,18 @@ drawMap = function(){
   }
   ctx.stroke();
   // paradas
-  ctx.font = "600 11px 'IBM Plex Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = "700 13px 'Alegreya Sans', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   const orden = pts.map((_, i) => i).filter(i => i !== VJ.i).concat(VJ.i);
   orden.forEach(i => {
     const [x, y] = pts[i], hecha = i <= VJ.i, cur = i === VJ.i;
     if (cur){ const t = (performance.now() / 1000) % 1.4 / 1.4; ctx.beginPath(); ctx.arc(x, y, 12 + t * 20, 0, 7); ctx.strokeStyle = r.col; ctx.globalAlpha = 1 - t; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; }
-    ctx.beginPath(); ctx.arc(x, y, cur ? 11 : 9, 0, 7); ctx.fillStyle = hecha ? r.col : "#0d0b12"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, cur ? 11 : 9, 0, 7); ctx.fillStyle = hecha ? r.col : TI().nodo; ctx.fill();
     ctx.lineWidth = 1.5; ctx.strokeStyle = hecha ? "#07060a" : r.col; ctx.stroke();
     ctx.fillStyle = hecha ? "#07060a" : r.col; ctx.fillText(i + 1, x, y + .5);
   });
   const [cx, cy] = pts[VJ.i], p = r.paradas[VJ.i];
-  ctx.textAlign = "left"; ctx.font = "600 17px 'Cormorant Garamond', serif"; ctx.lineWidth = 4; ctx.strokeStyle = "rgba(7,6,10,.9)";
-  const et = `${p[1]}${p[0] ? " · " + p[0] : ""}`; ctx.strokeText(et, cx + 16, cy - 14); ctx.fillStyle = "#f3d58c"; ctx.fillText(et, cx + 16, cy - 14);
+  ctx.textAlign = "left"; ctx.font = "600 17px 'Alegreya', serif"; ctx.lineWidth = 4; ctx.strokeStyle = TI().halo;
+  const et = `${p[1]}${p[0] ? " · " + p[0] : ""}`; ctx.strokeText(et, cx + 16, cy - 14); ctx.fillStyle = TI().sel; ctx.fillText(et, cx + 16, cy - 14);
   ctx.restore();
   dirty = true;
 };
@@ -159,21 +159,21 @@ async function consultaImagen(){
   const x = cv.getContext("2d"), oro = "#d9b25c", claro = "#f3d58c", tinta = "#e9dfc8", gris = "#a99d84";
   x.fillStyle = "#0c0a10"; x.fillRect(0, 0, W2, H2);
   x.strokeStyle = oro; x.lineWidth = 2; x.strokeRect(30, 30, W2 - 60, H2 - 60);
-  x.textAlign = "center"; x.fillStyle = gris; x.font = "22px 'IBM Plex Mono', monospace"; x.fillText(`${T.n.toUpperCase()} · ${CT_TEMA[CT.tema][0].toUpperCase()}`, W2 / 2, 110);
-  x.fillStyle = claro; x.font = "italic 600 46px 'Cormorant Garamond', Georgia, serif"; x.fillText(CT.q ? `«${CT.q.length > 60 ? CT.q.slice(0, 58) + "…" : CT.q}»` : "Consulta de tarot", W2 / 2, 180);
+  x.textAlign = "center"; x.fillStyle = gris; x.font = "22px 'Alegreya Sans', sans-serif"; x.fillText(`${T.n} · ${CT_TEMA[CT.tema][0].toUpperCase()}`, W2 / 2, 110);
+  x.fillStyle = claro; x.font = "italic 600 46px 'Alegreya', Georgia, serif"; x.fillText(CT.q ? `«${CT.q.length > 60 ? CT.q.slice(0, 58) + "…" : CT.q}»` : "Consulta de tarot", W2 / 2, 180);
   L.cs.forEach((c, i) => {
     const fila = Math.floor(i / por), col = i % por, enFila = Math.min(por, n - fila * por), x0 = (W2 - (enFila * cw + (enFila - 1) * gap)) / 2 + col * (cw + gap), y0 = 250 + fila * (chh + 120);
     x.save(); x.translate(x0 + cw / 2, y0 + chh / 2); if (c.inv) x.rotate(Math.PI);
     if (imgs[i]) x.drawImage(imgs[i], -cw / 2, -chh / 2, cw, chh); else { x.fillStyle = "#1a1510"; x.fillRect(-cw / 2, -chh / 2, cw, chh); }
     x.restore(); x.strokeStyle = oro; x.lineWidth = 1; x.strokeRect(x0, y0, cw, chh);
-    x.fillStyle = oro; x.font = "16px 'IBM Plex Mono', monospace"; x.fillText(c.pos[0].toUpperCase(), x0 + cw / 2, y0 + chh + 30);
-    x.fillStyle = tinta; x.font = "600 24px 'Cormorant Garamond', Georgia, serif"; x.fillText(c.c.n + (c.inv ? " (inv.)" : ""), x0 + cw / 2, y0 + chh + 62);
+    x.fillStyle = oro; x.font = "16px 'Alegreya Sans', sans-serif"; x.fillText(c.pos[0].toUpperCase(), x0 + cw / 2, y0 + chh + 30);
+    x.fillStyle = tinta; x.font = "600 24px 'Alegreya', Georgia, serif"; x.fillText(c.c.n + (c.inv ? " (inv.)" : ""), x0 + cw / 2, y0 + chh + 62);
   });
   let y = 250 + filas * (chh + 120) + 40;
-  x.fillStyle = gris; x.font = "18px 'IBM Plex Mono', monospace"; x.fillText("EL CONSEJO DE LA TIRADA", W2 / 2, y);
-  x.fillStyle = claro; x.font = "italic 36px 'Cormorant Garamond', Georgia, serif"; const pal = L.consejo.s.c.split(" "), lin = [""]; pal.forEach(w => { const t = (lin[lin.length - 1] + " " + w).trim(); if (x.measureText(t).width > W2 - 200) lin.push(w); else lin[lin.length - 1] = t; });
+  x.fillStyle = gris; x.font = "18px 'Alegreya Sans', sans-serif"; x.fillText("El consejo de la tirada", W2 / 2, y);
+  x.fillStyle = claro; x.font = "italic 36px 'Alegreya', Georgia, serif"; const pal = L.consejo.s.c.split(" "), lin = [""]; pal.forEach(w => { const t = (lin[lin.length - 1] + " " + w).trim(); if (x.measureText(t).width > W2 - 200) lin.push(w); else lin[lin.length - 1] = t; });
   lin.slice(0, 3).forEach((l, k) => x.fillText(l, W2 / 2, y + 50 + k * 44));
-  x.fillStyle = gris; x.font = "18px 'IBM Plex Mono', monospace"; x.fillText("ARCANUM · " + SITIO_CORTO.toUpperCase(), W2 / 2, H2 - 70);
+  x.fillStyle = gris; x.font = "18px 'Alegreya Sans', sans-serif"; x.fillText("Arcanum · " + SITIO_CORTO, W2 / 2, H2 - 70);
   return new Promise(ok => cv.toBlob(ok, "image/png"));
 }
 const _renderConsulta = renderConsulta;
@@ -185,7 +185,7 @@ renderConsulta = function(){
     e.stopPropagation(); const b = e.currentTarget; b.textContent = "Preparando…"; b.disabled = true;
     try {
       const blob = await consultaImagen(), file = new File([blob], "consulta-arcanum.png", {type:"image/png"});
-      if (navigator.canShare?.({files:[file]}) && matchMedia("(pointer: coarse)").matches) await navigator.share({files:[file], title:"Mi consulta de tarot · ARCANUM"}).catch(() => {});
+      if (navigator.canShare?.({files:[file]}) && matchMedia("(pointer: coarse)").matches) await navigator.share({files:[file], title:"Mi consulta de tarot · Arcanum"}).catch(() => {});
       else descargar(blob, "consulta-arcanum.png");
     } catch { toast("No se pudo preparar la imagen; comprueba la conexión"); }
     b.textContent = "Compartir como imagen"; b.disabled = false;
@@ -194,8 +194,8 @@ renderConsulta = function(){
 RENDER.consulta = renderConsulta;
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-SECC.push(["viajes", PREF.lang === "en" ? "TRAVELS OF THE MAGICIANS" : "VIAJES DE LOS MAGOS"]);
-Object.assign(EN, {"VIAJES DE LOS MAGOS":"TRAVELS OF THE MAGICIANS", "Reproducir con voz":"Play with voice", "Ver la ruta completa":"See the whole route", "Compartir como imagen":"Share as image"});
+SECC.push(["viajes", PREF.lang === "en" ? "Travels of the magicians" : "Viajes de los magos"]);
+Object.assign(EN, {"Viajes de los magos":"Travels of the magicians", "Reproducir con voz":"Play with voice", "Ver la ruta completa":"See the whole route", "Compartir como imagen":"Share as image"});
 DESC.viajes = "Dee, Blavatsky, Crowley, Paracelso y Rosenkreutz, en rutas animadas sobre el mapa";
 EN_DESC.viajes = "Dee, Blavatsky, Crowley, Paracelsus and Rosenkreutz, animated on the map";
 ICON.viajes = '<path d="M4 19c3-1 3.5-5 6.5-6s4.5 2 7.5-1 2-6 2-6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="6" r="1.6"/><path d="M14 4l6 2-2 6" opacity=".6"/>';

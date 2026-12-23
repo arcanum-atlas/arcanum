@@ -173,10 +173,10 @@ function salaQ(){
 openSala = function(){
   $("#sala").hidden = false;
   const cs = [...new Set(D.sim.flatMap(s => s.corr))];
-  $("#salaF").innerHTML = `<div class="sl-top"><div class="sl-m"><button class="${SALA.mode === "ver" ? "on" : ""}" data-sm="ver">EXPLORAR</button><button class="${SALA.mode === "jugar" ? "on" : ""}" data-sm="jugar">ADIVINA EL SÍMBOLO</button></div>
+  $("#salaF").innerHTML = `<div class="sl-top"><div class="sl-m"><button class="${SALA.mode === "ver" ? "on" : ""}" data-sm="ver">Explorar</button><button class="${SALA.mode === "jugar" ? "on" : ""}" data-sm="jugar">Adivina el símbolo</button></div>
       ${SALA.mode === "ver" ? `<input id="salaQ" type="search" placeholder="Buscar un símbolo o un uso…" value="${esc(SALA.q)}" aria-label="Buscar símbolo">` : ""}</div>
-    ${SALA.mode === "ver" ? `<div class="sl-f"><span>PARA QUÉ SE USABA</span><button class="${!SALA.uso ? "on" : ""}" data-u="">Todos</button>${Object.entries(USO_CAT).map(([k, [n, g]]) => `<button class="${SALA.uso === k ? "on" : ""}" data-u="${k}"><i class="ug">${g}</i>${esc(n)}</button>`).join("")}</div>
-    <div class="sl-f"><span>TRADICIÓN</span><button class="${!salaF ? "on" : ""}" data-c="">Todas</button>${cs.map(c => corrChip(c, salaF === c)).join("")}</div>` : ""}`;
+    ${SALA.mode === "ver" ? `<div class="sl-f"><span>Para qué se usaba</span><button class="${!SALA.uso ? "on" : ""}" data-u="">Todos</button>${Object.entries(USO_CAT).map(([k, [n, g]]) => `<button class="${SALA.uso === k ? "on" : ""}" data-u="${k}"><i class="ug">${g}</i>${esc(n)}</button>`).join("")}</div>
+    <div class="sl-f"><span>Tradición</span><button class="${!salaF ? "on" : ""}" data-c="">Todas</button>${cs.map(c => corrChip(c, salaF === c)).join("")}</div>` : ""}`;
   const qi = $("#salaQ"); if (qi) qi.oninput = e => { SALA.q = e.target.value; salaGrid(); };
   SALA.mode === "ver" ? salaGrid() : salaJuego();
 };
@@ -185,7 +185,7 @@ function salaGrid(){
   const list = D.sim.filter(s => (!salaF || s.corr.includes(salaF)) && (!SALA.uso || SYMU[s.id]?.c.includes(SALA.uso)) && (!q || norm(s.n + " " + s.sig + " " + (SYMU[s.id] ? SYMU[s.id].u + " " + SYMU[s.id].m : "")).includes(q)));
   $("#salaG").className = "sala-grid";
   $("#salaG").innerHTML = list.map(s => { const u = SYMU[s.id];
-    return `<button class="sym" data-id="${s.id}">${symDraw(svgSym(s))}<b>${esc(s.n)}</b>${u ? `<span class="sy-c">${u.c.map(c => `<i title="${esc(USO_CAT[c][0])}">${USO_CAT[c][1]}</i>`).join("")}</span><span class="sx"><em>PARA QUÉ SE USABA</em>${esc(s1(u.u))}</span>` : `<span class="sx">${esc(s.sig.split(/(?<=[.:])\s/)[0])}</span>`}</button>`; }).join("") ||
+    return `<button class="sym" data-id="${s.id}">${symDraw(svgSym(s))}<b>${esc(s.n)}</b>${u ? `<span class="sy-c">${u.c.map(c => `<i title="${esc(USO_CAT[c][0])}">${USO_CAT[c][1]}</i>`).join("")}</span><span class="sx"><em>Para qué se usaba</em>${esc(s1(u.u))}</span>` : `<span class="sx">${esc(s.sig.split(/(?<=[.:])\s/)[0])}</span>`}</button>`; }).join("") ||
     `<p class="hint" style="grid-column:1/-1">Ningún símbolo coincide con el filtro.</p>`;
 }
 const lc1 = t => t.charAt(0).toLowerCase() + t.slice(1);
@@ -195,13 +195,13 @@ function salaJuego(){
   const optCls = s => done ? (s.id === r.id ? " ok" : s.id === Q.ans ? " ko" : " dim") : "";
   $("#salaG").className = "sala-grid sl-game";
   $("#salaG").innerHTML = `<div class="sg-q">
-      <div class="sg-h"><span class="lb">PREGUNTA ${Q.n + (done ? 0 : 1)} · ACIERTOS ${Q.ok}</span>
+      <div class="sg-h"><span class="lb">Pregunta ${Q.n + (done ? 0 : 1)} · aciertos ${Q.ok}</span>
       ${Q.t ? `<h3>¿Qué símbolo se usaba así?</h3><blockquote>${esc(symMask(SYMU[r.id].u, r))}</blockquote>` : `<h3>¿Cómo se llama este símbolo?</h3><div class="sg-big">${svgSym(r)}</div>`}</div>
       <div class="sg-o${Q.t ? " sym4" : ""}">${Q.opts.map((s, i) => Q.t
         ? `<button class="sym${optCls(s)}" data-qa="${s.id}" ${done ? "disabled" : ""}><span class="sg-k">${i + 1}</span>${svgSym(s)}${done ? `<b>${esc(s.n)}</b>` : ""}</button>`
         : `<button class="btn sg-n${optCls(s)}" data-qa="${s.id}" ${done ? "disabled" : ""}><span class="sg-k">${i + 1}</span>${esc(s.n)}</button>`).join("")}</div>
       ${done ? `<div class="sg-r"><p><b>${Q.ans === r.id ? "¡Correcto!" : "No era ese."}</b> ${esc(r.n)}: ${esc(SYMU[r.id].u)}</p>
-        <div class="tr-a"><button class="btn pri" data-qn="1">SIGUIENTE →</button><button class="btn" data-qo="${r.id}">VER LA FICHA</button></div></div>` : `<p class="hint">Teclas 1–4 para responder.</p>`}
+        <div class="tr-a"><button class="btn pri" data-qn="1">Siguiente →</button><button class="btn" data-qo="${r.id}">Ver la ficha</button></div></div>` : `<p class="hint">Teclas 1–4 para responder.</p>`}
     </div>`;
 }
 function salaClick(e){
@@ -218,8 +218,8 @@ open = function(k, id, fly){
   if (k !== "s") return;
   const u = SYMU[id], B = $("#dsB"); if (!u) return;
   const first = B.querySelector(".ds-sec");
-  first?.insertAdjacentHTML("afterend", sec("PARA QUÉ SE USABA", `<div class="sy-c big">${u.c.map(c => `<span class="chip"><i class="ug">${USO_CAT[c][1]}</i>${esc(USO_CAT[c][0])}</span>`).join("")}</div><p>${esc(u.u)}</p>`) +
-    sec("CÓMO Y DÓNDE SE USABA", `<p>${esc(u.m)}</p>`) + sec("HOY", `<p>${esc(u.h)}</p>`));
+  first?.insertAdjacentHTML("afterend", sec("Para qué se usaba", `<div class="sy-c big">${u.c.map(c => `<span class="chip"><i class="ug">${USO_CAT[c][1]}</i>${esc(USO_CAT[c][0])}</span>`).join("")}</div><p>${esc(u.u)}</p>`) +
+    sec("Cómo y dónde se usaba", `<p>${esc(u.m)}</p>`) + sec("Hoy", `<p>${esc(u.h)}</p>`));
   const hero = B.querySelector(".ds-img.sym");
   if (hero){ hero.innerHTML = symDraw(hero.innerHTML); hero.title = "Toca para volver a trazarlo"; hero.setAttribute("role", "button"); hero.tabIndex = 0; hero.onclick = hero.onkeydown = ev => { if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return; symAnim(hero); }; symAnim(hero); }
   if (typeof glLink === "function") glLink(B);
@@ -243,4 +243,4 @@ bindUI = function(){
   $("#sala .sala-h p").textContent = "Signos de la tradición esotérica: qué significaban, para qué se usaban y dónde aparecen. Pasa el ratón para ver cómo se trazan; toca uno para abrir su ficha, o pon a prueba lo aprendido.";
 };
 if (typeof DESC !== "undefined") DESC.simbolos = "Qué significaba cada signo y para qué se usaba, con juego";
-if (typeof EN !== "undefined") Object.assign(EN, {"EXPLORAR":"EXPLORE", "ADIVINA EL SÍMBOLO":"GUESS THE SYMBOL", "PARA QUÉ SE USABA":"WHAT IT WAS USED FOR", "TRADICIÓN":"TRADITION", "CÓMO Y DÓNDE SE USABA":"HOW AND WHERE IT WAS USED", "HOY":"TODAY", "SIGUIENTE →":"NEXT →", "VER LA FICHA":"OPEN ENTRY", "Todos":"All", "Todas":"All", "Se usaba para":"Used to", "¿Qué símbolo se usaba así?":"Which symbol was used like this?", "¿Cómo se llama este símbolo?":"What is this symbol called?", "Buscar un símbolo o un uso…":"Search a symbol or a use…"});
+if (typeof EN !== "undefined") Object.assign(EN, {"Explorar":"Explore", "Adivina el símbolo":"Guess the symbol", "Para qué se usaba":"What it was used for", "Tradición":"Tradition", "Cómo y dónde se usaba":"How and where it was used", "Hoy":"Today", "Siguiente →":"Next →", "Ver la ficha":"Open entry", "Todos":"All", "Todas":"All", "Se usaba para":"Used to", "¿Qué símbolo se usaba así?":"Which symbol was used like this?", "¿Cómo se llama este símbolo?":"What is this symbol called?", "Buscar un símbolo o un uso…":"Search a symbol or a use…"});

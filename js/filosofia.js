@@ -95,7 +95,7 @@ function renderHermes(){
       <h3>El ascenso del alma</h3>
       <p>En el Poimandres, el alma que muere atraviesa las siete esferas y devuelve a cada planeta lo que recibió al nacer. Pulsa «Ascender» o toca una esfera.</p>
       <div class="es-wrap">${esferasSVG()}<div class="es-txt" aria-live="polite">${HM.esf < 0 ? `<b>En la tierra</b><p>El alma, unida al cuerpo, lleva consigo los siete vicios que recibió al descender.</p>` : HM.esf >= ESFERAS.length ? `<b>La Ogdóada</b><p>Desnuda de todo lo recibido, el alma llega a la octava esfera, canta con las potencias y entra en Dios. «Este es el buen fin de quienes han recibido el conocimiento».</p>` : `<b>${esc(ESFERAS[HM.esf][1])}</b><p>El alma devuelve ${esc(ESFERAS[HM.esf][2])}.</p>`}
-        <div class="es-b"><button class="btn pri" data-asc="1">${HM.esf >= ESFERAS.length ? "VOLVER A EMPEZAR" : "ASCENDER"}</button></div></div></div>
+        <div class="es-b"><button class="btn pri" data-asc="1">${HM.esf >= ESFERAS.length ? "Volver a empezar" : "Ascender"}</button></div></div></div>
       <p class="fnote">La máxima «lo de arriba es como lo de abajo» no aparece en el Corpus: procede de la Tabla de Esmeralda, de origen árabe.</p>`,
     transmision:`<p class="hm-lead">De un dios egipcio a un profeta islámico, de un mago medieval a un sabio renacentista y, finalmente, a un objeto de estudio académico: casi dos mil trescientos años de historia.</p>
       <ol class="hm-tl">${HM_LINEA.map(([y, d, go]) => `<li><span class="hm-y">${esc(y)}</span><p>${esc(d)}${go ? ` <button class="cl" data-go="${go}">${go.startsWith("l:") ? "ver en el mapa" : go.startsWith("lec:") ? "leer" : "ver la ficha"}</button>` : ""}</p></li>`).join("")}</ol>`,
@@ -247,8 +247,8 @@ ITIN.push(["filosofia", "Filosofía y esoterismo", "De Pitágoras a Jung: las id
   ["El río de las ideas", "sec:filosofia"], ["Pitágoras y el número", "p:pitagoras"], ["Platón y el Timeo", "p:platon"], ["Plotino y la emanación", "p:plotino"],
   ["Hermes Trismegisto en profundidad", "sec:hermes"], ["Lee «Hazte igual a Dios»", "lec:hacerse-dios"], ["Nicolás de Cusa", "p:cusa"], ["Lee a Pico della Mirandola", "lec:pico"],
   ["Kant contra Swedenborg", "p:kant"], ["Clase: cómo estudia el esoterismo la universidad", "cla:academia"], ["Memoriza los conceptos", "mem:filosofia"]]]);
-const NUEVAS4 = [["hermes", "HERMES TRISMEGISTO"], ["filosofia", "FILOSOFÍA Y ESOTERISMO"]];
-Object.assign(EN, {"HERMES TRISMEGISTO":"HERMES TRISMEGISTUS", "FILOSOFÍA Y ESOTERISMO":"PHILOSOPHY AND ESOTERICISM", "Quién fue":"Who he was", "Los textos":"The texts", "Doctrinas":"Doctrines", "Transmisión":"Transmission", "Legado":"Legacy", "ASCENDER":"ASCEND", "Conceptos clave":"Key concepts"});
+const NUEVAS4 = [["hermes", "Hermes Trismegisto"], ["filosofia", "Filosofía y esoterismo"]];
+Object.assign(EN, {"Hermes Trismegisto":"Hermes Trismegistus", "Filosofía y esoterismo":"Philosophy and esotericism", "Quién fue":"Who he was", "Los textos":"The texts", "Doctrinas":"Doctrines", "Transmisión":"Transmission", "Legado":"Legacy", "Ascender":"Ascend", "Conceptos clave":"Key concepts"});
 SECC.push(...NUEVAS4.map(([id, t]) => [id, PREF.lang === "en" && EN[t] ? EN[t] : t]));
 Object.assign(DESC, {hermes:"El dios egipcio que se convirtió en padre del esoterismo: textos, doctrinas e historia", filosofia:"Las escuelas filosóficas de las que nacen las ideas esotéricas, en un río interactivo"});
 Object.assign(ICON, {
@@ -261,5 +261,5 @@ ANCHO.add("hermes").add("filosofia");
 const _open5 = open;
 open = function(k, id, fly){
   _open5(k, id, fly);
-  if (k === "p" && id === "hermes"){ const a = $("#dsB .ds-acts"); if (a && !a.querySelector("[data-hms]")){ a.insertAdjacentHTML("afterbegin", `<button class="btn pri" data-hms="1">HERMES EN PROFUNDIDAD</button>`); a.querySelector("[data-hms]").addEventListener("click", e => { e.stopPropagation(); togglePanel("hermes", true); }); } }
+  if (k === "p" && id === "hermes"){ const a = $("#dsB .ds-acts"); if (a && !a.querySelector("[data-hms]")){ a.insertAdjacentHTML("afterbegin", `<button class="btn pri" data-hms="1">Hermes en profundidad</button>`); a.querySelector("[data-hms]").addEventListener("click", e => { e.stopPropagation(); togglePanel("hermes", true); }); } }
 };

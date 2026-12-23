@@ -78,7 +78,7 @@ function renderPorque(){
         <dt>¿Hay algo más allá?</dt><dd>Comunicarse con los dioses, los ángeles o los muertos, y saber qué ocurre con el alma, fue la preocupación de la teúrgia, la cábala, la magia ceremonial y el espiritismo.</dd>
         <dt>¿Quién soy y qué sentido tiene mi vida?</dt><dd>El hermetismo y la gnosis prometían un conocimiento que salva; la psicología de Jung, un camino de individuación. Es la pregunta que más ha sobrevivido.</dd>
       </dl>
-      <p>Por eso ARCANUM los presenta como historia del pensamiento: entender por qué personas inteligentes creyeron en ellos explica tanto como saber si eran ciertos.</p>`,
+      <p>Por eso Arcanum los presenta como historia del pensamiento: entender por qué personas inteligentes creyeron en ellos explica tanto como saber si eran ciertos.</p>`,
     saberes:`<p class="hm-lead">Para qué servía cada saber, por qué resultaba convincente, qué dejó y qué dice hoy la investigación. Toca uno para abrirlo.</p>
       ${SABERES.map(([id, n, sirve, cree, dejo, hoy, sec]) => `<details class="pq-s"${PQ.s === id ? " open" : ""} data-sab="${id}"><summary>${esc(n)}</summary>
         <dl class="hm-dl"><dt>Para qué servía</dt><dd>${esc(sirve)}</dd><dt>Por qué se creía</dt><dd>${esc(cree)}</dd><dt>Qué dejó</dt><dd>${esc(dejo)}</dd><dt>Qué dice hoy la investigación</dt><dd>${esc(hoy)}</dd></dl>
@@ -104,9 +104,9 @@ function renderPorque(){
         <dt>Para entender la ciencia</dt><dd>La química nació de la alquimia y la astronomía se financió durante siglos con la astrología. Newton dejó más de un millón de palabras sobre alquimia; Keynes, que compró sus manuscritos, lo llamó «el último de los magos».</dd>
         <dt>Para entender el arte</dt><dd>De Durero a Kandinsky, de Yeats a Borges, de Satie a Bowie, muchas obras maestras son incomprensibles sin estas ideas.</dd>
         <dt>Para entender la psique</dt><dd>Los símbolos del esoterismo muestran cómo los seres humanos han pensado el alma, el deseo y la transformación, y la psicología moderna se apoyó en ellos.</dd>
-        <dt>Para pensar con más libertad</dt><dd>Saber cómo se fabrican una antigüedad falsa, un linaje inventado o una conspiración ayuda a reconocerlos hoy. Las clases de investigación de ARCANUM practican ese método.</dd>
+        <dt>Para pensar con más libertad</dt><dd>Saber cómo se fabrican una antigüedad falsa, un linaje inventado o una conspiración ayuda a reconocerlos hoy. Las clases de investigación de Arcanum practican ese método.</dd>
       </dl>
-      <p>El criterio de ARCANUM es el del estudio académico del esoterismo: describir con precisión lo que se creía y por qué, separar la historia de la leyenda y no afirmar ni ridiculizar ninguna creencia.</p>
+      <p>El criterio de Arcanum es el del estudio académico del esoterismo: describir con precisión lo que se creía y por qué, separar la historia de la leyenda y no afirmar ni ridiculizar ninguna creencia.</p>
       <div class="hm-f" style="border:0;margin:0;padding-top:4px"><button class="btn pri" data-sec="clases">Clases de investigación</button><button class="btn" data-sec="filosofia">Filosofía y esoterismo</button></div>`
   }[PQ.c];
   $("#panelB").innerHTML = `<div class="hm">
@@ -161,8 +161,8 @@ RENDER.tarot = conPorque(RENDER.tarot, "tarot", "¿Para qué servía el tarot?")
 Object.assign(RENDER, {significados:renderSignificados, laboratorio:renderLaboratorio});
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-SECC.push(["porque", PREF.lang === "en" ? "WHY THESE KNOWLEDGES?" : "¿POR QUÉ ESTOS SABERES?"]);
-Object.assign(EN, {"¿POR QUÉ ESTOS SABERES?":"WHY THESE KNOWLEDGES?", "Las preguntas":"The questions", "Cada saber":"Each knowledge", "El rechazo":"The rejection", "Por qué persisten":"Why they persist", "Por qué estudiarlos":"Why study them", "Por qué surgió y qué dejó":"Why it arose and what it left"});
+SECC.push(["porque", PREF.lang === "en" ? "Why these knowledges?" : "¿Por qué estos saberes?"]);
+Object.assign(EN, {"¿Por qué estos saberes?":"Why these knowledges?", "Las preguntas":"The questions", "Cada saber":"Each knowledge", "El rechazo":"The rejection", "Por qué persisten":"Why they persist", "Por qué estudiarlos":"Why study them", "Por qué surgió y qué dejó":"Why it arose and what it left"});
 DESC.porque = "Para qué servían estos saberes, por qué se creyeron, por qué se rechazaron y por qué estudiarlos";
 ICON.porque = '<circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 3.9 2.5c-.7.3-1.2.9-1.2 1.6v.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>';
 RENDER.porque = renderPorque;

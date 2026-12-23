@@ -104,25 +104,25 @@ function renderOriente(){
 
 /* ═══════════════ MÁS TEXTOS ORIGINALES ═══════════════ */
 LECT.push(
-  {id:"fama", x:"fama", p:"andreae", n:"La Fraternidad de la Rosa Cruz (Fama Fraternitatis)", au:"Anónimo, círculo de Tubinga (Johann Valentin Andreae y sus amigos)", f:"Alemán, Kassel, 1614", src:"Traducción de ARCANUM a partir del alemán y de la versión inglesa de Thomas Vaughan (1652).",
+  {id:"fama", x:"fama", p:"andreae", n:"La Fraternidad de la Rosa Cruz (Fama Fraternitatis)", au:"Anónimo, círculo de Tubinga (Johann Valentin Andreae y sus amigos)", f:"Alemán, Kassel, 1614", src:"Traducción de Arcanum a partir del alemán y de la versión inglesa de Thomas Vaughan (1652).",
     par:["Puesto que el único, sabio y misericordioso Dios ha derramado en estos últimos tiempos tan rica y abundantemente su misericordia y su bondad sobre el género humano, de modo que llegamos cada vez más al perfecto conocimiento de su Hijo Jesucristo y de la Naturaleza, con razón podemos alegrarnos del tiempo feliz en que vivimos: no solo se nos ha descubierto la mitad del mundo hasta ahora desconocida y oculta, sino que se nos han revelado muchas obras y criaturas maravillosas de la Naturaleza, nunca vistas antes.",
       "En este propósito trabajó larga y diligentemente el muy piadoso e iluminado padre, nuestro hermano C. R., alemán, cabeza y origen de nuestra fraternidad. Por su pobreza, aunque descendía de padres nobles, fue puesto a los cinco años en un convento, donde aprendió razonablemente el griego y el latín.",
       "Siendo todavía un muchacho, se unió a un hermano, P. A. L., que había decidido peregrinar al Santo Sepulcro. Aunque este hermano murió en Chipre, nuestro hermano C. R. no regresó: siguió hasta Damcar, en Arabia.",
       "Allí los sabios lo recibieron no como a un extraño, sino como a alguien a quien esperaban desde hacía mucho tiempo; lo llamaron por su nombre y le mostraron otros secretos, de lo que él no pudo sino maravillarse. Aprendió mejor la lengua árabe, de modo que al año siguiente tradujo al latín el libro M, que se llevó consigo."],
     notas:{0:[["La alusión a «la mitad del mundo» descubierta remite a América: los manifiestos anuncian una reforma universal del saber en la era de los descubrimientos.", ""]], 1:[["Christian Rosenkreutz es casi con seguridad un personaje de ficción. Andreae calificó después Las bodas químicas de «juego» (ludibrium).", "x:bodas"]], 3:[["El viaje a Oriente en busca de una sabiduría perdida es el modelo de muchos relatos iniciáticos posteriores, de Blavatsky a Gurdjieff.", "sec:oriente"]]}},
-  {id:"correspondencias", x:"cielo", p:"swedenborg", n:"Las correspondencias (Del cielo y del infierno)", au:"Emanuel Swedenborg", f:"Latín, Londres, 1758", src:"Traducción de ARCANUM a partir del latín, §§ 87–89.",
+  {id:"correspondencias", x:"cielo", p:"swedenborg", n:"Las correspondencias (Del cielo y del infierno)", au:"Emanuel Swedenborg", f:"Latín, Londres, 1758", src:"Traducción de Arcanum a partir del latín, §§ 87–89.",
     par:["Hoy se ignora por completo qué es la correspondencia. Las razones son muchas; la principal es que el ser humano se ha apartado del cielo por el amor de sí mismo y del mundo.",
       "Todo el mundo natural corresponde al mundo espiritual, y no solo en general, sino también en cada detalle. Por eso, todo lo que en el mundo natural procede del espiritual se dice que está en correspondencia con él.",
       "Hay que saber que el mundo natural existe y subsiste a partir del mundo espiritual, como un efecto a partir de su causa eficiente."],
     notas:{1:[["Esta doctrina inspiró a Baudelaire el soneto «Correspondencias» y, por esa vía, el simbolismo literario.", "p:baudelaire"]], 2:[["Kant ridiculizó las visiones de Swedenborg en Sueños de un visionario (1766).", "p:kant"]]}},
-  {id:"veinticuatro", x:null, p:"hermes", n:"El libro de los veinticuatro filósofos", au:"Anónimo, atribuido a Hermes Trismegisto", f:"Latín, s. XII", src:"Traducción de ARCANUM a partir del texto latino (Liber viginti quattuor philosophorum). Se recogen algunas de sus veinticuatro definiciones de Dios.",
+  {id:"veinticuatro", x:null, p:"hermes", n:"El libro de los veinticuatro filósofos", au:"Anónimo, atribuido a Hermes Trismegisto", f:"Latín, s. XII", src:"Traducción de Arcanum a partir del texto latino (Liber viginti quattuor philosophorum). Se recogen algunas de sus veinticuatro definiciones de Dios.",
     par:["Veinticuatro filósofos se reunieron y se preguntaron qué es Dios. Cada uno dio su definición.",
       "Dios es una mónada que engendra una mónada y refleja en sí un único ardor.",
       "Dios es una esfera infinita cuyo centro está en todas partes y cuya circunferencia no está en ninguna.",
       "Dios está entero en cualquier parte de sí mismo.",
       "Dios es principio sin principio, proceso sin variación, fin sin fin."],
     notas:{1:[["La mónada que engendra una mónada se leyó como una imagen de la Trinidad.", ""]], 2:[["La definición más célebre: la retomaron Alano de Lille, Nicolás de Cusa, Giordano Bruno y Pascal, y Borges le dedicó el ensayo «La esfera de Pascal».", "p:cusa"]]}},
-  {id:"kardec", x:"espiritus", p:"kardec", n:"El libro de los espíritus", au:"Allan Kardec", f:"Francés, París, 1857", src:"Traducción de ARCANUM a partir del francés: preguntas 1, 4 y 134, y el lema de El Evangelio según el espiritismo (1864).",
+  {id:"kardec", x:"espiritus", p:"kardec", n:"El libro de los espíritus", au:"Allan Kardec", f:"Francés, París, 1857", src:"Traducción de Arcanum a partir del francés: preguntas 1, 4 y 134, y el lema de El Evangelio según el espiritismo (1864).",
     par:["¿Qué es Dios? —Dios es la inteligencia suprema, causa primera de todas las cosas.",
       "¿Dónde puede encontrarse la prueba de la existencia de Dios? —En un axioma que aplicáis a vuestras ciencias: no hay efecto sin causa.",
       "¿Qué es el alma? —Un espíritu encarnado.",
@@ -131,8 +131,8 @@ LECT.push(
 );
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-const NUEVAS5 = [["mujeres", "MUJERES DEL ESOTERISMO"], ["latam", "ESOTERISMO EN AMÉRICA LATINA"], ["oriente", "DIÁLOGOS CON ORIENTE"]];
-Object.assign(EN, {"MUJERES DEL ESOTERISMO":"WOMEN OF ESOTERICISM", "ESOTERISMO EN AMÉRICA LATINA":"ESOTERICISM IN LATIN AMERICA", "DIÁLOGOS CON ORIENTE":"DIALOGUES WITH THE EAST"});
+const NUEVAS5 = [["mujeres", "Mujeres del esoterismo"], ["latam", "Esoterismo en América Latina"], ["oriente", "Diálogos con oriente"]];
+Object.assign(EN, {"Mujeres del esoterismo":"Women of esotericism", "Esoterismo en América Latina":"Esotericism in Latin America", "Diálogos con oriente":"Dialogues with the east"});
 SECC.push(...NUEVAS5.map(([id, t]) => [id, PREF.lang === "en" && EN[t] ? EN[t] : t]));
 Object.assign(DESC, {mujeres:"Médiums, teósofas, magas, alquimistas y artistas: el papel de las mujeres", latam:"Espiritismo y política, umbanda, curanderismo, teosofía y literatura",
   oriente:"China, la India, el budismo y el islam en el esoterismo occidental"});

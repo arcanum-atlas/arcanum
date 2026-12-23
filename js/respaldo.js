@@ -57,10 +57,10 @@ function rpLeer(){
   return d;
 }
 function rpValidar(txt){
-  let j; try { j = JSON.parse(txt); } catch { throw new Error("El archivo no se puede leer. Elige una copia guardada desde ARCANUM (termina en .json)."); }
-  if (rpO(j).app !== "arcanum" || !rpO(j.datos)) throw new Error("Este archivo no es una copia de ARCANUM.");
+  let j; try { j = JSON.parse(txt); } catch { throw new Error("El archivo no se puede leer. Elige una copia guardada desde Arcanum (termina en .json)."); }
+  if (rpO(j).app !== "arcanum" || !rpO(j.datos)) throw new Error("Este archivo no es una copia de Arcanum.");
   if (!(j.v >= 1)) throw new Error("La copia no indica su versión y no se puede restaurar.");
-  if (j.v > 1) throw new Error("La copia se hizo con una versión más nueva de ARCANUM. Recarga la app para actualizarla e inténtalo de nuevo.");
+  if (j.v > 1) throw new Error("La copia se hizo con una versión más nueva de Arcanum. Recarga la app para actualizarla e inténtalo de nuevo.");
   const d = {};
   for (const k of RP_TODAS){
     if (!Object.hasOwn(rpO(j.datos), k)) continue;
@@ -106,15 +106,15 @@ function renderRespaldo(){
   const B = $("#panelB");
   B.innerHTML = `<p class="hint">Tu cuaderno, tu diario y tu progreso viven solo en este navegador: si borras sus datos o cambias de teléfono, se pierden. Guarda una copia en un archivo y restáurala cuando la necesites.</p>
     ${RP_ERR ? `<p class="rp-err" role="alert">${esc(RP_ERR)}</p>` : ""}
-    ${P ? `<div class="rp-p"><span class="lb">COPIA ELEGIDA</span><b>${esc(rpDia(P.fecha))}</b>
+    ${P ? `<div class="rp-p"><span class="lb">Copia elegida</span><b>${esc(rpDia(P.fecha))}</b>
         <table class="rp-t"><thead><tr><th scope="col"></th><th scope="col">Ahora</th><th scope="col">En la copia</th></tr></thead><tbody>${hoy.map(([n, v], i) => `<tr><th scope="row">${n}</th><td>${esc(v)}</td><td class="${v !== sus[i][1] ? "dif" : ""}">${esc(sus[i][1])}</td></tr>`).join("")}</tbody></table>
         <p>Restaurar sustituye lo que tienes ahora por lo que hay en la copia. Podrás deshacerlo.</p>
-        <div class="rp-a"><button class="btn pri" id="rpSi">RESTAURAR ESTA COPIA</button><button class="btn" id="rpNo">CANCELAR</button></div></div>`
-    : `<div class="grp"><span>LO QUE HAY EN ESTE NAVEGADOR</span></div>
+        <div class="rp-a"><button class="btn pri" id="rpSi">Restaurar esta copia</button><button class="btn" id="rpNo">Cancelar</button></div></div>`
+    : `<div class="grp"><span>Lo que hay en este navegador</span></div>
       <table class="rp-t pad"><tbody>${hoy.map(([n, v]) => `<tr><th scope="row">${n}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
-      <div class="rp-a pad"><button class="btn pri" id="rpG">GUARDAR COPIA</button><button class="btn" id="rpE">RESTAURAR UNA COPIA</button></div>
+      <div class="rp-a pad"><button class="btn pri" id="rpG">Guardar copia</button><button class="btn" id="rpE">Restaurar una copia</button></div>
       <p class="hint">${ult ? `Última copia: ${esc(rpDia(ult))}.` : "Todavía no has guardado ninguna copia."}</p>
-      ${localStorage.getItem(RP_PREVIA) ? `<div class="rp-p"><p>Has restaurado una copia. Si no era la que querías, puedes volver a lo que tenías antes.</p><div class="rp-a"><button class="btn" id="rpU">DESHACER LA RESTAURACIÓN</button></div></div>` : ""}
+      ${localStorage.getItem(RP_PREVIA) ? `<div class="rp-p"><p>Has restaurado una copia. Si no era la que querías, puedes volver a lo que tenías antes.</p><div class="rp-a"><button class="btn" id="rpU">Deshacer la restauración</button></div></div>` : ""}
       <p class="hint">El archivo no va cifrado e incluye tus notas y, si las guardaste, fechas de nacimiento: guárdalo en un lugar privado. No incluye las voces descargadas ni la configuración de la IA.</p>`}
     <input type="file" id="rpF" accept=".json,application/json" hidden aria-label="Archivo de la copia">`;
   const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
@@ -124,7 +124,7 @@ function renderRespaldo(){
   $("#rpF").onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     RP_PEND = null; RP_ERR = "";
-    try { if (f.size > 12e6) throw new Error("El archivo es demasiado grande para ser una copia de ARCANUM."); RP_PEND = rpValidar(await f.text()); }
+    try { if (f.size > 12e6) throw new Error("El archivo es demasiado grande para ser una copia de Arcanum."); RP_PEND = rpValidar(await f.text()); }
     catch (err){ RP_ERR = err.message; }
     if (S.panel === "respaldo"){ renderRespaldo(); $("#panelB").scrollTop = 0; }
   };
@@ -146,16 +146,16 @@ function renderRespaldo(){
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-Object.assign(EN, {"COPIA DE SEGURIDAD":"BACKUP", "GUARDAR COPIA":"SAVE A BACKUP", "RESTAURAR UNA COPIA":"RESTORE A BACKUP", "RESTAURAR ESTA COPIA":"RESTORE THIS BACKUP", "CANCELAR":"CANCEL", "DESHACER LA RESTAURACIÓN":"UNDO THE RESTORE", "LO QUE HAY EN ESTE NAVEGADOR":"WHAT IS IN THIS BROWSER"});
+Object.assign(EN, {"Copia de seguridad":"Backup", "Guardar copia":"Save a backup", "Restaurar una copia":"Restore a backup", "Restaurar esta copia":"Restore this backup", "Cancelar":"Cancel", "Deshacer la restauración":"Undo the restore", "Lo que hay en este navegador":"What is in this browser"});
 EN_DESC.respaldo = "Save your notebook, diary and progress to a file, and restore them";
-SECC.push(["respaldo", PREF.lang === "en" ? EN["COPIA DE SEGURIDAD"] : "COPIA DE SEGURIDAD"]);
+SECC.push(["respaldo", PREF.lang === "en" ? EN["Copia de seguridad"] : "Copia de seguridad"]);
 DESC.respaldo = PREF.lang === "en" ? EN_DESC.respaldo : "Guarda tu cuaderno, diario y progreso en un archivo, y restáuralos";
 ICON.respaldo = '<path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>';
 RENDER.respaldo = renderRespaldo;
 (() => { const g = GRUPOS.find(g => g[1].includes("cuaderno")); if (g) g[1].splice(g[1].indexOf("cuaderno") + 1, 0, "respaldo"); })();
 // «Por dónde empezar» (renderEmpezar, en extra.js)
-EN["POR DÓNDE EMPEZAR"] = "WHERE TO START"; EN_DESC.empezar = "Three ways in: research, learn or consult";
-SECC.push(["empezar", PREF.lang === "en" ? EN["POR DÓNDE EMPEZAR"] : "POR DÓNDE EMPEZAR"]);
+EN["Por dónde empezar"] = "Where to start"; EN_DESC.empezar = "Three ways in: research, learn or consult";
+SECC.push(["empezar", PREF.lang === "en" ? EN["Por dónde empezar"] : "Por dónde empezar"]);
 DESC.empezar = PREF.lang === "en" ? EN_DESC.empezar : "Tres puertas de entrada: investigar, aprender o consultar";
 ICON.empezar = '<path d="M5 21V4.5L14 2v20z"/><path d="M14 4.5h5V21h-5M3 21h18M11 11.5v1.5"/>';
 RENDER.empezar = renderEmpezar;
@@ -165,7 +165,7 @@ const rpAcceso = f => function(){
   f();
   if ($("#panelB [data-rp]")) return;
   const b = document.createElement("div"); b.className = "chips";
-  b.innerHTML = `<button data-rp="1">${PREF.lang === "en" ? EN["COPIA DE SEGURIDAD"] : "COPIA DE SEGURIDAD"}</button>`;
+  b.innerHTML = `<button data-rp="1">${PREF.lang === "en" ? EN["Copia de seguridad"] : "Copia de seguridad"}</button>`;
   b.firstChild.onclick = e => { e.stopPropagation(); togglePanel("respaldo", true); };
   $("#panelB").append(b);
 };

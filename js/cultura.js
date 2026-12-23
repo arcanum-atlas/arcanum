@@ -21,7 +21,7 @@ function lineaSVG(ps){
   for (let s = 1500; s <= 2000; s += 100) h += `<line x1="${x(s)}" y1="4" x2="${x(s)}" y2="${8 + AMBITOS.length * R}" class="ln-g"/><text x="${x(s)}" y="${26 + AMBITOS.length * R}" class="ln-t">${s}</text>`;
   fil.forEach((arr, i) => {
     const y = 14 + i * R;
-    h += `<text x="0" y="${y + 5}" class="ln-a">${AMBITOS[i].slice(0, 3).toUpperCase()}</text>`;
+    h += `<text x="0" y="${y + 5}" class="ln-a">${AMBITOS[i].slice(0, 3)}</text>`;
     arr.forEach(p => { const a = Math.max(y0, p.y0), b = Math.min(y1, p.y1 ?? 2026);
       h += `<line x1="${x(a)}" y1="${y}" x2="${x(b)}" y2="${y}" stroke="${cols[p.inf]}" class="ln-p" data-id="${p.id}"><title>${esc(p.n)} (${esc(p.a)})</title></line>`; });
   });
@@ -37,11 +37,11 @@ RENDER.influyentes = function(){
     <div class="pad2">${lineaSVG(all)}</div>
     <div class="chips"><button class="${!INF.amb ? "on" : ""}" data-amb="">Todos · ${all.length}</button>${AMBITOS.filter(cnt).map(a => `<button class="${INF.amb === a ? "on" : ""}" data-amb="${a}">${a} · ${cnt(a)}</button>`).join("")}</div>
     <div class="chips imp-f">${Object.entries(IMPL).filter(([k]) => cntI(k)).map(([k, [n, d, c]]) => `<button class="${INF.imp === k ? "on" : ""}" data-imp="${k}" title="${esc(d)}"><i style="background:${c}"></i>${n} · ${cntI(k)}</button>`).join("")}</div>
-    <div class="fld rsel"><input id="infQ" type="search" placeholder="Busca un nombre, una obra o una idea…" value="${esc(INF.q)}"><button class="btn" id="infO">${INF.orden === "crono" ? "CRONOLÓGICO" : "A–Z"}</button></div>
+    <div class="fld rsel"><input id="infQ" type="search" placeholder="Busca un nombre, una obra o una idea…" value="${esc(INF.q)}"><button class="btn" id="infO">${INF.orden === "crono" ? "Cronológico" : "A–Z"}</button></div>
     ${INF.imp ? `<p class="fnote pad2">${esc(IMPL[INF.imp][0])}: ${esc(IMPL[INF.imp][1])}</p>` : ""}
-    <div id="infL">${grupos.map(a => { const xs = ps.filter(p => p.inf === a).sort(ord); return xs.length ? `<div class="grp"><span>${a.toUpperCase()} · ${xs.length}</span></div>` + xs.map(p =>
+    <div id="infL">${grupos.map(a => { const xs = ps.filter(p => p.inf === a).sort(ord); return xs.length ? `<div class="grp"><span>${a} · ${xs.length}</span></div>` + xs.map(p =>
       `<button class="item" data-id="${p.id}"><span class="av">${avatar(p)}</span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.a)} · ${esc(p.rol)}</span></span>${impTag(p)}</button>`).join("") : ""; }).join("") || '<p class="hint">Nadie coincide con estos filtros.</p>'}</div>
-    <div class="ds-acts tir-acts"><button class="btn" data-sec="itinerarios">ITINERARIO: EL OCULTISMO EN LA CULTURA</button><button class="btn" data-mem="cultura">TARJETAS DE MEMORIA</button><button class="btn" data-ia="¿Qué artistas, escritores y científicos famosos se interesaron por el ocultismo y hasta dónde llegó su implicación?">PREGUNTAR A LA IA</button></div>`;
+    <div class="ds-acts tir-acts"><button class="btn" data-sec="itinerarios">Itinerario: el ocultismo en la cultura</button><button class="btn" data-mem="cultura">Tarjetas de memoria</button><button class="btn" data-ia="¿Qué artistas, escritores y científicos famosos se interesaron por el ocultismo y hasta dónde llegó su implicación?">Preguntar a la IA</button></div>`;
   const B = $("#panelB");
   $("#infQ").oninput = e => { INF.q = e.target.value; const p = e.target.selectionStart; RENDER.influyentes(); const i = $("#infQ"); i.focus(); i.setSelectionRange(p, p); };
   $("#infO").onclick = () => { INF.orden = INF.orden === "crono" ? "az" : "crono"; RENDER.influyentes(); };
@@ -65,8 +65,8 @@ dsPersona = function(id, B){
   const [n, d, c] = IMPL[p.imp];
   const semb = [...B.querySelectorAll(".ds-sec")].find(s => /SEMBLANZA/.test(s.querySelector("h4")?.textContent || ""));
   const otros = D.per.filter(x => x.inf && x.inf === p.inf && x.id !== id).sort(() => Math.random() - .5).slice(0, 4);
-  semb?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>SU RELACIÓN CON LO OCULTO</h4><p><span class="imp" style="--c:${c}">${n}</span> ${esc(d)}</p></div>`);
-  if (otros.length) B.querySelector(".ds-acts")?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>OTRAS FIGURAS DE ${esc(p.inf.toUpperCase())}</h4>${otros.map(o => `<button class="link" data-go="p:${o.id}"><span class="k" style="background:${IMPL[o.imp]?.[2] || "var(--au)"}"></span><b>${esc(o.n)}</b><i>${esc(o.rol)}</i></button>`).join("")}</div>`);
+  semb?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>Su relación con lo oculto</h4><p><span class="imp" style="--c:${c}">${n}</span> ${esc(d)}</p></div>`);
+  if (otros.length) B.querySelector(".ds-acts")?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>Otras figuras de ${esc(p.inf)}</h4>${otros.map(o => `<button class="link" data-go="p:${o.id}"><span class="k" style="background:${IMPL[o.imp]?.[2] || "var(--au)"}"></span><b>${esc(o.n)}</b><i>${esc(o.rol)}</i></button>`).join("")}</div>`);
 };
 
 // tarjetas de memoria: el ocultismo en la cultura

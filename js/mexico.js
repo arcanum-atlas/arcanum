@@ -168,8 +168,8 @@ function renderMexico(){
   };
   progReg("mexico:" + MX.c);
 }
-EN["DON JUAN Y PACHITA"] = "DON JUAN AND PACHITA"; EN_DESC.mexico = "Castaneda's teachings, the healer Pachita, and what is actually known";
-SECC.push(["mexico", PREF.lang === "en" ? EN["DON JUAN Y PACHITA"] : "DON JUAN Y PACHITA"]);
+EN["Don Juan y Pachita"] = "Don Juan and Pachita"; EN_DESC.mexico = "Castaneda's teachings, the healer Pachita, and what is actually known";
+SECC.push(["mexico", PREF.lang === "en" ? EN["Don Juan y Pachita"] : "Don Juan y Pachita"]);
 DESC.mexico = PREF.lang === "en" ? EN_DESC.mexico : "Las enseñanzas de los libros de Castaneda, la curandera Pachita y lo que se sabe de ambos";
 ICON.mexico = '<path d="M10 21V7c0-4.5 4-4.5 4 0v14M10 15H8c-2.500 0-3.500-1.500-3.500-4V9M14 13h2c2.500 0 3.500-1.500 3.500-4V7M6 21h12"/>';
 RENDER.mexico = renderMexico;

@@ -4,11 +4,11 @@ el sitemap.xml y el robots.txt, para que los buscadores y las redes vean cada fi
 Uso:  python tools/paginas.py      (tools/build.py lo ejecuta al final)
 Las imágenes solo se regeneran si cambia su texto.
 """
-import hashlib, html, json, math, os, pathlib, re, sys
+import hashlib, html, json, math, pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASE = json.loads((RAIZ / "sitio.json").read_text(encoding="utf8"))["web"]   # dirección pública, en sitio.json
-FUENTES = pathlib.Path(os.environ.get("ARCANUM_FUENTES", "C:/Windows/Fonts"))
+FUENTES = RAIZ / "tools" / "fuentes"   # Alegreya, Alegreya Sans y Grenze Gotisch (licencia OFL)
 
 GRUPO = {"p": "Figuras", "l": "Lugares", "t": "Teorías y debates", "x": "Textos", "a": "Arcanos mayores", "n": "Arcanos menores"}
 
@@ -94,14 +94,14 @@ def pagina(f, refs):
 <meta property="og:type" content="article"><meta property="og:site_name" content="ARCANUM"><meta property="og:locale" content="es_ES">
 <meta property="og:title" content="{e(f["n"])}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(f["tipo"])}: {e(f["n"])}">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#07060a"><link rel="icon" href="../icons/icon.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0e1844"><link rel="icon" href="../icons/icon.svg">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>@font-face{{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}}@font-face{{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(../fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}}:root{{color-scheme:dark}}body{{margin:0;background:#07060a;color:#e9dfc8;font:18px/1.65 "Cormorant Garamond",Garamond,Georgia,serif}}
-main{{max-width:68ch;margin:0 auto;padding:32px 22px 60px}}a{{color:#f3d58c;text-underline-offset:3px}}
-.m{{font:13px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#a99d84}}h1{{font-size:clamp(34px,6vw,52px);line-height:1.05;color:#f3d58c;margin:6px 0}}
-h2{{font:13px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#d9b25c;margin:28px 0 6px;font-weight:400}}
-.ruta{{font-size:17px;color:#a99d84;margin-bottom:18px}}.lead{{font-size:21px}}ul{{padding-left:20px}}li::marker{{color:#d9b25c}}.cta{{display:inline-block;margin:22px 0 4px;padding:11px 18px;border:1px solid #d9b25c;color:#f3d58c;text-decoration:none;font:13px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}}
-.cta:hover{{background:rgba(217,178,92,.1)}}footer{{margin-top:40px;padding-top:14px;border-top:1px solid rgba(217,178,92,.2);font:13px/1.6 ui-monospace,Consolas,monospace;color:#a99d84}}::selection{{background:rgba(217,178,92,.32)}}</style></head>
+<style>@font-face{{font-family:"Grenze Gotisch";font-weight:100 900;font-display:swap;src:url(../fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2")}}@font-face{{font-family:"Alegreya";font-weight:400 900;font-display:swap;src:url(../fonts/alegreya-latin-wght-normal.woff2) format("woff2")}}:root{{color-scheme:dark}}body{{margin:0;background:#0e1844;color:#f2f1e6;font:19px/1.55 "Alegreya",Georgia,serif}}
+main{{max-width:66ch;margin:0 auto;padding:32px 22px 60px}}a{{color:#ffd56a;text-underline-offset:3px}}
+h1{{font-size:clamp(38px,7vw,60px);line-height:1;font-weight:600;margin:10px 0;text-wrap:balance}}h2{{font:500 28px/1.1 "Grenze Gotisch",serif;margin:34px 0 8px}}
+.m,.ruta,footer{{color:#c5cdea}}.ruta{{font-size:17px;margin-bottom:18px}}.lead{{font-size:22px}}ul{{padding-left:20px;margin:0}}li{{margin:3px 0}}li::marker{{color:#f0b93b}}
+.cta{{display:inline-block;margin:22px 0 4px;padding:12px 22px;border-radius:99px;background:#d23f28;color:#fff8ee;text-decoration:none;font-weight:600}}.cta:hover{{background:#b93320}}
+footer{{margin-top:44px;font-size:16.5px}}::selection{{background:#f0b93b;color:#141f55}}</style></head>
 <body><main><nav class="ruta" aria-label="Ruta de navegación"><a href="../">ARCANUM</a> <span aria-hidden="true">›</span> <a href="./#{f["k"]}">{GRUPO[f["k"]]}</a></nav>
 <h1>{e(f["n"])}</h1><p class="m">{e(f["sub"])}</p>
 <p class="lead">{e(f["res"])}</p>
@@ -115,12 +115,12 @@ def indice(fs):
     grupos = "".join(f'<h2 id="{k}">{n}</h2><ul>' + "".join(item(ref(f["k"], f["id"], f["n"])) for f in (sorted(g, key=lambda f: f["n"]) if k in "pltx" else g)) + "</ul>"
         for k, n in GRUPO.items() if (g := [f for f in fs if f["k"] == k]))
     titulo, desc, url = "Todas las fichas · ARCANUM", f"Índice de las {len(fs)} fichas de ARCANUM: figuras, lugares, teorías, textos y cartas del tarot.", BASE + "f/"
-    estilo = re.search(r"<style>.*?</style>", pagina(fs[0], {}), re.S).group(0).replace("</style>", "main{max-width:1000px}ul{columns:3 230px;column-gap:28px}li{break-inside:avoid}h2{font-size:14px;scroll-margin-top:16px}</style>")
+    estilo = re.search(r"<style>.*?</style>", pagina(fs[0], {}), re.S).group(0).replace("</style>", "main{max-width:1000px}ul{columns:3 230px;column-gap:28px}li{break-inside:avoid}h2{scroll-margin-top:16px}</style>")
     return f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ARCANUM"><meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}icons/og.png">
-<meta name="theme-color" content="#07060a"><link rel="icon" href="../icons/icon.svg">
+<meta name="theme-color" content="#0e1844"><link rel="icon" href="../icons/icon.svg">
 {estilo}</head>
 <body><main><nav class="ruta" aria-label="Ruta de navegación"><a href="../">ARCANUM</a> <span aria-hidden="true">›</span> Todas las fichas</nav>
 <h1>Todas las fichas</h1><p class="lead">{desc}</p>
@@ -128,43 +128,55 @@ def indice(fs):
 <footer>ARCANUM, atlas de investigación del esoterismo occidental. <a href="../">Volver al atlas</a></footer>
 </main></body></html>'''
 
+PIG = ["#f0b93b", "#4fae96", "#c93c27", "#f2f1e6", "#7a4a9c", "#8fb65a", "#e58a4e", "#7fb4e0"]
+DISEÑO = "volvela-2"   # al cambiarlo se regeneran todas las imágenes
+_fondo = {}
+def fondo(k):
+    """La volvela asoma por la derecha, girada para que cada tipo de ficha muestre su pigmento."""
+    if k in _fondo: return _fondo[k]
+    from PIL import Image, ImageDraw
+    E = 3; im = Image.new("RGB", (1200 * E, 630 * E), "#0e1844"); d = ImageDraw.Draw(im); cx, cy = 1170 * E, 315 * E
+    c = lambda r, **q: d.ellipse([cx - r * E, cy - r * E, cx + r * E, cy + r * E], **q)
+    c(392, fill="#f2f1e6")
+    for g in range(0, 360, 5):
+        t = math.radians(g); r = 372 if g % 15 == 0 else 381
+        d.line([cx + r * E * math.cos(t), cy + r * E * math.sin(t), cx + 390 * E * math.cos(t), cy + 390 * E * math.sin(t)], fill="#141f55", width=2 * E)
+    n = "plxant".index(k) if k in "plxant" else 0
+    for i in range(8): d.pieslice([cx - 366 * E, cy - 366 * E, cx + 366 * E, cy + 366 * E], 180 + (i - n) * 45 - 22.5, 180 + (i - n) * 45 + 22.5, fill=PIG[i], outline="#141f55", width=3 * E)
+    c(116, fill="#1c2c6c", outline="#141f55", width=3 * E)
+    d.polygon([(cx + (94 if q % 2 else 46) * E * math.cos(math.radians(q * 11.25)), cy + (94 if q % 2 else 46) * E * math.sin(math.radians(q * 11.25))) for q in range(32)], fill="#f0b93b")
+    _fondo[k] = im.resize((1200, 630), Image.LANCZOS); return _fondo[k]
+
+def letra(nombre, tam, peso=None):
+    from PIL import ImageFont
+    fn = ImageFont.truetype(str(FUENTES / nombre), tam)
+    if peso: fn.set_variation_by_axes([peso])
+    return fn
+
 def imagen(f, ruta):
-    from PIL import Image, ImageDraw, ImageFont
-    W, H = 1200, 630
-    im = Image.new("RGB", (W, H), (7, 6, 10)); d = ImageDraw.Draw(im)
-    oro, claro, tinta, gris = (217, 178, 92), (243, 213, 140), (233, 223, 200), (169, 157, 132)
-    d.rectangle([28, 28, W - 29, H - 29], outline=oro, width=2); d.rectangle([40, 40, W - 41, H - 41], outline=(110, 90, 50), width=1)
-    cx, cy, r = 1040, 150, 54
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=oro, width=3)
-    d.polygon([(cx, cy - 40), (cx + 35, cy + 22), (cx - 35, cy + 22)], outline=oro, width=3)
-    d.ellipse([cx - 12, cy - 6, cx + 12, cy + 18], outline=oro, width=3); d.ellipse([cx - 4, cy + 2, cx + 4, cy + 10], fill=claro)
-    mono = lambda s: ImageFont.truetype(str(FUENTES / "consola.ttf"), s)
-    gar = lambda s, b=False: ImageFont.truetype(str(FUENTES / ("GARABD.TTF" if b else "GARA.TTF")), s)
-    d.text((90, 96), (f["tipo"] + (" · " + f["etq"] if f["etq"] else "")).upper(), font=mono(24), fill=oro)
-    # nombre en una o dos líneas
-    tam = 92
-    while tam > 50:
-        fn = gar(tam, True); pal = f["n"].split(); lineas, act = [], ""
-        for w in pal:
-            prueba = (act + " " + w).strip()
-            if d.textlength(prueba, font=fn) <= 880: act = prueba
-            else: lineas.append(act); act = w
-        lineas.append(act)
-        if len(lineas) <= 2: break
-        tam -= 8
-    y = 160
-    for ln in lineas: d.text((88, y), ln, font=fn, fill=claro); y += int(tam * 1.08)
-    fs = gar(36); sub, linea = f["sub"], ""
-    sub_l = []
-    for w in sub.split():
-        pr = (linea + " " + w).strip()
-        if d.textlength(pr, font=fs) <= 1000: linea = pr
-        else: sub_l.append(linea); linea = w
-    sub_l.append(linea)
-    for ln in sub_l[:2]: d.text((90, y + 14), ln, font=fs, fill=tinta); y += 46
-    if f.get("kw"): d.text((90, y + 30), f["kw"], font=gar(32), fill=gris)
-    d.text((90, H - 96), "ARCANUM · ATLAS DE LO OCULTO", font=mono(22), fill=gris)
-    im.save(ruta, "JPEG", quality=82, optimize=True, progressive=True)
+    from PIL import ImageDraw
+    im = fondo(f["k"]).copy(); d = ImageDraw.Draw(im); X, ANCHO = 72, 670
+    def partir(t, fn):
+        out, act = [], ""
+        for w in t.split():
+            pr = (act + " " + w).strip()
+            if d.textlength(pr, font=fn) <= ANCHO or not act: act = pr
+            else: out.append(act); act = w
+        return out + [act]
+    d.text((X, 64), "Arcanum", font=letra("GrenzeGotisch.ttf", 58, 600), fill="#f2f1e6")
+    tam = 96
+    while True:
+        fn = letra("Alegreya.ttf", tam, 600); lin = partir(f["n"], fn)
+        if (len(lin) <= 3 and max(d.textlength(l, font=fn) for l in lin) <= ANCHO) or tam <= 44: break
+        tam -= 6
+    fs = letra("Alegreya.ttf", 34, 400); sub = partir(f["sub"], fs)[:3]
+    y = 330 - (len(lin) * tam + len(sub) * 44 + 60) // 2 + 30
+    d.text((X, y), f["tipo"], font=letra("AlegreyaSans-Medium.ttf", 30), fill="#ffd56a"); y += 44
+    for l in lin: d.text((X, y), l, font=fn, fill="#f2f1e6"); y += tam
+    y += 30
+    for l in sub: d.text((X, y), l, font=fs, fill="#c5cdea"); y += 44
+    if f.get("kw") and y < 510: d.text((X, y + 8), partir(f["kw"], fs)[0], font=letra("Alegreya-Italic.ttf", 32, 400), fill="#c5cdea")
+    im.save(ruta, "JPEG", quality=84, optimize=True, progressive=True)
 
 def main():
     fs, refs = fichas()
@@ -174,7 +186,7 @@ def main():
     for f in fs:
         nom = f'{f["k"]}-{f["id"]}'; vivos.add(nom)
         (RAIZ / "f" / f"{nom}.html").write_text(pagina(f, refs), encoding="utf8", newline="\n")
-        h = hashlib.sha1((f["tipo"] + f["etq"] + f["n"] + f["sub"] + f.get("kw", "")).encode()).hexdigest()[:12]
+        h = hashlib.sha1((DISEÑO + f["tipo"] + f["etq"] + f["n"] + f["sub"] + f.get("kw", "")).encode()).hexdigest()[:12]
         jpg = RAIZ / "og" / f"{nom}.jpg"
         if hashes.get(nom) != h or not jpg.exists():
             imagen(f, jpg); hashes[nom] = h; nuevas += 1

@@ -47,6 +47,7 @@
 - **Recorridos guiados**: cinco viajes narrados por el mapa (la cadena hermética, los magos de la Golden Dawn, la vida de Crowley, del espiritismo a la teosofía y lo oculto en las Américas). La voz cuenta cada parada y el mapa vuela a la siguiente. Enlace directo: `#tour=crowley`.
 - **Tirada de tarot**: baraja los 22 arcanos mayores o las 78 cartas con cuatro tiradas, cartas que se destapan con animación, invertidas opcionales y lectura en voz alta. Se presenta como herramienta de lectura simbólica, no de predicción.
 - **Taller de sigilos**: recrea el método de Austin Osman Spare (letras únicas de una intención) y el trazado sobre los siete cuadrados mágicos planetarios de Agrippa, verificados uno a uno. El sigilo se puede descargar en SVG.
+- **Diseño «volvela»**: inspirado en los discos de papel giratorios del *Astronomicum Caesareum* (Apiano, 1540). Pigmentos sobre lapislázuli, títulos en Grenze Gotisch y lectura en Alegreya. El índice (`js/volvela.js`) es un disco que se gira con el dedo, el ratón, la rueda o las flechas del teclado. Las tintas del mapa están en `TINTAS` (`js/app.js`) y los colores de la interfaz, al inicio de `css/app.css`.
 - **Índice y navegación**: el primer botón de la barra (o Ctrl + K) abre un índice con todas las secciones agrupadas y un buscador con teclado; la barra lateral muestra solo las secciones principales. La flecha ← de cada sección, sala y ficha vuelve un paso atrás, igual que el «Atrás» del teléfono y del navegador; › avanza a la ficha siguiente.
 - **El cielo de hoy**: calcula en el dispositivo la posición del Sol y de la Luna, la fase lunar con su dibujo, las próximas lunas llena y nueva, el decanato del Sol y el planeta del día, sobre la rueda zodiacal.
 - **Carta natal**: posiciones del Sol, la Luna y los planetas hasta Plutón (elementos orbitales del JPL), ascendente, medio cielo, casas por signo entero, retrogradaciones y aspectos, dibujados en una rueda. La hora se convierte con la base de husos horarios del navegador; nada sale del dispositivo.
@@ -168,4 +169,4 @@ Un proyecto de **NOVA AUDIOVISUAL**.
 
 ## Tipografías
 
-Cormorant Garamond e IBM Plex Mono se sirven desde `fonts/` (licencia SIL Open Font License, ver `fonts/LICENCIA.txt`), así que la app se ve igual sin conexión y no pide nada a Google Fonts.
+Grenze Gotisch, Alegreya y Alegreya Sans se sirven desde `fonts/` (licencia SIL Open Font License, ver `fonts/LICENCIA.txt`), así que la app se ve igual sin conexión y no pide nada a Google Fonts.

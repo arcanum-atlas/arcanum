@@ -164,7 +164,7 @@ const S = {
 async function boot(){
   const log = t => $("#bootLog").textContent = t;
   try{
-    log("CARGANDO CARTOGRAFÍA…");
+    log("Cargando cartografía…");
     const get = n => fetch("data/" + n + ".json").then(r => { if (!r.ok) throw new Error(n); return r.json(); });
     const [world, per, vin, lug, cor, teo, cro, tar, tex, sef, fu, obr, rec, men, astro] = await Promise.all(
       ["world","personas","vinculos","lugares","corrientes","teorias","cronologia","tarot","textos","sefirot","fuentes","obras","recorridos","menores","astrologia"].map(get));
@@ -182,7 +182,7 @@ async function boot(){
     teo.t.forEach(t => IDX.t[t.id] = t);
     Object.keys(lug.cats).forEach(k => S.cats.add(k));
     Object.keys(vin.tipos).forEach(k => S.gtypes.add(k));
-    log("TRAZANDO COSTAS…");
+    log("Trazando costas…");
     prepWorld(world);
     buildGraph();
     $("#mFig").textContent = per.length;
@@ -199,7 +199,7 @@ async function boot(){
     hallazgo();
   }catch(e){
     console.error(e);
-    log("NO SE PUDO ABRIR EL ARCHIVO · " + e.message);
+    log("No se pudo abrir el archivo · " + e.message);
   }
 }
 
@@ -256,24 +256,31 @@ function polys(list, close){
 function mapPlaces(){ return D.lug.l.filter(l => S.cats.has(l.cat)); }
 const alive = (p, y) => p.y0 != null && p.y0 <= y && (p.y1 ?? p.y0 + 70) >= y;
 function mapPeople(){ return !S.births ? [] : S.year == null ? D.per : D.per.filter(p => alive(p, S.year)); }
+/* tintas del mapa y de la red, de noche y de día */
+const TINTAS = {
+  noche:{mar0:"#22398c", mar1:"#111d54", red:"rgba(158,182,255,.10)", tierra:"#2c6070", costa:"rgba(196,232,218,.62)", lago:"#1b2d74", front:"rgba(196,232,218,.22)", hilo:"rgba(255,213,106,.75)", borde:"#0e1844", halo:"rgba(14,24,68,.88)", sel:"#ffd56a", rot:"#f2f1e6", nodo:"#152258"},
+  dia:{mar0:"#d3e4ea", mar1:"#b4ccd9", red:"rgba(44,66,150,.10)", tierra:"#f3f3e4", costa:"rgba(36,56,130,.6)", lago:"#c6dbe4", front:"rgba(36,56,130,.24)", hilo:"rgba(168,50,29,.75)", borde:"#141f55", halo:"rgba(244,248,246,.92)", sel:"#a8321d", rot:"#141f55", nodo:"#f4f8f6"}
+};
+const TI = () => TINTAS[document.body.classList.contains("perg") ? "dia" : "noche"];
 function drawMap(){
+  const T = TI();
   // fondo
   const g = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W, H) * .7);
-  g.addColorStop(0, "#100d16"); g.addColorStop(1, "#060509");
+  g.addColorStop(0, T.mar0); g.addColorStop(1, T.mar1);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // retícula
-  ctx.strokeStyle = "rgba(217,178,92,.06)"; ctx.lineWidth = 1;
+  ctx.strokeStyle = T.red; ctx.lineWidth = 1;
   ctx.beginPath();
   for (let lon = -180; lon <= 180; lon += 15){ const [x] = toS(mx(lon), 0); ctx.moveTo(x, 0); ctx.lineTo(x, H); }
   for (let lat = -75; lat <= 75; lat += 15){ const [, y] = toS(0, my(lat)); ctx.moveTo(0, y); ctx.lineTo(W, y); }
   ctx.stroke();
   // tierra
   polys(LAND, true);
-  ctx.fillStyle = "#17131d"; ctx.fill();
-  ctx.strokeStyle = "rgba(217,178,92,.38)"; ctx.lineWidth = .8; ctx.stroke();
-  polys(LAKES, true); ctx.fillStyle = "#0a090e"; ctx.fill();
-  ctx.strokeStyle = "rgba(217,178,92,.2)"; ctx.stroke();
-  polys(BORD, false); ctx.strokeStyle = "rgba(217,178,92,.11)"; ctx.setLineDash([2, 3]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = T.tierra; ctx.fill();
+  ctx.strokeStyle = T.costa; ctx.lineWidth = 1; ctx.stroke();
+  polys(LAKES, true); ctx.fillStyle = T.lago; ctx.fill();
+  ctx.strokeStyle = T.front; ctx.stroke();
+  polys(BORD, false); ctx.strokeStyle = T.front; ctx.setLineDash([2, 3]); ctx.stroke(); ctx.setLineDash([]);
 
   const sel = S.sel;
   // vínculos geográficos de la figura seleccionada
@@ -283,7 +290,7 @@ function drawMap(){
     ctx.lineWidth = 1;
     D.lug.l.filter(l => l.p.includes(p.id)).forEach(l => {
       const [x1, y1] = toS(mx(l.lon), my(l.lat));
-      ctx.strokeStyle = "rgba(243,213,140,.55)"; ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = T.hilo; ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0+x1)/2, Math.min(y0, y1) - 30, x1, y1); ctx.stroke();
     });
     ctx.setLineDash([]);
@@ -293,7 +300,7 @@ function drawMap(){
     const [x1, y1] = toS(mx(l.lon), my(l.lat));
     l.p.forEach(pid => { const p = IDX.p[pid]; if (!p) return;
       const [x0, y0] = toS(mx(p.lg.lon), my(p.lg.lat));
-      ctx.strokeStyle = "rgba(243,213,140,.5)"; ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = T.hilo; ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0+x1)/2, Math.min(y0, y1) - 30, x1, y1); ctx.stroke();
     });
     ctx.setLineDash([]);
@@ -303,19 +310,19 @@ function drawMap(){
   const fits = (x, y, w) => { const b = [x - 2, y - 13, x + w + 2, y + 5]; if (boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false; boxes.push(b); return true; };
   const labels = [];
   // figuras (lugar de nacimiento)
-  ctx.font = "500 11px 'IBM Plex Mono', monospace";
+  ctx.font = "500 14px 'Alegreya Sans', sans-serif";
   for (const p of mapPeople()){
     const [x, y] = toS(mx(p.lg.lon), my(p.lg.lat));
     if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
     const on = (sel && sel.k === "p" && sel.id === p.id) || (S.hover && S.hover.k === "p" && S.hover.id === p.id);
     const c = IDX.c[p.corr[0]]?.c || "#aaa";
-    ctx.beginPath(); ctx.arc(x, y, on ? 5.5 : 3.4, 0, 7);
-    ctx.fillStyle = "#07060a"; ctx.fill();
-    ctx.strokeStyle = c; ctx.lineWidth = on ? 2 : 1.4; ctx.stroke();
-    if (M.z > 7 || on) labels.push({x:x + 8, y:y + 4, t:p.n, on, pr:on ? 3 : 0, f:"500 11px 'IBM Plex Mono', monospace"});
+    ctx.beginPath(); ctx.arc(x, y, on ? 7 : 4, 0, 7);
+    ctx.fillStyle = c; ctx.fill();
+    ctx.strokeStyle = on ? T.sel : T.borde; ctx.lineWidth = on ? 2.5 : 1.2; ctx.stroke();
+    if (M.z > 7 || on) labels.push({x:x + 8, y:y + 4, t:p.n, on, pr:on ? 3 : 0, f:"500 14px 'Alegreya Sans', sans-serif"});
   }
   // lugares
-  ctx.font = "600 15px 'Cormorant Garamond', serif";
+  ctx.font = "600 16px 'Alegreya', serif";
   for (const l of mapPlaces()){
     const [x, y] = toS(mx(l.lon), my(l.lat));
     if (x < -30 || y < -30 || x > W + 30 || y > H + 30) continue;
@@ -323,17 +330,17 @@ function drawMap(){
     const c = D.lug.cats[l.cat].c, r = on ? 8 : 5.5;
     ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
     ctx.fillStyle = c; ctx.globalAlpha = on ? 1 : .9; ctx.fillRect(-r/2, -r/2, r, r);
-    ctx.globalAlpha = 1; ctx.strokeStyle = "#07060a"; ctx.lineWidth = 1; ctx.strokeRect(-r/2, -r/2, r, r);
+    ctx.globalAlpha = 1; ctx.strokeStyle = T.borde; ctx.lineWidth = 1; ctx.strokeRect(-r/2, -r/2, r, r);
     if (on){ ctx.strokeStyle = c; ctx.strokeRect(-r, -r, r*2, r*2); }
     ctx.restore();
-    if (M.z > 4.5 || on) labels.push({x:x + 10, y:y + 5, t:l.n, on, pr:on ? 3 : 1, f:"600 15px 'Cormorant Garamond', serif"});
+    if (M.z > 4.5 || on) labels.push({x:x + 10, y:y + 5, t:l.n, on, pr:on ? 3 : 1, f:"600 16px 'Alegreya', serif"});
   }
   labels.sort((a, b) => b.pr - a.pr);
-  ctx.lineWidth = 3; ctx.strokeStyle = "rgba(7,6,10,.85)";
+  ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeStyle = T.halo;
   for (const lb of labels){
     ctx.font = lb.f;
     if (!fits(lb.x, lb.y, ctx.measureText(lb.t).width) && !lb.on) continue;
-    ctx.fillStyle = lb.on ? "#f3d58c" : "rgba(233,223,200,.88)";
+    ctx.fillStyle = lb.on ? T.sel : T.rot;
     ctx.strokeText(lb.t, lb.x, lb.y); ctx.fillText(lb.t, lb.x, lb.y);
   }
 }
@@ -406,12 +413,13 @@ function neighbors(id){
   return s;
 }
 function drawGraph(){
+  const T = TI();
   const g = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W, H) * .7);
-  g.addColorStop(0, "#110e18"); g.addColorStop(1, "#060509");
+  g.addColorStop(0, T.mar0); g.addColorStop(1, T.mar1);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // eje temporal
   if (S.timeAxis){
-    ctx.font = "500 10px 'IBM Plex Mono', monospace"; ctx.fillStyle = "rgba(217,178,92,.5)"; ctx.strokeStyle = "rgba(217,178,92,.1)";
+    ctx.font = "500 13px 'Alegreya Sans', sans-serif"; ctx.fillStyle = T.rot; ctx.strokeStyle = T.red;
     [-500, 0, 500, 1000, 1400, 1500, 1600, 1700, 1800, 1900, 2000].forEach(y => {
       const [sx] = gS((timeT(y) - .5) * 1400, 0);
       ctx.beginPath(); ctx.moveTo(sx, 70); ctx.lineTo(sx, H - 40); ctx.stroke();
@@ -450,7 +458,7 @@ function drawGraph(){
     const dim = nb && !nb.has(n.id);
     const c = IDX.c[n.p.corr[0]]?.c || "#aaa";
     ctx.globalAlpha = dim ? .18 : 1;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = "#0e0b13"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = T.nodo; ctx.fill();
     const im = IMG[n.id];
     if (im && r > 7){
       ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - 1.5, 0, 7); ctx.clip();
@@ -458,13 +466,13 @@ function drawGraph(){
       ctx.drawImage(im, x - im.width * s / 2, y - im.height * s / 2.6, im.width * s, im.height * s);
       ctx.restore();
     }
-    ctx.lineWidth = (focus === n.id || (useR && rset.has(n.id))) ? 3 : 1.8; ctx.strokeStyle = useR && rset.has(n.id) ? "#f3d58c" : c;
+    ctx.lineWidth = (focus === n.id || (useR && rset.has(n.id))) ? 3 : 1.8; ctx.strokeStyle = useR && rset.has(n.id) ? T.sel : c;
     ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
     if (G.k > 1.05 || n.deg >= 4 || focus === n.id || (nb && nb.has(n.id))){
-      ctx.font = (focus === n.id ? "600 16px" : "600 14px") + " 'Cormorant Garamond', serif";
-      ctx.lineWidth = 3; ctx.strokeStyle = "rgba(7,6,10,.9)";
+      ctx.font = (focus === n.id ? "700 18px" : "600 15.5px") + " 'Alegreya', serif";
+      ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeStyle = T.halo;
       ctx.strokeText(n.p.n, x, y + r + 14);
-      ctx.fillStyle = focus === n.id ? "#f3d58c" : "rgba(233,223,200,.9)";
+      ctx.fillStyle = focus === n.id ? T.sel : T.rot;
       ctx.fillText(n.p.n, x, y + r + 14);
     }
   }
@@ -589,24 +597,24 @@ function setView(v){
   document.querySelectorAll("#views button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   $("#crono").hidden = v !== "crono";
   cv.style.visibility = v === "crono" ? "hidden" : "visible";
-  $("#stMode").innerHTML = `<b>${{mapa:"MAPA", red:"RED DE VÍNCULOS", crono:"CRONOLOGÍA"}[v]}</b>`;
+  $("#stMode").innerHTML = `<b>${{mapa:"Mapa", red:"Red de vínculos", crono:"Cronología"}[v]}</b>`;
   if (v === "red") reheat(.9);
   if (v === "crono") renderCrono();
   legend(); dirty = true;
 }
-const yearInfo = () => `FIGURAS VIVAS EN ${yr(S.year).toUpperCase()} · ${mapPeople().length}`;
+const yearInfo = () => `Figuras vivas en ${yr(S.year)} · ${mapPeople().length}`;
 function legend(){
   let h = "", info = "";
   if (S.view === "mapa"){
     h = Object.entries(D.lug.cats).map(([k, c]) => `<span><i style="background:${c.c}"></i>${esc(c.n)}</span>`).join("") + `<span><i style="border:1.5px solid var(--au);border-radius:50%;transform:none"></i>Nacimiento</span>`;
-    h = `<button class="lg${S.year != null ? " on" : ""}" data-a="year">ÉPOCA</button>` + (S.year != null ? `<input type="range" id="yrR" min="-600" max="2000" step="10" value="${S.year}" aria-label="Año"><b class="yrv" id="yrV">${yr(S.year)}</b>` : "") + h;
-    info = S.year != null ? yearInfo() : "ARRASTRA · RUEDA PARA ACERCAR · TOCA UN PUNTO";
+    h = `<button class="lg${S.year != null ? " on" : ""}" data-a="year">Época</button>` + (S.year != null ? `<input type="range" id="yrR" min="-600" max="2000" step="10" value="${S.year}" aria-label="Año"><b class="yrv" id="yrV">${yr(S.year)}</b>` : "") + h;
+    info = S.year != null ? yearInfo() : "Arrastra · rueda para acercar · toca un punto";
   } else if (S.view === "red"){
-    h = (S.route ? `<button class="lg on" data-a="ruta">CONEXIÓN: ${esc(IDX.p[S.route[0]].n)} → ${esc(IDX.p[S.route.at(-1)].n)} ✕</button>` : "") + `<button class="lg${S.timeAxis ? " on" : ""}" data-a="time">EJE TEMPORAL</button>` +
+    h = (S.route ? `<button class="lg on" data-a="ruta">Conexión: ${esc(IDX.p[S.route[0]].n)} → ${esc(IDX.p[S.route.at(-1)].n)} ✕</button>` : "") + `<button class="lg${S.timeAxis ? " on" : ""}" data-a="time">Eje temporal</button>` +
       (S.gcorr.size ? `<button class="lg on" data-a="all">${esc([...S.gcorr].map(k => IDX.c[k].n).join(", "))} ✕</button>` : "") +
       Object.entries(D.vin.tipos).map(([k, c]) => `<button class="lg${S.gtypes.has(k) ? " on" : ""}" data-t="${k}"><i class="ln" style="background:${c.c}"></i>${esc(c.n)}</button>`).join("");
-    info = "ARRASTRA LOS NODOS · → DIRECCIÓN DE LA INFLUENCIA";
-  } else info = `${D.cro.length} ACONTECIMIENTOS`;
+    info = "Arrastra los nodos · → dirección de la influencia";
+  } else info = `${D.cro.length} acontecimientos`;
   $("#legend").innerHTML = h; $("#stInfo").textContent = info;
 }
 
@@ -639,9 +647,9 @@ const ICON = {
   acerca:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
 };
 let TTAB = "mayores";
-const SECC = [["figuras","FIGURAS"],["influyentes","PERSONAS INFLUYENTES"],["conexiones","CONEXIONES ENTRE FIGURAS"],["comparar","COMPARAR FIGURAS"],["lugares","LUGARES"],["corrientes","CORRIENTES Y CREENCIAS"],["simbolos","SÍMBOLOS"],["arbol","ÁRBOL DE LA VIDA"],["teorias","TEORÍAS"],["tarot","TAROT: ARCANOS, MAZOS Y MANUALES"],["astrologia","ASTROLOGÍA"],["cielo","EL CIELO DE HOY"],["biblioteca","BIBLIOTECA DE TEXTOS CLAVE"],["obras","CINE, LITERATURA, ARTE Y MÚSICA"],null,["recorridos","RECORRIDOS GUIADOS"],["tirada","TIRADA DE TAROT"],["sigilos","TALLER DE SIGILOS"],["natal","TUS CORRESPONDENCIAS"],["prueba","PON A PRUEBA TU SABER"],["corresp","TABLA DE CORRESPONDENCIAS"],null,["web","BÚSQUEDA EN LA WEB"],["cuaderno","CUADERNO DE INVESTIGACIÓN"],["biblio","BIBLIOGRAFÍA Y FUENTES"],["acerca","ACERCA DE ARCANUM"]];
+const SECC = [["figuras","Figuras"],["influyentes","Personas influyentes"],["conexiones","Conexiones entre figuras"],["comparar","Comparar figuras"],["lugares","Lugares"],["corrientes","Corrientes y creencias"],["simbolos","Símbolos"],["arbol","Árbol de la vida"],["teorias","Teorías"],["tarot","Tarot: arcanos, mazos y manuales"],["astrologia","Astrología"],["cielo","El cielo de hoy"],["biblioteca","Biblioteca de textos clave"],["obras","Cine, literatura, arte y música"],null,["recorridos","Recorridos guiados"],["tirada","Tirada de tarot"],["sigilos","Taller de sigilos"],["natal","Tus correspondencias"],["prueba","Pon a prueba tu saber"],["corresp","Tabla de correspondencias"],null,["web","Búsqueda en la web"],["cuaderno","Cuaderno de investigación"],["biblio","Bibliografía y fuentes"],["acerca","Acerca de Arcanum"]];
 function buildRail(){
-  const ttl = id => id === "todo" ? "ÍNDICE DE SECCIONES · CTRL+K" : SECC.find(s => s && s[0] === id)[1];
+  const ttl = id => id === "todo" ? "Índice de secciones · Ctrl+K" : SECC.find(s => s && s[0] === id)[1];
   $("#rail").innerHTML = ["todo", null, ...RAIL_MAIN.slice(0, -1), null, "cuaderno"].map(id => id ? `<button data-p="${id}" data-tip="${ttl(id)}" aria-label="${ttl(id)}"${id === "todo" ? ' class="rtodo"' : ""}><svg viewBox="0 0 24 24">${ICON[id]}</svg>${id === "cuaderno" ? '<span class="badge" id="nbBadge" hidden></span>' : ""}</button>` : "<hr>").join("");
   $("#rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) togglePanel(b.dataset.p); });
   if (!$("#rtip")) document.body.insertAdjacentHTML("beforeend", '<div class="rtip" id="rtip" hidden></div>');
@@ -672,14 +680,14 @@ const RENDER = {
   figuras(){
     const B = $("#panelB");
     B.innerHTML = `<div class="fld"><input id="pq" type="search" placeholder="Filtrar figuras…" value="${esc(S.pq)}"></div>
-      <div class="grp"><span>CORRIENTE</span><button class="btn" id="psort" style="padding:2px 7px">${S.psort === "crono" ? "ORDEN: CRONOLÓGICO" : "ORDEN: A–Z"}</button></div>
+      <div class="grp"><span>Corriente</span><button class="btn" id="psort" style="padding:2px 7px">${S.psort === "crono" ? "Orden: cronológico" : "Orden: A–Z"}</button></div>
       <div class="chips tira" id="pchips">${D.cor.map(c => corrChip(c.id, S.pfilter.has(c.id))).join("")}</div>
       <div id="plist"></div>`;
     const list = () => {
       const q = norm(S.pq);
       let ps = D.per.filter(p => (!S.pfilter.size || p.corr.some(c => S.pfilter.has(c))) && (!q || norm(p.n + " " + p.rol + " " + p.lg.n).includes(q)));
       ps.sort(S.psort === "crono" ? (a, b) => (a.y0 ?? -9999) - (b.y0 ?? -9999) : (a, b) => a.n.localeCompare(b.n, "es"));
-      $("#plist").innerHTML = `<div class="grp"><span>${ps.length} FIGURAS</span></div>` + ps.map(p =>
+      $("#plist").innerHTML = `<div class="grp"><span>${ps.length} figuras</span></div>` + ps.map(p =>
         `<button class="item${S.sel?.k === "p" && S.sel.id === p.id ? " on" : ""}" data-id="${p.id}"><span class="av">${avatar(p)}</span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.a)} · ${esc(p.rol)}</span></span><span class="dot" style="background:${IDX.c[p.corr[0]].c}"></span></button>`).join("");
     };
     list();
@@ -691,7 +699,7 @@ const RENDER = {
   lugares(){
     const B = $("#panelB"), cnt = {};
     D.lug.l.forEach(l => cnt[l.cat] = (cnt[l.cat] || 0) + 1);
-    B.innerHTML = `<div class="grp"><span>CAPAS DEL MAPA</span></div>` +
+    B.innerHTML = `<div class="grp"><span>Capas del mapa</span></div>` +
       Object.entries(D.lug.cats).map(([k, c]) => `<button class="toggle${S.cats.has(k) ? " on" : ""}" data-cat="${k}"><span class="sw"><i></i></span><span class="c" style="background:${c.c}"></span><span class="nm">${esc(c.n)}</span><span class="ct">${cnt[k] || 0}</span></button>`).join("") +
       `<button class="toggle${S.births ? " on" : ""}" data-cat="_births"><span class="sw"><i></i></span><span class="c" style="border:1.5px solid var(--au);border-radius:50%;transform:none"></span><span class="nm">Lugar de nacimiento de las figuras</span><span class="ct">${D.per.length}</span></button>
       <div class="fld"><input id="lq" type="search" placeholder="Filtrar lugares o países…"></div><div id="llist"></div>`;
@@ -699,7 +707,7 @@ const RENDER = {
       q = norm(q);
       const ls = D.lug.l.filter(l => !q || norm(l.n + " " + l.pais + " " + l.res).includes(q)).sort((a, b) => a.pais.localeCompare(b.pais, "es") || a.n.localeCompare(b.n, "es"));
       let last = "";
-      $("#llist").innerHTML = ls.map(l => { const h = l.pais !== last ? `<div class="grp"><span>${esc(l.pais.toUpperCase())}</span></div>` : ""; last = l.pais;
+      $("#llist").innerHTML = ls.map(l => { const h = l.pais !== last ? `<div class="grp"><span>${esc(l.pais)}</span></div>` : ""; last = l.pais;
         return h + `<button class="item" data-id="${l.id}"><span class="dot" style="background:${D.lug.cats[l.cat].c}"></span><span class="tx"><b>${esc(l.n)}</b><span>${esc(D.lug.cats[l.cat].n)} · ${esc(l.era)}</span></span></button>`; }).join("");
     };
     list();
@@ -715,11 +723,11 @@ const RENDER = {
     $("#panelB").innerHTML = `<p class="hint">Cada corriente con sus creencias centrales según sus propios textos. Describir una creencia no implica afirmarla.</p>` +
       D.cor.map(c => {
         const n = D.per.filter(p => p.corr.includes(c.id)).length;
-        return `<div class="corr"><h3><i style="background:${c.c}"></i>${esc(c.n)}</h3><div class="era">${esc(c.era)} · ${n} FIGURAS</div><p>${esc(c.res)}</p>
+        return `<div class="corr"><h3><i style="background:${c.c}"></i>${esc(c.n)}</h3><div class="era">${esc(c.era)} · ${n} figuras</div><p>${esc(c.res)}</p>
         <ul>${c.cree.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
         <p style="margin-top:7px;font-size:16px;color:var(--txt-dim)">Textos: ${c.textos.map(esc).join(" · ")}</p>
         <p class="fnote">Fuentes: ${(D.fu.corr[c.id] || []).map(k => { const r = D.fu.refs[k]; return `<button class="cl" data-biblio="1" title="${esc(citeTxt(r))}">${esc(r.a.split(/[,;(]/)[0] + " (" + r.y + ")")}</button>`; }).join(" · ")} · <a href="${wikiURL(c.wiki)}" target="_blank" rel="noopener">Wikipedia ↗</a></p>
-        <div class="acts"><button class="btn" data-red="${c.id}">VER EN LA RED</button><button class="btn" data-fig="${c.id}">FIGURAS</button><button class="btn" data-web="${esc(c.n)}">BUSCAR EN LA WEB</button><button class="btn${inNb("c", c.id) ? " saved" : ""}" data-save="${c.id}">${inNb("c", c.id) ? "GUARDADO" : "GUARDAR"}</button></div></div>`;
+        <div class="acts"><button class="btn" data-red="${c.id}">Ver en la red</button><button class="btn" data-fig="${c.id}">Figuras</button><button class="btn" data-web="${esc(c.n)}">Buscar en la web</button><button class="btn${inNb("c", c.id) ? " saved" : ""}" data-save="${c.id}">${inNb("c", c.id) ? "Guardado" : "Guardar"}</button></div></div>`;
       }).join("");
     $("#panelB").onclick = e => {
       const b = e.target.closest("button"); if (!b) return;
@@ -734,7 +742,7 @@ const RENDER = {
     const st = D.teo.estados;
     $("#panelB").innerHTML = `<p class="hint">Hipótesis, leyendas y debates del campo, con lo que dice hoy la investigación.</p>
       <div class="chips">${Object.entries(st).map(([k, s]) => `<span class="chip"><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join("")}</div>` +
-      D.teo.t.map(t => `<div class="teo" data-id="${t.id}"><span class="st" style="--c:${st[t.st].c};border-color:${st[t.st].c}">${esc(st[t.st].n.toUpperCase())}</span><h3>${esc(t.n)}</h3><p>${esc(t.tesis)}</p></div>`).join("");
+      D.teo.t.map(t => `<div class="teo" data-id="${t.id}"><span class="st" style="--c:${st[t.st].c};border-color:${st[t.st].c}">${esc(st[t.st].n)}</span><h3>${esc(t.n)}</h3><p>${esc(t.tesis)}</p></div>`).join("");
     $("#panelB").onclick = e => { const d = e.target.closest(".teo"); if (d) open("t", d.dataset.id); };
   },
   tarot(){
@@ -742,12 +750,12 @@ const RENDER = {
     let body = "";
     if (TTAB === "mayores") body = `<p class="hint">Los 22 arcanos mayores con su letra hebrea, su atribución astrológica y su sendero en el Árbol de la Vida según la Golden Dawn.</p><div class="tgrid">${D.tar.map(a => `<button class="tcard" data-go="a:${a.id}">${tcard(a)}</button>`).join("")}</div>`;
     if (TTAB === "menores") body = `<p class="hint">Los 56 arcanos menores en cuatro palos, uno por elemento. La Golden Dawn asignó a cada carta numerada un decanato del zodiaco y a cada figura una combinación de elementos.</p>` +
-      Object.entries(D.men.palos).map(([k, P]) => `<div class="grp"><span style="color:${P.c}">${PALO_G[k]} ${esc(P.n.toUpperCase())} · ${esc(P.el.toUpperCase())}</span></div><p class="hint" style="padding-top:0">${esc(P.tema.charAt(0).toUpperCase() + P.tema.slice(1))}.</p><div class="tgrid mg">${D.men.cartas.filter(m => m.p === k).map(m => `<button class="tcard sm" data-go="n:${m.id}">${mcard(m)}</button>`).join("")}</div>`).join("");
+      Object.entries(D.men.palos).map(([k, P]) => `<div class="grp"><span style="color:${P.c}">${PALO_G[k]} ${esc(P.n)} · ${esc(P.el)}</span></div><p class="hint" style="padding-top:0">${esc(P.tema.charAt(0).toUpperCase() + P.tema.slice(1))}.</p><div class="tgrid mg">${D.men.cartas.filter(m => m.p === k).map(m => `<button class="tcard sm" data-go="n:${m.id}">${mcard(m)}</button>`).join("")}</div>`).join("");
     if (TTAB === "mazos") body = `<p class="hint">Los mazos que marcaron la historia del tarot, del juego de corte renacentista a las barajas ocultistas.</p>` + D.obr.filter(o => o.t === "mazo").map(o => `<button class="item" data-go="o:${o.id}"><span class="av ob" style="--ac:${OT.mazo.c}">${OT.mazo.g}</span><span class="tx"><b>${esc(o.n)}</b><span>${o.y} · ${esc(o.au)}</span></span></button>`).join("");
     if (TTAB === "manuales") body = `<p class="hint">Los libros que enseñaron a leer el tarot, del mito egipcio de 1781 a los manuales psicológicos actuales, y la historia académica.</p>` + D.tex.filter(x => x.man === "tarot").sort((a, b) => a.y - b.y).map(x => `<button class="item" data-go="x:${x.id}"><span class="av bk">${esc(x.n[0])}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.f)} · ${esc(x.au)}</span></span></button>`).join("");
     if (TTAB === "historia") body = `<div class="ahist">${D.men.historia.map(([y, t, x]) => `<div class="ah"><b>${yr(y)}</b><div><h4>${esc(t)}</h4><p>${esc(x)}</p></div></div>`).join("")}</div>`;
     $("#panelB").innerHTML = `<div class="chips">${TT.map(([k, n]) => `<button class="${TTAB === k ? "on" : ""}" data-tt2="${k}">${n}</button>`).join("")}</div>${body}
-      <div class="grp"><span>FUENTES</span></div><ul class="refs pad">${D.fu.tema.tarot.map(refHTML).join("")}</ul>`;
+      <div class="grp"><span>Fuentes</span></div><ul class="refs pad">${D.fu.tema.tarot.map(refHTML).join("")}</ul>`;
     $("#panelB").onclick = e => { const b = e.target.closest("[data-tt2],[data-go]"); if (!b) return; if (b.dataset.tt2){ TTAB = b.dataset.tt2; RENDER.tarot(); return; } const [k, id] = b.dataset.go.split(":"); open(k, id); };
   },
   biblioteca(){
@@ -757,7 +765,7 @@ const RENDER = {
     const list = () => {
       const q = norm(S.xq);
       const xs = D.tex.filter(x => (!S.xman || x.man === S.xman) && (!q || norm(x.n + " " + x.au + " " + x.res).includes(q)));
-      $("#xlist").innerHTML = `<div class="grp"><span>${xs.length} TEXTOS · ORDEN CRONOLÓGICO</span></div>` + xs.map(x =>
+      $("#xlist").innerHTML = `<div class="grp"><span>${xs.length} textos · orden cronológico</span></div>` + xs.map(x =>
         `<button class="item${S.sel?.k === "x" && S.sel.id === x.id ? " on" : ""}" data-id="${x.id}"><span class="av bk">${esc(x.n[0])}</span><span class="tx"><b>${esc(x.n)}</b><span>${esc(x.f)} · ${esc(x.au)}</span></span><span class="dot" style="background:${IDX.c[x.corr[0]].c}"></span></button>`).join("");
     };
     list();
@@ -777,7 +785,7 @@ const RENDER = {
     const AMB = ["Política", "Ciencia", "Literatura", "Arte", "Música", "Cine", "Religión"];
     const ps = D.per.filter(p => p.inf);
     $("#panelB").innerHTML = `<p class="hint">Personas influyentes fuera del ocultismo (gobernantes, científicos, escritores, artistas, músicos y cineastas) que practicaron, estudiaron o tomaron estas ideas en serio. Cada ficha explica hasta dónde llegó su implicación y cita sus fuentes.</p>` +
-      AMB.map(a => { const xs = ps.filter(p => p.inf === a).sort((x, y) => (x.y0 ?? 0) - (y.y0 ?? 0)); return xs.length ? `<div class="grp"><span>${a.toUpperCase()} · ${xs.length}</span></div>` + xs.map(p =>
+      AMB.map(a => { const xs = ps.filter(p => p.inf === a).sort((x, y) => (x.y0 ?? 0) - (y.y0 ?? 0)); return xs.length ? `<div class="grp"><span>${a} · ${xs.length}</span></div>` + xs.map(p =>
         `<button class="item" data-id="${p.id}"><span class="av">${avatar(p)}</span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.a)} · ${esc(p.rol)}</span></span><span class="dot" style="background:${IDX.c[p.corr[0]].c}"></span></button>`).join("") : ""; }).join("");
     $("#panelB").onclick = e => { const b = e.target.closest(".item"); if (b) open("p", b.dataset.id, true); };
   },
@@ -787,7 +795,7 @@ const RENDER = {
   biblio(){ renderBiblio(); },
   acerca(){
     $("#panelB").innerHTML = `<div class="about">
-      <h3>Qué es</h3><p><strong>ARCANUM</strong> es un atlas para investigar la historia del ocultismo y el esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó.</p>
+      <h3>Qué es</h3><p><strong>Arcanum</strong> es un atlas para investigar la historia del ocultismo y el esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó.</p>
       <h3>Cómo usarlo</h3><p><strong>Mapa</strong>: lugares de interés y lugares de nacimiento. <strong>Red</strong>: maestros, discípulos, influencias y rupturas; activa el eje temporal para ordenar por época. <strong>Cronología</strong>: hitos desde Pitágoras hasta hoy. Activa <strong>Época</strong> en el mapa para ver qué figuras vivían en un año concreto. Consulta los <strong>arcanos del tarot</strong>, la <strong>biblioteca</strong> de textos clave y la <strong>tabla de correspondencias</strong>. Busca con <strong>/</strong> y guarda lo que te interese en el <strong>cuaderno</strong>, que puedes exportar en Markdown.</p>
       <h3>Búsqueda en tiempo real</h3><p>Consulta en vivo Wikipedia (español e inglés), Wikidata, Internet Archive (libros y textos escaneados), Open Library, artículos académicos (Crossref) y, de forma opcional, noticias recientes vía GDELT. Las fichas de figuras cargan su resumen e imagen desde Wikipedia en el momento.</p>
       <h3>Fuentes</h3><p>Cada ficha termina con sus <strong>fuentes</strong>: estudios académicos de referencia, fuentes primarias cuando las hay y el artículo de Wikipedia que se consulta en vivo. El panel <strong>Bibliografía</strong> reúne todas las referencias, con enlaces a WorldCat y Google Libros y la lista de fichas que cita cada una. Los vínculos y los hitos remiten a las fichas de sus figuras.</p>
@@ -797,7 +805,7 @@ const RENDER = {
       <h3>Tarot y astrología</h3><p>El panel de <strong>tarot</strong> reúne los 78 arcanos (los menores con los decanatos y las figuras de la Golden Dawn), los mazos históricos, los manuales y la historia del tarot. El de <strong>astrología</strong> presenta signos, planetas, casas y aspectos en una rueda interactiva, con su historia, sus manuales y lo que dice hoy la ciencia.</p>
       <h3>Juegos y descubrimientos</h3><p><strong>Pon a prueba tu saber</strong> genera rondas de diez preguntas a partir del atlas (teclas 1–4 para responder). <strong>Tus correspondencias</strong> muestra, para una fecha de nacimiento, el signo, el planeta, los arcanos y las sefirot que le asignaba la tradición, como sistema simbólico histórico. Cada día, al abrir la app, aparece un <strong>hallazgo del día</strong>.</p>
       <h3>Escuchar</h3><p>Cada ficha y cada comparación se pueden <strong>escuchar</strong> con el botón del altavoz. Se leen con las voces en español del dispositivo, sin enviar nada fuera. El reproductor permite pausar, saltar de sección, cambiar la velocidad y la voz. El botón <strong>Aa</strong> agranda la letra de las fichas.</p>
-      <h3>Criterio</h3><p>ARCANUM describe creencias, no las afirma. Cada teoría lleva su estado según la investigación actual (consenso, debatido, refutado o sin resolver). Las coordenadas de algunos lugares son aproximadas.</p>
+      <h3>Criterio</h3><p>Arcanum describe creencias, no las afirma. Cada teoría lleva su estado según la investigación actual (consenso, debatido, refutado o sin resolver). Las coordenadas de algunos lugares son aproximadas.</p>
       <h3>Atajos</h3><p><strong>/</strong> buscar · <strong>1 2 3</strong> cambiar de vista · <strong>← →</strong> pasar arcanos · <strong>Ctrl + K</strong> índice · <strong>L</strong> escuchar la ficha · <strong>Esc</strong> cerrar</p>
       <p style="margin-top:16px;color:var(--txt-faint)">Cartografía: Natural Earth (dominio público). Imágenes y resúmenes: Wikipedia, CC BY-SA. Código abierto.</p></div>`;
   }
@@ -812,7 +820,7 @@ function open(k, id, fly){
   ({p:dsPersona, l:dsLugar, s:dsSimbolo, t:dsTeoria, w:dsWeb, a:dsTarot, x:dsTexto, f:dsSefira, o:dsObra, n:dsMenor, z:dsAstro}[k])(id, B);
   const fh = fuentesHTML(k, id), acts = B.querySelector(".ds-acts");
   if (fh) acts ? acts.insertAdjacentHTML("beforebegin", fh) : B.insertAdjacentHTML("beforeend", fh);
-  if (canVoz && acts) acts.insertAdjacentHTML("afterbegin", `<button class="btn vzbtn" data-voz="ds">${IC_VOZ}<span>ESCUCHAR</span></button>`);
+  if (canVoz && acts) acts.insertAdjacentHTML("afterbegin", `<button class="btn vzbtn" data-voz="ds">${IC_VOZ}<span>Escuchar</span></button>`);
   const AV = $("#arbolV"); if (AV){ AV.classList.add("ds"); if (!AV.hidden) drawArbol(); }
   if (k !== "w") history.replaceState(null, "", "#" + k + "=" + id);
   if (fly){
@@ -826,7 +834,7 @@ function open(k, id, fly){
 }
 function closeDs(){ if (VOZ.src === "ds") vozStop(); $("#dossier").hidden = true; S.sel = null; dirty = true; const AV = $("#arbolV"); if (AV){ AV.classList.remove("ds"); if (!AV.hidden) drawArbol(); } history.replaceState(null, "", location.pathname + location.search); }
 const sec = (t, h) => h ? `<div class="ds-sec"><h4>${t}</h4>${h}</div>` : "";
-const saveBtn = (k, id, t, u) => `<button class="btn${inNb(k, id) ? " saved" : ""}" data-save='${esc(JSON.stringify({k, id, t, u}))}'>${inNb(k, id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"}</button>`;
+const saveBtn = (k, id, t, u) => `<button class="btn${inNb(k, id) ? " saved" : ""}" data-save='${esc(JSON.stringify({k, id, t, u}))}'>${inNb(k, id) ? "✓ En el cuaderno" : "Guardar en cuaderno"}</button>`;
 function bindDs(B){
   B.onclick = e => {
     const b = e.target.closest("[data-go],[data-save],[data-web],[data-fly],[data-gored],[data-arbol],[data-cmp],[data-biblio],[data-voz],[data-sig]"); if (!b) return;
@@ -836,7 +844,7 @@ function bindDs(B){
     if (b.dataset.cmp){ const id = b.dataset.cmp; openCmp(id, S.cb !== id ? S.cb : S.ca !== id ? S.ca : [...nbrs(id)][0]); return; }
     if (b.dataset.arbol){ openArbol(); return; }
     if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id, true); }
-    if (b.dataset.save){ const o = JSON.parse(b.dataset.save); nbToggle(o); const on = inNb(o.k, o.id); b.classList.toggle("saved", on); b.textContent = on ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"; }
+    if (b.dataset.save){ const o = JSON.parse(b.dataset.save); nbToggle(o); const on = inNb(o.k, o.id); b.classList.toggle("saved", on); b.textContent = on ? "✓ En el cuaderno" : "Guardar en cuaderno"; }
     if (b.dataset.web){ webSearch(b.dataset.web); }
     if (b.dataset.fly){ const [lon, lat] = b.dataset.fly.split(",").map(Number); if (S.view !== "mapa") setView("mapa"); flyTo(lon, lat); }
     if (b.dataset.gored){ S.gcorr.clear(); setView("red"); centerNode(b.dataset.gored); }
@@ -844,107 +852,107 @@ function bindDs(B){
 }
 function dsPersona(id, B){
   const p = IDX.p[id];
-  $("#dsT").textContent = "FIGURA";
+  $("#dsT").textContent = "Figura";
   const links = D.vin.v.filter(v => v[0] === id || v[1] === id);
   const places = D.lug.l.filter(l => l.p.includes(id));
   const teos = D.teo.t.filter(t => t.p.includes(id));
   const ev = D.cro.filter(e => e[2].includes(id));
   const txs = D.tex.filter(x => x.p.includes(id));
   B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg">${THUMB[id] ? "" : esc(p.n[0])}</div><div class="ds-t">
-      <div class="ds-tag">${esc(p.rol.toUpperCase())}</div>${p.inf ? `<span class="inf-tag">INFLUYENTE · ${esc(p.inf.toUpperCase())}</span>` : ""}<h2>${esc(p.n)}</h2>
+      <div class="ds-tag">${esc(p.rol)}</div>${p.inf ? `<span class="inf-tag">Influyente · ${esc(p.inf)}</span>` : ""}<h2>${esc(p.n)}</h2>
       <div class="sub">${esc(p.a)}<br>Nace en <button class="link" style="display:inline;border:0;padding:0;width:auto;color:var(--au-hi)" data-fly="${p.lg.lon},${p.lg.lat}">${esc(p.lg.n)}</button></div></div></div>` +
-    sec("CORRIENTES", `<div class="chips">${p.corr.map(c => `<span class="chip"><i style="background:${IDX.c[c].c}"></i>${esc(IDX.c[c].n)}</span>`).join("")}</div>`) +
-    sec("SEMBLANZA", `<p>${esc(p.res)}</p>`) +
-    sec("CREENCIAS Y DOCTRINAS", `<ul>${p.cree.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`) +
-    sec("OBRAS", `<ul>${p.obras.map(x => `<li><i>${esc(x)}</i></li>`).join("")}</ul>`) +
-    sec(`PERSONAS VINCULADAS · ${links.length}`, links.map(([a, b, t, note, fte]) => {
+    sec("Corrientes", `<div class="chips">${p.corr.map(c => `<span class="chip"><i style="background:${IDX.c[c].c}"></i>${esc(IDX.c[c].n)}</span>`).join("")}</div>`) +
+    sec("Semblanza", `<p>${esc(p.res)}</p>`) +
+    sec("Creencias y doctrinas", `<ul>${p.cree.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`) +
+    sec("Obras", `<ul>${p.obras.map(x => `<li><i>${esc(x)}</i></li>`).join("")}</ul>`) +
+    sec(`Personas vinculadas · ${links.length}`, links.map(([a, b, t, note, fte]) => {
       const o = IDX.p[a === id ? b : a], dir = t === "maestro" ? (a === id ? "discípulo" : "maestro") : t === "influencia" ? (a === id ? "influyó en" : "influido por") : t === "traduce" ? (a === id ? "traducido por" : "tradujo a") : D.vin.tipos[t].n.toLowerCase();
       return `<button class="link" data-go="p:${o.id}" title="${esc(note)}"><span class="k" style="background:${D.vin.tipos[t].c}"></span><b>${esc(o.n)}</b><i>${esc(dir)} · ${esc(note)}${D.fu.refs[fte] ? `<em class="lk-f">Fuente: ${esc(D.fu.refs[fte].a.split(/[,(]/)[0].trim())}, ${esc(D.fu.refs[fte].y)}</em>` : ""}</i></button>`;
     }).join("")) +
-    sec("EN LA BIBLIOTECA", txs.map(x => `<button class="link" data-go="x:${x.id}"><span class="k" style="background:${IDX.c[x.corr[0]].c}"></span><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
-    sec("EN EL CINE, LA LITERATURA Y EL ARTE", obraLinks(D.obr.filter(o => o.p.includes(id)))) +
-    sec("LUGARES DE INTERÉS", places.map(l => `<button class="link" data-go="l:${l.id}"><span class="k" style="background:${D.lug.cats[l.cat].c}"></span><b>${esc(l.n)}</b><i>${esc(l.pais)}</i></button>`).join("")) +
-    sec("TEORÍAS Y DEBATES", teos.map(t => `<button class="link" data-go="t:${t.id}"><span class="k" style="background:${D.teo.estados[t.st].c}"></span><b>${esc(t.n)}</b><i>${esc(D.teo.estados[t.st].n)}</i></button>`).join("")) +
-    sec("CRONOLOGÍA", ev.map(e => `<div class="link"><b style="color:var(--au);width:70px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")) +
-    sec("WIKIPEDIA · EN VIVO", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
-    `<div class="ds-acts"><button class="btn pri" data-web="${esc(p.n)}">INVESTIGAR EN LA WEB</button><button class="btn" data-gored="${id}">VER EN LA RED</button><button class="btn" data-cmp="${id}">COMPARAR</button>${saveBtn("p", id, p.n)}</div>`;
+    sec("En la biblioteca", txs.map(x => `<button class="link" data-go="x:${x.id}"><span class="k" style="background:${IDX.c[x.corr[0]].c}"></span><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
+    sec("En el cine, la literatura y el arte", obraLinks(D.obr.filter(o => o.p.includes(id)))) +
+    sec("Lugares de interés", places.map(l => `<button class="link" data-go="l:${l.id}"><span class="k" style="background:${D.lug.cats[l.cat].c}"></span><b>${esc(l.n)}</b><i>${esc(l.pais)}</i></button>`).join("")) +
+    sec("Teorías y debates", teos.map(t => `<button class="link" data-go="t:${t.id}"><span class="k" style="background:${D.teo.estados[t.st].c}"></span><b>${esc(t.n)}</b><i>${esc(D.teo.estados[t.st].n)}</i></button>`).join("")) +
+    sec("Cronología", ev.map(e => `<div class="link"><b style="color:var(--au);width:70px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")) +
+    sec("Wikipedia · en vivo", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
+    `<div class="ds-acts"><button class="btn pri" data-web="${esc(p.n)}">Investigar en la web</button><button class="btn" data-gored="${id}">Ver en la red</button><button class="btn" data-cmp="${id}">Comparar</button>${saveBtn("p", id, p.n)}</div>`;
   bindDs(B);
   if (THUMB[id]) $("#dsImg").style.backgroundImage = `url("${THUMB[id]}")`;
   wikiInto(p.wiki, "#dsLive", "#dsImg", id);
 }
 function dsLugar(id, B){
   const l = IDX.l[id], c = D.lug.cats[l.cat];
-  $("#dsT").textContent = "LUGAR";
+  $("#dsT").textContent = "Lugar";
   const ev = D.cro.filter(e => e[3] === id);
   B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg" style="font-size:30px;--ac:${c.c}">◆</div><div class="ds-t">
-      <div class="ds-tag" style="--tc:${c.c}">${esc(c.n.toUpperCase())}</div><h2>${esc(l.n)}</h2>
+      <div class="ds-tag" style="--tc:${c.c}">${esc(c.n)}</div><h2>${esc(l.n)}</h2>
       <div class="sub">${esc(l.pais)} · ${esc(l.era)}<br>${l.lat.toFixed(3)}°, ${l.lon.toFixed(3)}°</div></div></div>` +
-    sec("DESCRIPCIÓN", `<p>${esc(l.res)}</p>`) +
-    sec("CORRIENTES", l.corr.length && `<div class="chips">${l.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
-    sec("FIGURAS VINCULADAS", l.p.map(pid => IDX.p[pid]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
-    sec("WIKIPEDIA · EN VIVO", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
-    sec("ACONTECIMIENTOS", ev.map(e => `<div class="link"><b style="color:var(--au);width:70px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")) +
-    `<div class="ds-acts"><button class="btn pri" data-fly="${l.lon},${l.lat}">VER EN EL MAPA</button><button class="btn" data-web="${esc(l.n)}">BUSCAR EN LA WEB</button>
-     <a class="btn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=15/${l.lat}/${l.lon}">OPENSTREETMAP ↗</a>${saveBtn("l", id, l.n)}</div>`;
+    sec("Descripción", `<p>${esc(l.res)}</p>`) +
+    sec("Corrientes", l.corr.length && `<div class="chips">${l.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
+    sec("Figuras vinculadas", l.p.map(pid => IDX.p[pid]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
+    sec("Wikipedia · en vivo", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
+    sec("Acontecimientos", ev.map(e => `<div class="link"><b style="color:var(--au);width:70px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")) +
+    `<div class="ds-acts"><button class="btn pri" data-fly="${l.lon},${l.lat}">Ver en el mapa</button><button class="btn" data-web="${esc(l.n)}">Buscar en la web</button>
+     <a class="btn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=15/${l.lat}/${l.lon}">OPenStreetMap ↗</a>${saveBtn("l", id, l.n)}</div>`;
   bindDs(B);
   wikiInto(l.wiki || l.n, "#dsLive", "#dsImg");
 }
 function svgSym(s, cls = ""){ return `<svg class="sg ${s.cls || ""} ${cls}" viewBox="0 0 100 100" aria-hidden="true">${s.svg}</svg>`; }
 function dsSimbolo(id, B){
   const s = IDX.s[id];
-  $("#dsT").textContent = "SÍMBOLO";
+  $("#dsT").textContent = "Símbolo";
   const rel = D.sim.filter(o => o.id !== id && o.corr.some(c => s.corr.includes(c))).slice(0, 8);
-  B.innerHTML = `<div class="ds-hero"><div class="ds-img sym">${svgSym(s)}</div><div class="ds-t"><div class="ds-tag">SÍMBOLO</div><h2>${esc(s.n)}</h2></div></div>` +
-    sec("SIGNIFICADO", `<p>${esc(s.sig)}</p>`) +
-    sec("HISTORIA", `<p>${esc(s.hist)}</p>`) +
-    sec("TRADICIONES", `<div class="chips">${s.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
-    sec("SÍMBOLOS EMPARENTADOS", rel.map(o => `<button class="link" data-go="s:${o.id}"><b>${esc(o.n)}</b></button>`).join("")) +
-    `<div class="ds-acts">${id === "arbol" ? '<button class="btn pri" data-arbol="1">ABRIR EL ÁRBOL INTERACTIVO</button>' : ""}<button class="btn${id === "arbol" ? "" : " pri"}" data-web="${esc(s.n.split("·")[0].trim())} símbolo">BUSCAR EN LA WEB</button>${saveBtn("s", id, s.n)}</div>`;
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img sym">${svgSym(s)}</div><div class="ds-t"><div class="ds-tag">Símbolo</div><h2>${esc(s.n)}</h2></div></div>` +
+    sec("Significado", `<p>${esc(s.sig)}</p>`) +
+    sec("Historia", `<p>${esc(s.hist)}</p>`) +
+    sec("Tradiciones", `<div class="chips">${s.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
+    sec("Símbolos emparentados", rel.map(o => `<button class="link" data-go="s:${o.id}"><b>${esc(o.n)}</b></button>`).join("")) +
+    `<div class="ds-acts">${id === "arbol" ? '<button class="btn pri" data-arbol="1">Abrir el árbol interactivo</button>' : ""}<button class="btn${id === "arbol" ? "" : " pri"}" data-web="${esc(s.n.split("·")[0].trim())} símbolo">Buscar en la web</button>${saveBtn("s", id, s.n)}</div>`;
   bindDs(B);
 }
 function dsTeoria(id, B){
   const t = IDX.t[id], st = D.teo.estados[t.st];
-  $("#dsT").textContent = "TEORÍA";
-  B.innerHTML = `<div class="ds-hero" style="display:block"><span class="st" style="--c:${st.c};border-color:${st.c}">${esc(st.n.toUpperCase())}</span>
+  $("#dsT").textContent = "Teoría";
+  B.innerHTML = `<div class="ds-hero" style="display:block"><span class="st" style="--c:${st.c};border-color:${st.c}">${esc(st.n)}</span>
       <div class="ds-t"><h2 style="margin-top:9px">${esc(t.n)}</h2></div></div>` +
-    sec("LA TESIS", `<p>${esc(t.tesis)}</p>`) +
-    sec("QUÉ DICE LA INVESTIGACIÓN", `<p>${esc(t.prueba)}</p>`) +
-    sec("FIGURAS IMPLICADAS", t.p.map(pid => IDX.p[pid]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
-    `<div class="ds-acts"><button class="btn pri" data-web="${esc(t.n.replace(/[¿?()]/g, ""))}">BUSCAR EN LA WEB</button>${saveBtn("t", id, t.n)}</div>`;
+    sec("La tesis", `<p>${esc(t.tesis)}</p>`) +
+    sec("Qué dice la investigación", `<p>${esc(t.prueba)}</p>`) +
+    sec("Figuras implicadas", t.p.map(pid => IDX.p[pid]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
+    `<div class="ds-acts"><button class="btn pri" data-web="${esc(t.n.replace(/[¿?()]/g, ""))}">Buscar en la web</button>${saveBtn("t", id, t.n)}</div>`;
   bindDs(B);
 }
 function tcard(a){ return `<span class="tn">${esc(a.r)}</span><span class="tg">${a.g}</span><span class="th">${a.heb}</span><b>${esc(a.n)}</b>`; }
 function dsTarot(id, B){
   const a = IDX.a[id], i = D.tar.indexOf(a), prev = D.tar[i - 1], next = D.tar[i + 1];
-  $("#dsT").textContent = "ARCANO MAYOR";
+  $("#dsT").textContent = "Arcano mayor";
   const sym = D.sim.find(s => norm(s.n).startsWith(norm(a.atr.split(" ·")[0])));
   B.innerHTML = `<div class="ds-hero"><div class="ds-img tc">${tcard(a)}</div><div class="ds-t">
-      <div class="ds-tag">ARCANO ${esc(a.r)}</div><h2>${esc(a.n)}</h2>
+      <div class="ds-tag">Arcano ${esc(a.r)}</div><h2>${esc(a.n)}</h2>
       <div class="sub">Letra ${esc(a.letra)} <span class="heb">${a.heb}</span><br>${esc(a.atr)} ${a.g}<br>Sendero ${esc(a.sen)}</div></div></div>` +
-    sec("SIGNIFICADO", `<p>${esc(a.sig)}</p>`) +
-    sec("INVERTIDA", `<p>${esc(a.inv)}</p>`) +
-    sec("ICONOGRAFÍA", `<p>${esc(a.ico)}</p>`) +
-    sec("HISTORIA E INTERPRETACIÓN", `<p>${esc(a.hist)}</p>`) +
-    sec("RELACIONADO", (sym ? `<button class="link" data-go="s:${sym.id}"><b>${esc(sym.n)}</b><i>símbolo</i></button>` : "") +
+    sec("Significado", `<p>${esc(a.sig)}</p>`) +
+    sec("Invertida", `<p>${esc(a.inv)}</p>`) +
+    sec("Iconografía", `<p>${esc(a.ico)}</p>`) +
+    sec("Historia e interpretación", `<p>${esc(a.hist)}</p>`) +
+    sec("Relacionado", (sym ? `<button class="link" data-go="s:${sym.id}"><b>${esc(sym.n)}</b><i>símbolo</i></button>` : "") +
       a.sen.split(" · ")[1].split(" → ").map(k => D.sef.find(f => f.k === k)).filter(Boolean).map(f => `<button class="link" data-go="f:${f.id}"><span class="k" style="background:${f.hex}"></span><b>${esc(f.k)}</b><i>${esc(f.n)} · extremo del sendero</i></button>`).join("") +
       ["levi", "mathers", "waite", "smith", "crowley"].map(p => IDX.p[p]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><b>${esc(p.n)}</b><i>${esc(p.rol)}</i></button>`).join("")) +
-    `<div class="ds-acts">${prev ? `<button class="btn" data-go="a:${prev.id}">← ${esc(prev.r)}</button>` : ""}${next ? `<button class="btn" data-go="a:${next.id}">${esc(next.r)} →</button>` : ""}<button class="btn pri" data-arbol="1">VER EN EL ÁRBOL</button><button class="btn" data-web="${esc(a.n)} tarot">BUSCAR EN LA WEB</button>${saveBtn("a", id, a.n)}</div>`;
+    `<div class="ds-acts">${prev ? `<button class="btn" data-go="a:${prev.id}">← ${esc(prev.r)}</button>` : ""}${next ? `<button class="btn" data-go="a:${next.id}">${esc(next.r)} →</button>` : ""}<button class="btn pri" data-arbol="1">Ver en el árbol</button><button class="btn" data-web="${esc(a.n)} tarot">Buscar en la web</button>${saveBtn("a", id, a.n)}</div>`;
   bindDs(B);
 }
 function dsTexto(id, B){
   const x = IDX.x[id];
-  $("#dsT").textContent = "TEXTO";
+  $("#dsT").textContent = "Texto";
   B.innerHTML = `<div class="ds-hero"><div class="ds-img bk" id="dsImg">${esc(x.n[0])}</div><div class="ds-t">
-      <div class="ds-tag">${esc(x.f.toUpperCase())}</div><h2>${esc(x.n)}</h2><div class="sub">${esc(x.au)}</div></div></div>` +
-    sec("CORRIENTES", `<div class="chips">${x.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
-    sec("DE QUÉ TRATA", `<p>${esc(x.res)}</p>`) +
-    sec("FIGURAS", x.p.map(pid => IDX.p[pid]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
-    sec("EN EL CINE, LA LITERATURA Y EL ARTE", obraLinks(D.obr.filter(o => o.x.includes(id)))) +
-    sec("LEER Y CONSULTAR", `<a class="link" target="_blank" rel="noopener" href="https://archive.org/search?query=${encodeURIComponent(x.q)}&and[]=mediatype%3A%22texts%22"><b>Internet Archive</b><i>ediciones escaneadas ↗</i></a>
+      <div class="ds-tag">${esc(x.f)}</div><h2>${esc(x.n)}</h2><div class="sub">${esc(x.au)}</div></div></div>` +
+    sec("Corrientes", `<div class="chips">${x.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) +
+    sec("De qué trata", `<p>${esc(x.res)}</p>`) +
+    sec("Figuras", x.p.map(pid => IDX.p[pid]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
+    sec("En el cine, la literatura y el arte", obraLinks(D.obr.filter(o => o.x.includes(id)))) +
+    sec("Leer y consultar", `<a class="link" target="_blank" rel="noopener" href="https://archive.org/search?query=${encodeURIComponent(x.q)}&and[]=mediatype%3A%22texts%22"><b>Internet Archive</b><i>ediciones escaneadas ↗</i></a>
       <a class="link" target="_blank" rel="noopener" href="https://openlibrary.org/search?q=${encodeURIComponent(x.q)}"><b>Open Library</b><i>ediciones y préstamo ↗</i></a>
       <a class="link" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=bks&q=${encodeURIComponent(x.q)}"><b>Google Libros</b><i>vista previa ↗</i></a>`) +
-    sec("WIKIPEDIA · EN VIVO", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
-    `<div class="ds-acts"><button class="btn pri" data-web="${esc(x.q)}">INVESTIGAR EN LA WEB</button>${saveBtn("x", id, x.n)}</div>`;
+    sec("Wikipedia · en vivo", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
+    `<div class="ds-acts"><button class="btn pri" data-web="${esc(x.q)}">Investigar en la web</button>${saveBtn("x", id, x.n)}</div>`;
   bindDs(B);
   wikiInto(x.wiki, "#dsLive", "#dsImg");
 }
@@ -961,7 +969,7 @@ function senderos(){
 function openArbol(){
   $("#arbolV").hidden = false;
   $("#arbolV").classList.toggle("ds", !$("#dossier").hidden);
-  $("#arbolF").innerHTML = [["letra","LETRAS"],["arcano","ARCANOS"],["astro","ASTROS"],["num","SENDEROS"]].map(([k, n]) => `<button class="${arbolMode === k ? "on" : ""}" data-m="${k}">${n}</button>`).join("");
+  $("#arbolF").innerHTML = [["letra","Letras"],["arcano","Arcanos"],["astro","Astros"],["num","Senderos"]].map(([k, n]) => `<button class="${arbolMode === k ? "on" : ""}" data-m="${k}">${n}</button>`).join("");
   drawArbol();
 }
 function closeArbol(){ $("#arbolV").hidden = true; }
@@ -969,9 +977,9 @@ function drawArbol(){
   const ps = senderos(), sel = S.sel;
   const selF = sel?.k === "f" ? sel.id : null, selA = sel?.k === "a" ? sel.id : null;
   const lab = p => ({letra:p.a.heb, arcano:p.a.r.split(" ")[0], astro:p.a.g, num:p.num})[arbolMode];
-  const pil = [[-1, "SEVERIDAD"], [0, "EQUILIBRIO"], [1, "MISERICORDIA"]].map(([x, n]) =>
+  const pil = [[-1, "Severidad"], [0, "Equilibrio"], [1, "Misericordia"]].map(([x, n]) =>
     `<line class="pil" x1="${x*AU}" y1="-40" x2="${x*AU}" y2="${4.62*AU + 40}"/><text class="pilt" x="${x*AU}" y="${4.62*AU + 80}">${n}</text>`).join("");
-  const abis = `<line class="abismo" x1="${-1.45*AU}" y1="${1.15*AU}" x2="${1.45*AU}" y2="${1.15*AU}"/><text class="pilt abt" x="${1.7*AU}" y="${1.15*AU + 14}">ABISMO</text>`;
+  const abis = `<line class="abismo" x1="${-1.45*AU}" y1="${1.15*AU}" x2="${1.45*AU}" y2="${1.15*AU}"/><text class="pilt abt" x="${1.7*AU}" y="${1.15*AU + 14}">Abismo</text>`;
   const paths = ps.map(p => {
     const [x1, y1] = sefXY(p.f1), [x2, y2] = sefXY(p.f2), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
     const on = selA === p.a.id || (selF && (p.f1.id === selF || p.f2.id === selF));
@@ -984,7 +992,7 @@ function drawArbol(){
     return `<g class="sf${dk ? " dk" : ""}${selF === f.id ? " on" : ""}" data-f="${f.id}" tabindex="0" role="button" aria-label="${esc(f.k)}: ${esc(f.n)}" style="--c:${f.hex}">
       <circle class="halo" cx="${x}" cy="${y}" r="${AR + 7}"/><circle class="orb" cx="${x}" cy="${y}" r="${AR}"/>
       <text class="sh" x="${x}" y="${y - 4}">${f.heb}</text><text class="sn" x="${x}" y="${y + 15}">${f.num ?? ""}</text>
-      <text class="sk" x="${x}" y="${y + AR + 20}">${esc(f.k)}</text><text class="ss" x="${x}" y="${y + AR + 35}">${esc(f.n.toUpperCase())}</text></g>`;
+      <text class="sk" x="${x}" y="${y + AR + 20}">${esc(f.k)}</text><text class="ss" x="${x}" y="${y + AR + 35}">${esc(f.n)}</text></g>`;
   }).join("");
   $("#arbolS").setAttribute("viewBox", `${-1.75*AU} ${-75} ${3.5*AU} ${4.62*AU + 175}`);
   $("#arbolS").innerHTML = pil + abis + paths + sefs;
@@ -997,20 +1005,20 @@ function arbolInfo(el){
 }
 function dsSefira(id, B){
   const f = IDX.f[id];
-  $("#dsT").textContent = "SEFIRÁ";
+  $("#dsT").textContent = "Sefirá";
   const ps = senderos().filter(p => p.f1.id === id || p.f2.id === id);
   const kv = rows => `<dl class="kvl">${rows.filter(r => r[1] && r[1] !== "—").map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
   B.innerHTML = `<div class="ds-hero"><div class="ds-img sefi" style="--c:${f.hex}"><span>${f.heb}</span><b>${f.num ?? "·"}</b></div><div class="ds-t">
-      <div class="ds-tag">${f.num ? "SEFIRÁ " + f.num : "SEFIRÁ OCULTA"} · PILAR DE ${esc(f.pilar.toUpperCase())}</div><h2>${esc(f.k)}</h2>
+      <div class="ds-tag">${f.num ? "Sefirá " + f.num : "Sefirá oculta"} · pilar de ${esc(f.pilar)}</div><h2>${esc(f.k)}</h2>
       <div class="sub">${esc(f.n)}<br>${esc(f.esf)}</div></div></div>` +
-    sec("SIGNIFICADO", `<p>${esc(f.res)}</p>`) +
-    sec("EN LA TRADICIÓN", `<p>${esc(f.cab)}</p>`) +
-    sec("CORRESPONDENCIAS", kv([["Nombre divino", esc(f.dios)], ["Arcángel", esc(f.arc)], ["Coro angélico", esc(f.coro)], ["Esfera", esc(f.esf)], ["Color", esc(f.col)], ["Cartas menores", esc(f.men)]])) +
-    sec(`SENDEROS · ${ps.length}`, ps.map(p => { const o = p.f1.id === id ? p.f2 : p.f1;
+    sec("Significado", `<p>${esc(f.res)}</p>`) +
+    sec("En la tradición", `<p>${esc(f.cab)}</p>`) +
+    sec("Correspondencias", kv([["Nombre divino", esc(f.dios)], ["Arcángel", esc(f.arc)], ["Coro angélico", esc(f.coro)], ["Esfera", esc(f.esf)], ["Color", esc(f.col)], ["Cartas menores", esc(f.men)]])) +
+    sec(`Senderos · ${ps.length}`, ps.map(p => { const o = p.f1.id === id ? p.f2 : p.f1;
       return `<button class="link" data-go="a:${p.a.id}"><span class="k" style="background:${o.hex}"></span><b>${p.num} · ${esc(p.a.n)}</b><i>${p.a.heb} ${esc(p.a.letra)} · hacia ${esc(o.k)}</i></button>`; }).join("")) +
-    sec("RELACIONADO", (f.sim && IDX.s[f.sim] ? `<button class="link" data-go="s:${f.sim}"><b>${esc(IDX.s[f.sim].n)}</b><i>símbolo</i></button>` : "") +
+    sec("Relacionado", (f.sim && IDX.s[f.sim] ? `<button class="link" data-go="s:${f.sim}"><b>${esc(IDX.s[f.sim].n)}</b><i>símbolo</i></button>` : "") +
       ["luria", "moises", "scholem", "fortune", "mathers"].map(p => IDX.p[p]).filter(Boolean).map(p => `<button class="link" data-go="p:${p.id}"><b>${esc(p.n)}</b><i>${esc(p.rol)}</i></button>`).join("")) +
-    `<div class="ds-acts"><button class="btn pri" data-arbol="1">VER EN EL ÁRBOL</button><button class="btn" data-web="${esc(f.k)} sefirá">BUSCAR EN LA WEB</button>${saveBtn("f", id, f.k + " · " + f.n)}</div>`;
+    `<div class="ds-acts"><button class="btn pri" data-arbol="1">Ver en el árbol</button><button class="btn" data-web="${esc(f.k)} sefirá">Buscar en la web</button>${saveBtn("f", id, f.k + " · " + f.n)}</div>`;
   bindDs(B);
 }
 
@@ -1038,26 +1046,26 @@ function relTxt(v, from){
 function renderRuta(){
   const ps = [...D.per].sort((x, y) => x.n.localeCompare(y.n, "es"));
   const opt = sel => ps.map(p => `<option value="${p.id}"${p.id === sel ? " selected" : ""}>${esc(p.n)}</option>`).join("");
-  $("#panelB").innerHTML = `<p class="hint">Elige dos figuras y ARCANUM busca la cadena más corta de vínculos documentados que las une.</p>
-    <div class="fld rsel"><label>DESDE<select id="ra">${opt(S.ra)}</select></label><button class="btn" id="rsw" aria-label="Intercambiar">⇅</button><label>HASTA<select id="rb">${opt(S.rb)}</select></label></div>
+  $("#panelB").innerHTML = `<p class="hint">Elige dos figuras y Arcanum busca la cadena más corta de vínculos documentados que las une.</p>
+    <div class="fld rsel"><label>Desde<select id="ra">${opt(S.ra)}</select></label><button class="btn" id="rsw" aria-label="Intercambiar">⇅</button><label>Hasta<select id="rb">${opt(S.rb)}</select></label></div>
     <button class="toggle${S.racad ? " on" : ""}" id="racad"><span class="sw"><i></i></span><span class="nm">Incluir estudios académicos</span></button>
-    <div class="chips"><button id="rrnd">SORPRÉNDEME</button>${S.route ? '<button id="rclr">QUITAR DE LA RED</button>' : ""}</div>
+    <div class="chips"><button id="rrnd">Sorpréndeme</button>${S.route ? '<button id="rclr">Quitar de la red</button>' : ""}</div>
     <div id="rres"></div>`;
   const go = () => {
     S.ra = $("#ra").value; S.rb = $("#rb").value;
     const r = ruta(S.ra, S.rb, S.racad), box = $("#rres");
     if (!r){ box.innerHTML = `<p class="hint err">No hay ninguna cadena de vínculos entre estas dos figuras${S.racad ? "" : ". Prueba a incluir los estudios académicos"}.</p>`; return; }
     if (r.length === 1){ box.innerHTML = `<p class="hint">Es la misma figura.</p>`; return; }
-    box.innerHTML = `<div class="grp"><span>${r.length - 1} ${r.length === 2 ? "PASO" : "PASOS"} · ${r.length} FIGURAS</span></div><div class="ruta">` +
+    box.innerHTML = `<div class="grp"><span>${r.length - 1} ${r.length === 2 ? "paso" : "pasos"} · ${r.length} figuras</span></div><div class="ruta">` +
       r.map((id, i) => { const p = IDX.p[id];
         const node = `<button class="item rn" data-go="p:${id}"><span class="av">${avatar(p)}</span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.a)} · ${esc(p.rol)}</span></span></button>`;
         if (i === r.length - 1) return node;
         const v = linkOf(id, r[i + 1]);
         return node + `<div class="rl" style="--c:${D.vin.tipos[v[2]].c}"><b>${esc(relTxt(v, id))}</b><span>${esc(v[3])}</span></div>`;
-      }).join("") + `</div><div class="ds-acts" style="padding:12px 13px"><button class="btn pri" id="rred">VER EN LA RED</button><button class="btn" id="rcmp">COMPARAR</button><button class="btn" id="rnb">GUARDAR EN CUADERNO</button></div>`;
+      }).join("") + `</div><div class="ds-acts" style="padding:12px 13px"><button class="btn pri" id="rred">Ver en la red</button><button class="btn" id="rcmp">Comparar</button><button class="btn" id="rnb">Guardar en cuaderno</button></div>`;
     $("#rred").onclick = () => { S.route = r; S.gcorr.clear(); Object.keys(D.vin.tipos).forEach(k => S.gtypes.add(k)); setView("red"); reheat(.5); centerNode(r[Math.floor(r.length / 2)]); renderRuta(); };
     $("#rcmp").onclick = () => { closePanel(); openCmp(S.ra, S.rb); };
-    $("#rnb").onclick = e => { const t = r.map(id => IDX.p[id].n).join(" → "); if (!inNb("r", r.join(">"))) nbToggle({k:"r", id:r.join(">"), t}); e.target.textContent = "✓ EN EL CUADERNO"; e.target.classList.add("saved"); };
+    $("#rnb").onclick = e => { const t = r.map(id => IDX.p[id].n).join(" → "); if (!inNb("r", r.join(">"))) nbToggle({k:"r", id:r.join(">"), t}); e.target.textContent = "✓ En el cuaderno"; e.target.classList.add("saved"); };
   };
   $("#ra").onchange = $("#rb").onchange = go;
   $("#rsw").onclick = () => { [S.ra, S.rb] = [S.rb, S.ra]; renderRuta(); };
@@ -1111,28 +1119,28 @@ function renderCmp(){
   const pl = p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`;
   const row = (t, h) => h ? `<div class="cm-row"><h4>${t}</h4><div>${h}</div></div>` : "";
   const hero = p => `<div class="cm-hero"><div class="ds-img" style="${THUMB[p.id] ? `background-image:url('${esc(THUMB[p.id])}')` : ""}">${THUMB[p.id] ? "" : esc(p.n[0])}</div><div>
-      <div class="ds-tag">${esc(p.rol.toUpperCase())}</div>${p.inf ? `<span class="inf-tag">INFLUYENTE · ${esc(p.inf.toUpperCase())}</span>` : ""}<h2>${esc(p.n)}</h2><div class="sub">${esc(p.a)} · ${esc(p.lg.n)}</div>
-      <div class="chips">${p.corr.map(chip).join("")}</div><button class="btn" data-go="p:${p.id}">ABRIR FICHA</button></div></div>`;
+      <div class="ds-tag">${esc(p.rol)}</div>${p.inf ? `<span class="inf-tag">Influyente · ${esc(p.inf)}</span>` : ""}<h2>${esc(p.n)}</h2><div class="sub">${esc(p.a)} · ${esc(p.lg.n)}</div>
+      <div class="chips">${p.corr.map(chip).join("")}</div><button class="btn" data-go="p:${p.id}">Abrir ficha</button></div></div>`;
   const two = (t, f) => `<div class="cm-two"><h4>${t}</h4>${[A, B].map(p => `<div class="cm-c"><span class="cm-who">${esc(p.n)}</span>${f(p)}</div>`).join("")}</div>`;
   const ul = xs => xs.length ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="hint" style="padding:0">—</p>`;
   $("#cmpB").innerHTML = `<div class="cm-heroes">${hero(A)}${hero(B)}</div>
-    <div class="cm-common"><div class="grp"><span>LO QUE LES UNE Y LES SEPARA</span></div>` +
-    row("ÉPOCA", vida) +
-    row("GEOGRAFÍA", `Nacieron a <b>${dist.toLocaleString("es")} km</b> de distancia: ${esc(A.lg.n)} y ${esc(B.lg.n)}. <button class="cl" data-fly2="1">Ver en el mapa</button>`) +
-    row("CORRIENTES EN COMÚN", corrC.length ? `<div class="chips">${corrC.map(chip).join("")}</div>` : "Ninguna: pertenecen a tradiciones distintas.") +
-    row("RELACIÓN", direct.length ? direct.map(v => `<b>${esc(IDX.p[v[0]].n)}</b> ${esc(relTxt(v, v[0]))} <b>${esc(IDX.p[v[1]].n)}</b>: ${esc(v[3])}`).join("<br>")
+    <div class="cm-common"><div class="grp"><span>Lo que les une y les separa</span></div>` +
+    row("Época", vida) +
+    row("Geografía", `Nacieron a <b>${dist.toLocaleString("es")} km</b> de distancia: ${esc(A.lg.n)} y ${esc(B.lg.n)}. <button class="cl" data-fly2="1">Ver en el mapa</button>`) +
+    row("Corrientes en común", corrC.length ? `<div class="chips">${corrC.map(chip).join("")}</div>` : "Ninguna: pertenecen a tradiciones distintas.") +
+    row("Relación", direct.length ? direct.map(v => `<b>${esc(IDX.p[v[0]].n)}</b> ${esc(relTxt(v, v[0]))} <b>${esc(IDX.p[v[1]].n)}</b>: ${esc(v[3])}`).join("<br>")
       : r ? `No hay vínculo directo. Les separan <b>${r.length - 1} pasos</b>: ${r.map(id => esc(IDX.p[id].n)).join(" → ")}. <button class="cl" data-ruta="1">Ver la conexión</button>` : "No hay ninguna cadena de vínculos entre ellas.") +
-    row(`FIGURAS VINCULADAS A AMBAS · ${comunes.length}`, comunes.map(pl).join("")) +
-    row("LUGARES COMPARTIDOS", lugC.map(l => `<button class="link" data-go="l:${l.id}"><span class="k" style="background:${D.lug.cats[l.cat].c}"></span><b>${esc(l.n)}</b><i>${esc(l.pais)}</i></button>`).join("")) +
-    row("TEORÍAS EN LAS QUE APARECEN", teoC.map(t => `<button class="link" data-go="t:${t.id}"><span class="k" style="background:${D.teo.estados[t.st].c}"></span><b>${esc(t.n)}</b><i>${esc(D.teo.estados[t.st].n)}</i></button>`).join("")) +
-    row("TEXTOS QUE LES CONCIERNEN", texC.map(x => `<button class="link" data-go="x:${x.id}"><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
+    row(`Figuras vinculadas a ambas · ${comunes.length}`, comunes.map(pl).join("")) +
+    row("Lugares compartidos", lugC.map(l => `<button class="link" data-go="l:${l.id}"><span class="k" style="background:${D.lug.cats[l.cat].c}"></span><b>${esc(l.n)}</b><i>${esc(l.pais)}</i></button>`).join("")) +
+    row("Teorías en las que aparecen", teoC.map(t => `<button class="link" data-go="t:${t.id}"><span class="k" style="background:${D.teo.estados[t.st].c}"></span><b>${esc(t.n)}</b><i>${esc(D.teo.estados[t.st].n)}</i></button>`).join("")) +
+    row("Textos que les conciernen", texC.map(x => `<button class="link" data-go="x:${x.id}"><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
     `</div>` +
-    two("SEMBLANZA", p => `<p>${esc(p.res)}</p>`) +
-    two("CREENCIAS Y DOCTRINAS", p => ul(p.cree)) +
-    two("OBRAS", p => ul(p.obras)) +
-    two("VÍNCULOS", p => `<p>${nbrs(p.id).size} figuras vinculadas</p>`) +
-    two("FUENTES", p => `<ul class="refs">${refsFor("p", p.id).map(refHTML).join("")}</ul><p class="fnote"><a href="${wikiURL(p.wiki)}" target="_blank" rel="noopener">Wikipedia · ${esc(p.wiki)} ↗</a></p>`) +
-    `<div class="ds-acts" style="padding:16px 0 30px">${canVoz ? `<button class="btn vzbtn" data-voz="cmp">${IC_VOZ}<span>ESCUCHAR</span></button>` : ""}<button class="btn pri" data-web="${esc(A.n)} ${esc(B.n)}">INVESTIGAR AMBAS EN LA WEB</button><button class="btn" id="cmpNb">${inNb("m", A.id + "|" + B.id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"}</button></div>`;
+    two("Semblanza", p => `<p>${esc(p.res)}</p>`) +
+    two("Creencias y doctrinas", p => ul(p.cree)) +
+    two("Obras", p => ul(p.obras)) +
+    two("Vínculos", p => `<p>${nbrs(p.id).size} figuras vinculadas</p>`) +
+    two("Fuentes", p => `<ul class="refs">${refsFor("p", p.id).map(refHTML).join("")}</ul><p class="fnote"><a href="${wikiURL(p.wiki)}" target="_blank" rel="noopener">Wikipedia · ${esc(p.wiki)} ↗</a></p>`) +
+    `<div class="ds-acts" style="padding:16px 0 30px">${canVoz ? `<button class="btn vzbtn" data-voz="cmp">${IC_VOZ}<span>Escuchar</span></button>` : ""}<button class="btn pri" data-web="${esc(A.n)} ${esc(B.n)}">Investigar ambas en la web</button><button class="btn" id="cmpNb">${inNb("m", A.id + "|" + B.id) ? "✓ En el cuaderno" : "Guardar en cuaderno"}</button></div>`;
 }
 
 
@@ -1194,7 +1202,7 @@ function fuentesHTML(k, id){
   if (k === "o") h += `<p class="fnote">Los enlaces para ver, leer o escuchar llevan a archivos públicos (Internet Archive, Proyecto Gutenberg, IMSLP, museos) o a buscadores de plataformas legales; la disponibilidad depende de cada país.</p>`;
   if (k === "p") h += `<p class="fnote">Fuentes primarias: las obras de la figura citadas arriba.</p>`;
   if (k === "l") h += `<p class="fnote">Coordenadas contrastadas con OpenStreetMap; algunas son aproximadas.</p>`;
-  return h ? sec("FUENTES", h + `<p class="fnote"><button class="cl" data-biblio="1">Ver toda la bibliografía</button></p>`) : "";
+  return h ? sec("Fuentes", h + `<p class="fnote"><button class="cl" data-biblio="1">Ver toda la bibliografía</button></p>`) : "";
 }
 let BIBQ = "";
 function citers(){
@@ -1217,9 +1225,9 @@ function renderBiblio(){
     const q = norm(BIBQ), groups = {};
     Object.entries(F).filter(([, r]) => !q || norm(r.a + " " + r.t + " " + r.g).includes(q)).forEach(([k, r]) => (groups[r.g] = groups[r.g] || []).push(k));
     const teo = D.teo.t.flatMap(t => t.lee.map(x => [x, t])).filter(([x]) => !q || norm(x).includes(q));
-    $("#blist").innerHTML = Object.entries(groups).map(([g, ks]) => `<div class="grp"><span>${esc(g.toUpperCase())} · ${ks.length}</span></div><ul class="refs bib">` +
+    $("#blist").innerHTML = Object.entries(groups).map(([g, ks]) => `<div class="grp"><span>${esc(g)} · ${ks.length}</span></div><ul class="refs bib">` +
       ks.sort((a, b) => F[a].a.localeCompare(F[b].a, "es")).map(k => refHTML(k).replace("</li>", (C[k] ? `<details><summary>Citada en ${C[k].length} ${C[k].length === 1 ? "ficha" : "fichas"}</summary>${C[k].map(o => `<button class="cl" data-cit="${o.k}:${o.id}">${esc(o.t)}</button>`).join(" · ")}</details>` : "") + "</li>")).join("") + `</ul>`).join("") +
-      (teo.length ? `<div class="grp"><span>LECTURAS DE LAS TEORÍAS · ${teo.length}</span></div><ul class="refs bib">${teo.map(([x, t]) => `<li class="ref"><span>${esc(x)}</span><span class="rl2"><a href="https://www.google.com/search?tbm=bks&q=${encodeURIComponent(x)}" target="_blank" rel="noopener">Google Libros ↗</a><button class="cl" data-cit="t:${t.id}">${esc(t.n)}</button></span></li>`).join("")}</ul>` : "");
+      (teo.length ? `<div class="grp"><span>Lecturas de las teorías · ${teo.length}</span></div><ul class="refs bib">${teo.map(([x, t]) => `<li class="ref"><span>${esc(x)}</span><span class="rl2"><a href="https://www.google.com/search?tbm=bks&q=${encodeURIComponent(x)}" target="_blank" rel="noopener">Google Libros ↗</a><button class="cl" data-cit="t:${t.id}">${esc(t.n)}</button></span></li>`).join("")}</ul>` : "");
   };
   list();
   $("#bq").oninput = e => { BIBQ = e.target.value; list(); };
@@ -1353,7 +1361,7 @@ function vozRead(src, title){
   Object.assign(VOZ, {q, i:0, src, title, paused:false, err:"", qid:VOZ.qid + 1});
   if (isNeu()) NEUX.audio ||= new Audio();
   $("#voz").hidden = false; document.body.classList.add("voz-on");
-  if ("mediaSession" in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({title, artist:"ARCANUM", album:"Atlas de lo oculto"});
+  if ("mediaSession" in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({title, artist:"Arcanum", album:"Atlas de lo oculto"});
   vozSay();
 }
 function vozSay(){
@@ -1422,13 +1430,13 @@ function vozSetVoice(v){
 }
 function vozUI(){
   const on = VOZ.q.length > 0, playing = on && !VOZ.paused;
-  document.querySelectorAll("[data-voz]").forEach(b => { const me = VOZ.src === b.dataset.voz && on; b.classList.toggle("on", me && playing); b.setAttribute("aria-pressed", me && playing ? "true" : "false"); const sp = b.querySelector("span"); if (sp) sp.textContent = me ? (playing ? "PAUSAR" : "REANUDAR") : "ESCUCHAR"; });
+  document.querySelectorAll("[data-voz]").forEach(b => { const me = VOZ.src === b.dataset.voz && on; b.classList.toggle("on", me && playing); b.setAttribute("aria-pressed", me && playing ? "true" : "false"); const sp = b.querySelector("span"); if (sp) sp.textContent = me ? (playing ? "Pausar" : "Reanudar") : "Escuchar"; });
   if (!$("#voz")) return;
   $("#vzP").innerHTML = playing ? IC_PAUSE : IC_PLAY; $("#vzP").setAttribute("aria-label", playing ? "Pausar" : "Reanudar");
   $("#vzT").textContent = VOZ.title || "";
   const st = $("#vzS");
   st.classList.toggle("err", !!VOZ.err);
-  st.textContent = VOZ.err ? VOZ.err : NEUX.dl != null ? `DESCARGANDO LA VOZ · ${NEUX.dl} %` : VOZ.loading && playing ? "PREPARANDO LA VOZ…" : VOZ.paused ? "EN PAUSA" : "ESCUCHANDO";
+  st.textContent = VOZ.err ? VOZ.err : NEUX.dl != null ? `Descargando la voz · ${NEUX.dl} %` : VOZ.loading && playing ? "Preparando la voz…" : VOZ.paused ? "En pausa" : "Escuchando";
   $("#vzN").textContent = on ? `${Math.min(VOZ.i + 1, VOZ.q.length)} / ${VOZ.q.length}` : "";
   $("#vzBar").style.width = on ? (VOZ.i / VOZ.q.length * 100) + "%" : "0";
   $("#vzR").textContent = String(VOZ.rate).replace(".", ",") + "×";
@@ -1452,13 +1460,13 @@ function initVoz(){
       <button class="vz-b" id="vzPrev" aria-label="Sección anterior" title="Sección anterior"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z" fill="currentColor"/></svg></button>
       <button class="vz-b pri" id="vzP" aria-label="Pausar">${IC_PAUSE}</button>
       <button class="vz-b" id="vzNext" aria-label="Sección siguiente" title="Sección siguiente"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor"/></svg></button>
-      <div class="vz-t"><span id="vzS">ESCUCHANDO</span><b id="vzT"></b></div>
+      <div class="vz-t"><span id="vzS">Escuchando</span><b id="vzT"></b></div>
       <span class="vz-n" id="vzN"></span>
       <button class="vz-b vz-r" id="vzR" title="Velocidad">1×</button>
       <select id="vzV" aria-label="Voz"></select>
       <button class="vz-b" id="vzX" aria-label="Detener la lectura" title="Detener">✕</button>
     </div>
-    <div class="vz-h" id="vzH" hidden><span>¿Suena robótica? Prueba una voz neuronal gratuita: suena mucho más humana. Se descarga una sola vez (unos 60 MB) y luego funciona sin conexión.</span><button class="btn" id="vzHB">USAR VOZ HUMANA</button><button class="x" id="vzHX" aria-label="Ocultar el consejo">✕</button></div></div>`);
+    <div class="vz-h" id="vzH" hidden><span>¿Suena robótica? Prueba una voz neuronal gratuita: suena mucho más humana. Se descarga una sola vez (unos 60 MB) y luego funciona sin conexión.</span><button class="btn" id="vzHB">Usar voz humana</button><button class="x" id="vzHX" aria-label="Ocultar el consejo">✕</button></div></div>`);
   vozFillVoices(); speechSynthesis.onvoiceschanged = vozFillVoices;
   $("#vzP").onclick = vozToggle;
   $("#vzPrev").onclick = () => vozJump(-1);
@@ -1481,12 +1489,12 @@ function initVoz(){
 
 /* ═══════════════ OBRAS: CINE, LITERATURA, ARTE Y MÚSICA ═══════════════ */
 const OT = {
-  cine:{n:"Cine", c:"#d9805f", g:"▶", v:"DÓNDE VERLA"},
-  literatura:{n:"Literatura", c:"#d9b25c", g:"¶", v:"DÓNDE LEERLA"},
-  comic:{n:"Cómic", c:"#8fbf6a", g:"▦", v:"DÓNDE LEERLO"},
-  arte:{n:"Arte", c:"#b48ce0", g:"◈", v:"DÓNDE VERLA"},
-  musica:{n:"Música", c:"#5fc2c9", g:"♪", v:"DÓNDE ESCUCHARLA"},
-  mazo:{n:"Mazos de tarot", c:"#e0c06a", g:"✦", v:"VER LAS CARTAS"}
+  cine:{n:"Cine", c:"#d9805f", g:"▶", v:"Dónde verla"},
+  literatura:{n:"Literatura", c:"#d9b25c", g:"¶", v:"Dónde leerla"},
+  comic:{n:"Cómic", c:"#8fbf6a", g:"▦", v:"Dónde leerlo"},
+  arte:{n:"Arte", c:"#b48ce0", g:"◈", v:"Dónde verla"},
+  musica:{n:"Música", c:"#5fc2c9", g:"♪", v:"Dónde escucharla"},
+  mazo:{n:"Mazos de tarot", c:"#e0c06a", g:"✦", v:"Ver las cartas"}
 };
 let OF = "", OQ = "", OPD = false;
 const obraLinks = os => os.map(o => `<button class="link" data-go="o:${o.id}"><span class="k" style="background:${OT[o.t].c}"></span><b>${esc(o.n)}</b><i>${esc(OT[o.t].n.toLowerCase())} · ${o.y}</i></button>`).join("");
@@ -1526,7 +1534,7 @@ function renderObras(){
     const q = norm(OQ);
     const os = D.obr.filter(o => (!OF || o.t === OF) && (!OPD || o.pd) && (!q || norm(o.n + " " + (o.ori || "") + " " + o.au + " " + o.p.map(p => IDX.p[p]?.n || "").join(" ")).includes(q)));
     const tipos = OF ? [OF] : Object.keys(OT);
-    $("#olist").innerHTML = tipos.map(t => { const xs = os.filter(o => o.t === t); return xs.length ? `<div class="grp"><span>${OT[t].n.toUpperCase()} · ${xs.length}</span></div>` + xs.map(o =>
+    $("#olist").innerHTML = tipos.map(t => { const xs = os.filter(o => o.t === t); return xs.length ? `<div class="grp"><span>${OT[t].n} · ${xs.length}</span></div>` + xs.map(o =>
       `<button class="item${S.sel?.k === "o" && S.sel.id === o.id ? " on" : ""}" data-id="${o.id}"><span class="av ob" style="--ac:${OT[o.t].c}">${OT[o.t].g}</span><span class="tx"><b>${esc(o.n)}</b><span>${o.y} · ${esc(o.au)}${o.pd ? " · gratis" : ""}</span></span><span class="dot" style="background:${OT[o.t].c}"></span></button>`).join("") : ""; }).join("") || `<p class="hint">Ninguna obra coincide.</p>`;
   };
   list();
@@ -1539,21 +1547,21 @@ function renderObras(){
 }
 function dsObra(id, B){
   const o = IDX.o[id], T = OT[o.t];
-  $("#dsT").textContent = T.n.toUpperCase();
+  $("#dsT").textContent = T.n;
   const figs = o.p.map(p => IDX.p[p]).filter(Boolean), txs = o.x.map(x => IDX.x[x]).filter(Boolean);
   const rel = D.obr.filter(r => r.id !== id && (r.p.some(p => o.p.includes(p)) || r.x.some(x => o.x.includes(x)))).slice(0, 6);
   B.innerHTML = `<div class="ds-hero"><div class="ds-img ob" id="dsImg" style="--ac:${T.c}">${T.g}</div><div class="ds-t">
-      <div class="ds-tag">${esc(T.n.toUpperCase())} · ${o.y}</div>${o.pd ? `<span class="inf-tag">DOMINIO PÚBLICO · GRATIS</span>` : ""}<h2>${esc(o.n)}</h2>
+      <div class="ds-tag">${esc(T.n)} · ${o.y}</div>${o.pd ? `<span class="inf-tag">Dominio público · gratis</span>` : ""}<h2>${esc(o.n)}</h2>
       <div class="sub">${o.ori && o.ori !== o.n ? `<i>${esc(o.ori)}</i><br>` : ""}${esc(o.au)}</div></div></div>` +
-    sec("DE QUÉ TRATA", `<p>${esc(o.res)}</p>`) +
-    sec("LA HUELLA OCULTA", `<p>${esc(o.inf)}</p>`) +
+    sec("De qué trata", `<p>${esc(o.res)}</p>`) +
+    sec("La huella oculta", `<p>${esc(o.inf)}</p>`) +
     sec(T.v, `<div class="verl">${verLinks(o)}</div>${o.pd ? `<p class="fnote">Dominio público en EE. UU., donde se alojan Internet Archive y Proyecto Gutenberg. En otros países la situación puede variar según la fecha de muerte de sus autores.</p>` : ""}`) +
-    (o.corr.length ? sec("CORRIENTES", `<div class="chips">${o.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) : "") +
-    sec("FIGURAS", figs.map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
-    sec("TEXTOS", txs.map(x => `<button class="link" data-go="x:${x.id}"><span class="k" style="background:${IDX.c[x.corr[0]].c}"></span><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
-    sec("OBRAS RELACIONADAS", obraLinks(rel)) +
-    sec("WIKIPEDIA · EN VIVO", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
-    `<div class="ds-acts"><button class="btn pri" data-web="${esc(o.q)}">INVESTIGAR EN LA WEB</button>${saveBtn("o", id, o.n)}</div>`;
+    (o.corr.length ? sec("Corrientes", `<div class="chips">${o.corr.map(k => `<span class="chip"><i style="background:${IDX.c[k].c}"></i>${esc(IDX.c[k].n)}</span>`).join("")}</div>`) : "") +
+    sec("Figuras", figs.map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")) +
+    sec("Textos", txs.map(x => `<button class="link" data-go="x:${x.id}"><span class="k" style="background:${IDX.c[x.corr[0]].c}"></span><b>${esc(x.n)}</b><i>${esc(x.f)}</i></button>`).join("")) +
+    sec("Obras relacionadas", obraLinks(rel)) +
+    sec("Wikipedia · en vivo", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
+    `<div class="ds-acts"><button class="btn pri" data-web="${esc(o.q)}">Investigar en la web</button>${saveBtn("o", id, o.n)}</div>`;
   bindDs(B);
   wikiInto(o.wiki, "#dsLive", "#dsImg", null, o.wl || "es");
 }
@@ -1563,7 +1571,7 @@ function dsObra(id, B){
 const TOUR = {r:null, i:0, auto:false};
 function renderRecorridos(){
   $("#panelB").innerHTML = `<p class="hint">Viajes narrados por el mapa: cada parada cuenta un episodio y el mapa vuela hasta él. Pulsa <b>Escuchar</b> en el recorrido y la voz lo narra de principio a fin, parada a parada.</p>` +
-    D.rec.map(r => `<button class="tourc" data-tour="${r.id}" style="--c:${r.c}"><span class="tc-n">${r.pasos.length} PARADAS</span><b>${esc(r.n)}</b><span>${esc(r.sub)}</span>
+    D.rec.map(r => `<button class="tourc" data-tour="${r.id}" style="--c:${r.c}"><span class="tc-n">${r.pasos.length} paradas</span><b>${esc(r.n)}</b><span>${esc(r.sub)}</span>
       <span class="tc-p">${r.pasos.map(st => esc(stepName(st))).join(" · ")}</span></button>`).join("");
   $("#panelB").onclick = e => { const b = e.target.closest("[data-tour]"); if (b) startTour(b.dataset.tour); };
 }
@@ -1586,14 +1594,14 @@ function tourGo(i){
     flyTo(g.lon, g.lat, 6.5); S.sel = {k:st.k, id:st.id}; dirty = true;
   }
   const where = st.k === "l" ? `${IDX.l[st.id].n} · ${IDX.l[st.id].pais}` : st.k === "p" ? `${IDX.p[st.id].n} · nace en ${IDX.p[st.id].lg.n}` : `${OT[IDX.o[st.id].t].n} · ${IDX.o[st.id].au}`;
-  $("#tourB").innerHTML = `<div class="tr-h" style="--c:${r.c}"><span>${esc(r.n.toUpperCase())}</span><span>${TOUR.i + 1} / ${r.pasos.length}</span></div>
+  $("#tourB").innerHTML = `<div class="tr-h" style="--c:${r.c}"><span>${esc(r.n)}</span><span>${TOUR.i + 1} / ${r.pasos.length}</span></div>
     <div class="tr-dots">${r.pasos.map((_, k) => `<button class="${k === TOUR.i ? "on" : k < TOUR.i ? "past" : ""}" data-ti="${k}" aria-label="Parada ${k + 1}"></button>`).join("")}</div>
     <div class="tr-c" id="tourC"><div class="tr-y">${esc(st.y || "")}</div><h3>${esc(stepName(st))}</h3><div class="tr-w">${esc(where)}</div><p>${esc(st.t)}</p></div>
     <div class="tr-a">
       <button class="btn" data-tp="-1" ${TOUR.i === 0 ? "disabled" : ""} aria-label="Parada anterior">←</button>
-      <button class="btn pri vzbtn" data-voz="tour" id="tourV">${IC_VOZ}<span>ESCUCHAR</span></button>
-      ${st.k !== "o" ? `<button class="btn" data-tf="1">FICHA</button>` : ""}
-      <button class="btn" data-tp="1" aria-label="Parada siguiente">${TOUR.i === r.pasos.length - 1 ? "FIN" : "→"}</button>
+      <button class="btn pri vzbtn" data-voz="tour" id="tourV">${IC_VOZ}<span>Escuchar</span></button>
+      ${st.k !== "o" ? `<button class="btn" data-tf="1">Ficha</button>` : ""}
+      <button class="btn" data-tp="1" aria-label="Parada siguiente">${TOUR.i === r.pasos.length - 1 ? "Fin" : "→"}</button>
     </div>`;
   vozUI();
 }
@@ -1647,8 +1655,8 @@ function renderTirada(){
       return `<div class="tir-c${o ? " rev" : ""}" data-ci="${i}"><div class="tir-pos">${esc(c.pos)}</div>
         <button class="tir-f" data-flip="${i}" aria-label="${o ? esc(a.n) : "Destapar la carta " + (i + 1)}"><span class="tir-in${c.inv ? " inv" : ""}"><span class="tir-back"><svg viewBox="0 0 40 64"><rect x="3" y="3" width="34" height="58" rx="1"/><circle cx="20" cy="32" r="9"/><path d="M20 19l11 19H9z"/><path d="M20 45L9 26h22z"/></svg></span><span class="tir-front tcard">${mn ? mcard(a) : tcard(a)}</span></span></button>
         ${o ? `<div class="tir-t"><b>${esc(a.n)}${c.inv ? " · invertida" : ""}</b><p>${esc(mn ? (c.inv ? "Invertida: su energía se bloquea, se retrasa o se desborda. " : "") + a.sig.replace(/\.$/, "") : first(c.inv ? a.inv : a.sig))}.</p><button class="cl" data-go="${kk}:${a.id}">Ver la carta →</button></div>` : ""}</div>`; }).join("")}</div>
-    <div class="ds-acts tir-acts">${all ? `<button class="btn pri vzbtn" data-voz="tarot">${IC_VOZ}<span>ESCUCHAR</span></button>` : `<button class="btn pri" data-all="1">DESTAPAR TODAS</button>`}<button class="btn" data-re="1">BARAJAR DE NUEVO</button></div>
-    <div class="grp"><span>FUENTES</span></div><ul class="refs pad">${D.fu.tema.tarot.map(refHTML).join("")}</ul>`;
+    <div class="ds-acts tir-acts">${all ? `<button class="btn pri vzbtn" data-voz="tarot">${IC_VOZ}<span>Escuchar</span></button>` : `<button class="btn pri" data-all="1">Destapar todas</button>`}<button class="btn" data-re="1">Barajar de nuevo</button></div>
+    <div class="grp"><span>Fuentes</span></div><ul class="refs pad">${D.fu.tema.tarot.map(refHTML).join("")}</ul>`;
   vozUI();
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-tt],[data-tinv],[data-tfull],[data-flip],[data-all],[data-re],[data-go],[data-voz]"); if (!b) return;
@@ -1670,7 +1678,7 @@ const KN2 = {saturno:["Saturno", "♄", "#8f8aa8", "tiempo, límites, estructura
 const SIG = {txt:"Tengo la mente clara y serena", k:"sol", voc:false};
 const ABC = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
 function sigLetters(t, voc){
-  const up = t.toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\u0001/g, "Ñ");
+  const up = t.replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\u0001/g, "Ñ");
   let ls = [...up].filter(c => ABC.includes(c));
   if (voc) ls = ls.filter(c => !"AEIOU".includes(c));
   return [...new Set(ls)];
@@ -1699,13 +1707,13 @@ function renderSigilos(){
     <div class="fld"><label class="lb">2 · Elige el cuadrado planetario</label></div>
     <div class="chips">${Object.entries(KN2).map(([k, p]) => `<button class="${SIG.k === k ? "on" : ""}" data-kk="${k}" title="${esc(p[3])}"><i style="background:${p[2]}"></i>${p[1]} ${esc(p[0])} · ${KAMEA[k].length}×${KAMEA[k].length}</button>`).join("")}<button class="${SIG.voc ? "on" : ""}" data-voc="1">Sin vocales</button></div>
     <div class="sig-steps">
-      <div><span class="lb">LETRAS ÚNICAS · MÉTODO DE SPARE</span><p class="sig-l">${ls.map(esc).join(" ") || "—"}</p></div>
-      <div><span class="lb">NÚMEROS · A=1 … Z=27${n2 < 27 ? `, REDUCIDOS A 1–${n2}` : ""}</span><p class="sig-l">${nums.join(" · ") || "—"}</p></div>
+      <div><span class="lb">Letras únicas · método de Spare</span><p class="sig-l">${ls.map(esc).join(" ") || "—"}</p></div>
+      <div><span class="lb">Números · A=1 … Z=27${n2 < 27 ? `, REDUCIDOS A 1–${n2}` : ""}</span><p class="sig-l">${nums.join(" · ") || "—"}</p></div>
     </div>
-    <div class="sig-wrap"><div><span class="lb">3 · TRAZADO · ${esc(K[1])} ${esc(K[0].toUpperCase())}</span>${sigSVG(SIG.k, nums)}</div>
-      <div><span class="lb">4 · EL SIGILO</span>${sigSVG(SIG.k, nums, true)}<p class="fnote">El círculo marca el inicio y la barra el final. ${esc(K[0])} se asocia tradicionalmente con ${esc(K[3])}.</p></div></div>
-    <div class="ds-acts tir-acts"><button class="btn pri" id="sgD">DESCARGAR EL SIGILO (SVG)</button></div>
-    <div class="grp"><span>CÓMO FUNCIONA</span></div>
+    <div class="sig-wrap"><div><span class="lb">3 · Trazado · ${esc(K[1])} ${esc(K[0].toUpperCase())}</span>${sigSVG(SIG.k, nums)}</div>
+      <div><span class="lb">4 · El sigilo</span>${sigSVG(SIG.k, nums, true)}<p class="fnote">El círculo marca el inicio y la barra el final. ${esc(K[0])} se asocia tradicionalmente con ${esc(K[3])}.</p></div></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" id="sgD">Descargar el sigilo (SVG)</button></div>
+    <div class="grp"><span>Cómo funciona</span></div>
     <p class="hint">Agrippa publicó en <i>De occulta philosophia</i> (1533) siete cuadrados mágicos, uno por planeta, en los que filas, columnas y diagonales suman lo mismo. Los magos convertían cada letra de un nombre en un número y unían las casillas con una línea: el dibujo resultante era el sello del espíritu. A comienzos del siglo XX, Spare simplificó la idea: escribir el deseo, tachar las letras repetidas y fundir las restantes en un signo que se «olvida» para que actúe el inconsciente. La magia del caos retomó su método en los años setenta.</p>
     <ul class="refs pad">${["agrippa1533", "spare1913"].filter(k => D.fu.refs[k]).map(refHTML).join("")}</ul>`;
   const inp = $("#sgT");
@@ -1755,17 +1763,17 @@ function renderPrueba(){
   const B = $("#panelB");
   if (QZ.done){
     const msg = QZ.ok >= 9 ? "Magister templi: dominas el archivo." : QZ.ok >= 7 ? "Adepto: conoces bien el atlas." : QZ.ok >= 4 ? "Neófito aventajado: buen comienzo." : "Neófito: el archivo te espera.";
-    B.innerHTML = `<div class="qz-end"><span class="lb">RESULTADO</span><b>${QZ.ok} / ${QZ.q.length}</b><p>${msg}</p><p class="fnote">Tu mejor marca: ${QZ.best} / 10</p>
-      <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-qn="1">OTRA RONDA</button></div></div>
-      <div class="grp"><span>REPASO</span></div>${QZ.q.map((q, i) => `<button class="link" data-go="${q.go}"><span class="k" style="background:${q.hit ? "var(--gr, #6ab08a)" : "var(--rd)"}"></span><b>${i + 1}. ${esc(q.a)}</b><i>${q.hit ? "acierto" : "fallo"} · ver ficha</i></button>`).join("")}`;
+    B.innerHTML = `<div class="qz-end"><span class="lb">Resultado</span><b>${QZ.ok} / ${QZ.q.length}</b><p>${msg}</p><p class="fnote">Tu mejor marca: ${QZ.best} / 10</p>
+      <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-qn="1">Otra ronda</button></div></div>
+      <div class="grp"><span>Repaso</span></div>${QZ.q.map((q, i) => `<button class="link" data-go="${q.go}"><span class="k" style="background:${q.hit ? "var(--gr, #6ab08a)" : "var(--rd)"}"></span><b>${i + 1}. ${esc(q.a)}</b><i>${q.hit ? "acierto" : "fallo"} · ver ficha</i></button>`).join("")}`;
   } else {
     const q = QZ.q[QZ.i], an = QZ.ans != null;
     B.innerHTML = `<p class="hint">Diez preguntas generadas al azar a partir del atlas: figuras, textos, lugares, arcanos, símbolos y obras. Cada respuesta enlaza con su ficha.</p>
-      <div class="qz-top"><span>PREGUNTA ${QZ.i + 1} / ${QZ.q.length}</span><span>ACIERTOS ${QZ.ok}${QZ.streak > 1 ? ` · RACHA ${QZ.streak}` : ""}</span></div>
+      <div class="qz-top"><span>Pregunta ${QZ.i + 1} / ${QZ.q.length}</span><span>Aciertos ${QZ.ok}${QZ.streak > 1 ? ` · Racha ${QZ.streak}` : ""}</span></div>
       <div class="qz-bar"><i style="width:${QZ.i / QZ.q.length * 100}%"></i></div>
       <div class="qz-q">${q.sym ? `<div class="qz-sym">${svgSym(IDX.s[q.sym])}</div>` : ""}<h3>${esc(q.q)}</h3></div>
       <div class="qz-o">${q.o.map((o, i) => `<button class="qz-b${an ? (o === q.a ? " ok" : i === QZ.ans ? " ko" : " off") : ""}" data-qa="${i}" ${an ? "disabled" : ""}><kbd>${i + 1}</kbd>${esc(o)}</button>`).join("")}</div>
-      ${an ? `<div class="qz-ex ${q.hit ? "ok" : "ko"}"><b>${q.hit ? "¡Correcto!" : "No: era " + esc(q.a) + "."}</b>${q.ex ? `<p>${esc(q.ex)}</p>` : ""}<div class="tir-acts ds-acts" style="padding:8px 0 0"><button class="btn pri" data-qx="1">${QZ.i === QZ.q.length - 1 ? "VER RESULTADO" : "SIGUIENTE →"}</button><button class="btn" data-go="${q.go}">VER FICHA</button></div></div>` : ""}`;
+      ${an ? `<div class="qz-ex ${q.hit ? "ok" : "ko"}"><b>${q.hit ? "¡Correcto!" : "No: era " + esc(q.a) + "."}</b>${q.ex ? `<p>${esc(q.ex)}</p>` : ""}<div class="tir-acts ds-acts" style="padding:8px 0 0"><button class="btn pri" data-qx="1">${QZ.i === QZ.q.length - 1 ? "Ver resultado" : "Siguiente →"}</button><button class="btn" data-go="${q.go}">Ver ficha</button></div></div>` : ""}`;
   }
   B.onclick = e => {
     const b = e.target.closest("[data-qa],[data-qx],[data-qn],[data-go]"); if (!b) return;
@@ -1826,16 +1834,16 @@ function natalOut(){
   const vivos = D.per.filter(p => p.y0 != null && p.y0 <= y && (p.y1 == null ? y - p.y0 < 100 : p.y1 >= y)).sort((a, b) => a.y0 - b.y0);
   const ev = D.cro.filter(e => Math.abs(e[0] - y) <= 3).slice(0, 4);
   const RP = P(reg), DP = P(pd);
-  R.innerHTML = `<div class="nat-hero vz-r"><span class="lb">SIGNO SOLAR</span><h3><button class="nat-l" data-go="z:s-${zid(sg)}">${esc(zS(sg)?.g || "")} ${esc(sg)}</button></h3><p>Signo de ${esc(el.toLowerCase())}, regido por ${esc(reg)}. Naciste en ${DIAN[dow]}, día de ${esc(pd)}.</p></div>
+  R.innerHTML = `<div class="nat-hero vz-r"><span class="lb">Signo solar</span><h3><button class="nat-l" data-go="z:s-${zid(sg)}">${esc(zS(sg)?.g || "")} ${esc(sg)}</button></h3><p>Signo de ${esc(el.toLowerCase())}, regido por ${esc(reg)}. Naciste en ${DIAN[dow]}, día de ${esc(pd)}.</p></div>
     <div class="cor vz-r">${sy(pid(reg))}<div><h3>Regente · <button class="nat-l" data-go="z:p-${zid(reg)}">${esc(reg)}</button></h3>${kv([["Arcano del signo", ab(aS)], ["Arcano del planeta", ab(aR)], ["Metal", RP[2]], ["Sefirá", fb(RP[4])], ["Arcángel", RP[5]], ["Color", RP[6]]])}</div></div>
     <div class="cor vz-r">${sy(pid(el))}<div><h3>Elemento · ${esc(el)}</h3>${kv([["Cualidad", E[2]], ["Punto cardinal", E[3]], ["Palo del tarot", E[4]], ["Humor", E[7]], ["Arcano", ab(aE)]])}</div></div>
     <div class="cor vz-r">${sy(pid(pd))}<div><h3>Día de nacimiento · ${esc(DIAN[dow])}</h3>${kv([["Planeta del día", pd], ["Metal", DP[2]], ["Sefirá", fb(DP[4])], ["Arcano", ab(aD)]])}</div></div>
     <div class="cor vz-r"><div><h3>Carta de nacimiento</h3><p class="fnote" style="margin:0 0 6px">Método moderno de Mary K. Greer: se suman día, mes y año y se reducen las cifras hasta 22 o menos.</p>${kv([["Arcano" + (nac.length > 1 ? "s" : ""), nac.map(ab).join(" y ")]])}</div></div>
-    ${vivos.length ? `<div class="grp"><span>FIGURAS DEL ATLAS VIVAS EN ${y} · ${vivos.length}</span></div><div class="pad2">${vivos.slice(0, 12).map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")}</div>` : ""}
-    ${ev.length ? `<div class="grp"><span>HITOS CERCANOS A ${y}</span></div><div class="pad2">${ev.map(e => `<div class="link"><b style="color:var(--au);width:56px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")}</div>` : ""}
-    <div class="ds-acts tir-acts"><button class="btn pri vzbtn" data-voz="natal">${IC_VOZ}<span>ESCUCHAR</span></button></div>
+    ${vivos.length ? `<div class="grp"><span>Figuras del atlas vivas en ${y} · ${vivos.length}</span></div><div class="pad2">${vivos.slice(0, 12).map(p => `<button class="link" data-go="p:${p.id}"><span class="k" style="background:${IDX.c[p.corr[0]].c}"></span><b>${esc(p.n)}</b><i>${esc(p.a)}</i></button>`).join("")}</div>` : ""}
+    ${ev.length ? `<div class="grp"><span>Hitos cercanos a ${y}</span></div><div class="pad2">${ev.map(e => `<div class="link"><b style="color:var(--au);width:56px;flex:none">${yr(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")}</div>` : ""}
+    <div class="ds-acts tir-acts"><button class="btn pri vzbtn" data-voz="natal">${IC_VOZ}<span>Escuchar</span></button></div>
     <p class="hint">Fechas de signo aproximadas: el cambio puede variar un día según el año. Regencias tradicionales y atribuciones de la Golden Dawn.</p>
-    <div class="grp"><span>FUENTES</span></div><ul class="refs pad">${D.fu.tema.corresp.map(refHTML).join("")}</ul>`;
+    <div class="grp"><span>Fuentes</span></div><ul class="refs pad">${D.fu.tema.corresp.map(refHTML).join("")}</ul>`;
   vozUI();
 }
 
@@ -1844,11 +1852,11 @@ function hallazgo(){
   const hoy = new Date().toISOString().slice(0, 10);
   if (location.hash || localStorage.getItem("arcanum.hoy") === hoy) return;
   const seed = [...hoy].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const pools = [["p", D.per, p => p.n, p => p.res, "FIGURA"], ["o", D.obr, o => o.n, o => o.inf, "OBRA"], ["l", D.lug.l, l => l.n.split(" · ")[0], l => l.res || l.d || "", "LUGAR"], ["s", D.sim, s => s.n, s => s.sig, "SÍMBOLO"], ["x", D.tex, x => x.n, x => x.res, "TEXTO"]];
+  const pools = [["p", D.per, p => p.n, p => p.res, "Figura"], ["o", D.obr, o => o.n, o => o.inf, "Obra"], ["l", D.lug.l, l => l.n.split(" · ")[0], l => l.res || l.d || "", "Lugar"], ["s", D.sim, s => s.n, s => s.sig, "Símbolo"], ["x", D.tex, x => x.n, x => x.res, "Texto"]];
   const [k, arr, tn, td, lab] = pools[seed % pools.length], it = arr[(seed >>> 3) % arr.length];
   document.getElementById("app").insertAdjacentHTML("beforeend", `<aside class="hoy" id="hoy" role="dialog" aria-label="Hallazgo del día"><button class="x" id="hoyX" aria-label="Cerrar">✕</button>
-    <span class="lb">HALLAZGO DEL DÍA · ${lab}</span><h3>${esc(tn(it))}</h3><p>${esc(s1(td(it)))}</p>
-    <div class="tr-a" style="padding:6px 0 0"><button class="btn pri" id="hoyA">ABRIR LA FICHA</button><button class="btn" id="hoyR">UN RECORRIDO</button></div></aside>`);
+    <span class="lb">Hallazgo del día · ${lab}</span><h3>${esc(tn(it))}</h3><p>${esc(s1(td(it)))}</p>
+    <div class="tr-a" style="padding:6px 0 0"><button class="btn pri" id="hoyA">Abrir la ficha</button><button class="btn" id="hoyR">Un recorrido</button></div></aside>`);
   const bye = () => { localStorage.setItem("arcanum.hoy", hoy); $("#hoy")?.remove(); };
   $("#hoyX").onclick = bye;
   $("#hoyA").onclick = () => { bye(); open(k, it.id, true); };
@@ -1860,22 +1868,22 @@ function hallazgo(){
 const PALO_G = {bastos:"🜂", copas:"🜄", espadas:"🜁", oros:"🜃"};
 const CORTE_SEF = {11:"malkuth", 12:"chokmah", 13:"binah", 14:"tiphareth"};
 const SEF_NUM = ["", "kether", "chokmah", "binah", "chesed", "geburah", "tiphareth", "netzach", "hod", "yesod", "malkuth"];
-function mcard(m){ const P = D.men.palos[m.p]; return `<span class="tn">${esc(m.num === 1 ? "AS" : m.num <= 10 ? m.r : ["SOTA", "CAB.", "REINA", "REY"][m.num - 11])}</span><span class="tg" style="color:${P.c}">${PALO_G[m.p]}</span><span class="th">${esc(P.n)}</span><b>${esc(m.n)}</b>`; }
+function mcard(m){ const P = D.men.palos[m.p]; return `<span class="tn">${esc(m.num === 1 ? "AS" : m.num <= 10 ? m.r : ["Sota", "CAB.", "Reina", "Rey"][m.num - 11])}</span><span class="tg" style="color:${P.c}">${PALO_G[m.p]}</span><span class="th">${esc(P.n)}</span><b>${esc(m.n)}</b>`; }
 const zid = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 function dsMenor(id, B){
   const m = IDX.n[id], P = D.men.palos[m.p], list = D.men.cartas, i = list.indexOf(m), prev = list[i - 1], next = list[i + 1];
-  $("#dsT").textContent = "ARCANO MENOR";
+  $("#dsT").textContent = "Arcano menor";
   const sef = m.num <= 10 ? SEF_NUM[m.num] : CORTE_SEF[m.num];
   const atr = m.dec ? `<p>Decanato de <button class="cl" data-go="z:p-${zid(m.dec[0])}">${esc(m.dec[0])}</button> en <button class="cl" data-go="z:s-${zid(m.dec[1])}">${esc(m.dec[1])}</button>: cada signo se divide en tres tramos de 10°, regidos por los planetas en el orden caldeo.</p>`
     : m.num === 1 ? `<p>Los ases son la raíz del elemento: su fuerza pura, antes de manifestarse.</p>` : `<p>Las figuras combinan dos elementos: ${esc(m.atr)}. Según la Golden Dawn (con la nomenclatura de Waite), el Caballero es Fuego, la Reina Agua, el Rey Aire y la Sota Tierra.</p>`;
   B.innerHTML = `<div class="ds-hero"><div class="ds-img tc">${mcard(m)}</div><div class="ds-t">
-      <div class="ds-tag">ARCANO MENOR · ${esc(P.n.toUpperCase())} · ${esc(P.el.toUpperCase())}</div><h2>${esc(m.n)}</h2>
+      <div class="ds-tag">Arcano menor · ${esc(P.n)} · ${esc(P.el)}</div><h2>${esc(m.n)}</h2>
       <div class="sub">Golden Dawn: «${esc(m.gd)}»<br>${esc(m.en)}</div></div></div>` +
-    sec("SIGNIFICADO", `<p>${esc(m.sig)}</p>`) +
-    sec("ATRIBUCIÓN", atr + `<p style="margin-top:6px">En el Árbol de la Vida corresponde a <button class="cl" data-go="f:${sef}">${esc(IDX.f[sef]?.k || sef)}</button>${m.num <= 10 ? ", la sefirá de su número" : ""}.</p>`) +
-    sec("EL PALO", `<p>${esc(P.n)} es el palo del ${esc(P.el.toLowerCase())}: habla de ${esc(P.tema)}. Sus signos son ${P.signs.map(s => `<button class="cl" data-go="z:s-${zid(s)}">${esc(s)}</button>`).join(", ")}.</p>`) +
-    sec("DEL MISMO PALO", `<div class="mgrid">${list.filter(x => x.p === m.p).map(x => `<button class="mmini${x.id === id ? " on" : ""}" data-go="n:${x.id}" title="${esc(x.n)}">${esc(x.num === 1 ? "As" : x.num <= 10 ? x.r : x.r.slice(0, 3))}</button>`).join("")}</div>`) +
-    `<div class="ds-acts">${prev ? `<button class="btn" data-go="n:${prev.id}">← ${esc(prev.n)}</button>` : ""}${next ? `<button class="btn" data-go="n:${next.id}">${esc(next.n)} →</button>` : ""}<button class="btn pri" data-web="${esc(m.en)} tarot">BUSCAR EN LA WEB</button>${saveBtn("n", id, m.n)}</div>`;
+    sec("Significado", `<p>${esc(m.sig)}</p>`) +
+    sec("Atribución", atr + `<p style="margin-top:6px">En el Árbol de la Vida corresponde a <button class="cl" data-go="f:${sef}">${esc(IDX.f[sef]?.k || sef)}</button>${m.num <= 10 ? ", la sefirá de su número" : ""}.</p>`) +
+    sec("El palo", `<p>${esc(P.n)} es el palo del ${esc(P.el.toLowerCase())}: habla de ${esc(P.tema)}. Sus signos son ${P.signs.map(s => `<button class="cl" data-go="z:s-${zid(s)}">${esc(s)}</button>`).join(", ")}.</p>`) +
+    sec("Del mismo palo", `<div class="mgrid">${list.filter(x => x.p === m.p).map(x => `<button class="mmini${x.id === id ? " on" : ""}" data-go="n:${x.id}" title="${esc(x.n)}">${esc(x.num === 1 ? "As" : x.num <= 10 ? x.r : x.r.slice(0, 3))}</button>`).join("")}</div>`) +
+    `<div class="ds-acts">${prev ? `<button class="btn" data-go="n:${prev.id}">← ${esc(prev.n)}</button>` : ""}${next ? `<button class="btn" data-go="n:${next.id}">${esc(next.n)} →</button>` : ""}<button class="btn pri" data-web="${esc(m.en)} tarot">Buscar en la web</button>${saveBtn("n", id, m.n)}</div>`;
   bindDs(B);
 }
 
@@ -1895,7 +1903,7 @@ function zWheel(){
       <text x="${gx}" y="${gy}" class="zg">${s.g}</text><text x="${rx}" y="${ry}" class="zr">${pl.g}</text></g>`;
   });
   return `<svg viewBox="0 0 320 320" class="zwheel" aria-label="Rueda del zodiaco">${h}<circle cx="${cx}" cy="${cy}" r="${r2}" class="zin"/>
-    <text x="${cx}" y="${cy - 6}" class="zc">ZODIACO</text><text x="${cx}" y="${cy + 10}" class="zc2">anillo exterior: signos</text><text x="${cx}" y="${cy + 23}" class="zc2">interior: regentes</text></svg>`;
+    <text x="${cx}" y="${cy - 6}" class="zc">Zodiaco</text><text x="${cx}" y="${cy + 10}" class="zc2">anillo exterior: signos</text><text x="${cx}" y="${cy + 23}" class="zc2">interior: regentes</text></svg>`;
 }
 function renderAstro(){
   const A = D.astro, TABS = [["signos", "Signos"], ["planetas", "Planetas"], ["casas", "Casas"], ["aspectos", "Aspectos"], ["historia", "Historia"], ["manuales", "Manuales"]];
@@ -1910,8 +1918,8 @@ function renderAstro(){
     <div class="zwrap">${zWheel()}</div>
     <div class="chips">${TABS.map(([k, n]) => `<button class="${ATAB === k ? "on" : ""}" data-at="${k}">${n}</button>`).join("")}</div>
     <div class="abody">${body}</div>
-    <div class="ciencia"><span class="lb">QUÉ DICE LA CIENCIA</span><p>${esc(A.ciencia)}</p></div>
-    <div class="grp"><span>FUENTES</span></div><ul class="refs pad">${D.fu.tema.astrologia.map(refHTML).join("")}</ul>`;
+    <div class="ciencia"><span class="lb">Qué dice la ciencia</span><p>${esc(A.ciencia)}</p></div>
+    <div class="grp"><span>Fuentes</span></div><ul class="refs pad">${D.fu.tema.astrologia.map(refHTML).join("")}</ul>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-at],[data-go]"); if (!b) return;
     if (b.dataset.at){ ATAB = b.dataset.at; renderAstro(); return; }
@@ -1936,29 +1944,29 @@ function dsAstro(id, B){
   if (t === "s"){
     const s = A.signos.find(x => x.id === k), i = A.signos.indexOf(s);
     const decs = D.men.cartas.filter(m => m.dec && m.dec[1] === s.n);
-    $("#dsT").textContent = "SIGNO DEL ZODIACO";
-    h = `<div class="ds-hero"><div class="ds-img zimg" style="--ac:${EL_C[s.el]}">${s.g}</div><div class="ds-t"><div class="ds-tag">${esc(s.el.toUpperCase())} · ${esc(s.mod.toUpperCase())} · ${esc(s.pol.toUpperCase())}</div><h2>${esc(s.n)}</h2><div class="sub">${esc(s.fechas)} (aproximado)</div></div></div>` +
-      sec("CLAVES", `<p>${esc(s.clave)}.</p>`) +
-      sec("DIGNIDADES", kv([["Regente tradicional", zPB(s.reg)], ["Regente moderno", s.regm !== s.reg ? zPB(s.regm) : ""], ["Exaltación", zPB(s.exal)], ["Exilio", zPB(s.det)], ["Caída", zPB(s.caida)]]) + `<p class="fnote">Un planeta está fuerte en su domicilio y su exaltación, y débil en el exilio (el signo opuesto) y la caída.</p>`) +
-      sec("TAROT", kv([["Arcano mayor", aB(s.arc)], ["Decanatos", decs.map(m => `<button class="cl" data-go="n:${m.id}">${esc(m.n)}</button> <span class="fnote">(${esc(m.dec[0])})</span>`).join("<br>")]])) +
-      sec("EL CUERPO", `<p>En la melotesia medieval, ${esc(s.n)} gobierna: ${esc(s.cuerpo.toLowerCase())}. Por eso los médicos evitaban operar una parte del cuerpo con la Luna en su signo.</p>`) +
-      sec("MITO", `<p>${esc(s.mito)}</p>`) +
-      `<div class="ds-acts">${A.signos[i - 1] ? `<button class="btn" data-go="z:s-${A.signos[i - 1].id}">← ${esc(A.signos[i - 1].n)}</button>` : ""}${A.signos[i + 1] ? `<button class="btn" data-go="z:s-${A.signos[i + 1].id}">${esc(A.signos[i + 1].n)} →</button>` : ""}<button class="btn pri" data-web="${esc(s.n)} signo zodiaco historia">BUSCAR EN LA WEB</button>${saveBtn("z", id, s.n)}</div>`;
+    $("#dsT").textContent = "Signo del zodiaco";
+    h = `<div class="ds-hero"><div class="ds-img zimg" style="--ac:${EL_C[s.el]}">${s.g}</div><div class="ds-t"><div class="ds-tag">${esc(s.el)} · ${esc(s.mod)} · ${esc(s.pol)}</div><h2>${esc(s.n)}</h2><div class="sub">${esc(s.fechas)} (aproximado)</div></div></div>` +
+      sec("Claves", `<p>${esc(s.clave)}.</p>`) +
+      sec("Dignidades", kv([["Regente tradicional", zPB(s.reg)], ["Regente moderno", s.regm !== s.reg ? zPB(s.regm) : ""], ["Exaltación", zPB(s.exal)], ["Exilio", zPB(s.det)], ["Caída", zPB(s.caida)]]) + `<p class="fnote">Un planeta está fuerte en su domicilio y su exaltación, y débil en el exilio (el signo opuesto) y la caída.</p>`) +
+      sec("Tarot", kv([["Arcano mayor", aB(s.arc)], ["Decanatos", decs.map(m => `<button class="cl" data-go="n:${m.id}">${esc(m.n)}</button> <span class="fnote">(${esc(m.dec[0])})</span>`).join("<br>")]])) +
+      sec("El cuerpo", `<p>En la melotesia medieval, ${esc(s.n)} gobierna: ${esc(s.cuerpo.toLowerCase())}. Por eso los médicos evitaban operar una parte del cuerpo con la Luna en su signo.</p>`) +
+      sec("Mito", `<p>${esc(s.mito)}</p>`) +
+      `<div class="ds-acts">${A.signos[i - 1] ? `<button class="btn" data-go="z:s-${A.signos[i - 1].id}">← ${esc(A.signos[i - 1].n)}</button>` : ""}${A.signos[i + 1] ? `<button class="btn" data-go="z:s-${A.signos[i + 1].id}">${esc(A.signos[i + 1].n)} →</button>` : ""}<button class="btn pri" data-web="${esc(s.n)} signo zodiaco historia">Buscar en la web</button>${saveBtn("z", id, s.n)}</div>`;
   } else if (t === "p"){
     const p = A.planetas.find(x => x.id === k), sef = p.sef ? p.sef.toLowerCase() : null;
-    $("#dsT").textContent = "PLANETA";
-    h = `<div class="ds-hero"><div class="ds-img zimg">${p.g}</div><div class="ds-t"><div class="ds-tag">${esc(p.nat.toUpperCase())}</div><h2>${esc(p.n)}</h2><div class="sub">Periodo: ${esc(p.ciclo)}</div></div></div>` +
-      sec("CLAVES", `<p>${esc(p.clave)}.</p><p style="margin-top:6px">${esc(p.desc)}</p>`) +
-      sec("DIGNIDADES", kv([["Domicilio", p.dom.map(zSB).join(" ")], ["Exaltación", zSB(p.exal)], ["Exilio", p.det.map(zSB).join(" ")], ["Caída", zSB(p.caida)]].filter(r => r[1] && r[1] !== "—"))) +
-      sec("CORRESPONDENCIAS", kv([["Día", esc(p.dia)], ["Metal", esc(p.metal)], ["Sefirá", sef && IDX.f[sef] ? `<button class="cl" data-go="f:${sef}">${esc(p.sef)}</button>` : ""], ["Arcano", aB(p.arc)], ["Decanatos", D.men.cartas.filter(m => m.dec && m.dec[0] === p.n).map(m => `<button class="cl" data-go="n:${m.id}">${esc(m.n)}</button>`).join(" · ")]])) +
-      (KAMEA[p.id] ? sec("CUADRADO MÁGICO", `<p>Agrippa le asigna un cuadrado de ${KAMEA[p.id].length}×${KAMEA[p.id].length}. <button class="cl" data-sig="${p.id}">Trazar un sigilo sobre él →</button></p>`) : "") +
-      `<div class="ds-acts"><button class="btn pri" data-web="${esc(p.n)} astrología historia">BUSCAR EN LA WEB</button>${saveBtn("z", id, p.n)}</div>`;
+    $("#dsT").textContent = "Planeta";
+    h = `<div class="ds-hero"><div class="ds-img zimg">${p.g}</div><div class="ds-t"><div class="ds-tag">${esc(p.nat)}</div><h2>${esc(p.n)}</h2><div class="sub">Periodo: ${esc(p.ciclo)}</div></div></div>` +
+      sec("Claves", `<p>${esc(p.clave)}.</p><p style="margin-top:6px">${esc(p.desc)}</p>`) +
+      sec("Dignidades", kv([["Domicilio", p.dom.map(zSB).join(" ")], ["Exaltación", zSB(p.exal)], ["Exilio", p.det.map(zSB).join(" ")], ["Caída", zSB(p.caida)]].filter(r => r[1] && r[1] !== "—"))) +
+      sec("Correspondencias", kv([["Día", esc(p.dia)], ["Metal", esc(p.metal)], ["Sefirá", sef && IDX.f[sef] ? `<button class="cl" data-go="f:${sef}">${esc(p.sef)}</button>` : ""], ["Arcano", aB(p.arc)], ["Decanatos", D.men.cartas.filter(m => m.dec && m.dec[0] === p.n).map(m => `<button class="cl" data-go="n:${m.id}">${esc(m.n)}</button>`).join(" · ")]])) +
+      (KAMEA[p.id] ? sec("Cuadrado mágico", `<p>Agrippa le asigna un cuadrado de ${KAMEA[p.id].length}×${KAMEA[p.id].length}. <button class="cl" data-sig="${p.id}">Trazar un sigilo sobre él →</button></p>`) : "") +
+      `<div class="ds-acts"><button class="btn pri" data-web="${esc(p.n)} astrología historia">Buscar en la web</button>${saveBtn("z", id, p.n)}</div>`;
   } else {
     const c = A.casas.find(x => String(x.num) === k);
-    $("#dsT").textContent = "CASA ASTROLÓGICA";
-    h = `<div class="ds-hero"><div class="ds-img zimg">${roman(c.num)}</div><div class="ds-t"><div class="ds-tag">CASA ${esc(c.tipo.toUpperCase())}</div><h2>Casa ${roman(c.num)} · ${esc(c.lat)}</h2></div></div>` +
-      sec("SIGNIFICADO", `<p>${esc(c.sig)}</p>`) +
-      sec("TIPO", `<p>${c.tipo === "Angular" ? "Las casas angulares (I, IV, VII y X) son las más fuertes: sus cúspides son los cuatro ángulos de la carta." : c.tipo === "Sucedente" ? "Las casas sucedentes siguen a las angulares y tienen una fuerza intermedia." : "Las casas cadentes preceden a los ángulos y se consideraban las más débiles."}</p>`) +
+    $("#dsT").textContent = "Casa astrológica";
+    h = `<div class="ds-hero"><div class="ds-img zimg">${roman(c.num)}</div><div class="ds-t"><div class="ds-tag">Casa ${esc(c.tipo)}</div><h2>Casa ${roman(c.num)} · ${esc(c.lat)}</h2></div></div>` +
+      sec("Significado", `<p>${esc(c.sig)}</p>`) +
+      sec("Tipo", `<p>${c.tipo === "Angular" ? "Las casas angulares (I, IV, VII y X) son las más fuertes: sus cúspides son los cuatro ángulos de la carta." : c.tipo === "Sucedente" ? "Las casas sucedentes siguen a las angulares y tienen una fuerza intermedia." : "Las casas cadentes preceden a los ángulos y se consideraban las más débiles."}</p>`) +
       `<div class="ds-acts">${c.num > 1 ? `<button class="btn" data-go="z:h-${c.num - 1}">← Casa ${roman(c.num - 1)}</button>` : ""}${c.num < 12 ? `<button class="btn" data-go="z:h-${c.num + 1}">Casa ${roman(c.num + 1)} →</button>` : ""}${saveBtn("z", id, "Casa " + roman(c.num))}</div>`;
   }
   B.innerHTML = h;
@@ -1986,7 +1994,7 @@ const DESC = {
   obras:"Cine, literatura, arte, música y mazos con enlaces para verlos", biblio:"Todas las referencias académicas y primarias",
   recorridos:"Viajes narrados por el mapa", tirada:"Baraja y destapa las cartas", sigilos:"Los métodos de Agrippa y de Spare",
   natal:"Lo que la tradición asociaba a una fecha", prueba:"Rondas de diez preguntas sobre el atlas",
-  web:"Busca en Wikipedia y en archivos abiertos", cuaderno:"Tus fichas guardadas con notas", acerca:"Qué es ARCANUM y cómo se usa"
+  web:"Busca en Wikipedia y en archivos abiertos", cuaderno:"Tus fichas guardadas con notas", acerca:"Qué es Arcanum y cómo se usa"
 };
 const RAIL_MAIN = ["figuras", "lugares", "conexiones", "simbolos", "arbol", "tarot", "astrologia", "biblioteca", "obras", "recorridos", "cuaderno"];
 let IDXQ = "", IDXSEL = 0;
@@ -1998,7 +2006,7 @@ function closeIdx(){ $("#idx").hidden = true; }
 function renderIdx(){
   const q = norm(IDXQ.trim()), name = id => SECC.find(s => s && s[0] === id)?.[1] || id;
   const secs = GRUPOS.map(([g, ids]) => [g, ids.filter(id => !q || norm(name(id) + " " + (DESC[id] || "")).includes(q))]).filter(([, ids]) => ids.length);
-  const views = [["mapa", "MAPA", "El atlas geográfico de lugares y nacimientos"], ["red", "RED", "El grafo de vínculos entre figuras"], ["crono", "CRONOLOGÍA", "La historia de lo oculto, siglo a siglo"]].filter(v => !q || norm(v[1] + " " + v[2]).includes(q));
+  const views = [["mapa", "Mapa", "El atlas geográfico de lugares y nacimientos"], ["red", "Red", "El grafo de vínculos entre figuras"], ["crono", "Cronología", "La historia de lo oculto, siglo a siglo"]].filter(v => !q || norm(v[1] + " " + v[2]).includes(q));
   const items = q.length >= 2 ? findItems(IDXQ.trim()).slice(0, 12) : [];
   const card = (attr, icon, t, d) => `<button class="ix" ${attr}><span class="ix-i"><svg viewBox="0 0 24 24">${icon}</svg></span><span class="ix-t"><b>${esc(t)}</b><span>${esc(d)}</span></span></button>`;
   $("#idxB").innerHTML =
@@ -2017,7 +2025,7 @@ function idxGo(b){
   if (b.dataset.ik === "c") togglePanel("corrientes", true); else open(b.dataset.ik, b.dataset.iid, true);
 }
 function initIdx(){
-  document.getElementById("app").insertAdjacentHTML("beforeend", `<section class="sala idx" id="idx" hidden aria-label="Índice de ARCANUM">
+  document.getElementById("app").insertAdjacentHTML("beforeend", `<section class="sala idx" id="idx" hidden aria-label="Índice de Arcanum">
     <div class="sala-h"><h2>Índice</h2><p>Todas las secciones del atlas. Escribe para filtrar o para buscar figuras, lugares, cartas y obras.<span class="solo-pc"> Atajo: Ctrl + K.</span></p>
       <div class="fld idx-f"><input id="idxQ" type="search" placeholder="¿Qué buscas?" autocomplete="off" aria-label="Buscar en el índice"></div>
       <button class="x" id="idxX" aria-label="Cerrar el índice">✕</button></div>
@@ -2097,12 +2105,12 @@ function renderCielo(){
   const decSol = D.men.cartas.find(m => m.dec && m.dec[1] === S1.s.n && (m.num - 2) % 3 === Math.floor(S1.deg / 10));
   $("#panelB").innerHTML = `<p class="hint">Posiciones aproximadas calculadas en tu dispositivo para ${now.toLocaleString("es", {dateStyle:"long", timeStyle:"short"})}, en el zodiaco tropical. Precisión de alrededor de un grado: suficiente para el signo y la fase, no para un horóscopo.</p>
     <div class="sky">
-      <div class="sky-m">${moonSVG(c.el)}<div><span class="lb">LA LUNA</span><h3>${esc(fase(c.el))}</h3><p>Iluminada al ${Math.round(c.ilu * 100)} %. Está en ${M1.deg}° de <button class="cl" data-go="z:s-${M1.s.id}">${M1.s.g} ${esc(M1.s.n)}</button>.</p></div></div>
+      <div class="sky-m">${moonSVG(c.el)}<div><span class="lb">La Luna</span><h3>${esc(fase(c.el))}</h3><p>Iluminada al ${Math.round(c.ilu * 100)} %. Está en ${M1.deg}° de <button class="cl" data-go="z:s-${M1.s.id}">${M1.s.g} ${esc(M1.s.n)}</button>.</p></div></div>
       <dl class="zkv sky-k"><dt>Próxima luna llena</dt><dd>${esc(fmt(nf))}</dd><dt>Próxima luna nueva</dt><dd>${esc(fmt(nn))}</dd></dl>
     </div>
     <div class="cor"><span class="nat-sym">${svgSym(IDX.s.sol)}</span><div><h3>El Sol en ${esc(S1.s.n)}</h3>${`<dl>${[["Posición", `${S1.deg}° de <button class="cl" data-go="z:s-${S1.s.id}">${S1.s.g} ${esc(S1.s.n)}</button>`], ["Decanato", decSol ? `${esc(decSol.dec[0])} · <button class="cl" data-go="n:${decSol.id}">${esc(decSol.n)}</button>` : "—"], ["Elemento", esc(S1.s.el)], ["Arcano", aB(S1.s.arc)]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`}</div></div>
     <div class="cor"><span class="nat-sym">${svgSym(IDX.s[zid(pd)])}</span><div><h3>Hoy es ${DIAN[dow]}, día de ${esc(pd)}</h3><dl>${[["Metal", esc(P.metal)], ["Sefirá", P.sef ? `<button class="cl" data-go="f:${P.sef.toLowerCase()}">${esc(P.sef)}</button>` : "—"], ["Arcano", aB(P.arc)], ["Planeta", `<button class="cl" data-go="z:p-${P.id}">${P.g} ${esc(P.n)}</button>`]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></div></div>
-    <div class="grp"><span>EL SOL Y LA LUNA EN LA RUEDA</span></div><div class="zwrap">${skyWheel(c)}</div>
+    <div class="grp"><span>El Sol y la Luna en la rueda</span></div><div class="zwrap">${skyWheel(c)}</div>
     <p class="hint">La astrología no tiene respaldo científico; las fases de la Luna y la posición del Sol, en cambio, son astronomía. Fórmulas simplificadas del Astronomical Almanac.</p>`;
   $("#panelB").onclick = e => { const b = e.target.closest("[data-go]"); if (b){ const [k, id] = b.dataset.go.split(":"); open(k, id); } };
 }
@@ -2139,24 +2147,24 @@ function renderCorresp(){
   const symB = id => IDX.s[id] ? `<button class="csym" data-go="s:${id}" aria-label="${esc(IDX.s[id].n)}">${svgSym(IDX.s[id])}</button>` : "";
   const kv = rows => `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
   $("#panelB").innerHTML = `<p class="hint">Las correspondencias clásicas entre planetas, metales, días, sefirot, elementos y arcanos, según Agrippa y la Golden Dawn. Toca un símbolo o un arcano para abrir su ficha.</p>
-    <div class="grp"><span>LOS SIETE PLANETAS</span></div>` +
+    <div class="grp"><span>Los siete planetas</span></div>` +
     PLAN.map(([id, n, met, dia, sef, ang, col]) => `<div class="cor">${symB(id)}<div><h3>${n}</h3>${kv([["Metal", met], ["Día", dia], ["Sefirá", `<button class="cl" data-go="f:${sef.toLowerCase()}">${sef}</button>`], ["Arcángel", ang], ["Color", col], ["Arcano", arcB(arc(n))]])}</div></div>`).join("") +
-    `<div class="grp"><span>LOS CUATRO ELEMENTOS</span></div>` +
+    `<div class="grp"><span>Los cuatro elementos</span></div>` +
     ELEM.map(([id, n, q, pto, palo, ang, tetra, hum]) => `<div class="cor">${symB(id)}<div><h3>${n}</h3>${kv([["Cualidad", q], ["Punto", pto], ["Palo", palo], ["Arcángel", ang], ["Tetragrámaton", tetra], ["Humor", hum], ["Arcano", arcB(arc(n))]])}</div></div>`).join("") +
-    `<div class="grp"><span>EL ZODIACO</span></div><table class="ztab"><thead><tr><th>Signo</th><th>Elemento</th><th>Regente</th><th>Arcano</th></tr></thead><tbody>` +
+    `<div class="grp"><span>El zodiaco</span></div><table class="ztab"><thead><tr><th>Signo</th><th>Elemento</th><th>Regente</th><th>Arcano</th></tr></thead><tbody>` +
     ZOD.map(([n, el, reg]) => `<tr><td>${n}</td><td>${el}</td><td>${reg}</td><td>${arcB(arc(n))}</td></tr>`).join("") + `</tbody></table>
     <p class="hint">Regencias tradicionales, anteriores al descubrimiento de Urano, Neptuno y Plutón.</p>
-    <div class="grp"><span>FUENTES</span></div><ul class="refs pad">${D.fu.tema.corresp.map(refHTML).join("")}</ul>`;
+    <div class="grp"><span>Fuentes</span></div><ul class="refs pad">${D.fu.tema.corresp.map(refHTML).join("")}</ul>`;
   $("#panelB").onclick = e => { const b = e.target.closest("[data-go]"); if (b){ const [k, id] = b.dataset.go.split(":"); open(k, id); } };
 }
 
 function dsWeb(key, B){
   const [lang, ...rest] = key.split(":"), title = rest.join(":");
-  $("#dsT").textContent = "WIKIPEDIA · " + lang.toUpperCase();
+  $("#dsT").textContent = "Wikipedia · " + lang;
   const url = `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
-  B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg">W</div><div class="ds-t"><div class="ds-tag" style="--tc:var(--cy)">RESULTADO WEB</div><h2>${esc(title)}</h2></div></div>` +
-    sec("RESUMEN · EN VIVO", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
-    `<div class="ds-acts"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">ABRIR ARTÍCULO ↗</a><button class="btn" data-web="${esc(title)}">BUSCAR MÁS FUENTES</button>${saveBtn("w", key, title, url)}</div>`;
+  B.innerHTML = `<div class="ds-hero"><div class="ds-img" id="dsImg">W</div><div class="ds-t"><div class="ds-tag" style="--tc:var(--cy)">Resultado web</div><h2>${esc(title)}</h2></div></div>` +
+    sec("Resumen · en vivo", `<div class="ds-live" id="dsLive"><span class="spin"></span> Consultando…</div>`) +
+    `<div class="ds-acts"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">Abrir artículo ↗</a><button class="btn" data-web="${esc(title)}">Buscar más fuentes</button>${saveBtn("w", key, title, url)}</div>`;
   bindDs(B);
   wikiInto(title, "#dsLive", "#dsImg", null, lang);
 }
@@ -2186,7 +2194,7 @@ async function wikiInto(title, sel, imgSel, pid, lang = "es"){
   const j = await wikiSummary(title, lang);
   if (S.sel !== target || !$(sel)) return;
   if (!j || !j.extract){ box.innerHTML = `Sin resumen disponible. <a href="https://${lang}.wikipedia.org/w/index.php?search=${encodeURIComponent(title)}" target="_blank" rel="noopener">Buscar en Wikipedia ↗</a>`; return; }
-  box.innerHTML = `${esc(j.extract)}<a class="src" href="${esc(j.content_urls?.desktop?.page || "#")}" target="_blank" rel="noopener">WIKIPEDIA · ${esc(j.title)} ↗</a>`;
+  box.innerHTML = `${esc(j.extract)}<a class="src" href="${esc(j.content_urls?.desktop?.page || "#")}" target="_blank" rel="noopener">Wikipedia · ${esc(j.title)} ↗</a>`;
   const img = j.thumbnail?.source;
   if (img && $(imgSel)){ $(imgSel).style.backgroundImage = `url("${img}")`; $(imgSel).textContent = ""; if (pid && !THUMB[pid]) THUMB[pid] = img; }
 }
@@ -2274,7 +2282,7 @@ async function runWeb(){
 function renderWeb(){
   $("#panelB").innerHTML = `<div class="fld"><input id="wq" type="search" placeholder="Ej.: Crowley, alquimia, Golden Dawn…" value="${esc(WQ)}"></div>
     <div class="chips" id="wsrc">${Object.entries(SRC).map(([k, s]) => `<button class="${s.on ? "on" : ""}" data-s="${k}">${esc(s.n)}</button>`).join("")}</div>
-    <p class="hint">Consulta en vivo fuentes abiertas. Los resultados de Wikipedia se abren dentro de ARCANUM; el resto en una pestaña nueva.</p>
+    <p class="hint">Consulta en vivo fuentes abiertas. Los resultados de Wikipedia se abren dentro de Arcanum; el resto en una pestaña nueva.</p>
     <div id="wres" class="wres"></div>`;
   const inp = $("#wq");
   inp.onkeydown = e => { if (e.key === "Enter"){ WQ = inp.value; runWeb(); } };
@@ -2285,11 +2293,11 @@ function renderWeb(){
 }
 function renderWebRes(){
   const box = $("#wres"); if (!box) return;
-  if (!WQ){ box.innerHTML = `<div class="grp"><span>SUGERENCIAS</span></div><div class="chips">${["Hermetismo","Tabla de Esmeralda","Golden Dawn","Thelema","Nag Hammadi","Sefirot","Grimorio","Tarot de Marsella","Rosacruz","Teosofía"].map(s => `<button data-sug="${s}">${s}</button>`).join("")}</div>`;
+  if (!WQ){ box.innerHTML = `<div class="grp"><span>Sugerencias</span></div><div class="chips">${["Hermetismo","Tabla de Esmeralda","Golden Dawn","Thelema","Nag Hammadi","Sefirot","Grimorio","Tarot de Marsella","Rosacruz","Teosofía"].map(s => `<button data-sug="${s}">${s}</button>`).join("")}</div>`;
     box.querySelectorAll("[data-sug]").forEach(b => b.onclick = () => webSearch(b.dataset.sug)); return; }
   box.innerHTML = Object.entries(SRC).filter(([k, s]) => s.on && WRES[k]).map(([k, s]) => {
     const R = WRES[k];
-    const head = `<div class="wsrc">${esc(s.n.toUpperCase())}<span>${R.loading ? '<span class="spin"></span>' : R.e ? "" : (R.r.length + " RESULTADOS")}</span></div>`;
+    const head = `<div class="wsrc">${esc(s.n)}<span>${R.loading ? '<span class="spin"></span>' : R.e ? "" : (R.r.length + " Resultados")}</span></div>`;
     if (R.loading) return head;
     if (R.e) return head + `<p class="hint err">No disponible: ${esc(R.e)}</p>`;
     if (!R.r.length) return head + `<p class="hint">Sin resultados.</p>`;
@@ -2306,11 +2314,11 @@ function nbToggle(o){
   if (i >= 0) S.nb.splice(i, 1); else S.nb.unshift({...o, note:"", ts:Date.now()});
   nbSave(); if (S.panel === "cuaderno") renderNb();
 }
-const KN = {p:"FIGURA", l:"LUGAR", s:"SÍMBOLO", t:"TEORÍA", c:"CORRIENTE", w:"WEB", a:"ARCANO", x:"TEXTO", f:"SEFIRÁ", r:"CONEXIÓN", m:"COMPARACIÓN", o:"OBRA", n:"ARCANO MENOR", z:"ASTROLOGÍA"};
+const KN = {p:"Figura", l:"Lugar", s:"Símbolo", t:"Teoría", c:"Corriente", w:"Web", a:"Arcano", x:"Texto", f:"Sefirá", r:"Conexión", m:"Comparación", o:"Obra", n:"Arcano menor", z:"Astrología"};
 function renderNb(){
   const B = $("#panelB");
   B.innerHTML = `<p class="hint">Guarda figuras, lugares, símbolos, teorías, arcanos, textos y resultados web, y añade tus notas. Se conserva en este navegador.</p>
-    <div class="chips"><button id="nbExp">EXPORTAR MARKDOWN</button>${S.nb.length ? '<button id="nbClr">VACIAR</button>' : ""}</div>` +
+    <div class="chips"><button id="nbExp">Exportar markdown</button>${S.nb.length ? '<button id="nbClr">Vaciar</button>' : ""}</div>` +
     (S.nb.length ? S.nb.map((n, i) => `<div class="nb"><div class="h"><i>${KN[n.k]}</i><b data-i="${i}">${esc(n.t)}</b><button class="x" data-del="${i}" aria-label="Quitar">✕</button></div><textarea data-note="${i}" placeholder="Notas…">${esc(n.note)}</textarea></div>`).join("")
       : `<p class="hint" style="padding-top:20px">El cuaderno está vacío. Usa «Guardar en cuaderno» en cualquier ficha.</p>`);
   B.onclick = e => {
@@ -2324,7 +2332,7 @@ function renderNb(){
 }
 function exportNb(){
   const base = location.origin + location.pathname;
-  const md = `# Cuaderno ARCANUM\n\n_Exportado el ${new Date().toLocaleString("es")}_\n\n` + S.nb.map(n => {
+  const md = `# Cuaderno Arcanum\n\n_Exportado el ${new Date().toLocaleString("es")}_\n\n` + S.nb.map(n => {
     const url = n.k === "w" ? n.u : n.k === "r" ? base : n.k === "m" ? `${base}#c=${n.id.replace("|", ",")}` : `${base}#${n.k}=${n.id}`;
     const fs = refsFor(n.k, n.id).map(k => "- " + citeTxt(D.fu.refs[k])).join("\n");
     return `## ${n.t}\n\n*${KN[n.k]}* · [enlace](${url})\n\n${n.note || ""}\n${fs ? "\n**Fuentes**\n\n" + fs + "\n" : ""}`;
@@ -2347,7 +2355,7 @@ function closeSala(){ $("#sala").hidden = true; }
 
 /* ═══════════════ CRONOLOGÍA ═══════════════ */
 function renderCrono(){
-  const eras = [[-9999, "ANTIGÜEDAD"], [500, "EDAD MEDIA"], [1400, "RENACIMIENTO"], [1650, "SIGLOS XVII – XVIII"], [1800, "SIGLO XIX"], [1900, "SIGLOS XX – XXI"]];
+  const eras = [[-9999, "Antigüedad"], [500, "Edad media"], [1400, "Renacimiento"], [1650, "Siglos XVII – XVIII"], [1800, "Siglo XIX"], [1900, "Siglos XX – XXI"]];
   let ei = -1, h = "";
   for (const e of D.cro){
     while (ei + 1 < eras.length && e[0] >= eras[ei + 1][0]){ ei++; h += `<div class="era-h">${eras[ei][1]}</div>`; }
@@ -2355,7 +2363,7 @@ function renderCrono(){
     h += `<div class="ev"><div class="yr${e[0] < 0 ? " bc" : ""}">${e[0] < 0 ? -e[0] + "<small style='font-size:12px'> a.C.</small>" : e[0]}</div><div class="bd"><p>${esc(e[1])}</p>
       ${ps.length || l ? `<div class="chips">${ps.map(p => `<button data-go="p:${p.id}"><i style="background:${IDX.c[p.corr[0]].c}"></i>${esc(p.n)}</button>`).join("")}${l ? `<button data-go="l:${l.id}"><i style="background:${D.lug.cats[l.cat].c};border-radius:0;transform:rotate(45deg)"></i>${esc(l.n)}</button>` : ""}</div>` : ""}</div></div>`;
   }
-  h += `<div class="era-h">FUENTES</div><div class="crf"><p class="fnote">Cada hito remite a las fichas de sus figuras y lugares, donde están sus fuentes específicas. Obras de referencia generales:</p><ul class="refs">${D.fu.tema.cronologia.map(refHTML).join("")}</ul></div>`;
+  h += `<div class="era-h">Fuentes</div><div class="crf"><p class="fnote">Cada hito remite a las fichas de sus figuras y lugares, donde están sus fuentes específicas. Obras de referencia generales:</p><ul class="refs">${D.fu.tema.cronologia.map(refHTML).join("")}</ul></div>`;
   $("#cronoIn").innerHTML = h;
 }
 
@@ -2363,19 +2371,19 @@ function renderCrono(){
 let gsel = 0, gitems = [];
 function findItems(q){
   const n = norm(q), out = [];
-  D.per.forEach(p => { if (norm(p.n + " " + (p.wiki || "")).includes(n)) out.push({k:"p", id:p.id, t:p.n, c:"FIGURA", s:p.a}); });
-  D.lug.l.forEach(l => { if (norm(l.n + " " + l.pais).includes(n)) out.push({k:"l", id:l.id, t:l.n, c:"LUGAR", s:l.pais}); });
-  D.sim.forEach(s => { if (norm(s.n).includes(n)) out.push({k:"s", id:s.id, t:s.n, c:"SÍMBOLO", s:""}); });
-  D.teo.t.forEach(t => { if (norm(t.n).includes(n)) out.push({k:"t", id:t.id, t:t.n, c:"TEORÍA", s:""}); });
-  D.cor.forEach(c => { if (norm(c.n).includes(n)) out.push({k:"c", id:c.id, t:c.n, c:"CORRIENTE", s:c.era}); });
-  D.sef.forEach(f => { if (norm(f.k + " " + f.n + " " + f.esf).includes(n)) out.push({k:"f", id:f.id, t:f.k + " · " + f.n, c:"SEFIRÁ", s:f.esf}); });
-  D.tar.forEach(a => { if (norm(a.n + " " + a.letra + " " + a.atr).includes(n)) out.push({k:"a", id:a.id, t:a.n, c:"ARCANO", s:a.r}); });
-  D.men.cartas.forEach(m => { if (norm(m.n + " " + m.gd + " " + m.en).includes(n)) out.push({k:"n", id:m.id, t:m.n, c:"ARCANO MENOR", s:m.atr}); });
-  D.astro.signos.forEach(z => { if (norm(z.n).includes(n)) out.push({k:"z", id:"s-" + z.id, t:z.g + " " + z.n, c:"SIGNO", s:z.fechas}); });
-  D.astro.planetas.forEach(z => { if (norm(z.n).includes(n)) out.push({k:"z", id:"p-" + z.id, t:z.g + " " + z.n, c:"PLANETA", s:z.clave}); });
-  D.tex.forEach(x => { if (norm(x.n + " " + x.au).includes(n)) out.push({k:"x", id:x.id, t:x.n, c:"TEXTO", s:x.f}); });
-  D.obr.forEach(o => { if (norm(o.n + " " + (o.ori || "") + " " + o.au).includes(n)) out.push({k:"o", id:o.id, t:o.n, c:OT[o.t].n.toUpperCase(), s:o.y + " · " + o.au}); });
-  if (out.length < 6) D.per.forEach(p => { if (!out.some(o => o.id === p.id) && norm(p.res + " " + p.cree.join(" ") + " " + p.obras.join(" ")).includes(n)) out.push({k:"p", id:p.id, t:p.n, c:"MENCIÓN", s:p.a}); });
+  D.per.forEach(p => { if (norm(p.n + " " + (p.wiki || "")).includes(n)) out.push({k:"p", id:p.id, t:p.n, c:"Figura", s:p.a}); });
+  D.lug.l.forEach(l => { if (norm(l.n + " " + l.pais).includes(n)) out.push({k:"l", id:l.id, t:l.n, c:"Lugar", s:l.pais}); });
+  D.sim.forEach(s => { if (norm(s.n).includes(n)) out.push({k:"s", id:s.id, t:s.n, c:"Símbolo", s:""}); });
+  D.teo.t.forEach(t => { if (norm(t.n).includes(n)) out.push({k:"t", id:t.id, t:t.n, c:"Teoría", s:""}); });
+  D.cor.forEach(c => { if (norm(c.n).includes(n)) out.push({k:"c", id:c.id, t:c.n, c:"Corriente", s:c.era}); });
+  D.sef.forEach(f => { if (norm(f.k + " " + f.n + " " + f.esf).includes(n)) out.push({k:"f", id:f.id, t:f.k + " · " + f.n, c:"Sefirá", s:f.esf}); });
+  D.tar.forEach(a => { if (norm(a.n + " " + a.letra + " " + a.atr).includes(n)) out.push({k:"a", id:a.id, t:a.n, c:"Arcano", s:a.r}); });
+  D.men.cartas.forEach(m => { if (norm(m.n + " " + m.gd + " " + m.en).includes(n)) out.push({k:"n", id:m.id, t:m.n, c:"Arcano menor", s:m.atr}); });
+  D.astro.signos.forEach(z => { if (norm(z.n).includes(n)) out.push({k:"z", id:"s-" + z.id, t:z.g + " " + z.n, c:"Signo", s:z.fechas}); });
+  D.astro.planetas.forEach(z => { if (norm(z.n).includes(n)) out.push({k:"z", id:"p-" + z.id, t:z.g + " " + z.n, c:"Planeta", s:z.clave}); });
+  D.tex.forEach(x => { if (norm(x.n + " " + x.au).includes(n)) out.push({k:"x", id:x.id, t:x.n, c:"Texto", s:x.f}); });
+  D.obr.forEach(o => { if (norm(o.n + " " + (o.ori || "") + " " + o.au).includes(n)) out.push({k:"o", id:o.id, t:o.n, c:OT[o.t].n, s:o.y + " · " + o.au}); });
+  if (out.length < 6) D.per.forEach(p => { if (!out.some(o => o.id === p.id) && norm(p.res + " " + p.cree.join(" ") + " " + p.obras.join(" ")).includes(n)) out.push({k:"p", id:p.id, t:p.n, c:"Mención", s:p.a}); });
   return out;
 }
 function gsearch(q){
@@ -2385,7 +2393,7 @@ function gsearch(q){
   gitems = out.slice(0, 10); gitems.push({k:"web", t:q});
   gsel = 0;
   box.innerHTML = gitems.map((o, i) => o.k === "web"
-    ? `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i class="web">WEB</i><b>Buscar «${esc(o.t)}» en la web en tiempo real →</b></button>`
+    ? `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i class="web">Web</i><b>Buscar «${esc(o.t)}» en la web en tiempo real →</b></button>`
     : `<button data-i="${i}" class="${i === gsel ? "sel" : ""}"><i>${o.c}</i><b>${esc(o.t)}</b><span style="color:var(--txt-faint);font-size:12px">${esc(o.s)}</span></button>`).join("");
   box.hidden = false;
 }
@@ -2414,7 +2422,7 @@ function bindUI(){
       if (b.dataset.fly2){ closeCmp(); setView("mapa"); const d = km(A.lg, B.lg); flyTo((A.lg.lon + B.lg.lon) / 2, (A.lg.lat + B.lg.lat) / 2, d < 400 ? 9 : d < 1500 ? 5 : d < 5000 ? 2.6 : 1.3); S.sel = {k:"p", id:A.id}; dirty = true; }
       if (b.dataset.ruta){ S.ra = A.id; S.rb = B.id; closeCmp(); togglePanel("conexiones", true); }
       if (b.dataset.web){ closeCmp(); webSearch(b.dataset.web); }
-      if (b.id === "cmpNb"){ nbToggle({k:"m", id:A.id + "|" + B.id, t:A.n + " ↔ " + B.n}); b.textContent = inNb("m", A.id + "|" + B.id) ? "✓ EN EL CUADERNO" : "GUARDAR EN CUADERNO"; }
+      if (b.id === "cmpNb"){ nbToggle({k:"m", id:A.id + "|" + B.id, t:A.n + " ↔ " + B.n}); b.textContent = inNb("m", A.id + "|" + B.id) ? "✓ En el cuaderno" : "Guardar en cuaderno"; }
     };
   }
   if ($("#arbolV")){
@@ -2640,7 +2648,7 @@ function renderCarta(){
   $("#panelB").innerHTML = `<p class="hint">Calcula las posiciones del Sol, la Luna y los planetas en el momento de un nacimiento, y el ascendente si conoces la hora y el lugar. Cálculo astronómico en tu dispositivo (precisión de alrededor de un grado); los datos no salen de él. La interpretación astrológica es un sistema simbólico sin respaldo científico.</p>
     <div class="fld cn-f"><div><label class="lb" for="cnF">Fecha</label><input id="cnF" type="date" min="1800-01-01" max="2050-12-31" value="${esc(CN.f)}"></div>
       <div><label class="lb" for="cnH">Hora local</label><input id="cnH" type="time" value="${esc(CN.h)}"${CN.hu ? "" : " disabled"}></div></div>
-    <div class="fld cn-f"><div><label class="lb" for="cnC">Lugar</label>${ciudadSel("cnC", c)}</div><div><span class="lb">&nbsp;</span><button class="btn" id="cnGeo">MI UBICACIÓN</button></div></div>
+    <div class="fld cn-f"><div><label class="lb" for="cnC">Lugar</label>${ciudadSel("cnC", c)}</div><div><span class="lb">&nbsp;</span><button class="btn" id="cnGeo">Mi ubicación</button></div></div>
     <div class="chips"><button class="${CN.hu ? "" : "on"}" id="cnNoH">No sé la hora</button></div>
     <div id="cnR"></div>`;
   const B = $("#panelB"), save = () => { localStorage.setItem("arcanum.carta", JSON.stringify(CN)); cartaOut(); };
@@ -2663,14 +2671,14 @@ function cartaOut(){
   const zb = lon => { const s = signOf(lon).s; return `<button class="cl" data-go="z:s-${s.id}">${s.g} ${esc(s.n)}</button>`; };
   const rows = ORDEN_P.map(k => `<tr class="vz-r"><td><button class="cl" data-go="z:p-${k}">${PG[k]} ${PN[k]}</button></td><td>${Math.floor(P[k] % 30)}° ${String(Math.floor((P[k] % 1) * 60)).padStart(2, "0")}′ ${zb(P[k])}${P.retro.includes(k) ? ' <i class="rx" title="Retrógrado">℞</i>' : ""}</td><td>${ang ? "Casa " + casa(P[k]) : ""}</td></tr>`).join("");
   const S1 = signOf(P.sol).s, L1 = signOf(P.luna).s, A1 = ang && signOf(ang.asc).s;
-  R.innerHTML = `<div class="nat-hero vz-r"><span class="lb">LA TRÍADA</span><h3>☉ ${esc(S1.n)} · ☽ ${esc(L1.n)}${A1 ? ` · ASC ${esc(A1.n)}` : ""}</h3>
+  R.innerHTML = `<div class="nat-hero vz-r"><span class="lb">La tríada</span><h3>☉ ${esc(S1.n)} · ☽ ${esc(L1.n)}${A1 ? ` · ASC ${esc(A1.n)}` : ""}</h3>
       <p>Sol en ${esc(S1.n)}, signo de ${esc(S1.el.toLowerCase())}; Luna en ${esc(L1.n)}${A1 ? `; ascendente en ${esc(A1.n)} y medio cielo en ${esc(signOf(ang.mc).s.n)}` : ""}.${CN.hu ? "" : " Sin hora, la Luna puede haber estado en el signo vecino (se mueve unos 13° al día) y no se calculan ascendente ni casas."}</p></div>
     <div class="zwrap">${cartaSVG(P, ang, asp)}</div>
     <table class="cn-t"><thead><tr><th>Astro</th><th>Posición</th><th>${ang ? "Casa" : ""}</th></tr></thead><tbody>${rows}
       ${ang ? `<tr class="vz-r"><td>Ascendente</td><td>${Math.floor(ang.asc % 30)}° ${zb(ang.asc)}</td><td></td></tr><tr class="vz-r"><td>Medio cielo</td><td>${Math.floor(ang.mc % 30)}° ${zb(ang.mc)}</td><td></td></tr>` : ""}</tbody></table>
-    <div class="grp"><span>ASPECTOS PRINCIPALES · ${asp.length}</span></div>
+    <div class="grp"><span>Aspectos principales · ${asp.length}</span></div>
     <div class="pad2">${asp.slice(0, 14).map(a => `<div class="link vz-r"><span class="k" style="background:${a.t[4]}"></span><b>${PG[a.a]} ${PN[a.a]} ${a.t[2]} ${PG[a.b]} ${PN[a.b]}</b><i>${a.t[1].toLowerCase()} · orbe ${a.orb.toFixed(1)}°</i></div>`).join("") || '<p class="hint">Sin aspectos mayores dentro del orbe.</p>'}</div>
-    <div class="ds-acts tir-acts"><button class="btn pri vzbtn" data-voz="natal">${IC_VOZ}<span>ESCUCHAR</span></button></div>
+    <div class="ds-acts tir-acts"><button class="btn pri vzbtn" data-voz="natal">${IC_VOZ}<span>Escuchar</span></button></div>
     <p class="hint">Casas por signo entero, el sistema más antiguo (astrología helenística). Zodiaco tropical. Hora convertida con la base de husos horarios de tu navegador, que incluye los cambios históricos. Elementos orbitales del JPL (Standish), válidos de 1800 a 2050. ℞ indica movimiento retrógrado aparente.</p>`;
   vozUI();
 }
@@ -2702,12 +2710,12 @@ function renderHoras(){
   if (!H){ $("#panelB").innerHTML = `<p class="hint">En ${esc(c.n)} hoy no hay orto u ocaso (latitud polar); las horas planetarias no se pueden calcular.</p>`; return; }
   const cur = H.hs.find(h => now >= h.a && now < h.b) || H.hs[0], P = zP(PN[cur.p]), left = Math.round((cur.b - now) / 60000);
   $("#panelB").innerHTML = `<p class="hint">Sistema de los grimorios (Clavícula de Salomón, Heptameron, Agrippa): el día, del orto al ocaso, y la noche se dividen cada uno en doce horas «desiguales», que se alargan o se acortan según la estación. Cada hora la rige un planeta en el orden caldeo, empezando por el regente del día.</p>
-    <div class="fld cn-f"><div><label class="lb" for="hrC">Lugar</label>${ciudadSel("hrC", c)}</div><div><span class="lb">&nbsp;</span><button class="btn" id="hrGeo">MI UBICACIÓN</button></div></div>
-    <div class="hr-now"><span class="hr-g">${PG[cur.p]}</span><div><span class="lb">AHORA · HORA ${cur.noche ? "NOCTURNA" : "DIURNA"} ${(cur.i % 12) + 1}</span><h3>Hora de ${esc(PN[cur.p])}</h3>
+    <div class="fld cn-f"><div><label class="lb" for="hrC">Lugar</label>${ciudadSel("hrC", c)}</div><div><span class="lb">&nbsp;</span><button class="btn" id="hrGeo">Mi ubicación</button></div></div>
+    <div class="hr-now"><span class="hr-g">${PG[cur.p]}</span><div><span class="lb">Ahora · hora ${cur.noche ? "nocturna" : "diurna"} ${(cur.i % 12) + 1}</span><h3>Hora de ${esc(PN[cur.p])}</h3>
       <p>De ${hhmm(cur.a, c.tz)} a ${hhmm(cur.b, c.tz)} · quedan ${left} min. Según la tradición, propicia para ${USOS[cur.p]}.</p>
       <p class="sub2">Día de <button class="cl" data-go="z:p-${DIA_P[H.dow]}">${PG[DIA_P[H.dow]]} ${PN[DIA_P[H.dow]]}</button> · metal: ${esc(P.metal)} · <button class="cl" data-go="z:p-${cur.p}">ficha del planeta</button></p></div></div>
     <dl class="zkv sky-k"><dt>Orto</dt><dd>${hhmm(H.oo.orto, c.tz)}</dd><dt>Ocaso</dt><dd>${hhmm(H.oo.ocaso, c.tz)}</dd><dt>Hora diurna</dt><dd>${Math.round(H.dl / 60000)} min</dd><dt>Hora nocturna</dt><dd>${Math.round(H.nl / 60000)} min</dd></dl>
-    <div class="grp"><span>LAS 24 HORAS</span></div>
+    <div class="grp"><span>Las 24 horas</span></div>
     <div class="hr-l">${H.hs.map(h => `<div class="hr-r${h === cur ? " now" : ""}${h.noche ? " n" : ""}"><b>${h.noche ? "☾" : "☼"} ${(h.i % 12) + 1}</b><span>${hhmm(h.a, c.tz)} – ${hhmm(h.b, c.tz)}</span><i>${PG[h.p]} ${PN[h.p]}</i></div>`).join("")}</div>
     <p class="hint">Horas en la zona horaria de ${esc(c.n)}. Orto y ocaso calculados para el borde superior del Sol con refracción estándar.</p>`;
   $("#hrC").onchange = e => { const v = ciudadDe(e.target.value); if (v){ localStorage.setItem(cityKey, JSON.stringify(v)); renderHoras(); } };
@@ -2767,8 +2775,8 @@ function renderCalendario(){
   $("#panelB").innerHTML = `<p class="hint">Fases de la Luna, cambios de signo del Sol, retrogradaciones de Mercurio, posibles eclipses y las fiestas de la «rueda del año» neopagana, calculados para la zona horaria de ${esc(c.n)}.</p>
     <div class="cal-h"><button class="btn" data-mv="-1" aria-label="Mes anterior">‹</button><h3>${esc(mes)}</h3><button class="btn" data-mv="1" aria-label="Mes siguiente">›</button></div>
     <div class="cal-g">${["L", "M", "X", "J", "V", "S", "D"].map(d => `<div class="cal-w">${d}</div>`).join("")}${cells}</div>
-    <div class="grp"><span>ACONTECIMIENTOS DEL MES</span></div><div class="pad2" id="calL">${list || '<p class="hint">Sin acontecimientos.</p>'}</div>
-    <div class="ds-acts tir-acts"><button class="btn" data-hoy="1">VOLVER A HOY</button></div>
+    <div class="grp"><span>Acontecimientos del mes</span></div><div class="pad2" id="calL">${list || '<p class="hint">Sin acontecimientos.</p>'}</div>
+    <div class="ds-acts tir-acts"><button class="btn" data-hoy="1">Volver a hoy</button></div>
     <p class="hint">Los eclipses se marcan como «posibles» cuando la luna nueva o llena cae cerca de un nodo lunar; confírmalos en un almanaque. La rueda del año (Samhain, Yule, Imbolc, Ostara, Beltane, Litha, Lughnasadh, Mabon) la fijaron Gerald Gardner y Ross Nichols a mediados del siglo XX a partir de fiestas célticas y germánicas.</p>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-mv],[data-hoy],[data-d],[data-go]"); if (!b) return;
@@ -2816,7 +2824,7 @@ function arbolStop(){ clearTimeout(ARB.timer); ARB.timer = null; $("#rayoL")?.re
 function arbolChips(){
   const F = $("#arbolF"); if (!F) return;
   F.querySelectorAll("[data-anim]").forEach(b => b.remove());
-  F.insertAdjacentHTML("beforeend", `<span class="ch-sep"></span><button data-anim="rayo" class="${ARB.mode === "rayo" ? "on" : ""}">${ARB.mode === "rayo" ? "■ DETENER" : "↯ EL RAYO"}</button><button data-anim="serp" class="${ARB.mode === "serp" ? "on" : ""}">${ARB.mode === "serp" ? "■ DETENER" : "∿ LA SERPIENTE"}</button>`);
+  F.insertAdjacentHTML("beforeend", `<span class="ch-sep"></span><button data-anim="rayo" class="${ARB.mode === "rayo" ? "on" : ""}">${ARB.mode === "rayo" ? "■ Detener" : "↯ El rayo"}</button><button data-anim="serp" class="${ARB.mode === "serp" ? "on" : ""}">${ARB.mode === "serp" ? "■ Detener" : "∿ La serpiente"}</button>`);
 }
 
 /* ═══════════════ GEOMANCIA ═══════════════ */
@@ -2869,9 +2877,9 @@ function renderGeomancia(){
       <div class="geo-r j">${cell(GS.J, "Juez", "J")}</div>
     </div>
     ${sel}
-    <div class="nat-hero"><span class="lb">EL JUEZ</span><h3>${esc(g[1])} · ${esc(g[2])}</h3><p>${esc(g[4])}. El juez resume la respuesta; los testigos muestran de dónde viene (derecho) y adónde va (izquierdo). Reconciliador (juez + primera madre): ${esc(GEOK[GS.RC][1])}.</p></div>
-    <div class="ds-acts tir-acts"><button class="btn pri" data-gre="1">TRAZAR DE NUEVO</button></div>
-    <div class="grp"><span>LAS 16 FIGURAS</span></div>
+    <div class="nat-hero"><span class="lb">El juez</span><h3>${esc(g[1])} · ${esc(g[2])}</h3><p>${esc(g[4])}. El juez resume la respuesta; los testigos muestran de dónde viene (derecho) y adónde va (izquierdo). Reconciliador (juez + primera madre): ${esc(GEOK[GS.RC][1])}.</p></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" data-gre="1">Trazar de nuevo</button></div>
+    <div class="grp"><span>Las 16 figuras</span></div>
     <div class="geo-all">${GEO.map(g => `<div class="geo-f">${geoFig(g[0])}<b>${esc(g[1])}</b><i>${esc(g[2])}${g[3] !== "nodo" ? " · " + PG[g[3]] : ""}</i></div>`).join("")}</div>
     <p class="hint">Atribuciones planetarias según Agrippa y la Golden Dawn. Como el resto de la adivinación, no tiene respaldo científico; se presenta como sistema histórico. Lectura recomendada: Stephen Skinner, Geomancy in Theory and Practice (2011).</p>`;
   $("#panelB").onclick = e => {
@@ -2913,8 +2921,8 @@ function renderGematria(){
     const letters = GEM.sys === "lat" ? [...norm(GEM.t).replace(/[^a-z]/g, "")].map(c => [c.toUpperCase(), c.charCodeAt(0) - 96]) : [...(GEM.sys === "grk" ? norm(GEM.t) : GEM.t)].filter(c => sist[c]).map(c => [c, sist[c]]);
     const eq = all.filter(x => x.v === v && x.w !== GEM.t);
     $("#gemR").innerHTML = `<div class="gem-v"><b>${v}</b><span>${letters.map(([c, n]) => `<i><em>${c}</em>${n}</i>`).join("+")}</span></div>
-      ${v ? `<div class="grp"><span>CON EL MISMO VALOR · ${eq.length}</span></div><div class="pad2">${eq.map(x => `<div class="link"><b dir="auto">${esc(x.w)}</b><span>${esc(x.n)}</span><i>${x.go ? `<button class="cl" data-go="${x.go}">ficha</button>` : esc(x.d || "")}</i></div>`).join("") || '<p class="hint">Ninguna palabra del atlas suma lo mismo.</p>'}</div>` : ""}
-      <div class="grp"><span>EQUIVALENCIAS CLÁSICAS</span></div><div class="pad2">${GEMS.filter(g => g[0] === GEM.sys).map(g => `<button class="link" data-w="${esc(g[1])}"><b dir="auto">${esc(g[1])} = ${gemVal(g[1], g[0])}</b><i>${esc(g[2])}</i></button>`).join("") || '<p class="hint">El sistema latino simple es moderno; sirve para jugar con palabras en español o inglés.</p>'}</div>
+      ${v ? `<div class="grp"><span>Con el mismo valor · ${eq.length}</span></div><div class="pad2">${eq.map(x => `<div class="link"><b dir="auto">${esc(x.w)}</b><span>${esc(x.n)}</span><i>${x.go ? `<button class="cl" data-go="${x.go}">ficha</button>` : esc(x.d || "")}</i></div>`).join("") || '<p class="hint">Ninguna palabra del atlas suma lo mismo.</p>'}</div>` : ""}
+      <div class="grp"><span>Equivalencias clásicas</span></div><div class="pad2">${GEMS.filter(g => g[0] === GEM.sys).map(g => `<button class="link" data-w="${esc(g[1])}"><b dir="auto">${esc(g[1])} = ${gemVal(g[1], g[0])}</b><i>${esc(g[2])}</i></button>`).join("") || '<p class="hint">El sistema latino simple es moderno; sirve para jugar con palabras en español o inglés.</p>'}</div>
       <p class="hint">Valores estándar (mispar hechrechi en hebreo, con las letras finales al mismo valor que las normales). En griego se ignoran tildes y espíritus.</p>`;
   };
   $("#gemQ").oninput = e => { GEM.t = e.target.value; out(); };
@@ -2955,15 +2963,15 @@ function renderDiario(){
   const pn = {Mayores:"Arcanos mayores", bastos:"Bastos", copas:"Copas", espadas:"Espadas", oros:"Oros"};
   $("#panelB").innerHTML = `<p class="hint">Guarda tus tiradas desde la sección «Tirada de tarot» con el botón «Guardar en el diario», añade notas y observa qué cartas se repiten. Se conserva solo en este navegador.</p>
     ${DIA.length ? `<div class="dia-st"><div><b>${DIA.length}</b><span>tiradas</span></div><div><b>${tot}</b><span>cartas</span></div><div><b>${tot ? Math.round(inv / tot * 100) : 0} %</b><span>invertidas</span></div></div>
-      <div class="grp"><span>LAS QUE MÁS SALEN</span></div><div class="pad2">${top.map(([id, n]) => { const c = cardOf(id); return c ? `<button class="link" data-go="${IDX.a[id] ? "a" : "n"}:${id}"><b>${esc(c.n)}</b><i>${n} ${n === 1 ? "vez" : "veces"}</i></button>` : ""; }).join("")}</div>
-      <div class="grp"><span>REPARTO</span></div><div class="dia-bars">${Object.entries(palos).map(([k, n]) => `<div><span>${pn[k]}</span><i style="width:${tot ? n / tot * 100 : 0}%"></i><b>${n}</b></div>`).join("")}</div>
+      <div class="grp"><span>Las que más salen</span></div><div class="pad2">${top.map(([id, n]) => { const c = cardOf(id); return c ? `<button class="link" data-go="${IDX.a[id] ? "a" : "n"}:${id}"><b>${esc(c.n)}</b><i>${n} ${n === 1 ? "vez" : "veces"}</i></button>` : ""; }).join("")}</div>
+      <div class="grp"><span>Reparto</span></div><div class="dia-bars">${Object.entries(palos).map(([k, n]) => `<div><span>${pn[k]}</span><i style="width:${tot ? n / tot * 100 : 0}%"></i><b>${n}</b></div>`).join("")}</div>
       <p class="hint">Con pocas tiradas, las repeticiones son puro azar: en 22 cartas, que una salga dos veces en diez tiradas es lo esperable.</p>
-      <div class="grp"><span>TUS TIRADAS</span></div>
+      <div class="grp"><span>Tus tiradas</span></div>
       ${DIA.map((e, i) => `<div class="nb dia-e"><div class="h"><i>${new Date(e.ts).toLocaleString("es", {dateStyle:"medium", timeStyle:"short"})}</i><b>${esc(TIRADAS[e.t]?.n || e.t)}</b><button class="x" data-del="${i}" aria-label="Borrar la tirada">✕</button></div>
         <div class="dia-c">${e.cards.map(c => { const k = cardOf(c.id); return k ? `<button class="cl" data-go="${IDX.a[c.id] ? "a" : "n"}:${c.id}">${esc(c.pos)}: ${esc(k.n)}${c.inv ? " (inv.)" : ""}</button>` : ""; }).join("")}</div>
         <textarea data-note="${i}" placeholder="¿Qué te sugirió?">${esc(e.note)}</textarea></div>`).join("")}
-      <div class="chips"><button id="diaExp">EXPORTAR MARKDOWN</button><button id="diaClr">VACIAR EL DIARIO</button></div>`
-    : `<div class="ds-acts tir-acts"><button class="btn pri" data-tir="1">HACER UNA TIRADA</button></div><p class="hint">Aún no hay tiradas guardadas.</p>`}`;
+      <div class="chips"><button id="diaExp">Exportar markdown</button><button id="diaClr">Vaciar el diario</button></div>`
+    : `<div class="ds-acts tir-acts"><button class="btn pri" data-tir="1">Hacer una tirada</button></div><p class="hint">Aún no hay tiradas guardadas.</p>`}`;
   const B = $("#panelB");
   B.onclick = e => {
     const b = e.target.closest("[data-go],[data-del],[data-tir],#diaExp,#diaClr"); if (!b) return;
@@ -2972,7 +2980,7 @@ function renderDiario(){
     if (b.dataset.del){ if (confirm("¿Borrar esta tirada del diario?")){ DIA.splice(+b.dataset.del, 1); diaSave(); renderDiario(); } return; }
     if (b.id === "diaClr"){ if (confirm("¿Vaciar el diario? Se borrarán todas las tiradas y notas.")){ DIA.length = 0; diaSave(); renderDiario(); } return; }
     if (b.id === "diaExp"){
-      const md = "# Diario de tiradas · ARCANUM\n\n" + DIA.map(e => `## ${new Date(e.ts).toLocaleString("es")} · ${TIRADAS[e.t]?.n || e.t}\n\n${e.cards.map(c => `- ${c.pos}: ${cardOf(c.id)?.n || c.id}${c.inv ? " (invertida)" : ""}`).join("\n")}\n\n${e.note || ""}\n`).join("\n");
+      const md = "# Diario de tiradas · Arcanum\n\n" + DIA.map(e => `## ${new Date(e.ts).toLocaleString("es")} · ${TIRADAS[e.t]?.n || e.t}\n\n${e.cards.map(c => `- ${c.pos}: ${cardOf(c.id)?.n || c.id}${c.inv ? " (invertida)" : ""}`).join("\n")}\n\n${e.note || ""}\n`).join("\n");
       descargar(new Blob([md], {type:"text/markdown"}), "diario-tiradas-arcanum.md");
     }
   };
@@ -2998,13 +3006,13 @@ function mazoImgs(id){
     return [
       {d:"Visconti-Sforza", y:"h. 1450", f:VIS_N[id] ? `Visconti-sforza-${VIS_N[id]}.jpg` : null, why:"El Diablo y la Torre del mazo Visconti-Sforza se perdieron: no se conserva ningún ejemplar."},
       {d:"Marsella · Jean Dodal", y:"h. 1701", f:id === "loco" ? "Jean Dodal Tarot trump Fool.jpg" : `Jean Dodal Tarot trump ${String(mn).padStart(2, "0")}.jpg`},
-      {d:"Rider-Waite-Smith", y:"1909", f:`RWS1909 - ${n} ${RWS_N[i]}.jpeg`}];
+      {d:"Rider-Waite-Smith", y:"1909", f:`Rws1909 - ${n} ${RWS_N[i]}.jpeg`}];
   }
   const m = IDX.n[id]; if (!m) return [];
   const vk = `${m.p}-${m.num}`, vn = m.num === 1 ? "01-ace" : m.num === 2 ? "02-deuce" : m.num <= 10 ? String(m.num).padStart(2, "0") : `${m.num}-${["knave", "knight", "queen", "king"][m.num - 11]}`;
   return [
     {d:"Visconti-Sforza", y:"h. 1450", f:VIS_MISS.has(vk) ? null : `Bembo-Visconti-tarot-${VIS_P[m.p]}-${vn}.jpg`, why:"Esta carta del mazo Visconti-Sforza no se ha conservado."},
-    {d:"Rider-Waite-Smith", y:"1909", f:`RWS1909 - ${RWS_P[m.p]} ${String(m.num).padStart(2, "0")}.jpeg`}];
+    {d:"Rider-Waite-Smith", y:"1909", f:`Rws1909 - ${RWS_P[m.p]} ${String(m.num).padStart(2, "0")}.jpeg`}];
 }
 function mazosHTML(id, small){
   return `<div class="mz${small ? " sm" : ""}">${mazoImgs(id).map(x => `<figure>${x.f ? `<a href="${cpage(x.f)}" target="_blank" rel="noopener" title="Ver en Wikimedia Commons"><img src="${cfile(x.f, small ? 240 : 360)}" alt="${esc(x.d)}" loading="lazy" onerror="this.closest('figure').classList.add('err')"></a>` : `<div class="mz-no">${esc(x.why)}</div>`}<figcaption><b>${esc(x.d)}</b><span>${esc(x.y)}</span></figcaption></figure>`).join("")}</div>`;
@@ -3016,7 +3024,7 @@ function renderMazos(){
     <div class="fld"><select id="mzS" class="fsel" aria-label="Carta">${D.tar.map(a => `<option value="${a.id}"${a.id === MZ ? " selected" : ""}>${esc(a.r.split(" ")[0])} · ${esc(a.n)}</option>`).join("")}${Object.keys(D.men.palos).map(p => `<optgroup label="${esc(D.men.palos[p].n)}">${D.men.cartas.filter(m => m.p === p).map(m => `<option value="${m.id}"${m.id === MZ ? " selected" : ""}>${esc(m.n)}</option>`).join("")}</optgroup>`).join("")}</select></div>
     <div class="cal-h"><button class="btn" data-mz="-1" aria-label="Carta anterior">‹</button><h3>${esc(c.n)}</h3><button class="btn" data-mz="1" aria-label="Carta siguiente">›</button></div>
     ${mazosHTML(MZ)}
-    <div class="ds-acts tir-acts"><button class="btn pri" data-go="${IDX.a[MZ] ? "a" : "n"}:${MZ}">ABRIR LA FICHA</button></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" data-go="${IDX.a[MZ] ? "a" : "n"}:${MZ}">Abrir la ficha</button></div>
     <p class="hint">${IDX.a[MZ] ? "Fíjate en el orden: en Marsella la Justicia es el VIII y la Fuerza el XI; Waite los intercambió en 1909 para ajustarlos a las atribuciones astrológicas de la Golden Dawn." : "Los mazos antiguos muestran en las cartas numeradas solo los símbolos del palo; Pamela Colman Smith fue la primera en ilustrar las 56 con escenas."}</p>`;
   const ids = [...D.tar.map(a => a.id), ...D.men.cartas.map(m => m.id)];
   $("#mzS").onchange = e => { MZ = e.target.value; renderMazos(); };
@@ -3091,8 +3099,8 @@ const FRAG = [
 function fragHoy(){ const d = new Date().toISOString().slice(0, 10), s = [...d].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 11); return FRAG[s % FRAG.length]; }
 function fragHTML(){
   const f = fragHoy();
-  return `<figure class="frag"><span class="lb">FRAGMENTO DEL DÍA</span><blockquote>«${esc(f[0])}»</blockquote><figcaption>${f[3] ? `<button class="cl" data-fgo="${f[3]}">${esc(f[1])}</button>` : esc(f[1])} · ${esc(f[2])}</figcaption>
-    <div class="frag-a">${canVoz ? `<button class="btn" data-fvoz="1">${IC_VOZ} ESCUCHAR</button>` : ""}<span>Textos de dominio público en traducción libre.</span></div></figure>`;
+  return `<figure class="frag"><span class="lb">Fragmento del día</span><blockquote>«${esc(f[0])}»</blockquote><figcaption>${f[3] ? `<button class="cl" data-fgo="${f[3]}">${esc(f[1])}</button>` : esc(f[1])} · ${esc(f[2])}</figcaption>
+    <div class="frag-a">${canVoz ? `<button class="btn" data-fvoz="1">${IC_VOZ} escuchar</button>` : ""}<span>Textos de dominio público en traducción libre.</span></div></figure>`;
 }
 function fragBind(root){
   root.querySelector("[data-fvoz]")?.addEventListener("click", e => { e.stopPropagation(); const f = fragHoy(); vozStop(); const u = new SpeechSynthesisUtterance(f[0] + ". " + f[1] + "."); u.lang = "es-ES"; const v = vozVoices().sort((a, b) => vozRank(b) - vozRank(a))[0]; if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); });
@@ -3123,12 +3131,12 @@ function renderLinajes(){
   $("#panelB").innerHTML = `<p class="hint">Quién enseñó, inició o formó a quién. Elige una figura para ver sus discípulos y, hacia arriba, de quién procede. Las líneas de influencia indirecta pueden añadirse aparte.</p>
     <div class="fld"><select id="linS" class="fsel" aria-label="Figura">${ids.map(id => IDX.p[id]).sort((a, b) => a.n.localeCompare(b.n, "es")).map(p => `<option value="${p.id}"${p.id === LIN.root ? " selected" : ""}>${esc(p.n)}</option>`).join("")}</select></div>
     <div class="chips"><button class="${LIN.inf ? "" : "on"}" data-inf="0">Maestro y discípulo</button><button class="${LIN.inf ? "on" : ""}" data-inf="1">Con influencias</button></div>
-    <div class="grp"><span>GRANDES LINAJES</span></div><div class="chips">${tops.map(([id, n]) => `<button class="${id === LIN.root ? "on" : ""}" data-root="${id}">${esc(IDX.p[id].n)} · ${n}</button>`).join("")}</div>
-    ${asc.length ? `<div class="grp"><span>PROCEDE DE</span></div><div class="lin-asc">${asc.map(a => `<button class="cl" data-root="${a.id}">${esc(IDX.p[a.id].n)}</button>`).join(" → ")} → <b>${esc(IDX.p[LIN.root].n)}</b></div>` : ""}
-    <div class="grp"><span>DESCENDENCIA · ${linCount(tree)}</span></div>
+    <div class="grp"><span>Grandes linajes</span></div><div class="chips">${tops.map(([id, n]) => `<button class="${id === LIN.root ? "on" : ""}" data-root="${id}">${esc(IDX.p[id].n)} · ${n}</button>`).join("")}</div>
+    ${asc.length ? `<div class="grp"><span>Procede de</span></div><div class="lin-asc">${asc.map(a => `<button class="cl" data-root="${a.id}">${esc(IDX.p[a.id].n)}</button>`).join(" → ")} → <b>${esc(IDX.p[LIN.root].n)}</b></div>` : ""}
+    <div class="grp"><span>Descendencia · ${linCount(tree)}</span></div>
     <ul class="lin">${node(tree, 0)}</ul>
     ${tree.ch.length ? "" : '<p class="hint">No hay discípulos registrados en el atlas para esta figura. Prueba «Con influencias».</p>'}
-    <div class="ds-acts tir-acts"><button class="btn" data-red="${LIN.root}">VER EN LA RED</button></div>`;
+    <div class="ds-acts tir-acts"><button class="btn" data-red="${LIN.root}">Ver en la red</button></div>`;
   $("#linS").onchange = e => { LIN.root = e.target.value; renderLinajes(); };
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-go],[data-root],[data-inf],[data-red]"); if (!b) return;
@@ -3190,22 +3198,22 @@ function prefApply(){
   b.classList.toggle("perg", PREF.tema === "perg");
   b.classList.toggle("rm", PREF.mov === "on" || (PREF.mov === "auto" && matchMedia("(prefers-reduced-motion: reduce)").matches));
   document.documentElement.style.setProperty("--uiz", PREF.letra);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PREF.tema === "perg" ? "#efe6d2" : "#07060a");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PREF.tema === "perg" ? "#f4f8f6" : "#0e1844");
 }
 function renderAjustes(){
   const ch = (k, opts) => `<div class="chips">${opts.map(([v, n]) => `<button class="${String(PREF[k]) === String(v) ? "on" : ""}" data-pk="${k}" data-pv="${v}">${n}</button>`).join("")}</div>`;
   const c = ciudadActual();
   $("#panelB").innerHTML = `<p class="hint">Preferencias de lectura y de accesibilidad. Se guardan en este navegador.</p>
-    <div class="grp"><span>TEMA</span></div>${ch("tema", [["noche", "Noche"], ["perg", "Pergamino (claro)"]])}
-    <div class="grp"><span>TAMAÑO DE LETRA DE LOS PANELES</span></div>${ch("letra", [[0.92, "Pequeña"], [1, "Normal"], [1.12, "Grande"], [1.25, "Muy grande"]])}
-    <div class="grp"><span>ANIMACIONES</span></div>${ch("mov", [["auto", "Según el sistema"], ["on", "Reducir"], ["off", "Mostrar"]])}
-    <div class="grp"><span>AYUDAS</span></div>${ch("pv", [[true, "Vista previa al pasar el ratón"], [false, "Sin vista previa"]])}
+    <div class="grp"><span>Tema</span></div>${ch("tema", [["noche", "Noche"], ["perg", "Día (claro)"]])}
+    <div class="grp"><span>Tamaño de letra de los paneles</span></div>${ch("letra", [[0.92, "Pequeña"], [1, "Normal"], [1.12, "Grande"], [1.25, "Muy grande"]])}
+    <div class="grp"><span>Animaciones</span></div>${ch("mov", [["auto", "Según el sistema"], ["on", "Reducir"], ["off", "Mostrar"]])}
+    <div class="grp"><span>Ayudas</span></div>${ch("pv", [[true, "Vista previa al pasar el ratón"], [false, "Sin vista previa"]])}
     <div class="chips"><button class="${localStorage.getItem("arcanum.gl") !== "0" ? "on" : ""}" id="ajGl">Subrayar términos del glosario</button></div>
-    <div class="grp"><span>IDIOMA DE LA INTERFAZ</span></div>${ch("lang", [["es", "Español"], ["en", "English"]])}
+    <div class="grp"><span>Idioma de la interfaz</span></div>${ch("lang", [["es", "Español"], ["en", "English"]])}
     <p class="hint">En inglés se traducen los menús, los botones y los títulos. Las fichas, los textos y la voz de lectura siguen en español.</p>
-    <div class="grp"><span>LUGAR PARA LAS HORAS Y EL CALENDARIO</span></div>
-    <div class="fld cn-f"><div>${ciudadSel("ajC", c)}</div><div><button class="btn" id="ajGeo">MI UBICACIÓN</button></div></div>
-    <div class="grp"><span>TECLADO</span></div>
+    <div class="grp"><span>Lugar para las horas y el calendario</span></div>
+    <div class="fld cn-f"><div>${ciudadSel("ajC", c)}</div><div><button class="btn" id="ajGeo">Mi ubicación</button></div></div>
+    <div class="grp"><span>Teclado</span></div>
     <p class="hint"><strong>Ctrl + K</strong> índice · <strong>/</strong> buscar · <strong>1 2 3</strong> vistas · <strong>L</strong> escuchar la ficha · <strong>Esc</strong> cerrar · <strong>Tab</strong> recorre todos los controles. El mapa y la red se manejan con ratón o con el dedo; todo su contenido está también en las listas de Figuras, Lugares y Linajes.</p>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-pk],#ajGl,#ajGeo"); if (!b) return;
@@ -3223,19 +3231,19 @@ function renderAjustes(){
 const PVT = {t:null, el:null};
 function prevData(k, id){
   try {
-    if (k === "p"){ const p = IDX.p[id]; return {c:"FIGURA", t:p.n, s:p.a + " · " + p.rol, d:s1(p.res), img:THUMB[id]}; }
-    if (k === "l"){ const l = IDX.l[id]; return {c:"LUGAR", t:l.n, s:l.pais, d:s1(l.res)}; }
-    if (k === "s"){ const s = IDX.s[id]; return {c:"SÍMBOLO", t:s.n, d:s1(s.sig), svg:svgSym(s)}; }
-    if (k === "t"){ const t = IDX.t[id]; return {c:"TEORÍA", t:t.n, d:s1(t.tesis)}; }
-    if (k === "a"){ const a = IDX.a[id], i = D.tar.indexOf(a); return {c:"ARCANO " + a.r, t:a.n, s:a.atr + " · " + a.letra, d:first(a.sig) + ".", img:cfile(`RWS1909 - ${String(i).padStart(2, "0")} ${RWS_N[i]}.jpeg`, 120)}; }
-    if (k === "n"){ const m = IDX.n[id]; return {c:"ARCANO MENOR", t:m.n, s:m.gd, d:s1(m.sig || ""), img:cfile(`RWS1909 - ${RWS_P[m.p]} ${String(m.num).padStart(2, "0")}.jpeg`, 120)}; }
-    if (k === "x"){ const x = IDX.x[id]; return {c:"TEXTO", t:x.n, s:x.f + " · " + x.au, d:s1(x.res)}; }
-    if (k === "f"){ const f = IDX.f[id]; return {c:"SEFIRÁ", t:f.k + " · " + f.n, s:f.esf, d:s1(f.res)}; }
-    if (k === "o"){ const o = IDX.o[id]; return {c:OT[o.t].n.toUpperCase(), t:o.n, s:o.y + " · " + o.au, d:s1(o.res || o.inf)}; }
+    if (k === "p"){ const p = IDX.p[id]; return {c:"Figura", t:p.n, s:p.a + " · " + p.rol, d:s1(p.res), img:THUMB[id]}; }
+    if (k === "l"){ const l = IDX.l[id]; return {c:"Lugar", t:l.n, s:l.pais, d:s1(l.res)}; }
+    if (k === "s"){ const s = IDX.s[id]; return {c:"Símbolo", t:s.n, d:s1(s.sig), svg:svgSym(s)}; }
+    if (k === "t"){ const t = IDX.t[id]; return {c:"Teoría", t:t.n, d:s1(t.tesis)}; }
+    if (k === "a"){ const a = IDX.a[id], i = D.tar.indexOf(a); return {c:"Arcano " + a.r, t:a.n, s:a.atr + " · " + a.letra, d:first(a.sig) + ".", img:cfile(`Rws1909 - ${String(i).padStart(2, "0")} ${RWS_N[i]}.jpeg`, 120)}; }
+    if (k === "n"){ const m = IDX.n[id]; return {c:"Arcano menor", t:m.n, s:m.gd, d:s1(m.sig || ""), img:cfile(`Rws1909 - ${RWS_P[m.p]} ${String(m.num).padStart(2, "0")}.jpeg`, 120)}; }
+    if (k === "x"){ const x = IDX.x[id]; return {c:"Texto", t:x.n, s:x.f + " · " + x.au, d:s1(x.res)}; }
+    if (k === "f"){ const f = IDX.f[id]; return {c:"Sefirá", t:f.k + " · " + f.n, s:f.esf, d:s1(f.res)}; }
+    if (k === "o"){ const o = IDX.o[id]; return {c:OT[o.t].n, t:o.n, s:o.y + " · " + o.au, d:s1(o.res || o.inf)}; }
     if (k === "z"){ const t = id[0], r = id.slice(2);
-      if (t === "s"){ const s = D.astro.signos.find(x => x.id === r); return {c:"SIGNO", t:s.g + " " + s.n, s:s.fechas + " · " + s.el, d:s.clave}; }
-      if (t === "p"){ const p = D.astro.planetas.find(x => x.id === r); return {c:"PLANETA", t:p.g + " " + p.n, s:p.clave, d:s1(p.desc || "")}; }
-      const h = D.astro.casas.find(x => String(x.num) === r); return {c:"CASA", t:"Casa " + roman(h.num) + " · " + h.lat, s:h.tipo, d:s1(h.sig)}; }
+      if (t === "s"){ const s = D.astro.signos.find(x => x.id === r); return {c:"Signo", t:s.g + " " + s.n, s:s.fechas + " · " + s.el, d:s.clave}; }
+      if (t === "p"){ const p = D.astro.planetas.find(x => x.id === r); return {c:"Planeta", t:p.g + " " + p.n, s:p.clave, d:s1(p.desc || "")}; }
+      const h = D.astro.casas.find(x => String(x.num) === r); return {c:"Casa", t:"Casa " + roman(h.num) + " · " + h.lat, s:h.tipo, d:s1(h.sig)}; }
   } catch { return null; }
   return null;
 }
@@ -3252,7 +3260,7 @@ function pvShow(el, data){
   PVT.el = el;
 }
 function pvHide(){ clearTimeout(PVT.t); const p = $("#pv"); if (p) p.hidden = true; PVT.el = null; }
-function glData(el){ const g = D.glo?.[+el.dataset.gl]; return g && {c:"GLOSARIO", t:g.t, d:g.d}; }
+function glData(el){ const g = D.glo?.[+el.dataset.gl]; return g && {c:"Glosario", t:g.t, d:g.d}; }
 function initPreview(){
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   document.addEventListener("mouseover", e => {
@@ -3279,7 +3287,7 @@ async function shareCard(o){
   await document.fonts?.ready;
   const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d"), perg = PREF.tema === "perg";
-  const bg = perg ? "#efe6d2" : "#0c0a10", fg = perg ? "#2a2116" : "#e9dfc8", au = perg ? "#7a5a17" : "#d9b25c", dim = perg ? "#5e5140" : "#a99d84";
+  const bg = perg ? "#f4f8f6" : "#152258", fg = perg ? "#141f55" : "#f2f1e6", au = perg ? "#a8321d" : "#f0b93b", dim = perg ? "#4c588c" : "#c5cdea";
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
   x.strokeStyle = au; x.globalAlpha = .55; x.lineWidth = 2; x.strokeRect(48, 48, W - 96, H - 96); x.globalAlpha = .25; x.strokeRect(62, 62, W - 124, H - 124); x.globalAlpha = 1;
   // emblema
@@ -3291,14 +3299,14 @@ async function shareCard(o){
     const out = lines.slice(0, maxL); if (lines.length > maxL) out[maxL - 1] = out[maxL - 1].replace(/\s*\S*$/, "") + "…";
     out.forEach((s, i) => x.fillText(s, align === "center" ? W / 2 : 130, y + i * lh)); return y + out.length * lh;
   };
-  x.letterSpacing = "8px"; let y = wrap((o.tag || "").toUpperCase(), "500 26px 'IBM Plex Mono', monospace", 820, 36, 320, au, 2); x.letterSpacing = "0px";
-  y = wrap(o.title, "600 92px 'Cormorant Garamond', serif", 860, 96, y + 70, fg, 3);
-  if (o.sub) y = wrap(o.sub, "italic 500 40px 'Cormorant Garamond', serif", 840, 50, y + 20, dim, 2);
+  x.letterSpacing = "8px"; let y = wrap((o.tag || ""), "500 26px 'Alegreya Sans', sans-serif", 820, 36, 320, au, 2); x.letterSpacing = "0px";
+  y = wrap(o.title, "600 92px 'Alegreya', serif", 860, 96, y + 70, fg, 3);
+  if (o.sub) y = wrap(o.sub, "italic 500 40px 'Alegreya', serif", 840, 50, y + 20, dim, 2);
   x.strokeStyle = au; x.globalAlpha = .5; x.beginPath(); x.moveTo(W / 2 - 60, y + 30); x.lineTo(W / 2 + 60, y + 30); x.stroke(); x.globalAlpha = 1;
-  if (o.lines) o.lines.forEach((l, i) => { wrap(l[0].toUpperCase(), "500 24px 'IBM Plex Mono', monospace", 820, 30, y + 100 + i * 120, au, 1); wrap(l[1], "600 46px 'Cormorant Garamond', serif", 860, 52, y + 140 + i * 120, fg, 1); });
-  else if (o.body) wrap(o.body, "500 38px 'Cormorant Garamond', serif", 820, 54, y + 100, fg, Math.max(3, Math.floor((H - 200 - y - 100) / 54)));
-  x.letterSpacing = "10px"; wrap("ARCANUM", "600 34px 'Cormorant Garamond', serif", 800, 40, H - 132, au, 1); x.letterSpacing = "4px";
-  wrap("ATLAS DE LO OCULTO", "500 18px 'IBM Plex Mono', monospace", 800, 24, H - 96, dim, 1); x.letterSpacing = "0px";
+  if (o.lines) o.lines.forEach((l, i) => { wrap(l[0].toUpperCase(), "500 24px 'Alegreya Sans', sans-serif", 820, 30, y + 100 + i * 120, au, 1); wrap(l[1], "600 46px 'Alegreya', serif", 860, 52, y + 140 + i * 120, fg, 1); });
+  else if (o.body) wrap(o.body, "500 38px 'Alegreya', serif", 820, 54, y + 100, fg, Math.max(3, Math.floor((H - 200 - y - 100) / 54)));
+  x.letterSpacing = "10px"; wrap("Arcanum", "600 34px 'Alegreya', serif", 800, 40, H - 132, au, 1); x.letterSpacing = "4px";
+  wrap("Atlas de lo oculto", "500 18px 'Alegreya Sans', sans-serif", 800, 24, H - 96, dim, 1); x.letterSpacing = "0px";
   const blob = await new Promise(r => c.toBlob(r, "image/png")), name = "arcanum-" + norm(o.title).replace(/[^a-z0-9]+/g, "-").slice(0, 40) + ".png";
   const file = new File([blob], name, {type:"image/png"});
   if (navigator.canShare?.({files:[file]}) && matchMedia("(pointer: coarse)").matches){ try { await navigator.share({files:[file], title:o.title, url:o.url}); return; } catch {} }
@@ -3306,7 +3314,7 @@ async function shareCard(o){
 }
 function shareDs(){
   const B = $("#dsB");
-  shareCard({tag:B.querySelector(".ds-tag")?.textContent || $("#dsT").textContent, title:B.querySelector("h2")?.textContent || "ARCANUM",
+  shareCard({tag:B.querySelector(".ds-tag")?.textContent || $("#dsT").textContent, title:B.querySelector("h2")?.textContent || "Arcanum",
     sub:B.querySelector(".ds-t .sub")?.innerText.split("\n")[0], body:B.querySelector(".ds-sec p")?.textContent || "", url:location.href});
 }
 
@@ -3329,12 +3337,12 @@ function exportPdf(){
     return `<section><p class="k">${esc(KN[n.k] || "")}</p><h2>${esc(n.t)}</h2><p class="u"><a href="${esc(url)}">${esc(url)}</a></p>${n.note ? `<div class="n">${esc(n.note).replace(/\n/g, "<br>")}</div>` : ""}${fs ? `<h3>Fuentes</h3><ul>${fs}</ul>` : ""}</section>`;
   }).join("");
   const dia = DIA.length ? `<h1 class="sub">Diario de tiradas</h1>` + DIA.map(e => `<section><p class="k">${esc(new Date(e.ts).toLocaleString("es"))}</p><h2>${esc(TIRADAS[e.t]?.n || e.t)}</h2><ul>${e.cards.map(c => `<li>${esc(c.pos)}: ${esc(cardOf(c.id)?.n || c.id)}${c.inv ? " (invertida)" : ""}</li>`).join("")}</ul>${e.note ? `<div class="n">${esc(e.note)}</div>` : ""}</section>`).join("") : "";
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Cuaderno ARCANUM</title><style>
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Cuaderno Arcanum</title><style>
     @page{margin:18mm} body{font:11pt/1.55 Georgia,"Times New Roman",serif;color:#222} h1{font-size:24pt;letter-spacing:.2em;margin:0 0 4pt} h1.sub{font-size:16pt;margin-top:24pt;page-break-before:always}
     .d{color:#777;font-size:9pt;margin-bottom:18pt} section{border-top:1px solid #bbb;padding:10pt 0;page-break-inside:avoid} .k{font:8pt monospace;letter-spacing:.2em;color:#8a6d2a;margin:0}
     h2{font-size:15pt;margin:2pt 0 4pt} h3{font:8pt monospace;letter-spacing:.2em;color:#777;margin:8pt 0 2pt} .u{font-size:8.5pt;margin:0;word-break:break-all} .u a{color:#555}
     .n{background:#f4efe4;padding:6pt 8pt;margin-top:6pt;white-space:pre-wrap} ul{margin:2pt 0 0 14pt;padding:0} li{font-size:9.5pt}</style></head><body>
-    <h1>ARCANUM</h1><p class="d">Cuaderno de investigación · ${esc(new Date().toLocaleString("es"))} · ${S.nb.length} fichas</p>${items || "<p>El cuaderno está vacío.</p>"}${dia}</body></html>`;
+    <h1>Arcanum</h1><p class="d">Cuaderno de investigación · ${esc(new Date().toLocaleString("es"))} · ${S.nb.length} fichas</p>${items || "<p>El cuaderno está vacío.</p>"}${dia}</body></html>`;
   const f = document.createElement("iframe"); f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0";
   document.body.appendChild(f);
   f.onload = () => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); };
@@ -3343,39 +3351,39 @@ function exportPdf(){
 
 /* ═══════════════ IDIOMA: INGLÉS ═══════════════ */
 const EN = {
-  "MAPA":"MAP", "RED":"NETWORK", "CRONOLOGÍA":"TIMELINE", "FIGURAS":"FIGURES", "LUGARES":"PLACES", "VÍNCULOS":"LINKS", "SÍMBOLOS":"SYMBOLS", "TEORÍAS":"THEORIES", "ATLAS DE LO OCULTO":"ATLAS OF THE OCCULT",
-  "PERSONAS INFLUYENTES":"INFLUENTIAL PEOPLE", "CONEXIONES ENTRE FIGURAS":"CONNECTIONS BETWEEN FIGURES", "COMPARAR FIGURAS":"COMPARE FIGURES", "CORRIENTES Y CREENCIAS":"CURRENTS AND BELIEFS", "ÁRBOL DE LA VIDA":"TREE OF LIFE",
-  "TAROT: ARCANOS, MAZOS Y MANUALES":"TAROT: ARCANA, DECKS AND MANUALS", "ASTROLOGÍA":"ASTROLOGY", "EL CIELO DE HOY":"TODAY'S SKY", "BIBLIOTECA DE TEXTOS CLAVE":"LIBRARY OF KEY TEXTS", "CINE, LITERATURA, ARTE Y MÚSICA":"FILM, LITERATURE, ART AND MUSIC",
-  "RECORRIDOS GUIADOS":"GUIDED TOURS", "TIRADA DE TAROT":"TAROT SPREAD", "TALLER DE SIGILOS":"SIGIL WORKSHOP", "TUS CORRESPONDENCIAS":"YOUR CORRESPONDENCES", "PON A PRUEBA TU SABER":"TEST YOUR KNOWLEDGE", "TABLA DE CORRESPONDENCIAS":"TABLE OF CORRESPONDENCES",
-  "BÚSQUEDA EN LA WEB":"WEB SEARCH", "CUADERNO DE INVESTIGACIÓN":"RESEARCH NOTEBOOK", "BIBLIOGRAFÍA Y FUENTES":"BIBLIOGRAPHY AND SOURCES", "ACERCA DE ARCANUM":"ABOUT ARCANUM", "ÍNDICE DE SECCIONES · CTRL+K":"SECTION INDEX · CTRL+K",
-  "CARTA NATAL":"BIRTH CHART", "HORAS PLANETARIAS":"PLANETARY HOURS", "CALENDARIO DEL MES":"MONTHLY CALENDAR", "COMPARAR MAZOS":"COMPARE DECKS", "GEOMANCIA":"GEOMANCY", "CALCULADORA DE GEMATRÍA":"GEMATRIA CALCULATOR", "DIARIO DE TIRADAS":"SPREAD JOURNAL",
-  "LINAJES DE MAESTROS Y DISCÍPULOS":"LINEAGES OF MASTERS AND DISCIPLES", "GLOSARIO":"GLOSSARY", "AJUSTES Y ACCESIBILIDAD":"SETTINGS AND ACCESSIBILITY",
+  "Mapa":"Map", "Red":"Network", "Cronología":"Timeline", "Figuras":"Figures", "Lugares":"Places", "Vínculos":"Links", "Símbolos":"Symbols", "Teorías":"Theories", "Atlas de lo oculto":"Atlas of the occult",
+  "Personas influyentes":"Influential people", "Conexiones entre figuras":"Connections between figures", "Comparar figuras":"Compare figures", "Corrientes y creencias":"Currents and beliefs", "Árbol de la vida":"Tree of life",
+  "Tarot: arcanos, mazos y manuales":"Tarot: arcana, decks and manuals", "Astrología":"Astrology", "El cielo de hoy":"Today's sky", "Biblioteca de textos clave":"Library of key texts", "Cine, literatura, arte y música":"Film, literature, art and music",
+  "Recorridos guiados":"Guided tours", "Tirada de tarot":"Tarot spread", "Taller de sigilos":"Sigil workshop", "Tus correspondencias":"Your correspondences", "Pon a prueba tu saber":"Test your knowledge", "Tabla de correspondencias":"Table of correspondences",
+  "Búsqueda en la web":"Web search", "Cuaderno de investigación":"Research notebook", "Bibliografía y fuentes":"Bibliography and sources", "Acerca de Arcanum":"About Arcanum", "Índice de secciones · Ctrl+K":"Section index · Ctrl+K",
+  "Carta natal":"Birth chart", "Horas planetarias":"Planetary hours", "Calendario del mes":"Monthly calendar", "Comparar mazos":"Compare decks", "Geomancia":"Geomancy", "Calculadora de gematría":"Gematria calculator", "Diario de tiradas":"Spread journal",
+  "Linajes de maestros y discípulos":"Lineages of masters and disciples", "Glosario":"Glossary", "Ajustes y accesibilidad":"Settings and accessibility",
   "Índice":"Index", "Vistas":"Views", "Explorar":"Explore", "Saberes":"Knowledge", "Cielo y tiempo":"Sky and time", "Textos y obras":"Texts and works", "Experiencias":"Experiences", "Herramientas":"Tools", "En el atlas":"In the atlas",
-  "Abiertas recientemente":"Recently opened", "En tu cuaderno":"In your notebook", "FRAGMENTO DEL DÍA":"QUOTE OF THE DAY", "Textos de dominio público en traducción libre.":"Public-domain texts, freely translated into Spanish.",
+  "Abiertas recientemente":"Recently opened", "En tu cuaderno":"In your notebook", "Fragmento del día":"Quote of the day", "Textos de dominio público en traducción libre.":"Public-domain texts, freely translated into Spanish.",
   "Todas las secciones del atlas. Escribe para filtrar o para buscar figuras, lugares, cartas y obras. Atajo: Ctrl + K.":"Every section of the atlas. Type to filter, or to search figures, places, cards and works. Shortcut: Ctrl + K.",
   "¿Qué buscas?":"What are you looking for?", "Buscar figura, lugar, símbolo… o en la web":"Search a figure, place, symbol… or the web", "Nada coincide. Pulsa Intro para buscarlo en la web.":"No match. Press Enter to search the web.",
   "El atlas geográfico de lugares y nacimientos":"The geographic atlas of places and births", "El grafo de vínculos entre figuras":"The graph of links between figures", "La historia de lo oculto, siglo a siglo":"The history of the occult, century by century",
-  "FICHA":"ENTRY", "ESCUCHAR":"LISTEN", "GUARDAR EN CUADERNO":"SAVE TO NOTEBOOK", "✓ EN EL CUADERNO":"✓ IN NOTEBOOK", "BUSCAR EN LA WEB":"SEARCH THE WEB", "VER EN EL ÁRBOL":"SHOW ON THE TREE", "ABRIR LA FICHA":"OPEN ENTRY", "IMAGEN":"IMAGE", "LINAJE":"LINEAGE",
-  "SIGNIFICADO":"MEANING", "INVERTIDA":"REVERSED", "ICONOGRAFÍA":"ICONOGRAPHY", "HISTORIA E INTERPRETACIÓN":"HISTORY AND INTERPRETATION", "RELACIONADO":"RELATED", "FUENTES":"SOURCES", "CORRESPONDENCIAS":"CORRESPONDENCES", "EN LA TRADICIÓN":"IN THE TRADITION",
-  "EN LOS MAZOS HISTÓRICOS":"IN HISTORICAL DECKS", "CREENCIAS":"BELIEFS", "OBRAS":"WORKS", "VÍNCULOS EN LA RED":"NETWORK LINKS", "LUGARES RELACIONADOS":"RELATED PLACES", "ARCANO MAYOR":"MAJOR ARCANUM", "ARCANO MENOR":"MINOR ARCANUM", "SEFIRÁ":"SEPHIRAH",
-  "FIGURA":"FIGURE", "ARCANO":"ARCANUM", "CORRIENTE":"CURRENT", "CONEXIÓN":"CONNECTION", "COMPARACIÓN":"COMPARISON", "ASTROLOGÍA ":"ASTROLOGY", "MENCIÓN":"MENTION", "LUGAR":"PLACE", "SÍMBOLO":"SYMBOL", "TEORÍA":"THEORY", "TEXTO":"TEXT", "OBRA":"WORK", "SIGNO":"SIGN", "PLANETA":"PLANET", "CASA":"HOUSE", "GLOSARIO ":"GLOSSARY",
-  "ÉPOCA":"ERA", "EJE TEMPORAL":"TIME AXIS", "▶ REPRODUCIR LA HISTORIA":"▶ PLAY HISTORY", "❚❚ PAUSA":"❚❚ PAUSE", "Nacimiento":"Birthplace", "ARRASTRA · RUEDA PARA ACERCAR · TOCA UN PUNTO":"DRAG · SCROLL TO ZOOM · TAP A POINT", "ARRASTRA LOS NODOS · → DIRECCIÓN DE LA INFLUENCIA":"DRAG THE NODES · → DIRECTION OF INFLUENCE",
-  "TEMA":"THEME", "Noche":"Night", "Pergamino (claro)":"Parchment (light)", "TAMAÑO DE LETRA DE LOS PANELES":"PANEL TEXT SIZE", "Pequeña":"Small", "Normal":"Normal", "Grande":"Large", "Muy grande":"Extra large", "ANIMACIONES":"ANIMATIONS", "Según el sistema":"Follow system", "Reducir":"Reduce", "Mostrar":"Show",
-  "AYUDAS":"AIDS", "Vista previa al pasar el ratón":"Preview on hover", "Sin vista previa":"No preview", "Subrayar términos del glosario":"Underline glossary terms", "IDIOMA DE LA INTERFAZ":"INTERFACE LANGUAGE", "LUGAR PARA LAS HORAS Y EL CALENDARIO":"LOCATION FOR HOURS AND CALENDAR", "MI UBICACIÓN":"MY LOCATION", "TECLADO":"KEYBOARD",
+  "Ficha":"Entry", "Escuchar":"Listen", "Guardar en cuaderno":"Save to notebook", "✓ En el cuaderno":"✓ In notebook", "Buscar en la web":"Search the web", "Ver en el árbol":"Show on the tree", "Abrir la ficha":"Open entry", "Imagen":"Image", "Linaje":"Lineage",
+  "Significado":"Meaning", "Invertida":"Reversed", "Iconografía":"Iconography", "Historia e interpretación":"History and interpretation", "Relacionado":"Related", "Fuentes":"Sources", "Correspondencias":"Correspondences", "En la tradición":"In the tradition",
+  "En los mazos históricos":"In historical decks", "Creencias":"Beliefs", "Obras":"Works", "Vínculos en la red":"Network links", "Lugares relacionados":"Related places", "Arcano mayor":"Major Arcanum", "Arcano menor":"Minor Arcanum", "Sefirá":"Sephirah",
+  "Figura":"Figure", "Arcano":"Arcanum", "Corriente":"Current", "Conexión":"Connection", "Comparación":"Comparison", "Astrología ":"Astrology", "Mención":"Mention", "Lugar":"Place", "Símbolo":"Symbol", "Teoría":"Theory", "Texto":"Text", "Obra":"Work", "Signo":"Sign", "Planeta":"Planet", "Casa":"House", "Glosario ":"Glossary",
+  "Época":"Era", "Eje temporal":"Time axis", "▶ Reproducir la historia":"▶ Play history", "❚❚ Pausa":"❚❚ Pause", "Nacimiento":"Birthplace", "Arrastra · rueda para acercar · toca un punto":"Drag · scroll to zoom · tap a point", "Arrastra los nodos · → dirección de la influencia":"Drag the nodes · → direction of influence",
+  "Tema":"Theme", "Noche":"Night", "Pergamino (claro)":"Parchment (light)", "Tamaño de letra de los paneles":"Panel text size", "Pequeña":"Small", "Normal":"Normal", "Grande":"Large", "Muy grande":"Extra large", "Animaciones":"Animations", "Según el sistema":"Follow system", "Reducir":"Reduce", "Mostrar":"Show",
+  "Ayudas":"Reading aids", "Vista previa al pasar el ratón":"Preview on hover", "Sin vista previa":"No preview", "Subrayar términos del glosario":"Underline glossary terms", "Idioma de la interfaz":"Interface language", "Lugar para las horas y el calendario":"Location for hours and calendar", "Mi ubicación":"My location", "Teclado":"Keyboard",
   "En inglés se traducen los menús, los botones y los títulos. Las fichas, los textos y la voz de lectura siguen en español.":"In English, menus, buttons and headings are translated. Entries, texts and the reading voice stay in Spanish.",
   "Preferencias de lectura y de accesibilidad. Se guardan en este navegador.":"Reading and accessibility preferences, stored in this browser.",
-  "LETRAS":"LETTERS", "ARCANOS":"ARCANA", "ASTROS":"PLANETS", "SENDEROS":"PATHS", "↯ EL RAYO":"↯ LIGHTNING FLASH", "∿ LA SERPIENTE":"∿ THE SERPENT", "■ DETENER":"■ STOP", "Toca una esfera o un sendero para abrir su ficha.":"Tap a sphere or a path to open its entry.",
+  "Letras":"Letters", "Arcanos":"Arcana", "Astros":"Planets", "Senderos":"Paths", "↯ El rayo":"↯ Lightning flash", "∿ La serpiente":"∿ The serpent", "■ Detener":"■ Stop", "Toca una esfera o un sendero para abrir su ficha.":"Tap a sphere or a path to open its entry.",
   "Árbol de la Vida":"Tree of Life", "Sala de símbolos":"Hall of symbols", "Comparar figuras":"Compare figures", "Saltar al índice de secciones":"Skip to the section index", "Modo lectura":"Reading mode", "Ficha anterior":"Previous entry", "Ficha siguiente":"Next entry", "Cerrar":"Close",
-  "HALLAZGO DEL DÍA · FIGURA":"FIND OF THE DAY · FIGURE", "UN RECORRIDO":"A TOUR", "EXPORTAR MARKDOWN":"EXPORT MARKDOWN", "EXPORTAR PDF":"EXPORT PDF", "VACIAR":"CLEAR", "GUARDAR EN EL DIARIO":"SAVE TO JOURNAL", "✓ EN EL DIARIO":"✓ IN JOURNAL", "DESTAPAR TODAS":"REVEAL ALL", "BARAJAR DE NUEVO":"SHUFFLE AGAIN",
-  "TRAZAR DE NUEVO":"CAST AGAIN", "EL JUEZ":"THE JUDGE", "LAS 16 FIGURAS":"THE 16 FIGURES", "LAS 24 HORAS":"THE 24 HOURS", "ACONTECIMIENTOS DEL MES":"EVENTS THIS MONTH", "VOLVER A HOY":"BACK TO TODAY", "LA TRÍADA":"THE TRIAD", "GRANDES LINAJES":"MAJOR LINEAGES", "PROCEDE DE":"DESCENDS FROM", "VER EN LA RED":"SHOW IN NETWORK",
-  "Maestro y discípulo":"Master and disciple", "Con influencias":"With influences", "No sé la hora":"Unknown time", "Fecha":"Date", "Hora local":"Local time", "Lugar":"Place", "Hebreo":"Hebrew", "Griego":"Greek", "EQUIVALENCIAS CLÁSICAS":"CLASSIC EQUIVALENCES", "HACER UNA TIRADA":"DRAW A SPREAD", "VACIAR EL DIARIO":"CLEAR JOURNAL"
+  "Hallazgo del día · figura":"Find of the day · figure", "Un recorrido":"A tour", "Exportar markdown":"Export markdown", "Exportar PDF":"Export PDF", "Vaciar":"Clear", "Guardar en el diario":"Save to journal", "✓ En el diario":"✓ In journal", "Destapar todas":"Reveal all", "Barajar de nuevo":"Shuffle again",
+  "Trazar de nuevo":"Cast again", "El juez":"The judge", "Las 16 figuras":"The 16 figures", "Las 24 horas":"The 24 hours", "Acontecimientos del mes":"Events this month", "Volver a hoy":"Back to today", "La tríada":"The triad", "Grandes linajes":"Major lineages", "Procede de":"Descends from", "Ver en la red":"Show in network",
+  "Maestro y discípulo":"Master and disciple", "Con influencias":"With influences", "No sé la hora":"Unknown time", "Fecha":"Date", "Hora local":"Local time", "Lugar":"Place", "Hebreo":"Hebrew", "Griego":"Greek", "Equivalencias clásicas":"Classic equivalences", "Hacer una tirada":"Draw a spread", "Vaciar el diario":"Clear journal"
 };
 const EN_DESC = {
   figuras:"Magicians, philosophers and occultists with biography, works and links", influyentes:"Politicians, scientists and artists who practised these ideas", lugares:"Shrines, lodges, residences and mysteries on the map", conexiones:"The shortest path between two figures",
   comparar:"Two figures side by side", corrientes:"Hermeticism, Kabbalah, alchemy, Theosophy, Thelema and more", teorias:"Hypotheses and legends with what research says", simbolos:"The hall of esoteric signs", arbol:"The sephiroth and the 22 interactive paths",
   tarot:"78 arcana, historical decks, manuals and history", astrologia:"Zodiac wheel, signs, planets, houses and aspects", cielo:"The Sun and Moon right now, with phase and signs", corresp:"Planets, metals, days, elements and arcana",
   biblioteca:"Key texts and tarot and astrology manuals", obras:"Film, literature, art, music and decks with links", biblio:"Every academic and primary reference", recorridos:"Narrated journeys across the map", tirada:"Shuffle and turn the cards",
-  sigilos:"The methods of Agrippa and Spare", natal:"What tradition associated with a date", prueba:"Ten-question rounds about the atlas", web:"Search Wikipedia and open archives", cuaderno:"Your saved entries with notes", acerca:"What ARCANUM is and how to use it",
+  sigilos:"The methods of Agrippa and Spare", natal:"What tradition associated with a date", prueba:"Ten-question rounds about the atlas", web:"Search Wikipedia and open archives", cuaderno:"Your saved entries with notes", acerca:"What Arcanum is and how to use it",
   carta:"Planets, ascendant, houses and aspects of a birth", horas:"Which planet rules the current hour", calendario:"Moon phases, ingresses, eclipses and the wheel of the year", mazos:"The same card in Visconti, Marseille and Rider-Waite",
   geomancia:"The 16 figures and the geomantic shield", gematria:"Numerical value of Hebrew, Greek and Latin words", diario:"Your saved spreads and their statistics", linajes:"Who taught or initiated whom", glosario:"Key terms with definitions", ajustes:"Theme, text size, motion and language"
 };
@@ -3405,7 +3413,7 @@ function initI18n(){
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-SECC.push(["carta", "CARTA NATAL"], ["horas", "HORAS PLANETARIAS"], ["calendario", "CALENDARIO DEL MES"], ["mazos", "COMPARAR MAZOS"], ["geomancia", "GEOMANCIA"], ["gematria", "CALCULADORA DE GEMATRÍA"], ["diario", "DIARIO DE TIRADAS"], ["linajes", "LINAJES DE MAESTROS Y DISCÍPULOS"], ["glosario", "GLOSARIO"], ["ajustes", "AJUSTES Y ACCESIBILIDAD"]);
+SECC.push(["carta", "Carta natal"], ["horas", "Horas planetarias"], ["calendario", "Calendario del mes"], ["mazos", "Comparar mazos"], ["geomancia", "Geomancia"], ["gematria", "Calculadora de gematría"], ["diario", "Diario de tiradas"], ["linajes", "Linajes de maestros y discípulos"], ["glosario", "Glosario"], ["ajustes", "Ajustes y accesibilidad"]);
 GRUPOS.splice(0, GRUPOS.length,
   ["Explorar", ["figuras", "influyentes", "lugares", "conexiones", "comparar", "linajes", "corrientes", "teorias"]],
   ["Saberes", ["simbolos", "arbol", "tarot", "mazos", "corresp", "glosario"]],
@@ -3439,10 +3447,10 @@ open = function(k, id, fly){
   pvHide();
   _open(k, id, fly);
   const B = $("#dsB"), acts = B.querySelector(".ds-acts");
-  const fuS = [...B.querySelectorAll(".ds-sec > h4")].find(h => h.textContent.startsWith("FUENTES"))?.parentElement || acts;
-  if ((k === "a" || k === "n") && fuS) fuS.insertAdjacentHTML("beforebegin", sec("EN LOS MAZOS HISTÓRICOS", mazosHTML(id, true) + `<button class="cl" data-mzgo="${id}">Comparar a tamaño grande →</button>`));
-  if (k === "p" && acts && D.vin.v.some(v => v[2] === "maestro" && (v[0] === id || v[1] === id))) acts.insertAdjacentHTML("beforeend", `<button class="btn" data-lin="${id}">LINAJE</button>`);
-  if (acts) acts.insertAdjacentHTML("beforeend", `<button class="btn" data-shr="1" title="Descargar la ficha como imagen">IMAGEN</button>`);
+  const fuS = [...B.querySelectorAll(".ds-sec > h4")].find(h => h.textContent.startsWith("Fuentes"))?.parentElement || acts;
+  if ((k === "a" || k === "n") && fuS) fuS.insertAdjacentHTML("beforebegin", sec("En los mazos históricos", mazosHTML(id, true) + `<button class="cl" data-mzgo="${id}">Comparar a tamaño grande →</button>`));
+  if (k === "p" && acts && D.vin.v.some(v => v[2] === "maestro" && (v[0] === id || v[1] === id))) acts.insertAdjacentHTML("beforeend", `<button class="btn" data-lin="${id}">Linaje</button>`);
+  if (acts) acts.insertAdjacentHTML("beforeend", `<button class="btn" data-shr="1" title="Descargar la ficha como imagen">Imagen</button>`);
   B.querySelector("[data-mzgo]")?.addEventListener("click", e => { MZ = e.currentTarget.dataset.mzgo; togglePanel("mazos", true); });
   B.querySelector("[data-lin]")?.addEventListener("click", e => { LIN.root = e.currentTarget.dataset.lin; LIN.inf = false; togglePanel("linajes", true); });
   B.querySelector("[data-shr]")?.addEventListener("click", shareDs);
@@ -3463,14 +3471,14 @@ renderTirada = function(){
   _renderTirada();
   const a = $("#panelB .tir-acts"); if (!a) return;
   const saved = TIR.saved === TIR.cards;
-  a.insertAdjacentHTML("beforeend", `<button class="btn${saved ? " saved" : ""}" id="tirD">${saved ? "✓ EN EL DIARIO" : "GUARDAR EN EL DIARIO"}</button>${TIR.open.size === TIR.cards.length ? `<button class="btn" id="tirI">IMAGEN</button>` : ""}`);
+  a.insertAdjacentHTML("beforeend", `<button class="btn${saved ? " saved" : ""}" id="tirD">${saved ? "✓ En el diario" : "Guardar en el diario"}</button>${TIR.open.size === TIR.cards.length ? `<button class="btn" id="tirI">Imagen</button>` : ""}`);
   $("#tirD").onclick = e => { e.stopPropagation(); if (TIR.saved !== TIR.cards){ TIR.cards.forEach((_, i) => TIR.open.add(i)); diarioGuardar(); TIR.saved = TIR.cards; } renderTirada(); };
   $("#tirI") && ($("#tirI").onclick = e => { e.stopPropagation(); shareCard({tag:"Tirada de tarot", title:TIRADAS[TIR.t].n, lines:TIR.cards.map(c => [c.pos, cardOf(c.id).n + (c.inv ? " (invertida)" : "")]), url:location.href}); });
 };
 const _renderNb = renderNb;
 renderNb = function(){
   _renderNb();
-  $("#nbExp")?.insertAdjacentHTML("afterend", `<button id="nbPdf">EXPORTAR PDF</button>`);
+  $("#nbExp")?.insertAdjacentHTML("afterend", `<button id="nbPdf">Exportar PDF</button>`);
   $("#nbPdf") && ($("#nbPdf").onclick = e => { e.stopPropagation(); exportPdf(); });
 };
 const _renderIdx = renderIdx;
@@ -3487,7 +3495,7 @@ const _legend = legend;
 legend = function(){
   _legend();
   if (S.view === "mapa" && S.year != null){
-    $("#yrV")?.insertAdjacentHTML("afterend", `<button class="lg${PLAY.on ? " on" : ""}" data-a="play">${PLAY.on ? "❚❚ PAUSA" : "▶ REPRODUCIR LA HISTORIA"}</button>`);
+    $("#yrV")?.insertAdjacentHTML("afterend", `<button class="lg${PLAY.on ? " on" : ""}" data-a="play">${PLAY.on ? "❚❚ Pausa" : "▶ Reproducir la historia"}</button>`);
   } else if (PLAY.on || PLAY.ev){ PLAY.on = false; clearInterval(PLAY.t); PLAY.ev = null; PLAY.pulse = null; playCap(null); }
   if (!PLAY.on && PLAY.ev && S.view === "mapa" && S.year != null) playCap(PLAY.ev);
 };
@@ -3601,10 +3609,10 @@ function bienvenida(){
   const C = $("#bvC"), bye = () => { localStorage.setItem("arcanum.bienv", "1"); $("#bv")?.remove(); antes?.focus?.({preventScroll:true}); };
   const pinta = id => {
     C.innerHTML = id ? `<button class="cl" data-pu="">← Volver</button><h2 id="bvT">${ENTRADAS[id].n}</h2><p>Cuatro primeros pasos. Los encontrarás siempre en el índice, en «Por dónde empezar».</p>${pasosHTML(id)}`
-      : `<h2 id="bvT">ARCANUM, atlas de lo oculto</h2>
+      : `<h2 id="bvT">Arcanum, atlas de lo oculto</h2>
         <p>Un mapa para explorar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó. Separa la historia documentada de la leyenda.</p>
         <p class="pu-q">¿Qué te trae por aquí?</p>${puertasHTML()}
-        <div class="bv-a"><button class="btn" id="bvGo">IR DIRECTO AL MAPA</button><button class="btn" id="bvIdx">VER TODAS LAS SECCIONES</button></div>`;
+        <div class="bv-a"><button class="btn" id="bvGo">Ir directo al mapa</button><button class="btn" id="bvIdx">Ver todas las secciones</button></div>`;
     C.parentElement.scrollTop = 0; C.querySelector(id ? "[data-pg]" : ".pu-g [data-pu]")?.focus({preventScroll:true});
   };
   $("#bv").addEventListener("click", e => {
@@ -3629,9 +3637,9 @@ const _findItems = findItems;
 findItems = function(q){
   const out = _findItems(q), n = norm(q);
   if (n.length < 2) return out;
-  const secs = SECC.filter(s => s && secOk(s[0]) && norm(s[1] + " " + (DESC[s[0]] || "")).includes(n)).map(s => ({k:"sec", id:s[0], t:s[1].charAt(0) + s[1].slice(1).toLowerCase(), c:"SECCIÓN", s:DESC[s[0]] || ""}));
-  const gl = (D.glo || []).filter(g => norm(g.t + " " + g.v.join(" ")).includes(n)).map(g => ({k:"gl", id:g.t, t:g.t, c:"GLOSARIO", s:s1(g.d)}));
-  const us = typeof SYMU !== "undefined" ? D.sim.filter(s => SYMU[s.id] && !out.some(o => o.k === "s" && o.id === s.id) && norm(SYMU[s.id].u + " " + SYMU[s.id].m).includes(n)).map(s => ({k:"s", id:s.id, t:s.n, c:"SÍMBOLO", s:"uso: " + s1(SYMU[s.id].u)})) : [];
+  const secs = SECC.filter(s => s && secOk(s[0]) && norm(s[1] + " " + (DESC[s[0]] || "")).includes(n)).map(s => ({k:"sec", id:s[0], t:s[1], c:"Sección", s:DESC[s[0]] || ""}));
+  const gl = (D.glo || []).filter(g => norm(g.t + " " + g.v.join(" ")).includes(n)).map(g => ({k:"gl", id:g.t, t:g.t, c:"Glosario", s:s1(g.d)}));
+  const us = typeof SYMU !== "undefined" ? D.sim.filter(s => SYMU[s.id] && !out.some(o => o.k === "s" && o.id === s.id) && norm(SYMU[s.id].u + " " + SYMU[s.id].m).includes(n)).map(s => ({k:"s", id:s.id, t:s.n, c:"Símbolo", s:"uso: " + s1(SYMU[s.id].u)})) : [];
   return [...secs.slice(0, 3), ...out, ...gl.slice(0, 3), ...us.slice(0, 4)];
 };
 function irItem(o){
@@ -3648,15 +3656,15 @@ idxGo = function(b){ if (b?.dataset.ik === "sec" || b?.dataset.ik === "gl"){ clo
 const IC_LINK = '<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
 function initShare(){
   $("#panelX").insertAdjacentHTML("beforebegin", `<button class="x shr" id="panelS" aria-label="Copiar el enlace a esta sección" title="Copiar el enlace a esta sección">${IC_LINK}</button>`);
-  $("#panelS").onclick = () => S.panel && compartir(secURL(S.panel), "ARCANUM · " + $("#panelT").textContent);
+  $("#panelS").onclick = () => S.panel && compartir(secURL(S.panel), "Arcanum · " + $("#panelT").textContent);
   $("#dsX").insertAdjacentHTML("beforebegin", `<button class="x shr" id="dsS" aria-label="Copiar el enlace a esta ficha" title="Copiar el enlace a esta ficha">${IC_LINK}</button>`);
-  $("#dsS").onclick = () => { const s = S.sel; if (!s) return; compartir(s.k === "w" ? baseURL() : baseURL() + "#" + s.k + "=" + s.id, "ARCANUM · " + ($("#dsB h2")?.textContent || "")); };
+  $("#dsS").onclick = () => { const s = S.sel; if (!s) return; compartir(s.k === "w" ? baseURL() : baseURL() + "#" + s.k + "=" + s.id, "Arcanum · " + ($("#dsB h2")?.textContent || "")); };
   for (const [x, id] of [["#salaX", "simbolos"], ["#arbolX", "arbol"]]) $(x)?.insertAdjacentHTML("beforebegin", `<button class="x shr sl-sh" data-shs="${id}" aria-label="Copiar el enlace" title="Copiar el enlace">${IC_LINK}</button>`);
-  document.querySelectorAll("[data-shs]").forEach(b => b.onclick = () => compartir(secURL(b.dataset.shs), "ARCANUM"));
+  document.querySelectorAll("[data-shs]").forEach(b => b.onclick = () => compartir(secURL(b.dataset.shs), "Arcanum"));
 }
 const _bindUI2 = bindUI;
 bindUI = function(){ _bindUI2(); initShare(); bienvenida(); };
-Object.assign(EN, {"SECCIÓN":"SECTION", "GLOSARIO":"GLOSSARY", "BIENVENIDA":"WELCOME", "EMPEZAR A EXPLORAR":"START EXPLORING", "VER TODAS LAS SECCIONES":"SEE ALL SECTIONS", "Copiar el enlace a esta sección":"Copy link to this section", "Copiar el enlace a esta ficha":"Copy link to this entry", "Copiar el enlace":"Copy link"});
+Object.assign(EN, {"Sección":"Section", "Glosario":"Glossary", "Bienvenida":"Welcome", "Empezar a explorar":"Start exploring", "Ver todas las secciones":"See all sections", "Copiar el enlace a esta sección":"Copy link to this section", "Copiar el enlace a esta ficha":"Copy link to this entry", "Copiar el enlace":"Copy link"});
 
 /* ════════════════ js/sala.js ════════════════ */
 /* ARCANUM · sala de símbolos interactiva: para qué se usaba cada signo, filtros por uso, trazado animado y juego. */
@@ -3834,10 +3842,10 @@ function salaQ(){
 openSala = function(){
   $("#sala").hidden = false;
   const cs = [...new Set(D.sim.flatMap(s => s.corr))];
-  $("#salaF").innerHTML = `<div class="sl-top"><div class="sl-m"><button class="${SALA.mode === "ver" ? "on" : ""}" data-sm="ver">EXPLORAR</button><button class="${SALA.mode === "jugar" ? "on" : ""}" data-sm="jugar">ADIVINA EL SÍMBOLO</button></div>
+  $("#salaF").innerHTML = `<div class="sl-top"><div class="sl-m"><button class="${SALA.mode === "ver" ? "on" : ""}" data-sm="ver">Explorar</button><button class="${SALA.mode === "jugar" ? "on" : ""}" data-sm="jugar">Adivina el símbolo</button></div>
       ${SALA.mode === "ver" ? `<input id="salaQ" type="search" placeholder="Buscar un símbolo o un uso…" value="${esc(SALA.q)}" aria-label="Buscar símbolo">` : ""}</div>
-    ${SALA.mode === "ver" ? `<div class="sl-f"><span>PARA QUÉ SE USABA</span><button class="${!SALA.uso ? "on" : ""}" data-u="">Todos</button>${Object.entries(USO_CAT).map(([k, [n, g]]) => `<button class="${SALA.uso === k ? "on" : ""}" data-u="${k}"><i class="ug">${g}</i>${esc(n)}</button>`).join("")}</div>
-    <div class="sl-f"><span>TRADICIÓN</span><button class="${!salaF ? "on" : ""}" data-c="">Todas</button>${cs.map(c => corrChip(c, salaF === c)).join("")}</div>` : ""}`;
+    ${SALA.mode === "ver" ? `<div class="sl-f"><span>Para qué se usaba</span><button class="${!SALA.uso ? "on" : ""}" data-u="">Todos</button>${Object.entries(USO_CAT).map(([k, [n, g]]) => `<button class="${SALA.uso === k ? "on" : ""}" data-u="${k}"><i class="ug">${g}</i>${esc(n)}</button>`).join("")}</div>
+    <div class="sl-f"><span>Tradición</span><button class="${!salaF ? "on" : ""}" data-c="">Todas</button>${cs.map(c => corrChip(c, salaF === c)).join("")}</div>` : ""}`;
   const qi = $("#salaQ"); if (qi) qi.oninput = e => { SALA.q = e.target.value; salaGrid(); };
   SALA.mode === "ver" ? salaGrid() : salaJuego();
 };
@@ -3846,7 +3854,7 @@ function salaGrid(){
   const list = D.sim.filter(s => (!salaF || s.corr.includes(salaF)) && (!SALA.uso || SYMU[s.id]?.c.includes(SALA.uso)) && (!q || norm(s.n + " " + s.sig + " " + (SYMU[s.id] ? SYMU[s.id].u + " " + SYMU[s.id].m : "")).includes(q)));
   $("#salaG").className = "sala-grid";
   $("#salaG").innerHTML = list.map(s => { const u = SYMU[s.id];
-    return `<button class="sym" data-id="${s.id}">${symDraw(svgSym(s))}<b>${esc(s.n)}</b>${u ? `<span class="sy-c">${u.c.map(c => `<i title="${esc(USO_CAT[c][0])}">${USO_CAT[c][1]}</i>`).join("")}</span><span class="sx"><em>PARA QUÉ SE USABA</em>${esc(s1(u.u))}</span>` : `<span class="sx">${esc(s.sig.split(/(?<=[.:])\s/)[0])}</span>`}</button>`; }).join("") ||
+    return `<button class="sym" data-id="${s.id}">${symDraw(svgSym(s))}<b>${esc(s.n)}</b>${u ? `<span class="sy-c">${u.c.map(c => `<i title="${esc(USO_CAT[c][0])}">${USO_CAT[c][1]}</i>`).join("")}</span><span class="sx"><em>Para qué se usaba</em>${esc(s1(u.u))}</span>` : `<span class="sx">${esc(s.sig.split(/(?<=[.:])\s/)[0])}</span>`}</button>`; }).join("") ||
     `<p class="hint" style="grid-column:1/-1">Ningún símbolo coincide con el filtro.</p>`;
 }
 const lc1 = t => t.charAt(0).toLowerCase() + t.slice(1);
@@ -3856,13 +3864,13 @@ function salaJuego(){
   const optCls = s => done ? (s.id === r.id ? " ok" : s.id === Q.ans ? " ko" : " dim") : "";
   $("#salaG").className = "sala-grid sl-game";
   $("#salaG").innerHTML = `<div class="sg-q">
-      <div class="sg-h"><span class="lb">PREGUNTA ${Q.n + (done ? 0 : 1)} · ACIERTOS ${Q.ok}</span>
+      <div class="sg-h"><span class="lb">Pregunta ${Q.n + (done ? 0 : 1)} · aciertos ${Q.ok}</span>
       ${Q.t ? `<h3>¿Qué símbolo se usaba así?</h3><blockquote>${esc(symMask(SYMU[r.id].u, r))}</blockquote>` : `<h3>¿Cómo se llama este símbolo?</h3><div class="sg-big">${svgSym(r)}</div>`}</div>
       <div class="sg-o${Q.t ? " sym4" : ""}">${Q.opts.map((s, i) => Q.t
         ? `<button class="sym${optCls(s)}" data-qa="${s.id}" ${done ? "disabled" : ""}><span class="sg-k">${i + 1}</span>${svgSym(s)}${done ? `<b>${esc(s.n)}</b>` : ""}</button>`
         : `<button class="btn sg-n${optCls(s)}" data-qa="${s.id}" ${done ? "disabled" : ""}><span class="sg-k">${i + 1}</span>${esc(s.n)}</button>`).join("")}</div>
       ${done ? `<div class="sg-r"><p><b>${Q.ans === r.id ? "¡Correcto!" : "No era ese."}</b> ${esc(r.n)}: ${esc(SYMU[r.id].u)}</p>
-        <div class="tr-a"><button class="btn pri" data-qn="1">SIGUIENTE →</button><button class="btn" data-qo="${r.id}">VER LA FICHA</button></div></div>` : `<p class="hint">Teclas 1–4 para responder.</p>`}
+        <div class="tr-a"><button class="btn pri" data-qn="1">Siguiente →</button><button class="btn" data-qo="${r.id}">Ver la ficha</button></div></div>` : `<p class="hint">Teclas 1–4 para responder.</p>`}
     </div>`;
 }
 function salaClick(e){
@@ -3879,8 +3887,8 @@ open = function(k, id, fly){
   if (k !== "s") return;
   const u = SYMU[id], B = $("#dsB"); if (!u) return;
   const first = B.querySelector(".ds-sec");
-  first?.insertAdjacentHTML("afterend", sec("PARA QUÉ SE USABA", `<div class="sy-c big">${u.c.map(c => `<span class="chip"><i class="ug">${USO_CAT[c][1]}</i>${esc(USO_CAT[c][0])}</span>`).join("")}</div><p>${esc(u.u)}</p>`) +
-    sec("CÓMO Y DÓNDE SE USABA", `<p>${esc(u.m)}</p>`) + sec("HOY", `<p>${esc(u.h)}</p>`));
+  first?.insertAdjacentHTML("afterend", sec("Para qué se usaba", `<div class="sy-c big">${u.c.map(c => `<span class="chip"><i class="ug">${USO_CAT[c][1]}</i>${esc(USO_CAT[c][0])}</span>`).join("")}</div><p>${esc(u.u)}</p>`) +
+    sec("Cómo y dónde se usaba", `<p>${esc(u.m)}</p>`) + sec("Hoy", `<p>${esc(u.h)}</p>`));
   const hero = B.querySelector(".ds-img.sym");
   if (hero){ hero.innerHTML = symDraw(hero.innerHTML); hero.title = "Toca para volver a trazarlo"; hero.setAttribute("role", "button"); hero.tabIndex = 0; hero.onclick = hero.onkeydown = ev => { if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return; symAnim(hero); }; symAnim(hero); }
   if (typeof glLink === "function") glLink(B);
@@ -3904,7 +3912,7 @@ bindUI = function(){
   $("#sala .sala-h p").textContent = "Signos de la tradición esotérica: qué significaban, para qué se usaban y dónde aparecen. Pasa el ratón para ver cómo se trazan; toca uno para abrir su ficha, o pon a prueba lo aprendido.";
 };
 if (typeof DESC !== "undefined") DESC.simbolos = "Qué significaba cada signo y para qué se usaba, con juego";
-if (typeof EN !== "undefined") Object.assign(EN, {"EXPLORAR":"EXPLORE", "ADIVINA EL SÍMBOLO":"GUESS THE SYMBOL", "PARA QUÉ SE USABA":"WHAT IT WAS USED FOR", "TRADICIÓN":"TRADITION", "CÓMO Y DÓNDE SE USABA":"HOW AND WHERE IT WAS USED", "HOY":"TODAY", "SIGUIENTE →":"NEXT →", "VER LA FICHA":"OPEN ENTRY", "Todos":"All", "Todas":"All", "Se usaba para":"Used to", "¿Qué símbolo se usaba así?":"Which symbol was used like this?", "¿Cómo se llama este símbolo?":"What is this symbol called?", "Buscar un símbolo o un uso…":"Search a symbol or a use…"});
+if (typeof EN !== "undefined") Object.assign(EN, {"Explorar":"Explore", "Adivina el símbolo":"Guess the symbol", "Para qué se usaba":"What it was used for", "Tradición":"Tradition", "Cómo y dónde se usaba":"How and where it was used", "Hoy":"Today", "Siguiente →":"Next →", "Ver la ficha":"Open entry", "Todos":"All", "Todas":"All", "Se usaba para":"Used to", "¿Qué símbolo se usaba así?":"Which symbol was used like this?", "¿Cómo se llama este símbolo?":"What is this symbol called?", "Buscar un símbolo o un uso…":"Search a symbol or a use…"});
 
 /* ════════════════ js/mas.js ════════════════ */
 /* ARCANUM · tercera ampliación: I Ching, runas, tránsitos, sinastría, calendario exportable,
@@ -4003,7 +4011,7 @@ function ichLanzar(){
 }
 function hexCard(n, extra = ""){
   const H = HEX[n], y = HEXL[n], up = trigOf(y.slice(3).map(x => x ? 1 : 0).join("")), lo = trigOf(y.slice(0, 3).map(x => x ? 1 : 0).join(""));
-  return `<div class="hx-card">${hexSVG(y, [], "big")}<div><span class="lb">HEXAGRAMA ${n} · ${esc(H[0].toUpperCase())}</span><h3>${esc(H[1])}</h3>
+  return `<div class="hx-card">${hexSVG(y, [], "big")}<div><span class="lb">Hexagrama ${n} · ${esc(H[0].toUpperCase())}</span><h3>${esc(H[1])}</h3>
     <p class="hx-tr">${up[1]} ${esc(up[2])} sobre ${lo[1]} ${esc(lo[2])}</p><p>${esc(H[2])}</p>${extra}</div></div>`;
 }
 function renderIChing(){
@@ -4012,7 +4020,7 @@ function renderIChing(){
   let res = "";
   if (done){
     const n1 = hexOf(yang), y2 = yang.map((x, i) => mov.includes(i) ? !x : x), n2 = hexOf(y2);
-    res = `<div class="grp"><span>TU HEXAGRAMA</span></div>${hexCard(n1, mov.length ? `<p class="fnote">Líneas que cambian: ${mov.map(i => ["primera", "segunda", "tercera", "cuarta", "quinta", "sexta"][i]).join(", ")} (contadas desde abajo).</p>` : `<p class="fnote">Sin líneas mutables: la situación es estable y se lee solo este hexagrama.</p>`)}` +
+    res = `<div class="grp"><span>Tu hexagrama</span></div>${hexCard(n1, mov.length ? `<p class="fnote">Líneas que cambian: ${mov.map(i => ["primera", "segunda", "tercera", "cuarta", "quinta", "sexta"][i]).join(", ")} (contadas desde abajo).</p>` : `<p class="fnote">Sin líneas mutables: la situación es estable y se lee solo este hexagrama.</p>`)}` +
       (mov.length ? `<div class="hx-arrow">↓ al cambiar las líneas se convierte en</div>${hexCard(n2, `<p class="fnote">El segundo hexagrama se lee como hacia dónde tiende la situación.</p>`)}` : "");
   }
   $("#panelB").innerHTML = `<p class="hint">El <i>Yijing</i> o <i>I Ching</i>, el «Libro de los cambios», es un manual chino de adivinación de hace casi tres mil años. Se lanzan tres monedas seis veces y cada lanzamiento da una línea, de abajo arriba. Piensa en tu pregunta antes de empezar.</p>
@@ -4020,15 +4028,15 @@ function renderIChing(){
       <div class="ich-coins">${(ICH.c || [0, 0, 0]).map((c, i) => `<span class="coin${ICH.c ? " flip" : ""}${c === 3 ? " yang" : ""}"><i style="animation-delay:${i * .08}s"></i><b>${ICH.c ? (c === 3 ? "cara · 3" : "cruz · 2") : "·"}</b></span>`).join("")}</div>
       <div class="ich-lines">${[5, 4, 3, 2, 1, 0].map(i => v[i] != null ? `<div class="ich-l${v[i] === 6 || v[i] === 9 ? " mv" : ""}">${hexLine(v[i] === 7 || v[i] === 9)}<span>${LN[v[i]]}</span></div>` : `<div class="ich-l e"><span>línea ${i + 1}</span></div>`).join("")}</div>
     </div>
-    <div class="ds-acts tir-acts">${done ? `<button class="btn pri" data-ich="new">NUEVA CONSULTA</button>` : `<button class="btn pri" data-ich="one">LANZAR LAS MONEDAS (${v.length + 1} / 6)</button><button class="btn" data-ich="all">LANZAR LAS SEIS</button>`}${v.length && !done ? `<button class="btn" data-ich="new">EMPEZAR DE NUEVO</button>` : ""}</div>
+    <div class="ds-acts tir-acts">${done ? `<button class="btn pri" data-ich="new">Nueva consulta</button>` : `<button class="btn pri" data-ich="one">Lanzar las monedas (${v.length + 1} / 6)</button><button class="btn" data-ich="all">Lanzar las seis</button>`}${v.length && !done ? `<button class="btn" data-ich="new">Empezar de nuevo</button>` : ""}</div>
     ${res}
-    <div class="grp"><span>LOS 64 HEXAGRAMAS · TOCA UNO</span></div>
+    <div class="grp"><span>Los 64 hexagramas · toca uno</span></div>
     <div class="hx-grid">${Array.from({length:64}, (_, i) => i + 1).map(n => `<button class="${ICH.ver === n ? "on" : ""}" data-hx="${n}" title="${n}. ${esc(HEX[n][1])}">${hexSVG(HEXL[n])}<b>${n}</b></button>`).join("")}</div>
     <div id="hxVer">${ICH.ver ? hexCard(ICH.ver) : ""}</div>
-    <div class="grp"><span>HISTORIA</span></div>
+    <div class="grp"><span>Historia</span></div>
     <p class="hint">El núcleo del libro, el <i>Zhouyi</i>, se compuso hacia el siglo IX a. C.; los comentarios llamados «Diez Alas», atribuidos sin fundamento a Confucio, se añadieron siglos después. En 1701 el jesuita Joachim Bouvet envió a Leibniz un diagrama de los hexagramas, y Leibniz vio en él su aritmética binaria. James Legge lo tradujo al inglés en 1882 y Richard Wilhelm al alemán en 1924; la versión inglesa de Wilhelm (1950) llevaba un prólogo de Jung sobre la sincronicidad. John Cage compuso con él <i>Music of Changes</i> (1951) y Philip K. Dick lo usó para decidir la trama de <i>El hombre en el castillo</i> (1962). Crowley lo estudió y lo integró en su sistema de correspondencias.</p>
-    <p class="hint">Método de las tres monedas: cara vale 3 y cruz 2. La suma da 6, 7, 8 o 9; el 6 y el 9 son líneas «viejas» que se transforman en su contraria. Los textos de cada hexagrama son resúmenes propios de ARCANUM; para el texto completo de cada línea consulta una traducción, como la de Legge, que es de dominio público.</p>
-    <div class="ds-acts tir-acts"><a class="btn" target="_blank" rel="noopener" href="https://archive.org/search?query=Legge%20Yi%20King&and[]=mediatype%3A%22texts%22">LEER A LEGGE (1882) ↗</a></div>`;
+    <p class="hint">Método de las tres monedas: cara vale 3 y cruz 2. La suma da 6, 7, 8 o 9; el 6 y el 9 son líneas «viejas» que se transforman en su contraria. Los textos de cada hexagrama son resúmenes propios de Arcanum; para el texto completo de cada línea consulta una traducción, como la de Legge, que es de dominio público.</p>
+    <div class="ds-acts tir-acts"><a class="btn" target="_blank" rel="noopener" href="https://archive.org/search?query=Legge%20Yi%20King&and[]=mediatype%3A%22texts%22">Leer a Legge (1882) ↗</a></div>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-ich],[data-hx]"); if (!b) return;
     if (b.dataset.hx){ ICH.ver = ICH.ver === +b.dataset.hx ? null : +b.dataset.hx; renderIChing(); if (ICH.ver) $("#hxVer").scrollIntoView({block:"nearest", behavior:"smooth"}); return; }
@@ -4077,13 +4085,13 @@ function renderRunas(){
   const out = RUN.out;
   $("#panelB").innerHTML = `<p class="hint">Las runas son el alfabeto de los pueblos germánicos. El futhark antiguo, de 24 signos, se usó entre los siglos II y VIII. Saca runas de la bolsa y descubre qué significaba cada nombre y cómo se leen hoy.</p>
     <div class="chips">${Object.keys(TIR_R).map(n => `<button class="${RUN.n === +n ? "on" : ""}" data-rn="${n}">${n === "1" ? "1 runa" : n + " runas"}</button>`).join("")}<button class="${RUN.inv ? "on" : ""}" data-rinv="1">Runas invertidas (uso moderno)</button></div>
-    <div class="ds-acts tir-acts"><button class="btn pri" data-rdo="1">SACAR ${RUN.n === 1 ? "UNA RUNA" : RUN.n + " RUNAS"} DE LA BOLSA</button></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" data-rdo="1">Sacar ${RUN.n === 1 ? "Una runa" : RUN.n + " Runas"} de la bolsa</button></div>
     ${out.length ? `<div class="rn-row">${out.map((o, i) => { const r = RUNAS[o.i]; return `<button class="rn-t" style="animation-delay:${i * .18}s" data-rv="${o.i}"><span class="rn-p">${esc(TIR_R[out.length][i])}</span>${runaSVG(r, o.inv)}<b>${esc(r[1])}</b><i>${esc(r[3])}${o.inv ? " · invertida" : ""}</i></button>`; }).join("")}</div>
-      <div class="pad2">${out.map((o, i) => { const r = RUNAS[o.i]; return `<div class="rn-ex"><span class="lb">${esc(TIR_R[out.length][i].toUpperCase())} · ${esc(r[1].toUpperCase())}</span><p>${esc(r[6])}${o.inv ? " Invertida, la lectura moderna la entiende como ese mismo tema bloqueado o en su lado difícil." : ""}</p><p class="fnote">${esc(r[5])}</p></div>`; }).join("")}</div>` : ""}
-    <div class="grp"><span>EL FUTHARK ANTIGUO · TRES FAMILIAS DE OCHO</span></div>
+      <div class="pad2">${out.map((o, i) => { const r = RUNAS[o.i]; return `<div class="rn-ex"><span class="lb">${esc(TIR_R[out.length][i])} · ${esc(r[1])}</span><p>${esc(r[6])}${o.inv ? " Invertida, la lectura moderna la entiende como ese mismo tema bloqueado o en su lado difícil." : ""}</p><p class="fnote">${esc(r[5])}</p></div>`; }).join("")}</div>` : ""}
+    <div class="grp"><span>El futhark antiguo · tres familias de ocho</span></div>
     <div class="rn-grid">${RUNAS.map((r, i) => `<button class="${RUN.ver === i ? "on" : ""}" data-rv="${i}" title="${esc(r[1])}">${runaSVG(r)}<b>${esc(r[1])}</b><i>${esc(r[2])}</i></button>`).join("")}</div>
     <div id="rnVer">${RUN.ver != null ? runaFicha(RUN.ver) : ""}</div>
-    <div class="grp"><span>HISTORIA Y LEYENDA</span></div>
+    <div class="grp"><span>Historia y leyenda</span></div>
     <p class="hint">Las inscripciones rúnicas son sobre todo nombres, dedicatorias y fórmulas breves. Los nombres de las runas se reconstruyen a partir de tres poemas rúnicos tardíos: el anglosajón (siglos VIII a X), el noruego (siglo XIII) y el islandés (siglo XV). Tácito cuenta en <i>Germania</i> (98 d. C.) que los germanos echaban a suertes tablillas marcadas con signos, pero no dice que fueran runas.</p>
     <p class="hint">La adivinación rúnica actual es moderna. Guido von List inventó en 1908 un sistema de 18 «runas armanas» cargado de ideología völkisch, que el nazismo aprovechó. El libro de Ralph Blum (1982) popularizó las tiradas, las runas invertidas y una runa en blanco que no existe en ninguna fuente antigua. Aquí se separan los significados documentados de esas lecturas modernas.</p>`;
   $("#panelB").onclick = e => {
@@ -4097,7 +4105,7 @@ function renderRunas(){
 }
 function runaFicha(i){
   const r = RUNAS[i], aett = ["de Freyr", "de Hagal", "de Tyr"][Math.floor(i / 8)];
-  return `<div class="hx-card">${runaSVG(r)}<div><span class="lb">RUNA ${i + 1} · FAMILIA ${aett.toUpperCase()}</span><h3>${esc(r[1])}</h3><p class="hx-tr">Sonido «${esc(r[2])}» · significa «${esc(r[3])}»</p>
+  return `<div class="hx-card">${runaSVG(r)}<div><span class="lb">Runa ${i + 1} · familia ${aett}</span><h3>${esc(r[1])}</h3><p class="hx-tr">Sonido «${esc(r[2])}» · significa «${esc(r[3])}»</p>
     <p><b>En las fuentes:</b> ${esc(r[5])}</p><p><b>Lectura moderna:</b> ${esc(r[6])}</p>${r[8] ? `<p class="fnote">${esc(r[8])}</p>` : ""}</div></div>`;
 }
 
@@ -4108,7 +4116,7 @@ function spareSVG(ls){
   const g = ls.map((c, i) => {
     const rot = [0, 180, 90, 270][i % 4], fx = i % 2 ? -1 : 1, sc = 1 - (i % 3) * .1;
     const an = i / ls.length * Math.PI * 2, R = ls.length > 4 ? 24 : 10, ox = (Math.cos(an) * R).toFixed(1), oy = (Math.sin(an) * R).toFixed(1);
-    return `<text x="0" y="0" transform="translate(${ox},${oy}) rotate(${rot}) scale(${fx * sc},${sc})" font-family="Cormorant Garamond, Garamond, Georgia, serif" font-size="84" font-weight="600" fill="none" stroke="${col}" stroke-width="1.5" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central">${esc(c)}</text>`;
+    return `<text x="0" y="0" transform="translate(${ox},${oy}) rotate(${rot}) scale(${fx * sc},${sc})" font-family="Alegreya, Garamond, Georgia, serif" font-size="84" font-weight="600" fill="none" stroke="${col}" stroke-width="1.5" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central">${esc(c)}</text>`;
   }).join("");
   return `<svg viewBox="-80 -80 160 160" xmlns="http://www.w3.org/2000/svg" class="sp-svg"><rect x="-80" y="-80" width="160" height="160" fill="#0c0a10"/><circle r="74" fill="none" stroke="${col}" stroke-opacity=".3"/>${g}</svg>`;
 }
@@ -4124,13 +4132,13 @@ renderSigilos = function(){
   if (big){ big.setAttribute("pathLength", "1"); big.classList.add("sg-drw"); }
   const ls = sigLetters(SIG.txt, SIG.voc), n2 = KAMEA[SIG.k].length ** 2;
   const nums = ls.map(c => { let v = ABC.indexOf(c) + 1; while (v > n2) v -= n2; return v; });
-  $("#sgD")?.insertAdjacentHTML("afterend", `<button class="btn" id="sgP">DESCARGAR EN PNG</button><button class="btn" id="sgA">REPETIR EL TRAZO</button>`);
+  $("#sgD")?.insertAdjacentHTML("afterend", `<button class="btn" id="sgP">Descargar en PNG</button><button class="btn" id="sgA">Repetir el trazo</button>`);
   $("#sgP").onclick = () => svgPNG(sigSVG(SIG.k, nums, true), "sigilo-" + SIG.k + ".png");
   $("#sgA").onclick = () => { const p = B.querySelector(".sig-big polyline"); if (!p) return; p.classList.remove("sg-drw"); void p.getBoundingClientRect(); p.classList.add("sg-drw"); };
   const how = [...B.querySelectorAll(".grp")].find(g => /CÓMO FUNCIONA|HOW IT WORKS/.test(g.textContent));
-  how?.insertAdjacentHTML("beforebegin", `<div class="grp"><span>5 · LA FUSIÓN AL ESTILO DE SPARE</span></div>
+  how?.insertAdjacentHTML("beforebegin", `<div class="grp"><span>5 · La fusión al estilo de Spare</span></div>
     <div class="sp-wrap">${spareSVG(ls)}<div><p class="hint">Spare no usaba cuadrados: fundía a mano las letras únicas de la frase en un solo monograma, girándolas y superponiéndolas hasta que dejaban de leerse. Esta versión lo hace automáticamente, girando y reflejando cada letra; el resultado cambia con cada frase.</p>
-    <div class="ds-acts tir-acts" style="padding:0"><button class="btn" id="spP">DESCARGAR LA FUSIÓN (PNG)</button></div></div></div>`);
+    <div class="ds-acts tir-acts" style="padding:0"><button class="btn" id="spP">Descargar la fusión (PNG)</button></div></div></div>`);
   $("#spP") && ($("#spP").onclick = () => svgPNG(spareSVG(ls), "sigilo-spare.png"));
 };
 
@@ -4156,13 +4164,13 @@ renderRuta = function(){
   Object.entries(d).forEach(([id, k]) => { if (k) (byD[k] ||= []).push(id); });
   const max = Math.max(0, ...Object.keys(byD).map(Number)), far = byD[max] || [], sinc = D.per.length - Object.keys(d).length;
   const c = centroRed(), A = IDX.p[S.ra];
-  $("#rres").insertAdjacentHTML("afterend", `<div id="dgBox"><div class="ds-acts tir-acts" style="padding:4px 13px 0"><button class="btn" id="rsh">COPIAR EL ENLACE A ESTA CONEXIÓN</button></div>
-    <div class="grp"><span>GRADOS DE SEPARACIÓN DESDE ${esc(A.n.toUpperCase())}</span></div>
+  $("#rres").insertAdjacentHTML("afterend", `<div id="dgBox"><div class="ds-acts tir-acts" style="padding:4px 13px 0"><button class="btn" id="rsh">Copiar el enlace a esta conexión</button></div>
+    <div class="grp"><span>Grados de separación desde ${esc(A.n)}</span></div>
     <div class="dg-bars">${Object.keys(byD).sort((a, b) => a - b).map(k => `<button data-dg="${k}"><span>${k} ${+k === 1 ? "grado" : "grados"}</span><i style="width:${byD[k].length / D.per.length * 100 * 2.2}%"></i><b>${byD[k].length}</b></button>`).join("")}</div>
     <div id="dgL"></div>
     <p class="hint">${far.length ? `La figura más alejada de ${esc(A.n)} ${far.length === 1 ? "es" : "son"} ${far.slice(0, 3).map(id => `<button class="cl" data-rto="${id}">${esc(IDX.p[id].n)}</button>`).join(", ")}, a ${max} pasos. ` : ""}${sinc ? `${sinc} figuras no tienen ningún camino hasta ${esc(A.n)}${S.racad ? "" : " sin contar los estudios académicos"}. ` : ""}${c ? `El centro de la red es <button class="cl" data-rto="${c.id}">${esc(IDX.p[c.id].n)}</button>: está, de media, a ${c.m.toFixed(1).replace(".", ",")} pasos de cualquier otra figura.` : ""}</p></div>`);
   $("#ra").onchange = $("#rb").onchange = () => { S.ra = $("#ra").value; S.rb = $("#rb").value; renderRuta(); };
-  $("#rsh").onclick = () => compartir(baseURL() + "#ruta=" + S.ra + "," + S.rb, "ARCANUM · " + IDX.p[S.ra].n + " → " + IDX.p[S.rb].n);
+  $("#rsh").onclick = () => compartir(baseURL() + "#ruta=" + S.ra + "," + S.rb, "Arcanum · " + IDX.p[S.ra].n + " → " + IDX.p[S.rb].n);
   $("#dgBox").addEventListener("click", e => {
     const t = e.target.closest("[data-rto],[data-dg]"); if (!t) return;
     if (t.dataset.rto){ S.rb = t.dataset.rto; renderRuta(); $("#rres").scrollIntoView({block:"start", behavior:"smooth"}); return; }
@@ -4229,7 +4237,7 @@ function ventana(t, nLon, a0, lim, now){
 }
 function renderTransitos(){
   const N = cartaDe(CN), B = $("#panelB");
-  if (!N){ B.innerHTML = `<p class="hint">Los tránsitos comparan el cielo de hoy con tu carta natal. Primero guarda tu fecha de nacimiento en la carta natal: se queda solo en este dispositivo.</p><div class="ds-acts tir-acts"><button class="btn pri" data-sec="carta">IR A LA CARTA NATAL</button></div>`;
+  if (!N){ B.innerHTML = `<p class="hint">Los tránsitos comparan el cielo de hoy con tu carta natal. Primero guarda tu fecha de nacimiento en la carta natal: se queda solo en este dispositivo.</p><div class="ds-acts tir-acts"><button class="btn pri" data-sec="carta">Ir a la carta natal</button></div>`;
     B.onclick = e => { if (e.target.closest("[data-sec]")) togglePanel("carta", true); }; return; }
   const now = new Date(), T = planetas(now), NK = ORDEN_P.concat(N.ang ? ["asc", "mc"] : []);
   const act = [];
@@ -4250,14 +4258,14 @@ function renderTransitos(){
   const lu = signOf(T.luna).s, casa = N.ang ? Math.floor(N360(T.luna - Math.floor(N.ang.asc / 30) * 30) / 30) + 1 : null;
   const frase = x => `${PN[x.t]} ${ATONO[x.a[0]]} tu ${PNX(x.n)} natal: según la tradición, ${PTEMA[x.t]} ${x.a[0] === 90 || x.a[0] === 180 ? "presionan sobre" : "se suman a"} ${PTEMA[x.n]}.`;
   B.innerHTML = `<p class="hint">Qué planetas del cielo actual forman aspectos con los de tu nacimiento, y durante cuánto tiempo. Es el método de predicción más usado en la astrología moderna; es un sistema simbólico sin respaldo científico.</p>
-    <div class="nat-hero"><span class="lb">HOY · ${esc(fCorta(now).toUpperCase())}</span><h3>☽ La Luna en ${esc(lu.n)}${casa ? ` · tu casa ${casa}` : ""}</h3><p>La Luna recorre toda tu carta en unos 27 días y marca el tono de cada jornada. Los tránsitos de los planetas lentos duran meses y son los que la tradición considera importantes.</p></div>
+    <div class="nat-hero"><span class="lb">Hoy · ${esc(fCorta(now))}</span><h3>☽ La Luna en ${esc(lu.n)}${casa ? ` · tu casa ${casa}` : ""}</h3><p>La Luna recorre toda tu carta en unos 27 días y marca el tono de cada jornada. Los tránsitos de los planetas lentos duran meses y son los que la tradición considera importantes.</p></div>
     ${biSVG(N.P, T, N.ang, cruzados(N.P, T, ORDEN_P, TK, .25), "Tu carta", "El cielo de hoy")}
-    <div class="grp"><span>TRÁNSITOS ACTIVOS · ${act.length}</span></div>
+    <div class="grp"><span>Tránsitos activos · ${act.length}</span></div>
     <div class="pad2">${act.map(x => `<div class="tr-i" style="--c:${x.a[4]}"><b>${PG[x.t]} ${PN[x.t]} ${x.a[2]} ${PGX(x.n)} ${PNX(x.n)}</b><span>${esc(x.a[1].toLowerCase())} · orbe ${x.o.toFixed(1)}° · del ${esc(fCorta(x.w.desde))} al ${esc(fCorta(x.w.hasta))}, exacto hacia el ${esc(fCorta(x.w.exacto))}</span><p>${esc(frase(x))}</p></div>`).join("") || '<p class="hint">Ningún planeta forma ahora un aspecto exacto (menos de 1,5°) con tu carta.</p>'}</div>
-    <div class="grp"><span>PRÓXIMOS 90 DÍAS</span></div>
+    <div class="grp"><span>Próximos 90 días</span></div>
     <div class="pad2">${prox.slice(0, 24).map(x => `<div class="link"><b style="color:var(--au);width:96px;flex:none">${esc(fCorta(x.d))}</b><span>${PG[x.t]} ${PN[x.t]} ${x.a[2]} ${PGX(x.n)} ${PNX(x.n)}</span><i>${esc(x.a[1].toLowerCase())}</i></div>`).join("") || '<p class="hint">Sin aspectos exactos en los próximos tres meses.</p>'}</div>
     <p class="hint">Orbes: 1° para el Sol y los planetas rápidos, 1,5° para los lentos. Los retrógrados pueden hacer que un mismo tránsito se repita hasta tres veces. Fechas aproximadas a uno o dos días.</p>
-    <div class="ds-acts tir-acts"><button class="btn" data-sec="carta">CAMBIAR MIS DATOS</button></div>`;
+    <div class="ds-acts tir-acts"><button class="btn" data-sec="carta">Cambiar mis datos</button></div>`;
   B.onclick = e => { if (e.target.closest("[data-sec]")) togglePanel("carta", true); };
 }
 
@@ -4277,20 +4285,20 @@ function renderSinastria(){
     const asp = cruzados(A.P, Bc.P, ORDEN_P, ORDEN_P, .75), arm = asp.filter(a => a.t[0] === 60 || a.t[0] === 120).length, ten = asp.filter(a => a.t[0] === 90 || a.t[0] === 180).length;
     const tri = C => `☉ ${signOf(C.P.sol).s.n} · ☽ ${signOf(C.P.luna).s.n}${C.ang ? " · AC " + signOf(C.ang.asc).s.n : ""}`;
     const key = (a, b) => [a, b].sort().join("-");
-    out = `<div class="sin-pair"><div><span class="lb">${esc(na.toUpperCase())}</span><b>${esc(tri(A))}</b></div><div><span class="lb">${esc(nb.toUpperCase())}</span><b>${esc(tri(Bc))}</b></div></div>
+    out = `<div class="sin-pair"><div><span class="lb">${esc(na)}</span><b>${esc(tri(A))}</b></div><div><span class="lb">${esc(nb)}</span><b>${esc(tri(Bc))}</b></div></div>
       ${biSVG(A.P, Bc.P, A.ang, asp.slice(0, 18), na, nb)}
       <div class="dia-st"><div><b>${asp.length}</b><span>aspectos</span></div><div><b>${arm}</b><span>armónicos</span></div><div><b>${ten}</b><span>tensos</span></div></div>
-      <div class="grp"><span>LOS VÍNCULOS CLÁSICOS</span></div>
+      <div class="grp"><span>Los vínculos clásicos</span></div>
       <div class="pad2">${asp.filter(a => SIN_CLAS[key(a.a, a.b)]).map(a => `<div class="tr-i" style="--c:${a.t[4]}"><b>${PG[a.a]} ${PN[a.a]} de ${esc(na)} ${a.t[2]} ${PG[a.b]} ${PN[a.b]} de ${esc(nb)}</b><span>${esc(a.t[1].toLowerCase())} · orbe ${a.orb.toFixed(1)}°</span><p>${esc(SIN_CLAS[key(a.a, a.b)])}</p></div>`).join("") || '<p class="hint">Ninguno de los vínculos clásicos (Sol, Luna, Venus, Marte, Saturno) forma aspecto.</p>'}</div>
-      <div class="grp"><span>TODOS LOS ASPECTOS CRUZADOS</span></div>
+      <div class="grp"><span>Todos los aspectos cruzados</span></div>
       <div class="pad2">${asp.slice(0, 30).map(a => `<div class="link"><span class="k" style="background:${a.t[4]}"></span><b>${PG[a.a]} ${PN[a.a]} ${a.t[2]} ${PG[a.b]} ${PN[a.b]}</b><i>${esc(a.t[1].toLowerCase())} · ${a.orb.toFixed(1)}°</i></div>`).join("")}</div>
       <p class="hint">Contar aspectos armónicos y tensos no mide la compatibilidad de nadie: la astrología no ha superado ninguna prueba controlada sobre parejas. Úsalo como un juego simbólico.</p>`;
   }
   Pn.innerHTML = `<p class="hint">La sinastría superpone las cartas natales de dos personas y busca los aspectos entre los planetas de una y los de la otra. Los datos se guardan solo en este dispositivo.</p>
-    <div class="grp"><span>PERSONA A · TU CARTA NATAL</span></div>
-    <div class="fld cn-f"><div><label class="lb" for="snNa">Nombre</label><input id="snNa" type="text" maxlength="30" placeholder="Persona A" value="${esc(SIN.na)}"></div><div><span class="lb">&nbsp;</span><button class="btn" data-sec="carta">${A ? "CAMBIAR SUS DATOS" : "AÑADIR SUS DATOS"}</button></div></div>
+    <div class="grp"><span>Persona A · tu carta natal</span></div>
+    <div class="fld cn-f"><div><label class="lb" for="snNa">Nombre</label><input id="snNa" type="text" maxlength="30" placeholder="Persona A" value="${esc(SIN.na)}"></div><div><span class="lb">&nbsp;</span><button class="btn" data-sec="carta">${A ? "Cambiar sus datos" : "Añadir sus datos"}</button></div></div>
     ${A ? `<p class="fnote pad2">Nacimiento: ${esc(CN.f)}${CN.hu ? " · " + esc(CN.h) : ""} · ${esc((CN.c || ciudadActual()).n)}</p>` : `<p class="hint">Primero guarda una fecha en la carta natal.</p>`}
-    <div class="grp"><span>PERSONA B</span></div>
+    <div class="grp"><span>Persona B</span></div>
     <div class="fld cn-f"><div><label class="lb" for="snN">Nombre</label><input id="snN" type="text" maxlength="30" placeholder="Persona B" value="${esc(SIN.n)}"></div><div><label class="lb" for="snF">Fecha</label><input id="snF" type="date" min="1800-01-01" max="2050-12-31" value="${esc(SIN.f)}"></div></div>
     <div class="fld cn-f"><div><label class="lb" for="snH">Hora local</label><input id="snH" type="time" value="${esc(SIN.h)}"${SIN.hu ? "" : " disabled"}></div><div><label class="lb" for="snC">Lugar</label>${ciudadSel("snC", SIN.c || ciudadActual())}</div></div>
     <div class="chips"><button class="${SIN.hu ? "" : "on"}" id="snNoH">No sé su hora</button></div>
@@ -4320,7 +4328,7 @@ function icsCal(meses){
       L.push("BEGIN:VEVENT", `UID:${ymd(y, m, d)}-${n}-${e.k}@arcanum`, `DTSTAMP:${stamp}`);
       if (e.t) L.push(`DTSTART:${z(e.t)}`, `DTEND:${z(new Date(+e.t + 1800000))}`);
       else { const nx = new Date(Date.UTC(y, m - 1, +d + 1)); L.push(`DTSTART;VALUE=DATE:${ymd(y, m, d)}`, `DTEND;VALUE=DATE:${ymd(nx.getUTCFullYear(), nx.getUTCMonth() + 1, nx.getUTCDate())}`); }
-      L.push(icsFold("SUMMARY:" + icsTxt(e.g + " " + e.n + (e.ecl ? " · " + e.ecl : ""))), icsFold("DESCRIPTION:" + icsTxt("Calculado por ARCANUM para la zona horaria " + c.tz + "." + (e.ecl ? " Eclipse posible: confírmalo en un almanaque." : ""))), "TRANSP:TRANSPARENT", "END:VEVENT");
+      L.push(icsFold("SUMMARY:" + icsTxt(e.g + " " + e.n + (e.ecl ? " · " + e.ecl : ""))), icsFold("DESCRIPTION:" + icsTxt("Calculado por Arcanum para la zona horaria " + c.tz + "." + (e.ecl ? " Eclipse posible: confírmalo en un almanaque." : ""))), "TRANSP:TRANSPARENT", "END:VEVENT");
     }));
   });
   L.push("END:VCALENDAR");
@@ -4330,17 +4338,17 @@ const _renderCalendario = renderCalendario;
 renderCalendario = function(){
   _renderCalendario();
   const acts = $("#panelB .ds-acts"); if (!acts) return;
-  acts.insertAdjacentHTML("beforeend", `<button class="btn" id="icsM">AÑADIR ESTE MES A MI CALENDARIO</button><button class="btn" id="icsY">LOS PRÓXIMOS 12 MESES (.ics)</button>`);
+  acts.insertAdjacentHTML("beforeend", `<button class="btn" id="icsM">Añadir este mes a mi calendario</button><button class="btn" id="icsY">LOS PRÓXIMOS 12 MESES (.ics)</button>`);
   const go = (meses, name) => { const r = icsCal(meses); descargar(new Blob([r.txt], {type:"text/calendar"}), name); toast(`${r.n} acontecimientos guardados en ${name}`); };
   $("#icsM").onclick = () => { const [y, m] = CALM; go([[y, m]], `arcanum-${y}-${String(m).padStart(2, "0")}.ics`); };
-  $("#icsY").onclick = e => { const b = e.currentTarget; b.textContent = "CALCULANDO…"; setTimeout(() => { let [y, m] = CALM; const ms = []; for (let i = 0; i < 12; i++){ ms.push([y, m]); if (++m > 12){ m = 1; y++; } } go(ms, `arcanum-cielo-${ms[0][0]}.ics`); b.textContent = "LOS PRÓXIMOS 12 MESES (.ics)"; }, 30); };
+  $("#icsY").onclick = e => { const b = e.currentTarget; b.textContent = "Calculando…"; setTimeout(() => { let [y, m] = CALM; const ms = []; for (let i = 0; i < 12; i++){ ms.push([y, m]); if (++m > 12){ m = 1; y++; } } go(ms, `arcanum-cielo-${ms[0][0]}.ics`); b.textContent = "LOS PRÓXIMOS 12 MESES (.ics)"; }, 30); };
   acts.insertAdjacentHTML("afterend", `<p class="hint">El archivo .ics se abre con Google Calendar, el calendario del iPhone u Outlook: en el móvil, tócalo después de descargarlo; en Google Calendar, usa Configuración → Importar y exportar.</p>`);
 };
 
 /* ═══════════════ TEXTOS ORIGINALES ═══════════════ */
 // Traducciones de ARCANUM a partir de originales y versiones de dominio público. Notas: {índice de párrafo: [[texto, destino]]}
 const LECT = [
-  {id:"esmeralda", x:"esmeralda", p:"hermes", n:"Tabla de Esmeralda", au:"Atribuida a Hermes Trismegisto", f:"Versión latina medieval (s. XII)", src:"Traducción de ARCANUM a partir de la versión latina recogida por Hortulano (s. XIV).",
+  {id:"esmeralda", x:"esmeralda", p:"hermes", n:"Tabla de Esmeralda", au:"Atribuida a Hermes Trismegisto", f:"Versión latina medieval (s. XII)", src:"Traducción de Arcanum a partir de la versión latina recogida por Hortulano (s. XIV).",
     par:["Es verdad, sin mentira, cierto y verdaderísimo.",
       "Lo que está abajo es como lo que está arriba, y lo que está arriba es como lo que está abajo, para realizar los milagros de una sola cosa.",
       "Y así como todas las cosas provinieron del Uno, por la meditación del Uno, así todas las cosas nacieron de esta cosa única, por adaptación.",
@@ -4351,45 +4359,45 @@ const LECT = [
       "Esta es la fuerza fuerte de toda fortaleza, porque vencerá toda cosa sutil y penetrará toda cosa sólida. Así fue creado el mundo. De aquí saldrán admirables adaptaciones, cuyo modo es este.",
       "Por eso me llaman Hermes Trismegisto, pues poseo las tres partes de la filosofía del mundo entero. Se ha cumplido lo que dije de la operación del Sol."],
     notas:{1:[["La frase más citada del esoterismo occidental: la correspondencia entre el macrocosmos y el microcosmos.", "c:herm"]], 3:[["Los alquimistas leyeron el Sol y la Luna como el azufre y el mercurio filosóficos, los dos principios de la materia.", "c:alq"]], 4:[["«Telesma» es una palabra griega rara (perfección, consagración) de la que deriva «talismán».", ""]], 5:[["La separación de lo sutil y lo denso se convirtió en una operación de laboratorio: la destilación.", ""]], 8:[["El texto explica él mismo el epíteto «tres veces grande». Isaac Newton hizo su propia traducción inglesa hacia 1680.", "p:newton"]]}},
-  {id:"poimandres", x:"corpus", p:"hermes", n:"Poimandres (Corpus Hermeticum I)", au:"Anónimo, atribuido a Hermes Trismegisto", f:"Griego, s. I–III", src:"Traducción de ARCANUM a partir del griego y de la versión inglesa de G. R. S. Mead (1906).",
+  {id:"poimandres", x:"corpus", p:"hermes", n:"Poimandres (Corpus Hermeticum I)", au:"Anónimo, atribuido a Hermes Trismegisto", f:"Griego, s. I–III", src:"Traducción de Arcanum a partir del griego y de la versión inglesa de G. R. S. Mead (1906).",
     par:["Una vez, mientras meditaba sobre las cosas que son y mi pensamiento se elevaba muy alto, con los sentidos del cuerpo adormecidos como les ocurre a quienes caen en un sueño pesado por exceso de comida o por cansancio, me pareció que un ser enorme, de tamaño sin medida, me llamaba por mi nombre y me decía: «¿Qué quieres oír y ver, y qué deseas aprender y conocer?».",
       "Yo le dije: «¿Quién eres tú?». «Yo soy Poimandres», respondió, «el Intelecto de la Soberanía. Sé lo que quieres y estoy contigo en todas partes».",
       "Yo dije: «Quiero aprender las cosas que son, comprender su naturaleza y conocer a Dios». Y él me dijo: «Ten presente en tu mente todo lo que quieras aprender, y yo te enseñaré».",
       "Dicho esto, cambió de aspecto, y al instante todo se me abrió de golpe. Vi una visión sin límites: todo se había vuelto luz, serena y alegre, y al verla me enamoré de ella.",
       "Poco después, en una parte, apareció una oscuridad que tendía hacia abajo, temible y sombría, enroscada en espirales como una serpiente."],
     notas:{1:[["«Poimandres» se ha interpretado como «pastor de hombres» en griego, o como una expresión copta: «el conocimiento de Ra».", ""], ["El «Intelecto» traduce el griego <i>nous</i>, la mente divina.", ""]], 3:[["La luz y la oscuridad abren un relato de la creación que recuerda al Génesis; el tratado mezcla ideas griegas, judías y egipcias.", "c:herm"]], 4:[["Marsilio Ficino tradujo este tratado al latín en 1463 con el título <i>Pimander</i>, y dio nombre a toda la colección.", "p:ficino"]]}},
-  {id:"hacerse-dios", x:"corpus", p:"hermes", n:"«Hazte igual a Dios» (Corpus Hermeticum XI)", au:"Anónimo, atribuido a Hermes Trismegisto", f:"Griego, s. I–III", src:"Traducción de ARCANUM a partir del griego y de la versión de Mead (1906), § 20.",
+  {id:"hacerse-dios", x:"corpus", p:"hermes", n:"«Hazte igual a Dios» (Corpus Hermeticum XI)", au:"Anónimo, atribuido a Hermes Trismegisto", f:"Griego, s. I–III", src:"Traducción de Arcanum a partir del griego y de la versión de Mead (1906), § 20.",
     par:["Si no te haces igual a Dios, no puedes comprender a Dios, porque lo semejante se comprende por lo semejante.",
       "Crece hasta una grandeza sin medida; libérate de todo cuerpo; elévate por encima de todo tiempo; hazte Eternidad, y comprenderás a Dios.",
       "No pienses que hay nada imposible para ti: considérate inmortal y capaz de comprenderlo todo, todo arte, toda ciencia, el carácter de todo ser vivo.",
       "Sube más alto que toda altura y desciende más hondo que toda profundidad. Reúne en ti las sensaciones de todo lo creado, del fuego y del agua, de lo seco y lo húmedo. Imagina que estás en todas partes a la vez, en la tierra, en el mar, en el cielo; que aún no has nacido, que estás en el vientre, que eres joven, que eres viejo, que has muerto, que estás más allá de la muerte.",
       "Si abarcas con el pensamiento todo esto a la vez, tiempos, lugares, cosas, cualidades y cantidades, podrás comprender a Dios."],
     notas:{0:[["El principio de que «lo semejante conoce lo semejante» viene de Empédocles y Platón.", ""]], 3:[["Frances Yates vio en este pasaje la raíz del arte de la memoria de Giordano Bruno: reflejar el universo entero dentro de la mente.", "p:bruno"]]}},
-  {id:"estatuas", x:"asclepio", p:"hermes", n:"Las estatuas animadas (Asclepio)", au:"Anónimo, hermético", f:"Latín, s. III–IV", src:"Traducción de ARCANUM a partir del texto latino, §§ 23–24.",
+  {id:"estatuas", x:"asclepio", p:"hermes", n:"Las estatuas animadas (Asclepio)", au:"Anónimo, hermético", f:"Latín, s. III–IV", src:"Traducción de Arcanum a partir del texto latino, §§ 23–24.",
     par:["Y puesto que hemos llegado a hablar del parentesco y la comunión entre los hombres y los dioses, reconoce, Asclepio, el poder y la fuerza del hombre: así como el Señor y Padre es el creador de los dioses celestes, así el hombre es el artífice de los dioses que habitan en los templos, contentos con la cercanía de los hombres.",
       "—¿Hablas de las estatuas, Trismegisto?",
       "—De las estatuas, Asclepio. Estatuas animadas, llenas de sentido y de espíritu, que hacen tantas y tan grandes cosas; estatuas que conocen el futuro y lo predicen por suertes, por sueños y de muchas otras maneras; que causan enfermedades a los hombres y las curan, según el mérito de cada uno.",
       "¿No sabes, Asclepio, que Egipto es la imagen del cielo, o mejor dicho, el lugar al que se trasladan y descienden todas las cosas que se gobiernan en el cielo? Y si hay que decir la verdad, nuestra tierra es el templo del mundo entero."],
     notas:{0:[["Pico della Mirandola abrió su <i>Discurso</i> citando otro pasaje de este diálogo: «gran milagro es el hombre».", "p:pico"]], 2:[["San Agustín condenó este pasaje en <i>La ciudad de Dios</i> (libro VIII) como prueba de idolatría demoníaca.", ""]], 3:[["Sigue un lamento por la futura ruina de Egipto que los lectores renacentistas tomaron por una profecía.", ""]]}},
-  {id:"pico", x:null, p:"pico", n:"Discurso sobre la dignidad del hombre", au:"Giovanni Pico della Mirandola", f:"Latín, 1486", src:"Traducción de ARCANUM a partir del latín de la <i>Oratio</i>.",
+  {id:"pico", x:null, p:"pico", n:"Discurso sobre la dignidad del hombre", au:"Giovanni Pico della Mirandola", f:"Latín, 1486", src:"Traducción de Arcanum a partir del latín de la <i>Oratio</i>.",
     par:["Ya el sumo Padre, Dios arquitecto, había construido según las leyes de su arcana sabiduría esta casa del mundo que vemos. Pero, acabada la obra, deseaba el Artífice que hubiera alguien capaz de apreciar la razón de una obra tan grande, de amar su belleza y de admirar su grandeza.",
       "Decidió por fin el óptimo Artífice que aquel a quien no podía darle nada propio tuviera en común todo cuanto había dado a cada uno de los demás. Tomó, pues, al hombre, obra de naturaleza indefinida, lo colocó en el centro del mundo y le habló así:",
       "«No te he dado, Adán, ni un puesto determinado, ni un aspecto propio, ni una función peculiar, para que el puesto, el aspecto y las funciones que desees los tengas y poseas por tu propia decisión y elección. La naturaleza de los demás seres está contenida en las leyes que les he prescrito. Tú, sin ningún límite que te constriña, la determinarás según tu propio arbitrio, en cuyas manos te he puesto.",
       "Te coloqué en el centro del mundo para que desde allí observaras con más comodidad todo lo que hay en él. No te hice ni celeste ni terreno, ni mortal ni inmortal, para que tú mismo, como libre y soberano escultor de ti mismo, te des la forma que prefieras.",
       "Podrás degenerar en las cosas inferiores, que son las bestias; podrás regenerarte, si así lo decides, en las realidades superiores, que son divinas»."],
     notas:{0:[["Pico tenía veintitrés años. Escribió el discurso para presentar en Roma sus 900 tesis, que mezclaban cábala, hermetismo y teología.", "c:cab"]], 2:[["El papa Inocencio VIII condenó trece de las tesis en 1487 y el debate nunca llegó a celebrarse.", ""]], 4:[["Pico fue el primer cristiano que defendió que la cábala confirmaba el cristianismo: nacía la cábala cristiana.", "c:cab"]]}},
-  {id:"agrippa", x:"occulta", p:"agrippa", n:"Los tres mundos (De occulta philosophia, I, 1)", au:"Heinrich Cornelius Agrippa", f:"Latín, 1533", src:"Traducción de ARCANUM a partir del latín y de la versión inglesa de J. F. (1651).",
+  {id:"agrippa", x:"occulta", p:"agrippa", n:"Los tres mundos (De occulta philosophia, I, 1)", au:"Heinrich Cornelius Agrippa", f:"Latín, 1533", src:"Traducción de Arcanum a partir del latín y de la versión inglesa de J. F. (1651).",
     par:["Puesto que hay un mundo triple, elemental, celeste e intelectual, y cada inferior es gobernado por su superior y recibe la influencia de sus virtudes, de modo que el arquetipo y supremo artífice nos transmite las virtudes de su omnipotencia por medio de los ángeles, los cielos, las estrellas, los elementos, los animales, las plantas, los metales y las piedras, para cuyo servicio lo hizo y creó todo,",
       "los sabios no consideran irracional que podamos ascender por esos mismos grados, a través de cada uno de los mundos, hasta el mismo mundo arquetipo, autor de todas las cosas y causa primera, del que todas las cosas son y proceden;",
       "y que podamos gozar no solo de las virtudes que ya están en las cosas más excelentes, sino también atraer otras nuevas desde lo alto.",
       "Por eso buscan las virtudes del mundo elemental con la ayuda de la medicina y de la filosofía natural; las del mundo celeste, con la astrología y las matemáticas; y confirman y fortalecen todo ello con las ceremonias sagradas de las religiones."],
     notas:{0:[["Los tres libros de la obra siguen estos tres mundos: magia natural, magia celeste y magia ceremonial.", ""]], 3:[["Agrippa escribió una primera versión hacia 1510 y la publicó en 1533, tres años después de haber renegado de las ciencias ocultas en <i>De vanitate</i>.", "x:occulta"]]}},
-  {id:"levi", x:"dogma", p:"levi", n:"Una doctrina siempre oculta (Dogma y ritual de la alta magia)", au:"Éliphas Lévi", f:"Francés, 1854", src:"Traducción de ARCANUM a partir del francés de la introducción.",
+  {id:"levi", x:"dogma", p:"levi", n:"Una doctrina siempre oculta (Dogma y ritual de la alta magia)", au:"Éliphas Lévi", f:"Francés, 1854", src:"Traducción de Arcanum a partir del francés de la introducción.",
     par:["Tras el velo de todas las alegorías hieráticas y místicas de los antiguos dogmas, bajo las tinieblas y las pruebas extrañas de todas las iniciaciones, bajo el sello de todas las escrituras sagradas;",
       "en las ruinas de Nínive o de Tebas, en las piedras carcomidas de los templos antiguos y en el rostro ennegrecido de las esfinges de Asiria o de Egipto; en las pinturas monstruosas o maravillosas que traducen para los creyentes de la India las páginas sagradas de los Vedas; en los extraños emblemas de nuestros viejos libros de alquimia; en las ceremonias de recepción de todas las sociedades misteriosas,",
       "se encuentran las huellas de una doctrina siempre la misma y siempre cuidadosamente oculta."],
     notas:{2:[["La idea de una sola sabiduría secreta detrás de todas las religiones (la «filosofía perenne») sería el punto de partida de la teosofía y de la Golden Dawn.", "c:teos"]], 1:[["En este mismo libro, Lévi asoció por primera vez los 22 arcanos mayores con las 22 letras hebreas.", "a:mago"]]}},
-  {id:"kybalion", x:"kybalion", p:null, n:"Los siete principios (El Kybalion)", au:"«Tres Iniciados» (probablemente William Walker Atkinson)", f:"Inglés, 1908", src:"Traducción de ARCANUM a partir de la primera edición (Chicago, 1908), de dominio público.",
+  {id:"kybalion", x:"kybalion", p:null, n:"Los siete principios (El Kybalion)", au:"«Tres Iniciados» (probablemente William Walker Atkinson)", f:"Inglés, 1908", src:"Traducción de Arcanum a partir de la primera edición (Chicago, 1908), de dominio público.",
     par:["Mentalismo. El Todo es Mente; el universo es mental.",
       "Correspondencia. Como es arriba, es abajo; como es abajo, es arriba.",
       "Vibración. Nada está quieto; todo se mueve; todo vibra.",
@@ -4403,16 +4411,16 @@ let LEC = null;
 function renderLecturas(){
   const B = $("#panelB");
   if (!LEC){
-    B.innerHTML = `<p class="hint">Fragmentos de textos fundamentales, traducidos para ARCANUM a partir de originales de dominio público, con notas que explican el contexto y enlazan con las fichas.</p>` +
+    B.innerHTML = `<p class="hint">Fragmentos de textos fundamentales, traducidos para Arcanum a partir de originales de dominio público, con notas que explican el contexto y enlazan con las fichas.</p>` +
       LECT.map(l => `<button class="item lec-i" data-lec="${l.id}"><span class="av bk">${esc(l.n[0] === "«" ? l.n[1] : l.n[0])}</span><span class="tx"><b>${esc(l.n)}</b><span>${esc(l.au)} · ${esc(l.f)}</span></span><span class="ct">${l.par.length} §</span></button>`).join("") +
-      `<div class="ds-acts tir-acts"><button class="btn" data-sec="biblioteca">VER TODA LA BIBLIOTECA</button></div>`;
+      `<div class="ds-acts tir-acts"><button class="btn" data-sec="biblioteca">Ver toda la biblioteca</button></div>`;
   } else {
     const l = LECT.find(x => x.id === LEC);
-    B.innerHTML = `<div class="lec"><button class="btn" data-lec="">← TODOS LOS TEXTOS</button>
-      <span class="lb">${esc(l.f.toUpperCase())}</span><h2>${esc(l.n)}</h2><p class="lec-au">${esc(l.au)}</p>
+    B.innerHTML = `<div class="lec"><button class="btn" data-lec="">← Todos los textos</button>
+      <span class="lb">${esc(l.f)}</span><h2>${esc(l.n)}</h2><p class="lec-au">${esc(l.au)}</p>
       ${l.par.map((t, i) => `<p class="lec-p">${esc(t)}</p>${(l.notas[i] || []).map(([nt, go]) => `<aside class="lec-n">${nt}${go ? ` <button class="cl" data-go="${go}">ver ficha →</button>` : ""}</aside>`).join("")}`).join("")}
       <p class="fnote">${l.src}</p>
-      <div class="ds-acts tir-acts" style="padding:8px 0">${l.x ? `<button class="btn" data-go="x:${l.x}">FICHA DEL TEXTO</button>` : ""}${l.p ? `<button class="btn" data-go="p:${l.p}">FICHA DEL AUTOR</button>` : ""}${LECT.indexOf(l) < LECT.length - 1 ? `<button class="btn pri" data-lec="${LECT[LECT.indexOf(l) + 1].id}">SIGUIENTE TEXTO →</button>` : ""}</div></div>`;
+      <div class="ds-acts tir-acts" style="padding:8px 0">${l.x ? `<button class="btn" data-go="x:${l.x}">Ficha del texto</button>` : ""}${l.p ? `<button class="btn" data-go="p:${l.p}">Ficha del autor</button>` : ""}${LECT.indexOf(l) < LECT.length - 1 ? `<button class="btn pri" data-lec="${LECT[LECT.indexOf(l) + 1].id}">Siguiente texto →</button>` : ""}</div></div>`;
     if (typeof glLink === "function") glLink(B.querySelector(".lec"));
     progReg("lect:" + l.id);
   }
@@ -4427,7 +4435,7 @@ const _dsTexto = dsTexto;
 dsTexto = function(id, B){
   _dsTexto(id, B);
   const ls = LECT.filter(l => l.x === id); if (!ls.length) return;
-  B.querySelector(".ds-acts")?.insertAdjacentHTML("afterbegin", ls.map(l => `<button class="btn pri" data-lecgo="${l.id}">LEER: ${esc(l.n.split(" (")[0].toUpperCase())}</button>`).join(""));
+  B.querySelector(".ds-acts")?.insertAdjacentHTML("afterbegin", ls.map(l => `<button class="btn pri" data-lecgo="${l.id}">Leer: ${esc(l.n.split(" (")[0].toUpperCase())}</button>`).join(""));
   B.querySelectorAll("[data-lecgo]").forEach(b => b.onclick = e => { e.stopPropagation(); LEC = b.dataset.lecgo; togglePanel("lecturas", true); });
 };
 
@@ -4510,7 +4518,7 @@ function renderVisitar(){
   $("#panelB").innerHTML = `<p class="hint">Qué queda hoy de cada lugar del atlas y cómo visitarlo. Horarios y entradas cambian: confírmalos en la web oficial antes de ir.</p>
     <button class="toggle${S.visOnly ? " on" : ""}" id="visM"><span class="sw"><i></i></span><span class="nm">Mostrar en el mapa solo lugares visitables</span></button>
     <div class="chips"><button class="${!VISF ? "on" : ""}" data-vf="">Todos</button>${Object.entries(VIS_E).map(([k, [n, c]]) => `<button class="${VISF === k ? "on" : ""}" data-vf="${k}"><i style="background:${c}"></i>${n} · ${cnt(k)}</button>`).join("")}</div>
-    ${ls.map(l => { const h = l.pais !== last ? `<div class="grp"><span>${esc(l.pais.toUpperCase())}</span></div>` : ""; last = l.pais; const [e, t] = VISITA[l.id];
+    ${ls.map(l => { const h = l.pais !== last ? `<div class="grp"><span>${esc(l.pais)}</span></div>` : ""; last = l.pais; const [e, t] = VISITA[l.id];
       return h + `<button class="item vis-i" data-id="${l.id}"><span class="dot" style="background:${VIS_E[e][1]}"></span><span class="tx"><b>${esc(l.n)}</b><span>${esc(t)}</span></span></button>`; }).join("")}`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-vf],[data-id],#visM"); if (!b) return;
@@ -4524,7 +4532,7 @@ dsLugar = function(id, B){
   _dsLugar(id, B);
   const v = VISITA[id]; if (!v) return;
   const w = [...B.querySelectorAll(".ds-sec")].find(s => /WIKIPEDIA/.test(s.querySelector("h4")?.textContent || ""));
-  const h = `<div class="ds-sec"><h4>VISITARLO HOY</h4><p><span class="vis-b" style="--c:${VIS_E[v[0]][1]}">${VIS_E[v[0]][0]}</span> ${esc(v[1])}</p></div>`;
+  const h = `<div class="ds-sec"><h4>Visitarlo hoy</h4><p><span class="vis-b" style="--c:${VIS_E[v[0]][1]}">${VIS_E[v[0]][0]}</span> ${esc(v[1])}</p></div>`;
   w ? w.insertAdjacentHTML("beforebegin", h) : B.querySelector(".ds-acts")?.insertAdjacentHTML("beforebegin", h);
 };
 
@@ -4563,7 +4571,7 @@ function insignias(){
 }
 function progCard(){
   const N = nivel(), r = racha(), pct = N.sig ? (PROG.ok - N.n[0]) / (N.sig[0] - N.n[0]) * 100 : 100;
-  return `<div class="pg-card"><div class="pg-lv"><span class="lb">TU GRADO</span><b>${esc(N.n[1])}</b><i>${N.n[2]}</i></div>
+  return `<div class="pg-card"><div class="pg-lv"><span class="lb">Tu grado</span><b>${esc(N.n[1])}</b><i>${N.n[2]}</i></div>
     <div class="pg-bar"><i style="width:${pct}%"></i></div>
     <p>${PROG.ok} aciertos${N.sig ? ` · ${N.sig[0] - PROG.ok} para ${esc(N.sig[1])}` : " · has alcanzado el grado más alto"}${r ? ` · racha de ${r} ${r === 1 ? "día" : "días"}` : ""}</p></div>`;
 }
@@ -4574,12 +4582,12 @@ function renderProgreso(){
   $("#panelB").innerHTML = `<p class="hint">Tu avance por el atlas: los aciertos en las preguntas te hacen subir de grado (los de la Golden Dawn) y explorar fichas y oráculos desbloquea insignias. Todo se guarda solo en este navegador.</p>
     ${progCard()}
     <div class="dia-st"><div><b>${PROG.rondas}</b><span>rondas</span></div><div><b>${PROG.vistos.length}</b><span>fichas vistas</span></div><div><b>${got} / ${ins.length}</b><span>insignias</span></div></div>
-    <div class="ds-acts tir-acts"><button class="btn pri" data-sec="prueba">JUGAR UNA RONDA</button>${sug ? `<button class="btn" data-go="p:${sug.id}">DESCUBRE A ${esc(sug.n.toUpperCase())}</button>` : ""}</div>
-    <div class="grp"><span>INSIGNIAS</span></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" data-sec="prueba">Jugar una ronda</button>${sug ? `<button class="btn" data-go="p:${sug.id}">Descubre a ${esc(sug.n)}</button>` : ""}</div>
+    <div class="grp"><span>Insignias</span></div>
     <div class="pg-ins">${ins.map(([t, d, ok, g]) => `<div class="${ok ? "ok" : ""}"><span>${g}</span><b>${esc(t)}</b><i>${esc(d)}</i></div>`).join("")}</div>
-    <div class="grp"><span>ÉPOCAS EXPLORADAS</span></div>
+    <div class="grp"><span>Épocas exploradas</span></div>
     <div class="dia-bars">${ERAS.map((e, i) => `<div><span>${esc(e[0])}</span><i style="width:${eraV[i] / eraT[i] * 100}%"></i><b>${eraV[i]}/${eraT[i]}</b></div>`).join("")}</div>
-    <div class="chips" style="margin-top:14px"><button id="pgRs">BORRAR MI PROGRESO</button></div>`;
+    <div class="chips" style="margin-top:14px"><button id="pgRs">Borrar mi progreso</button></div>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-sec],[data-go],#pgRs"); if (!b) return;
     if (b.id === "pgRs"){ if (confirm("¿Borrar tu progreso, insignias y fichas vistas?")){ Object.assign(PROG, {ok:0, rondas:0, perf:0, dias:[], usos:{}, vistos:[], maxr:0}); progSave(); renderProgreso(); } return; }
@@ -4622,11 +4630,11 @@ const _open3 = open;
 open = function(k, id, fly){ _open3(k, id, fly); if ("plsxao".includes(k)) progVisto(k, id); };
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-const NUEVAS = [["iching", "I CHING"], ["runas", "RUNAS"], ["transitos", "TUS TRÁNSITOS"], ["sinastria", "SINASTRÍA"], ["lecturas", "TEXTOS ORIGINALES"], ["visitar", "LUGARES QUE PUEDES VISITAR"], ["progreso", "TU PROGRESO"]];
-Object.assign(EN, {"I CHING":"I CHING", "RUNAS":"RUNES", "TUS TRÁNSITOS":"YOUR TRANSITS", "SINASTRÍA":"SYNASTRY", "TEXTOS ORIGINALES":"ORIGINAL TEXTS", "LUGARES QUE PUEDES VISITAR":"PLACES YOU CAN VISIT", "TU PROGRESO":"YOUR PROGRESS",
-  "NUEVA CONSULTA":"NEW READING", "LANZAR LAS SEIS":"THROW ALL SIX", "EMPEZAR DE NUEVO":"START AGAIN", "TU HEXAGRAMA":"YOUR HEXAGRAM", "HISTORIA":"HISTORY", "HISTORIA Y LEYENDA":"HISTORY AND LEGEND",
-  "DESCARGAR EN PNG":"DOWNLOAD PNG", "REPETIR EL TRAZO":"REPLAY THE TRACE", "TRÁNSITOS ACTIVOS":"ACTIVE TRANSITS", "PRÓXIMOS 90 DÍAS":"NEXT 90 DAYS", "INSIGNIAS":"BADGES", "ÉPOCAS EXPLORADAS":"ERAS EXPLORED", "TU GRADO":"YOUR GRADE",
-  "JUGAR UNA RONDA":"PLAY A ROUND", "BORRAR MI PROGRESO":"RESET MY PROGRESS", "VISITARLO HOY":"VISITING TODAY", "Todo":"All", "Figuras":"Figures", "Textos":"Texts", "Lugares":"Places", "Astrología":"Astrology", "Obras":"Works", "Símbolos":"Symbols"});
+const NUEVAS = [["iching", "I Ching"], ["runas", "Runas"], ["transitos", "Tus tránsitos"], ["sinastria", "Sinastría"], ["lecturas", "Textos originales"], ["visitar", "Lugares que puedes visitar"], ["progreso", "Tu progreso"]];
+Object.assign(EN, {"I Ching":"I Ching", "Runas":"Runes", "Tus tránsitos":"Your transits", "Sinastría":"Synastry", "Textos originales":"Original texts", "Lugares que puedes visitar":"Places you can visit", "Tu progreso":"Your progress",
+  "Nueva consulta":"New reading", "Lanzar las seis":"Throw all six", "Empezar de nuevo":"Start again", "Tu hexagrama":"Your hexagram", "Historia":"History", "Historia y leyenda":"History and legend",
+  "Descargar en PNG":"Download PNG", "Repetir el trazo":"Replay the trace", "Tránsitos activos":"Active transits", "Próximos 90 días":"Next 90 days", "Insignias":"Badges", "Épocas exploradas":"Eras explored", "Tu grado":"Your grade",
+  "Jugar una ronda":"Play a round", "Borrar mi progreso":"Reset my progress", "Visitarlo hoy":"Visiting today", "Todo":"All", "Figuras":"Figures", "Textos":"Texts", "Lugares":"Places", "Astrología":"Astrology", "Obras":"Works", "Símbolos":"Symbols"});
 SECC.push(...NUEVAS.map(([id, t]) => [id, PREF.lang === "en" && EN[t] ? EN[t] : t]));
 const grp = n => GRUPOS.find(g => g[1].includes(n))?.[1];
 grp("conexiones")?.push("visitar");
@@ -4650,7 +4658,7 @@ Object.assign(RENDER, {iching:renderIChing, runas:renderRunas, transitos:renderT
 const _bibRender = RENDER.biblioteca;
 RENDER.biblioteca = function(){ _bibRender(); $("#panelB").insertAdjacentHTML("afterbegin", `<button class="item lec-cta" data-lecs="1"><span class="av bk">❦</span><span class="tx"><b>Leer textos originales</b><span>${LECT.length} fragmentos traducidos con notas: Tabla de Esmeralda, Poimandres, Pico, Agrippa…</span></span></button>`); $("#panelB [data-lecs]").onclick = () => { LEC = null; togglePanel("lecturas", true); }; };
 const _cartaOut = cartaOut;
-cartaOut = function(){ _cartaOut(); const a = $("#cnR .ds-acts"); if (a && CN.f){ a.insertAdjacentHTML("beforeend", `<button class="btn" data-sec3="transitos">VER MIS TRÁNSITOS</button><button class="btn" data-sec3="sinastria">COMPARAR CON OTRA PERSONA</button>`); a.querySelectorAll("[data-sec3]").forEach(b => b.onclick = e => { e.stopPropagation(); togglePanel(b.dataset.sec3, true); }); } };
+cartaOut = function(){ _cartaOut(); const a = $("#cnR .ds-acts"); if (a && CN.f){ a.insertAdjacentHTML("beforeend", `<button class="btn" data-sec3="transitos">Ver mis tránsitos</button><button class="btn" data-sec3="sinastria">Comparar con otra persona</button>`); a.querySelectorAll("[data-sec3]").forEach(b => b.onclick = e => { e.stopPropagation(); togglePanel(b.dataset.sec3, true); }); } };
 const _fromHash3 = fromHash;
 fromHash = function(){ if (!rutaHash()) _fromHash3(); };
 window.addEventListener("hashchange", () => rutaHash());
@@ -4664,7 +4672,7 @@ window.addEventListener("hashchange", () => rutaHash());
 /* ═══════════════ INSTALACIÓN COMO APP ═══════════════ */
 let INST = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); INST = e; instUI(); });
-window.addEventListener("appinstalled", () => { INST = null; localStorage.setItem("arcanum.inst", "ok"); toast("ARCANUM se ha instalado"); $("#instBar")?.remove(); instUI(); });
+window.addEventListener("appinstalled", () => { INST = null; localStorage.setItem("arcanum.inst", "ok"); toast("Arcanum se ha instalado"); $("#instBar")?.remove(); instUI(); });
 const esApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const esIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const esAndroid = () => /Android/.test(navigator.userAgent);
@@ -4680,27 +4688,27 @@ function instUI(){
 function renderInstalar(){
   const ok = esApp(), ios = esIOS(), and = esAndroid(), pc = !ios && !and && !matchMedia("(pointer: coarse)").matches;
   const mac = /Macintosh/.test(navigator.userAgent), firefox = /Firefox\//.test(navigator.userAgent), safari = /Safari\//.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent);
-  const bloquePC = `<div class="grp"><span>EN EL ORDENADOR</span></div>
+  const bloquePC = `<div class="grp"><span>En el ordenador</span></div>
     <div class="pad2 inst">
-      <div class="inst-p"><b>Windows, macOS, Linux o ChromeOS con Chrome o Edge</b><ol><li>Abre <code>${SITIO_CORTO}</code>.</li><li>Pulsa <b>Instalar ARCANUM</b> en esta sección o en la cabecera, o el icono de instalar <span class="ios-sh" aria-hidden="true">⊕</span> a la derecha de la barra de direcciones.</li><li>Confirma. ARCANUM se abre en su propia ventana y queda en el menú Inicio, el escritorio o el Dock, y en Windows puedes anclarla a la barra de tareas.</li></ol></div>
+      <div class="inst-p"><b>Windows, macOS, Linux o ChromeOS con Chrome o Edge</b><ol><li>Abre <code>${SITIO_CORTO}</code>.</li><li>Pulsa <b>Instalar Arcanum</b> en esta sección o en la cabecera, o el icono de instalar <span class="ios-sh" aria-hidden="true">⊕</span> a la derecha de la barra de direcciones.</li><li>Confirma. Arcanum se abre en su propia ventana y queda en el menú Inicio, el escritorio o el Dock, y en Windows puedes anclarla a la barra de tareas.</li></ol></div>
       <div class="inst-p"><b>Mac con Safari 17 o posterior</b><ol><li>Abre la página en Safari.</li><li>Menú <b>Archivo</b> → <b>Añadir al Dock</b>.</li></ol></div>
-      <div class="inst-p"><b>Firefox</b><p>Firefox para ordenador no instala aplicaciones web: abre ARCANUM en Chrome o Edge para instalarla.</p></div>
-      <p class="hint">Para desinstalarla: en la ventana de la app, menú <b>⋮</b> → <b>Desinstalar ARCANUM</b>; en el Mac, quítala del Dock y de la carpeta Aplicaciones.</p>
+      <div class="inst-p"><b>Firefox</b><p>Firefox para ordenador no instala aplicaciones web: abre Arcanum en Chrome o Edge para instalarla.</p></div>
+      <p class="hint">Para desinstalarla: en la ventana de la app, menú <b>⋮</b> → <b>Desinstalar Arcanum</b>; en el Mac, quítala del Dock y de la carpeta Aplicaciones.</p>
     </div>`;
   const avisoPC = pc && !ok && !INST ? `<p class="hint inst-av">${firefox ? "Estás en Firefox, que no instala aplicaciones web en el ordenador: abre esta página en Chrome o Edge." : safari && mac ? "En Safari: menú Archivo → Añadir al Dock." : "Si no ves el botón de instalar, mira el icono a la derecha de la barra de direcciones o el menú del navegador. Si ya la instalaste, ábrela desde el menú Inicio o el escritorio."}</p>` : "";
-  $("#panelB").innerHTML = `<p class="hint">ARCANUM es una aplicación web: se instala desde el navegador, ocupa muy poco (unos 3 MB), se abre a pantalla completa con su propio icono y funciona sin conexión con todo lo que ya hayas visitado. No pasa por ninguna tienda de aplicaciones.</p>
-    ${ok ? `<div class="nat-hero"><span class="lb">ESTADO</span><h3>✓ Ya la estás usando como app</h3><p>Se actualiza sola cada vez que la abres con conexión.</p></div>` :
-      INST ? `<div class="ds-acts tir-acts"><button class="btn pri" id="instGo">INSTALAR ARCANUM</button></div>` : avisoPC}
+  $("#panelB").innerHTML = `<p class="hint">Arcanum es una aplicación web: se instala desde el navegador, ocupa muy poco (unos 3 MB), se abre a pantalla completa con su propio icono y funciona sin conexión con todo lo que ya hayas visitado. No pasa por ninguna tienda de aplicaciones.</p>
+    ${ok ? `<div class="nat-hero"><span class="lb">Estado</span><h3>✓ Ya la estás usando como app</h3><p>Se actualiza sola cada vez que la abres con conexión.</p></div>` :
+      INST ? `<div class="ds-acts tir-acts"><button class="btn pri" id="instGo">Instalar Arcanum</button></div>` : avisoPC}
     ${pc ? bloquePC : ""}
-    <div class="grp"><span>${ios ? "EN TU IPHONE O IPAD" : and ? "EN TU ANDROID" : "EN EL TELÉFONO"}</span></div>
+    <div class="grp"><span>${ios ? "En tu iPhone o iPad" : and ? "En tu Android" : "En el teléfono"}</span></div>
     <div class="pad2 inst">
-      ${!ios ? `<div class="inst-p"><b>Android (Chrome, Edge, Samsung Internet)</b><ol><li>Abre <code>${SITIO_CORTO}</code>.</li><li>Toca el botón <b>Instalar ARCANUM</b> de esta sección o, si no aparece, el menú <b>⋮</b> → <b>Instalar aplicación</b> (o «Añadir a pantalla de inicio»).</li><li>Confirma. El icono aparecerá junto a tus otras apps.</li></ol></div>` : ""}
+      ${!ios ? `<div class="inst-p"><b>Android (Chrome, Edge, Samsung Internet)</b><ol><li>Abre <code>${SITIO_CORTO}</code>.</li><li>Toca el botón <b>Instalar Arcanum</b> de esta sección o, si no aparece, el menú <b>⋮</b> → <b>Instalar aplicación</b> (o «Añadir a pantalla de inicio»).</li><li>Confirma. El icono aparecerá junto a tus otras apps.</li></ol></div>` : ""}
       <div class="inst-p"><b>iPhone y iPad (Safari)</b><ol><li>Abre la página en <b>Safari</b> (en iOS 16.4 o posterior también sirven Chrome y Edge).</li><li>Toca el botón <b>Compartir</b> <span class="ios-sh" aria-hidden="true">⬆︎</span>.</li><li>Elige <b>Añadir a pantalla de inicio</b> y luego <b>Añadir</b>.</li></ol></div>
     </div>
     ${pc || ios || and ? "" : bloquePC}
-    <div class="grp"><span>QUÉ FUNCIONA SIN CONEXIÓN</span></div>
+    <div class="grp"><span>Qué funciona sin conexión</span></div>
     <p class="hint">El atlas, las fichas, el tarot, las tiradas, la astrología, el I Ching, las runas, los textos y tus notas. Necesitan internet la búsqueda en la web, los resúmenes en vivo de Wikipedia, las imágenes de los mazos y la IA (salvo el modelo descargado en el navegador).</p>
-    <div class="grp"><span>ACCESOS DIRECTOS</span></div>
+    <div class="grp"><span>Accesos directos</span></div>
     <p class="hint">Si mantienes pulsado el icono de la app en Android, o haces clic derecho en él en el ordenador, aparecen accesos directos a la IA, la tirada, el cielo de hoy y el significado de las cartas.</p>`;
   $("#instGo") && ($("#instGo").onclick = instalar);
 }
@@ -4708,7 +4716,7 @@ function instBar(){
   if (esApp() || !localStorage.getItem("arcanum.bienv") || $("#instBar")) return;
   if (!matchMedia("(pointer: coarse)").matches && !INST) return;   // en el ordenador, solo si el navegador puede instalarla
   const t = +localStorage.getItem("arcanum.instNo") || 0; if (Date.now() - t < 14 * 864e5) return;
-  document.body.insertAdjacentHTML("beforeend", `<div class="inst-bar" id="instBar" role="dialog" aria-label="Instalar ARCANUM"><img src="icons/icon-192.png" alt=""><span><b>Instala ARCANUM</b><i>A pantalla completa y sin conexión</i></span><button class="btn pri" id="instB">INSTALAR</button><button class="x" id="instX" aria-label="Ahora no">✕</button></div>`);
+  document.body.insertAdjacentHTML("beforeend", `<div class="inst-bar" id="instBar" role="dialog" aria-label="Instalar Arcanum"><img src="icons/icon-192.png" alt=""><span><b>Instala Arcanum</b><i>A pantalla completa y sin conexión</i></span><button class="btn pri" id="instB">Instalar</button><button class="x" id="instX" aria-label="Ahora no">✕</button></div>`);
   $("#instB").onclick = () => { $("#instBar")?.remove(); instalar(); };
   $("#instX").onclick = () => { localStorage.setItem("arcanum.instNo", Date.now()); $("#instBar")?.remove(); };
 }
@@ -4731,7 +4739,7 @@ function renderSignificados(){
     <div class="chips">${[["", "Todas"], ["mayores", "Arcanos mayores"], ["bastos", "Bastos"], ["copas", "Copas"], ["espadas", "Espadas"], ["oros", "Oros"]].map(([k, n]) => `<button class="${SIGF.f === k ? "on" : ""}" data-sf="${k}">${n}</button>`).join("")}</div>
     <div class="fld"><input id="sgQ" type="search" placeholder="Busca una carta o una idea: amor, cambio, dinero…" value="${esc(SIGF.q)}"></div>
     <div id="sgL">${list.map(c => `<details class="sg-c" data-id="${c.id}"><summary><span class="sg-h">${esc(c.h)}</span><b>${esc(c.n)}</b><i>${esc(D.sig[c.id].k)}</i></summary>${sigHTML(c.id)}<button class="cl" data-go="${IDX.a[c.id] ? "a" : "n"}:${c.id}">Ficha completa, iconografía e historia →</button></details>`).join("") || '<p class="hint">Ninguna carta coincide.</p>'}</div>
-    <div class="grp"><span>CÓMO SE LEEN</span></div>
+    <div class="grp"><span>Cómo se leen</span></div>
     <div class="pad2 sg-how">
       <p><b>Arcanos mayores.</b> Veintidós cartas que hablan de grandes temas o etapas: se suele leer que, cuando dominan una tirada, la situación es importante o de fondo.</p>
       <p><b>Los palos.</b> Cada uno es un elemento y un ámbito: <b>Bastos</b>, fuego, la voluntad y los proyectos; <b>Copas</b>, agua, las emociones; <b>Espadas</b>, aire, la mente y el conflicto; <b>Oros</b>, tierra, el cuerpo, el trabajo y el dinero.</p>
@@ -4740,7 +4748,7 @@ function renderSignificados(){
       <p><b>Las invertidas.</b> Son una costumbre moderna (Etteilla las sistematizó en el siglo XVIII); muchos lectores no las usan. Suelen leerse como la energía de la carta bloqueada, retrasada, interiorizada o en exceso.</p>
       <p><b>Dos escuelas.</b> La cartomancia busca predecir. La lectura simbólica, de Jung a la <button class="cl" data-sec="psicomagia">tarología de Jodorowsky</button>, usa las cartas como un espejo para pensar. La investigación no respalda ningún poder predictivo.</p>
     </div>
-    <div class="ds-acts tir-acts"><button class="btn pri" data-sec="tirada">HACER UNA TIRADA</button><button class="btn" data-sec="mazos">VER LOS MAZOS</button><button class="btn" data-ia="Explícame cómo se combinan los significados de las cartas en una tirada de tres cartas, con un ejemplo.">PREGUNTAR A LA IA</button></div>`;
+    <div class="ds-acts tir-acts"><button class="btn pri" data-sec="tirada">Hacer una tirada</button><button class="btn" data-sec="mazos">Ver los mazos</button><button class="btn" data-ia="Explícame cómo se combinan los significados de las cartas en una tirada de tres cartas, con un ejemplo.">Preguntar a la IA</button></div>`;
   const B = $("#panelB");
   $("#sgQ").oninput = e => { SIGF.q = e.target.value; const p = e.target.selectionStart; renderSignificados(); const i = $("#sgQ"); i.focus(); i.setSelectionRange(p, p); };
   B.onclick = e => {
@@ -4759,8 +4767,8 @@ const _dsMenor = dsMenor;
 dsMenor = function(id, B){ _dsMenor(id, B); sigEnFicha(id, B); };
 function sigEnFicha(id, B){
   if (!D.sig?.[id]) return;
-  const secs = [...B.querySelectorAll(".ds-sec")], viejo = secs.filter(x => /^(SIGNIFICADO|INVERTIDA)$/.test(x.querySelector("h4")?.textContent.trim()));
-  const h = `<div class="ds-sec"><h4>SIGNIFICADO</h4>${sigHTML(id)}</div>`;
+  const secs = [...B.querySelectorAll(".ds-sec")], viejo = secs.filter(x => /^(Significado|Invertida)$/.test(x.querySelector("h4")?.textContent.trim()));
+  const h = `<div class="ds-sec"><h4>Significado</h4>${sigHTML(id)}</div>`;
   if (viejo.length){ viejo[0].insertAdjacentHTML("beforebegin", h); viejo.forEach(x => x.remove()); }
   else secs[0] ? secs[0].insertAdjacentHTML("beforebegin", h) : B.insertAdjacentHTML("beforeend", h);
 }
@@ -4775,7 +4783,7 @@ renderTirada = function(){
     p.innerHTML = `${esc(c.inv ? s.i : s.d)} <span class="tir-c2">Consejo: ${esc(s.c)}</span>`;
   });
   const acts = $("#panelB .tir-acts");
-  if (acts && TIR.open.size === TIR.cards.length && !$("#tirIA")) acts.insertAdjacentHTML("beforeend", `<button class="btn" id="tirIA">INTERPRETAR CON LA IA</button>`);
+  if (acts && TIR.open.size === TIR.cards.length && !$("#tirIA")) acts.insertAdjacentHTML("beforeend", `<button class="btn" id="tirIA">Interpretar con la IA</button>`);
   $("#tirIA") && ($("#tirIA").onclick = e => { e.stopPropagation(); const t = TIR.cards.map(c => `${c.pos}: ${cartaDeId(c.id)?.n}${c.inv ? " (invertida)" : ""}`).join("; "); iaPreguntar(`He hecho una tirada «${TIRADAS[TIR.t].n}» y han salido: ${t}. Ayúdame a leerla de forma simbólica, carta por carta y en conjunto.`); });
 };
 
@@ -4783,10 +4791,10 @@ renderTirada = function(){
 function renderPsicomagia(){
   $("#panelB").innerHTML = `<div class="psm">
     <p class="hint">Describir una práctica no implica avalarla. La psicomagia no tiene validación clínica y no sustituye la atención psicológica ni médica.</p>
-    <span class="lb">ALEJANDRO JODOROWSKY · DESDE LOS AÑOS SETENTA</span>
+    <span class="lb">Alejandro Jodorowsky · desde los años setenta</span>
     <h2>Psicomagia</h2>
     <p class="psm-lead">Jodorowsky llamó así a una práctica de <b>actos simbólicos</b> diseñados a medida para cada persona. Su idea central: el inconsciente no entiende bien los razonamientos, pero sí los actos y las imágenes, y acepta el símbolo como si fuera real. En vez de hablar del problema, se le responde con un gesto.</p>
-    <div class="grp"><span>DE DÓNDE VIENE</span></div>
+    <div class="grp"><span>De dónde viene</span></div>
     <ul class="psm-l">
       <li><b>El teatro pánico.</b> En 1962 fundó en París el Movimiento Pánico con Fernando Arrabal y Roland Topor: «efímeros», acciones teatrales irrepetibles que buscaban sacudir al espectador.</li>
       <li><b>El surrealismo.</b> El «acto poético», un gesto real e insólito hecho en la calle, heredado de la vanguardia.</li>
@@ -4794,12 +4802,12 @@ function renderPsicomagia(){
       <li><b>El tarot.</b> Con Philippe Camoin restauró en 1997 el tarot de Marsella y propuso la <b>tarología</b>: el tarot como lenguaje para conocerse, no para adivinar.</li>
       <li><b>La familia.</b> Muchos actos trabajan con el árbol genealógico. Lo desarrolló como <b>metagenealogía</b>, cercana a la psicogenealogía de Anne Ancelin Schützenberger.</li>
     </ul>
-    <div class="grp"><span>ANATOMÍA DE UN ACTO</span></div>
+    <div class="grp"><span>Anatomía de un acto</span></div>
     <div class="psm-steps">
       ${[["1", "La consulta", "Se escucha el problema, a menudo con una lectura de tarot o del árbol familiar."], ["2", "La metáfora", "Se busca la imagen que lo resume: una carga, una deuda, un vínculo que ata."], ["3", "La prescripción", "Un acto concreto con un objeto, un lugar, una acción y, a veces, otra persona."], ["4", "El acto real", "Debe hacerse de verdad, en el mundo físico, y llevarse hasta el final. Imaginarlo no basta."], ["5", "La carta", "La persona escribe contando lo que hizo y lo que sintió: así se cierra el proceso."]].map(([n, t, d]) => `<div><b>${n}</b><span><i>${t}</i>${d}</span></div>`).join("")}
     </div>
     <p class="hint">Estructura de los actos, a modo ilustrativo y sin valor de prescripción: <b>despedirse</b> (escribir a alguien que ya no está y enterrar la carta con una planta); <b>soltar una carga</b> (llevar durante días un peso que simboliza un problema y dejarlo en un lugar elegido); <b>reparar un vínculo</b> (devolver simbólicamente algo que se heredó y no se quería).</p>
-    <div class="grp"><span>OBRAS</span></div>
+    <div class="grp"><span>Obras</span></div>
     <ul class="psm-l">
       <li><i>Psicomagia</i> (1995), entrevistas con Gilles Farcet sobre el origen y los casos.</li>
       <li><i>La danza de la realidad</i> (2001), su autobiografía, y la película del mismo título (2013).</li>
@@ -4807,12 +4815,12 @@ function renderPsicomagia(){
       <li><i>Metagenealogía</i> (2011), con Marianne Costa, sobre el árbol genealógico.</li>
       <li><i>Psicomagia, un arte para sanar</i> (2019), documental en el que filma algunos actos.</li>
     </ul>
-    <div class="grp"><span>LO QUE DICE LA CRÍTICA</span></div>
+    <div class="grp"><span>Lo que dice la crítica</span></div>
     <p class="psm-p">No hay ensayos clínicos que la avalen; el propio Jodorowsky la presenta como «un arte para sanar», no como una ciencia. Sus defensores la comparan con prácticas sí estudiadas que también usan la acción simbólica: el <b>psicodrama</b> de Jacob L. Moreno, las terapias narrativas o los ritos de paso que describió la antropología (Arnold van Gennep, Victor Turner). Sus críticos señalan que algunos actos propuestos en sus libros son invasivos o polémicos, sobre todo los que implican a familiares, y advierten del riesgo de que sustituya un tratamiento necesario.</p>
     <div class="ds-acts tir-acts" style="padding:10px 0">
-      <button class="btn pri" data-go="p:jodorowsky">FICHA DE JODOROWSKY</button>
-      <button class="btn" data-sec="significados">EL SIGNIFICADO DE LAS CARTAS</button>
-      <button class="btn" data-ia="¿En qué se parece y en qué se diferencia la psicomagia de Jodorowsky del psicodrama de Moreno y de los rituales tradicionales?">PREGUNTAR A LA IA</button>
+      <button class="btn pri" data-go="p:jodorowsky">Ficha de Jodorowsky</button>
+      <button class="btn" data-sec="significados">El significado de las cartas</button>
+      <button class="btn" data-ia="¿En qué se parece y en qué se diferencia la psicomagia de Jodorowsky del psicodrama de Moreno y de los rituales tradicionales?">Preguntar a la IA</button>
     </div></div>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-go],[data-sec],[data-ia]"); if (!b) return;
@@ -4832,7 +4840,7 @@ const chatSave = () => localStorage.setItem("arcanum.chat", JSON.stringify(CHAT.
 const IAX = {busy:false, ctrl:null, modelos:[], estado:"", wl:null, wlId:"", wlProg:""};
 const MOTORES = {ollama:["Ollama", "Modelo abierto en tu ordenador (DeepSeek-R1, Qwen 3)"], perplexica:["Perplexica", "Investiga en la web y cita las fuentes"], navegador:["En el navegador", "Qwen 3 descargado en este dispositivo, sin servidor"]};
 const STOP = new Set("para como cual cuales quien quienes donde cuando sobre entre desde hasta porque pero sino tambien esto esta este estos estas eso esos esas aquel tiene tienen tenia hacer hace dime explicame cuentame saber sabemos puedes podrias quiero queria fueron fue era eran sido ser estar segun cosa cosas tema forma manera algo alguien todo todos toda todas mucho muchos mas menos muy otro otra otros otras".split(" "));
-const SISTEMA = `Eres el asistente de investigación de ARCANUM, un atlas sobre la historia del esoterismo occidental (hermetismo, cábala, alquimia, astrología, tarot, magia, teosofía, Thelema, psicomagia y sus figuras).
+const SISTEMA = `Eres el asistente de investigación de Arcanum, un atlas sobre la historia del esoterismo occidental (hermetismo, cábala, alquimia, astrología, tarot, magia, teosofía, Thelema, psicomagia y sus figuras).
 Responde siempre en español, con claridad, rigor y un tono cercano.
 Distingue siempre tres planos: lo que está documentado históricamente, lo que es leyenda o atribución tardía, y lo que es la creencia de una tradición. Describir una creencia no implica afirmarla.
 Si no sabes algo o no hay fuentes fiables, dilo. No inventes fechas, citas ni títulos.
@@ -4882,8 +4890,8 @@ function burbuja(m, i){
   return `<div class="ia-m a${m.err ? " err" : ""}">
     ${th ? `<details class="ia-th"${vivo && !m.t ? " open" : ""}><summary>${vivo && !m.t ? "Razonando…" : "Ver el razonamiento"}</summary><div>${esc(th).replace(/\n/g, "<br>")}</div></details>` : ""}
     <div class="ia-tx">${m.t ? mdIA(m.t) : vivo ? '<span class="spin"></span>' : ""}</div>
-    ${m.src?.length ? `<div class="ia-src"><span class="lb">FUENTES</span>${m.src.map((s, j) => `<a href="${esc(s.u)}" target="_blank" rel="noopener"><sup>${j + 1}</sup>${esc(s.t || s.u)}</a>`).join("")}</div>` : ""}
-    ${m.refs?.length && !vivo ? `<div class="ia-src"><span class="lb">FICHAS CONSULTADAS</span>${m.refs.map(r => { const [k, id] = r.split(":"); const o = k === "gl" ? null : IDX[k]?.[id]; return o ? `<button class="ia-ref" data-go="${k}:${id}">${esc(o.n || o.k)}</button>` : ""; }).join("")}</div>` : ""}
+    ${m.src?.length ? `<div class="ia-src"><span class="lb">Fuentes</span>${m.src.map((s, j) => `<a href="${esc(s.u)}" target="_blank" rel="noopener"><sup>${j + 1}</sup>${esc(s.t || s.u)}</a>`).join("")}</div>` : ""}
+    ${m.refs?.length && !vivo ? `<div class="ia-src"><span class="lb">Fichas consultadas</span>${m.refs.map(r => { const [k, id] = r.split(":"); const o = k === "gl" ? null : IDX[k]?.[id]; return o ? `<button class="ia-ref" data-go="${k}:${id}">${esc(o.n || o.k)}</button>` : ""; }).join("")}</div>` : ""}
     ${m.mot && !vivo ? `<span class="ia-mot">${esc(m.mot)}</span>` : ""}</div>`;
 }
 const SUGER = ["¿Quién fue John Dee y qué es leyenda en su historia?", "¿Qué es la psicomagia y de dónde viene?", "¿En qué se diferencia la cábala judía de la cábala hermética?", "¿Qué dice la investigación sobre el origen del tarot?", "¿Por qué se atribuyó a Hermes Trismegisto el Corpus Hermeticum?", "Explícame la Golden Dawn en cinco puntos"];
@@ -4893,9 +4901,9 @@ function renderIA(){
     <div class="chips ia-mo">${Object.entries(MOTORES).map(([k, [n]]) => `<button class="${IA.motor === k ? "on" : ""}" data-mo="${k}">${n}</button>`).join("")}<button class="${IA.aj ? "on" : ""}" data-aj="1" aria-label="Ajustes de la IA">⚙ Ajustes</button></div>
     <p class="ia-st" id="iaSt"><i class="dot ${IAX.estado}"></i>${esc(IAX.estTxt || M[1])}</p>
     ${IA.aj ? iaAjustes() : ""}
-    ${T ? `<div class="ia-tutor"><span class="lb">MODO TUTOR</span><b>${esc(T.n)}</b><button class="cl" data-tutoff="1">salir del modo tutor</button></div>` : ""}
+    ${T ? `<div class="ia-tutor"><span class="lb">Modo tutor</span><b>${esc(T.n)}</b><button class="cl" data-tutoff="1">salir del modo tutor</button></div>` : ""}
     <div class="ia-log" id="iaLog">${CHAT.length ? CHAT.map(burbuja).join("") : `<div class="ia-vacio"><p>Pregunta lo que quieras sobre la historia del esoterismo, sus figuras, sus textos y sus prácticas. La IA consulta antes las fichas del atlas y las cita.</p><div class="ia-sug">${SUGER.map(s => `<button data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div><p class="fnote">Los modelos de lenguaje se equivocan: comprueba los datos en las fichas y las fuentes. Con Ollama y el modo en el navegador, tus preguntas no salen de tus dispositivos.</p></div>`}</div>
-    <div class="ia-in"><textarea id="iaQ" rows="2" placeholder="Escribe tu pregunta…" aria-label="Pregunta para la IA"></textarea><button class="btn pri" id="iaGo">${IAX.busy ? "DETENER" : "ENVIAR"}</button></div>
+    <div class="ia-in"><textarea id="iaQ" rows="2" placeholder="Escribe tu pregunta…" aria-label="Pregunta para la IA"></textarea><button class="btn pri" id="iaGo">${IAX.busy ? "Detener" : "Enviar"}</button></div>
     <div class="ia-ft"><button class="cl" data-nuevo="1">Nueva conversación</button>${CHAT.length ? `<button class="cl" data-exp="1">Exportar (Markdown)</button>` : ""}<button class="cl" data-sec="clases">Clases de investigación</button><button class="cl" data-guia="1">Cómo instalar la IA local</button></div></div>`;
   const q = $("#iaQ");
   if (IAX.pref){ q.value = IAX.pref; IAX.pref = null; }
@@ -4909,7 +4917,7 @@ function renderIA(){
     if (b.dataset.sug){ $("#iaQ").value = b.dataset.sug; iaEnviar(); return; }
     if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id, true); return; }
     if (b.dataset.nuevo){ if (IAX.busy) iaParar(); CHAT.length = 0; chatSave(); renderIA(); return; }
-    if (b.dataset.exp){ descargar(new Blob(["# Conversación con la IA · ARCANUM\n\n" + CHAT.map(m => (m.r === "user" ? "**Pregunta:** " : "**Respuesta:** ") + m.t + (m.src?.length ? "\n\nFuentes:\n" + m.src.map(s => "- " + s.u).join("\n") : "")).join("\n\n")], {type:"text/markdown"}), "conversacion-arcanum.md"); return; }
+    if (b.dataset.exp){ descargar(new Blob(["# Conversación con la IA · Arcanum\n\n" + CHAT.map(m => (m.r === "user" ? "**Pregunta:** " : "**Respuesta:** ") + m.t + (m.src?.length ? "\n\nFuentes:\n" + m.src.map(s => "- " + s.u).join("\n") : "")).join("\n\n")], {type:"text/markdown"}), "conversacion-arcanum.md"); return; }
     if (b.dataset.sec){ togglePanel(b.dataset.sec, true); return; }
     if (b.dataset.guia){ window.open(SITIO.repo + "/blob/main/ia/LEEME.md", "_blank", "noopener"); return; }
     if (b.dataset.tutoff){ IA.tutor = null; renderIA(); return; }
@@ -4928,12 +4936,12 @@ function iaAjustes(){
   const m = IA.motor;
   if (m === "navegador") return `<div class="ia-aj"><p>Descarga una vez un modelo Qwen 3 pequeño (alrededor de 1 GB) y lo ejecuta con la tarjeta gráfica del dispositivo mediante WebGPU. Funciona sin conexión después. Es mucho más limitado que un modelo de 8 000 millones de parámetros en Ollama.</p>
     <p>${"gpu" in navigator ? "✓ Este navegador tiene WebGPU." : "✗ Este navegador no tiene WebGPU: prueba con Chrome reciente en Android o en el ordenador, o con Safari en iOS 26."}</p>
-    <div class="ds-acts" style="padding:4px 0"><button class="btn" data-wl="1">${IAX.wl ? "✓ MODELO CARGADO" : "DESCARGAR Y CARGAR EL MODELO"}</button></div><p class="fnote" id="wlP">${esc(IAX.wlProg)}</p>
+    <div class="ds-acts" style="padding:4px 0"><button class="btn" data-wl="1">${IAX.wl ? "✓ Modelo cargado" : "Descargar y cargar el modelo"}</button></div><p class="fnote" id="wlP">${esc(IAX.wlProg)}</p>
     <label class="ia-ck"><input type="checkbox" id="iaAt"${IA.atlas ? " checked" : ""}> Consultar las fichas del atlas antes de responder</label></div>`;
   return `<div class="ia-aj">
     <label class="lb" for="iaUrl">Dirección de ${m === "ollama" ? "Ollama" : "Perplexica"}</label>
-    <div class="ia-row"><input id="iaUrl" type="url" value="${esc(IA[m])}" placeholder="${m === "ollama" ? "http://localhost:11434" : "http://localhost:8787/perplexica"}"><button class="btn" data-test="1">PROBAR</button></div>
-    <p class="fnote">${m === "ollama" ? "Con Docker y el puente, usa <code>http://localhost:8787/ollama</code>. Con Ollama instalado directamente, <code>http://localhost:11434</code> y la variable <code>OLLAMA_ORIGINS</code>." : "Perplexica necesita el puente de ARCANUM para aceptar peticiones del navegador: <code>http://localhost:8787/perplexica</code>."}</p>
+    <div class="ia-row"><input id="iaUrl" type="url" value="${esc(IA[m])}" placeholder="${m === "ollama" ? "http://localhost:11434" : "http://localhost:8787/perplexica"}"><button class="btn" data-test="1">Probar</button></div>
+    <p class="fnote">${m === "ollama" ? "Con Docker y el puente, usa <code>http://localhost:8787/ollama</code>. Con Ollama instalado directamente, <code>http://localhost:11434</code> y la variable <code>OLLAMA_ORIGINS</code>." : "Perplexica necesita el puente de Arcanum para aceptar peticiones del navegador: <code>http://localhost:8787/perplexica</code>."}</p>
     <label class="lb" for="iaMod">Modelo</label>
     <select id="iaMod" class="fsel">${IAX.modelos.length ? IAX.modelos.map(n => `<option${n === IA.modelo ? " selected" : ""}>${esc(n)}</option>`).join("") : `<option value="${esc(IA.modelo)}">${esc(IA.modelo || "— pulsa Probar para ver los modelos —")}</option>`}</select>
     <p class="fnote">Recomendados: <code>qwen3:8b</code> o <code>deepseek-r1:8b</code> (unos 5 GB); <code>qwen3:14b</code> si tu equipo tiene 16 GB de memoria. Descárgalos con <code>ollama pull qwen3:8b</code>.</p>
@@ -4979,7 +4987,7 @@ async function iaEnviar(){
   const hist = CHAT.filter(m => !m.err).slice(-8);
   const ctx = IA.atlas ? iaContexto(q) : {refs:[], txt:""};
   const T = IA.tutor && CLASES.find(c => c.id === IA.tutor);
-  const sys = SISTEMA + (T ? `\n\nAhora actúas como tutor de la clase «${T.n}» de ARCANUM. Objetivo de la clase: ${T.obj}. Enseña con preguntas socráticas, propone ejercicios cortos, corrige con amabilidad y no des la respuesta entera de golpe.` : "") +
+  const sys = SISTEMA + (T ? `\n\nAhora actúas como tutor de la clase «${T.n}» de Arcanum. Objetivo de la clase: ${T.obj}. Enseña con preguntas socráticas, propone ejercicios cortos, corrige con amabilidad y no des la respuesta entera de golpe.` : "") +
     (ctx.txt ? `\n\nFichas del atlas relacionadas con la pregunta:\n${ctx.txt}` : "");
   CHAT.push({r:"user", t:q}); CHAT.push({r:"assistant", t:"", th:"", refs:ctx.refs, mot:""});
   IAX.busy = true; renderIA(); progReg("ia");
@@ -5074,16 +5082,16 @@ open = function(k, id, fly){
   _open4(k, id, fly);
   if (k === "w") return;
   const acts = $("#dsB .ds-acts"), t = $("#dsB h2")?.textContent; if (!acts || !t || acts.querySelector("[data-iaf]")) return;
-  acts.insertAdjacentHTML("beforeend", `<button class="btn" data-iaf="1">PREGUNTAR A LA IA</button>`);
+  acts.insertAdjacentHTML("beforeend", `<button class="btn" data-iaf="1">Preguntar a la IA</button>`);
   acts.querySelector("[data-iaf]").addEventListener("click", e => { e.stopPropagation(); iaPreguntar(`Sobre ${t}: ¿qué está documentado, qué es leyenda y por qué es importante en la historia del esoterismo?`); });
-  if (k === "p" && id === "jodorowsky"){ acts.insertAdjacentHTML("afterbegin", `<button class="btn pri" data-psm="1">LA PSICOMAGIA</button>`); acts.querySelector("[data-psm]").addEventListener("click", e => { e.stopPropagation(); togglePanel("psicomagia", true); }); }
+  if (k === "p" && id === "jodorowsky"){ acts.insertAdjacentHTML("afterbegin", `<button class="btn pri" data-psm="1">La psicomagia</button>`); acts.querySelector("[data-psm]").addEventListener("click", e => { e.stopPropagation(); togglePanel("psicomagia", true); }); }
 };
 
 /* ═══════════════ CLASES DE INVESTIGACIÓN ═══════════════ */
 const CLASES = [
   {id:"fuentes", n:"Fuentes primarias y secundarias", min:10, obj:"distinguir una fuente primaria de una secundaria y saber cuándo usar cada una",
     par:["Una <b>fuente primaria</b> es un documento de la época o del protagonista: un tratado, un diario, una carta, un grimorio, una baraja. Una <b>fuente secundaria</b> es un estudio posterior que la interpreta: una biografía, una monografía académica, un artículo.", "En esoterismo la diferencia importa mucho, porque muchas obras se presentan como antiguas sin serlo, y muchas «historias del ocultismo» del siglo XIX repiten leyendas sin comprobarlas. Las primarias nos dicen qué se creía y cómo se escribía; las secundarias buenas nos dicen si eso es cierto y de dónde viene.", "Regla práctica: para saber qué pensaba alguien, lee su texto; para saber si algo pasó, busca un estudio académico reciente que cite documentos. Desconfía de cualquier afirmación sin cita."],
-    ej:[["x:corpus", "Corpus Hermeticum (primaria)"], ["t:yates", "La tesis de Frances Yates (secundaria y su revisión)"], ["sec:biblio", "La bibliografía de ARCANUM"]],
+    ej:[["x:corpus", "Corpus Hermeticum (primaria)"], ["t:yates", "La tesis de Frances Yates (secundaria y su revisión)"], ["sec:biblio", "La bibliografía de Arcanum"]],
     tarea:"Elige una figura del atlas. En su ficha, separa las fuentes en dos columnas: primarias (escritas por ella o en su época) y secundarias (estudios). ¿Cuál es el estudio más reciente?",
     prompt:"Quiero practicar a distinguir fuentes primarias y secundarias. Ponme tres ejemplos sobre el esoterismo y pregúntame cuáles son primarias."},
   {id:"seudo", n:"Autores falsos y antigüedades inventadas", min:12, obj:"reconocer la seudoepigrafía y la falsa antigüedad, frecuentes en la literatura esotérica",
@@ -5092,22 +5100,22 @@ const CLASES = [
     tarea:"Abre la teoría del tarot egipcio. ¿Quién lanzó la idea, en qué año y qué prueba se usó para refutarla?",
     prompt:"Quiero aprender a detectar textos con autor falso o antigüedad inventada. Hazme preguntas sobre el Corpus Hermeticum y el Zóhar."},
   {id:"leyenda", n:"Cómo evaluar una teoría o una leyenda", min:12, obj:"evaluar una teoría esotérica o histórica con criterios de evidencia",
-    par:["Ante una afirmación extraordinaria, pregunta: ¿quién la hizo primero y cuándo?, ¿qué documento la sostiene?, ¿alguien la ha comprobado de forma independiente?, ¿qué explicación más sencilla existe?", "El Priorato de Sion parecía una sociedad secreta milenaria, pero sus «documentos» los depositó en la Biblioteca Nacional de Francia Pierre Plantard en los años sesenta, y él mismo admitió el fraude en 1993. El manuscrito Voynich, en cambio, sigue sin resolver: el pergamino se ha datado por carbono 14 a principios del siglo XV, pero su texto no se ha descifrado.", "ARCANUM marca cada teoría con su estado: consenso académico, debatido, refutado o fraude probado, y sin resolver. Que algo esté «sin resolver» no significa que cualquier explicación valga lo mismo."],
+    par:["Ante una afirmación extraordinaria, pregunta: ¿quién la hizo primero y cuándo?, ¿qué documento la sostiene?, ¿alguien la ha comprobado de forma independiente?, ¿qué explicación más sencilla existe?", "El Priorato de Sion parecía una sociedad secreta milenaria, pero sus «documentos» los depositó en la Biblioteca Nacional de Francia Pierre Plantard en los años sesenta, y él mismo admitió el fraude en 1993. El manuscrito Voynich, en cambio, sigue sin resolver: el pergamino se ha datado por carbono 14 a principios del siglo XV, pero su texto no se ha descifrado.", "Arcanum marca cada teoría con su estado: consenso académico, debatido, refutado o fraude probado, y sin resolver. Que algo esté «sin resolver» no significa que cualquier explicación valga lo mismo."],
     ej:[["t:priorato", "El Priorato de Sion"], ["t:voynich", "El manuscrito Voynich"], ["l:rennes", "Rennes-le-Château"], ["t:cifrados", "Los manuscritos cifrados de la Golden Dawn"]],
     tarea:"Elige una teoría marcada como «debatida». Escribe en tu cuaderno el mejor argumento a favor, el mejor en contra y qué prueba la resolvería.",
     prompt:"Quiero practicar cómo evaluar una leyenda esotérica. Usa el caso del Priorato de Sion y hazme preguntas paso a paso."},
   {id:"linajes", n:"Rastrear linajes e influencias", min:10, obj:"reconstruir quién influyó en quién y con qué grado de certeza",
-    par:["No es lo mismo un <b>maestro</b> (relación personal documentada), una <b>influencia</b> (alguien leyó a otro) o una <b>afinidad</b> (ideas parecidas sin contacto probado). Muchas genealogías esotéricas convierten afinidades en linajes para ganar prestigio.", "La red de ARCANUM distingue estos tipos de vínculo y cada uno lleva una nota. Las órdenes iniciáticas suelen reclamar linajes imposibles de verificar: la Golden Dawn decía descender de una adepta alemana, «Anna Sprengel», cuya existencia nunca se ha probado.", "Método: parte de una figura, busca sus maestros declarados, comprueba si hay cartas o testimonios de la época y anota la fuerza de cada vínculo (documentado, probable, legendario)."],
+    par:["No es lo mismo un <b>maestro</b> (relación personal documentada), una <b>influencia</b> (alguien leyó a otro) o una <b>afinidad</b> (ideas parecidas sin contacto probado). Muchas genealogías esotéricas convierten afinidades en linajes para ganar prestigio.", "La red de Arcanum distingue estos tipos de vínculo y cada uno lleva una nota. Las órdenes iniciáticas suelen reclamar linajes imposibles de verificar: la Golden Dawn decía descender de una adepta alemana, «Anna Sprengel», cuya existencia nunca se ha probado.", "Método: parte de una figura, busca sus maestros declarados, comprueba si hay cartas o testimonios de la época y anota la fuerza de cada vínculo (documentado, probable, legendario)."],
     ej:[["sec:conexiones", "Conexiones entre figuras"], ["sec:linajes", "Linajes de maestros"], ["p:mathers", "S. L. MacGregor Mathers"]],
     tarea:"En «Conexiones», busca el camino entre Pitágoras y Crowley. Para cada paso, indica si es una relación de maestro, una influencia o una traducción.",
     prompt:"Quiero aprender a distinguir una influencia documentada de un linaje legendario. Pregúntame sobre la Golden Dawn y Anna Sprengel."},
   {id:"archivos", n:"Investigar en archivos digitales", min:10, obj:"encontrar ediciones antiguas y estudios fiables en archivos abiertos y citarlos bien",
-    par:["Gran parte de los textos esotéricos anteriores a 1930 son de dominio público y están digitalizados. Los mejores lugares para empezar son <b>Internet Archive</b> (libros escaneados), <b>Gallica</b> (Biblioteca Nacional de Francia), la <b>Wellcome Collection</b> (medicina, alquimia y magia), la <b>Biblioteca Digital Hispánica</b>, <b>e-rara</b> (Suiza) y la <b>Embassy of the Free Mind</b> (la Bibliotheca Philosophica Hermetica de Ámsterdam).", "Para estudios académicos: Google Académico, Dialnet (en español), la revista <i>Aries</i> y la colección del Centro de Historia de la Filosofía Hermética de Ámsterdam. Desconfía de las webs que reproducen textos sin decir de qué edición los toman.", "Al citar, anota autor, título, edición (año, editorial o impresor), página o folio y el enlace estable del archivo. ARCANUM incluye un buscador web que consulta varias de estas fuentes a la vez."],
+    par:["Gran parte de los textos esotéricos anteriores a 1930 son de dominio público y están digitalizados. Los mejores lugares para empezar son <b>Internet Archive</b> (libros escaneados), <b>Gallica</b> (Biblioteca Nacional de Francia), la <b>Wellcome Collection</b> (medicina, alquimia y magia), la <b>Biblioteca Digital Hispánica</b>, <b>e-rara</b> (Suiza) y la <b>Embassy of the Free Mind</b> (la Bibliotheca Philosophica Hermetica de Ámsterdam).", "Para estudios académicos: Google Académico, Dialnet (en español), la revista <i>Aries</i> y la colección del Centro de Historia de la Filosofía Hermética de Ámsterdam. Desconfía de las webs que reproducen textos sin decir de qué edición los toman.", "Al citar, anota autor, título, edición (año, editorial o impresor), página o folio y el enlace estable del archivo. Arcanum incluye un buscador web que consulta varias de estas fuentes a la vez."],
     ej:[["sec:web", "Búsqueda en la web"], ["sec:biblioteca", "Biblioteca de textos clave"], ["sec:lecturas", "Textos originales"]],
     tarea:"Busca en Internet Archive una edición de «De occulta philosophia» anterior a 1700. Anota el año, el impresor y el enlace en tu cuaderno.",
     prompt:"Quiero aprender a buscar fuentes en archivos digitales. Dame un pequeño reto para encontrar una edición antigua de un grimorio."},
   {id:"academia", n:"Cómo estudia el esoterismo la universidad", min:12, obj:"comprender el enfoque académico del esoterismo occidental y el agnosticismo metodológico",
-    par:["Desde los años noventa, el esoterismo occidental es un campo universitario. Antoine Faivre lo definió por seis rasgos: las <b>correspondencias</b> entre todas las partes del universo, la <b>naturaleza viva</b>, la <b>imaginación y las mediaciones</b> (ángeles, símbolos), la experiencia de <b>transmutación</b> y, además, la <b>concordancia</b> entre tradiciones y la <b>transmisión</b> de maestro a discípulo.", "Wouter Hanegraaff propuso estudiarlo con <b>agnosticismo metodológico</b>: el historiador no decide si la magia funciona o si los ángeles existen, sino qué creían las personas, por qué y con qué consecuencias. También mostró que el esoterismo es, en buena parte, el «conocimiento rechazado» por la Ilustración y las Iglesias.", "Este es el criterio de ARCANUM: describir las creencias con precisión, sin afirmarlas ni ridiculizarlas, y separar siempre la historia de la leyenda."],
+    par:["Desde los años noventa, el esoterismo occidental es un campo universitario. Antoine Faivre lo definió por seis rasgos: las <b>correspondencias</b> entre todas las partes del universo, la <b>naturaleza viva</b>, la <b>imaginación y las mediaciones</b> (ángeles, símbolos), la experiencia de <b>transmutación</b> y, además, la <b>concordancia</b> entre tradiciones y la <b>transmisión</b> de maestro a discípulo.", "Wouter Hanegraaff propuso estudiarlo con <b>agnosticismo metodológico</b>: el historiador no decide si la magia funciona o si los ángeles existen, sino qué creían las personas, por qué y con qué consecuencias. También mostró que el esoterismo es, en buena parte, el «conocimiento rechazado» por la Ilustración y las Iglesias.", "Este es el criterio de Arcanum: describir las creencias con precisión, sin afirmarlas ni ridiculizarlas, y separar siempre la historia de la leyenda."],
     ej:[["p:faivre", "Antoine Faivre"], ["p:hanegraaff", "Wouter Hanegraaff"], ["p:yates", "Frances Yates"], ["p:scholem", "Gershom Scholem"]],
     tarea:"Elige una corriente del atlas y comprueba cuáles de los seis rasgos de Faivre aparecen en sus creencias.",
     prompt:"Explícame el agnosticismo metodológico con un ejemplo y luego hazme una pregunta para comprobar que lo entendí."},
@@ -5127,13 +5135,13 @@ function renderClases(){
       CLASES.map((c, i) => `<button class="item cla-i" data-cla="${c.id}"><span class="av bk">${PROG.usos["clase:" + c.id] ? "✓" : i + 1}</span><span class="tx"><b>${esc(c.n)}</b><span>${c.min} min · Objetivo: ${esc(c.obj)}</span></span></button>`).join("");
   } else {
     const c = CLASES.find(x => x.id === CLA), i = CLASES.indexOf(c), hecha = !!PROG.usos["clase:" + c.id];
-    B.innerHTML = `<div class="lec cla"><button class="btn" data-cla="">← TODAS LAS CLASES</button>
-      <span class="lb">CLASE ${i + 1} DE ${CLASES.length} · ${c.min} MINUTOS</span><h2>${esc(c.n)}</h2><p class="lec-au">Objetivo: ${esc(c.obj)}.</p>
+    B.innerHTML = `<div class="lec cla"><button class="btn" data-cla="">← Todas las clases</button>
+      <span class="lb">Clase ${i + 1} DE ${CLASES.length} · ${c.min} minutos</span><h2>${esc(c.n)}</h2><p class="lec-au">Objetivo: ${esc(c.obj)}.</p>
       ${c.par.map(p => `<p class="cla-p">${p}</p>`).join("")}
-      <div class="grp"><span>EN EL ATLAS</span></div>
+      <div class="grp"><span>En el atlas</span></div>
       <div class="pad0">${c.ej.map(([go, t]) => `<button class="link" data-go="${go}"><span class="k" style="background:var(--au)"></span><b>${esc(t)}</b><i>abrir →</i></button>`).join("")}</div>
-      <div class="cla-tarea"><span class="lb">EJERCICIO</span><p>${esc(c.tarea)}</p></div>
-      <div class="ds-acts tir-acts" style="padding:8px 0"><button class="btn pri" data-tut="${c.id}">PRACTICAR CON LA IA</button><button class="btn${hecha ? " saved" : ""}" data-hecha="${c.id}">${hecha ? "✓ COMPLETADA" : "MARCAR COMO COMPLETADA"}</button>${CLASES[i + 1] ? `<button class="btn" data-cla="${CLASES[i + 1].id}">SIGUIENTE CLASE →</button>` : ""}</div></div>`;
+      <div class="cla-tarea"><span class="lb">Ejercicio</span><p>${esc(c.tarea)}</p></div>
+      <div class="ds-acts tir-acts" style="padding:8px 0"><button class="btn pri" data-tut="${c.id}">Practicar con la IA</button><button class="btn${hecha ? " saved" : ""}" data-hecha="${c.id}">${hecha ? "✓ Completada" : "Marcar como completada"}</button>${CLASES[i + 1] ? `<button class="btn" data-cla="${CLASES[i + 1].id}">Siguiente clase →</button>` : ""}</div></div>`;
     if (typeof glLink === "function") glLink(B.querySelector(".cla"));
   }
   B.onclick = e => {
@@ -5153,14 +5161,14 @@ insignias = function(){
 };
 
 /* ═══════════════ COHERENCIA: ÍNDICE, RAÍL, ACERCA ═══════════════ */
-const NUEVAS2 = [["significados", "SIGNIFICADO DE LAS CARTAS"], ["psicomagia", "PSICOMAGIA"], ["ia", "CONVERSA CON LA IA"], ["clases", "CLASES DE INVESTIGACIÓN"], ["instalar", "INSTALAR LA APP"]];
-Object.assign(EN, {"SIGNIFICADO DE LAS CARTAS":"CARD MEANINGS", "PSICOMAGIA":"PSYCHOMAGIC", "CONVERSA CON LA IA":"TALK WITH THE AI", "CLASES DE INVESTIGACIÓN":"RESEARCH CLASSES", "INSTALAR LA APP":"INSTALL THE APP",
-  "ENVIAR":"SEND", "DETENER":"STOP", "PREGUNTAR A LA IA":"ASK THE AI", "PRACTICAR CON LA IA":"PRACTISE WITH THE AI", "MARCAR COMO COMPLETADA":"MARK AS DONE", "INSTALAR ARCANUM":"INSTALL ARCANUM", "INSTALAR":"INSTALL",
-  "QUÉ SIGNIFICA HOY":"WHAT IT MEANS TODAY", "Al derecho":"Upright", "Invertida":"Reversed", "En el amor":"In love", "En el trabajo":"At work", "Consejo":"Advice", "FUENTES":"SOURCES", "FICHAS CONSULTADAS":"ENTRIES CONSULTED",
+const NUEVAS2 = [["significados", "Significado de las cartas"], ["psicomagia", "Psicomagia"], ["ia", "Conversa con la IA"], ["clases", "Clases de investigación"], ["instalar", "Instalar la app"]];
+Object.assign(EN, {"Significado de las cartas":"Card meanings", "Psicomagia":"Psychomagic", "Conversa con la IA":"Talk with the AI", "Clases de investigación":"Research classes", "Instalar la app":"Install the app",
+  "Enviar":"Send", "Detener":"Stop", "Preguntar a la IA":"Ask the AI", "Practicar con la IA":"Practise with the AI", "Marcar como completada":"Mark as done", "Instalar Arcanum":"Install Arcanum", "Instalar":"Install",
+  "Qué significa hoy":"What it means today", "Al derecho":"Upright", "Invertida":"Reversed", "En el amor":"In love", "En el trabajo":"At work", "Consejo":"Advice", "Fuentes":"Sources", "Fichas consultadas":"Entries consulted",
   "Explorar":"Explore", "Saberes":"Knowledge", "Tarot":"Tarot", "Cielo y tiempo":"Sky and time", "Oráculos y prácticas":"Oracles and practices", "Textos y obras":"Texts and works", "Aprender":"Learn", "Herramientas":"Tools"});
 SECC.push(...NUEVAS2.map(([id, t]) => [id, PREF.lang === "en" && EN[t] ? EN[t] : t]));
 Object.assign(DESC, {significados:"Las 78 cartas: al derecho, invertidas, en el amor, el trabajo y un consejo", psicomagia:"Los actos simbólicos de Jodorowsky: origen, método y crítica",
-  ia:"Pregunta y conversa sobre el esoterismo con un modelo abierto", clases:"Siete clases para investigar con método, con la IA como tutora", instalar:"ARCANUM como app en el teléfono o el ordenador, con icono y sin conexión"});
+  ia:"Pregunta y conversa sobre el esoterismo con un modelo abierto", clases:"Siete clases para investigar con método, con la IA como tutora", instalar:"Arcanum como app en el teléfono o el ordenador, con icono y sin conexión"});
 Object.assign(ICON, {
   significados:'<rect x="5" y="3" width="11" height="17" rx="1"/><path d="M8.5 8h4M8.5 11h4M8.5 14h2.5"/><path d="M18 6.5l2 .5-3.5 14-5-1.3"/>',
   psicomagia:'<path d="M12 3a6 6 0 0 1 6 6c0 4-3 5-3 8H9c0-3-3-4-3-8a6 6 0 0 1 6-6z"/><path d="M9.5 20.5h5M12 9v4M10 11h4"/>',
@@ -5187,8 +5195,8 @@ RENDER.acerca = function(){
   _acerca3();
   const ab = $("#panelB .about"); if (!ab) return;
   const nm = id => SECC.find(s => s && s[0] === id)?.[1] || id;
-  ab.insertAdjacentHTML("afterbegin", `<h3>Todo ARCANUM</h3><p>Ocho áreas, de lo histórico a lo práctico. Toca cualquier sección para abrirla.</p>
-    <div class="ab-map">${GRUPOS.map(([g, ids]) => `<div><b>${esc(g)}</b>${ids.filter(id => RENDER[id] || SALAS.includes(id)).map(id => `<button class="cl" data-abp="${id}">${esc(nm(id).charAt(0) + nm(id).slice(1).toLowerCase())}</button>`).join("")}</div>`).join("")}</div>`);
+  ab.insertAdjacentHTML("afterbegin", `<h3>Todo Arcanum</h3><p>Ocho áreas, de lo histórico a lo práctico. Toca cualquier sección para abrirla.</p>
+    <div class="ab-map">${GRUPOS.map(([g, ids]) => `<div><b>${esc(g)}</b>${ids.filter(id => RENDER[id] || SALAS.includes(id)).map(id => `<button class="cl" data-abp="${id}">${esc(nm(id))}</button>`).join("")}</div>`).join("")}</div>`);
   ab.querySelectorAll("[data-abp]").forEach(b => b.onclick = () => togglePanel(b.dataset.abp, true));
 };
 // panel más ancho para la conversación y las lecturas largas
@@ -5204,7 +5212,7 @@ bindUI = function(){
   _bindUI4();
   fetch("data/significados.json").then(r => r.json()).then(s => { D.sig = s; if (S.panel === "significados") renderSignificados(); }).catch(() => {});
   setTimeout(instBar, 2500);
-  $(".hud").insertAdjacentHTML("beforeend", `<button class="hud-inst" id="hudInst" aria-label="Instalar ARCANUM en este ordenador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>INSTALAR</span></button>`);
+  $(".hud").insertAdjacentHTML("beforeend", `<button class="hud-inst" id="hudInst" aria-label="Instalar Arcanum en este ordenador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>Instalar</span></button>`);
   $("#hudInst").onclick = instalar;
   instUI();
   if (S.panel === "ia") iaComprobar();
@@ -5262,7 +5270,7 @@ function renderMemoria(){
     const st = Object.fromEntries(Object.keys(MAZOS).map(d => [d, memEstado(d)]));
     const totPend = Object.values(st).reduce((a, s) => a + s.pend, 0);
     B.innerHTML = `<p class="hint">Tarjetas de estudio con repetición espaciada: lo que aciertas vuelve dentro de 1, 3, 7, 16 y 35 días; lo que fallas, enseguida. Es la técnica más eficaz para memorizar a largo plazo, y la usaban ya los «palacios de la memoria» renacentistas en otra forma. Unos minutos al día bastan.</p>
-      <div class="nat-hero"><span class="lb">HOY</span><h3>${totPend ? `${totPend} tarjetas por repasar` : "Todo al día"}</h3><p>${totPend ? "Empieza por el mazo con más tarjetas pendientes." : "Puedes aprender tarjetas nuevas en cualquier mazo."}</p></div>
+      <div class="nat-hero"><span class="lb">Hoy</span><h3>${totPend ? `${totPend} tarjetas por repasar` : "Todo al día"}</h3><p>${totPend ? "Empieza por el mazo con más tarjetas pendientes." : "Puedes aprender tarjetas nuevas en cualquier mazo."}</p></div>
       ${Object.entries(MAZOS).map(([d, [n, desc]]) => { const s = st[d]; return `<button class="item mz-i" data-mz="${d}"><span class="mz-ring" style="--p:${s.dom / s.total * 100}"><b>${Math.round(s.dom / s.total * 100)}%</b></span><span class="tx"><b>${esc(n)}</b><span>${esc(desc)}</span><span class="mz-st">${s.pend ? `<em>${s.pend} por repasar</em> · ` : ""}${s.nuevas} nuevas · ${s.dom}/${s.total} dominadas</span></span></button>`; }).join("")}
       <p class="fnote pad2">«Dominada» quiere decir que ha subido a la caja 4 de 5: la has acertado varias veces seguidas, con días de separación.</p>`;
     B.onclick = e => { const b = e.target.closest("[data-mz]"); if (!b) return; memSesion(b.dataset.mz); renderMemoria(); };
@@ -5271,8 +5279,8 @@ function renderMemoria(){
   const [n] = MAZOS[MS.d];
   if (MS.i >= MS.cola.length){
     const s = memEstado(MS.d);
-    B.innerHTML = `<div class="qz-end"><span class="lb">${esc(n.toUpperCase())}</span><b>${MS.ok}</b><p>${MS.cola.length ? `aciertos en esta sesión${MS.fallo ? `, ${MS.fallo} repeticiones` : ""}.` : "No había tarjetas pendientes."}</p><p class="fnote">${s.dom} de ${s.total} dominadas · ${s.nuevas} nuevas por aprender</p>
-      <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-otra="1">${s.nuevas || s.pend ? "SEGUIR CON ESTE MAZO" : "REPASAR OTRA VEZ"}</button><button class="btn" data-salir="1">TODOS LOS MAZOS</button></div></div>`;
+    B.innerHTML = `<div class="qz-end"><span class="lb">${esc(n)}</span><b>${MS.ok}</b><p>${MS.cola.length ? `aciertos en esta sesión${MS.fallo ? `, ${MS.fallo} repeticiones` : ""}.` : "No había tarjetas pendientes."}</p><p class="fnote">${s.dom} de ${s.total} dominadas · ${s.nuevas} nuevas por aprender</p>
+      <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-otra="1">${s.nuevas || s.pend ? "Seguir con este mazo" : "Repasar otra vez"}</button><button class="btn" data-salir="1">Todos los mazos</button></div></div>`;
     B.onclick = e => { const b = e.target.closest("[data-otra],[data-salir]"); if (!b) return; if (b.dataset.otra){ memSesion(MS.d); if (!MS.cola.length) MS.cola = shuf(MAZOS[MS.d][2]()).slice(0, 10); } else MS.d = null; renderMemoria(); };
     return;
   }
@@ -5281,7 +5289,7 @@ function renderMemoria(){
     <div class="qz-bar"><i style="width:${MS.i / MS.cola.length * 100}%"></i></div>
     <div class="mf${MS.vuelta ? " vuelta" : ""}" id="mf" tabindex="0" role="button" aria-label="Dar la vuelta a la tarjeta"><div class="mf-in"><div class="mf-a">${c.f}</div><div class="mf-b">${c.b}${c.go ? `<button class="cl" data-go="${c.go}">ver la ficha →</button>` : ""}</div></div></div>
     ${MS.vuelta ? `<p class="mf-h">¿La sabías?</p><div class="mf-r"><button class="btn" data-nota="0"><kbd>1</kbd> Otra vez</button><button class="btn" data-nota="1"><kbd>2</kbd> Bien</button><button class="btn pri" data-nota="2"><kbd>3</kbd> Fácil</button></div>`
-      : `<div class="mf-r"><button class="btn pri" data-girar="1">MOSTRAR LA RESPUESTA <kbd>espacio</kbd></button></div>`}`;
+      : `<div class="mf-r"><button class="btn pri" data-girar="1">Mostrar la respuesta <kbd>espacio</kbd></button></div>`}`;
   B.onclick = e => {
     const b = e.target.closest("[data-salir],[data-nota],[data-girar],[data-go],#mf"); if (!b) return;
     if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id); return; }
@@ -5329,7 +5337,7 @@ const CRON = {
       a2:{t:"Westcott cuenta que entre las hojas había una dirección: la de una adepta alemana, Anna Sprengel, de Núremberg. Le escribe, y ella responde autorizándole a fundar un templo. Más tarde, la adepta «muere» oportunamente. Nadie la verá nunca.", ch:[["Descifrar el manuscrito", "b"]],
         dato:"Casi todos los historiadores creen que las cartas de Sprengel las escribió el propio Westcott, para dar a la nueva orden un linaje que no tenía."},
       b:{t:"El texto descifrado describe rituales de iniciación en grados que siguen el Árbol de la Vida, del Neófito al Adepto. Westcott llama a dos colegas: Samuel Liddell Mathers, un erudito excéntrico obsesionado con la magia, y William Robert Woodman. Mathers convierte los esbozos en ceremonias completas.", ch:[["Asistir a la fundación", "c"]], go:["p:mathers", "f:malkuth"],
-        dato:"Los grados de la Golden Dawn corresponden a las sefirot: Celador (1=10) a Malkuth, Teórico (2=9) a Yesod, y así hacia arriba. Son los mismos grados que usa la sección «Tu progreso» de ARCANUM."},
+        dato:"Los grados de la Golden Dawn corresponden a las sefirot: Celador (1=10) a Malkuth, Teórico (2=9) a Yesod, y así hacia arriba. Son los mismos grados que usa la sección «Tu progreso» de Arcanum."},
       c:{t:"1 de marzo de 1888. Se funda el templo Isis-Urania de la Orden Hermética de la Aurora Dorada. A diferencia de la masonería, admite mujeres en igualdad. Entre las primeras iniciadas está Mina Bergson, pintora y hermana del filósofo Henri Bergson, que se casará con Mathers y tomará el nombre de Moina.", ch:[["Seguir a un poeta irlandés", "d"], ["Estudiar el sistema de la orden", "c2"]], go:["p:moina"],
         dato:"La Golden Dawn llegó a tener más de trescientos miembros en sus distintos templos en Londres, Edimburgo, Bradford, Weston-super-Mare y París."},
       c2:{t:"El sistema reúne todo lo que el ocultismo había acumulado: cábala, astrología, geomancia, tarot, alquimia, magia enoquiana de Dee y Kelley, invocaciones egipcias. Cada carta del tarot se asigna a un sendero del Árbol de la Vida, cada uno con su letra hebrea. Es una síntesis nueva presentada como antigua.", ch:[["Seguir a un poeta irlandés", "d"]], go:["sec:arbol", "sec:corresp"],
@@ -5355,17 +5363,17 @@ function renderCronicas(){
   if (CR.e === "fin"){
     if (!CR.q) CR.q = {i:0, ok:0, ops:C.pregs.map(p => shuf([p[1], ...p[2]])), ans:null};
     const Q = CR.q, P = C.pregs[Q.i];
-    B.innerHTML = `<div class="cr"><span class="lb">${esc(C.n.toUpperCase())}</span><h2>Fin de la crónica</h2><p class="cr-t">${esc(C.fin)} Has visitado ${CR.vis.length} de ${Object.keys(C.esc).length} escenas.</p>
-      ${P ? `<div class="grp"><span>¿QUÉ RECUERDAS? · ${Q.i + 1} / ${C.pregs.length}</span></div><h3 class="cr-q">${esc(P[0])}</h3><div class="qz-o">${Q.ops[Q.i].map((o, i) => `<button class="qz-b${Q.ans != null ? (o === P[1] ? " ok" : i === Q.ans ? " ko" : " off") : ""}" data-cq="${i}" ${Q.ans != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${Q.ans != null ? `<div class="ds-acts tir-acts"><button class="btn pri" data-cn="1">${Q.i < C.pregs.length - 1 ? "SIGUIENTE →" : "VER RESULTADO"}</button></div>` : ""}`
+    B.innerHTML = `<div class="cr"><span class="lb">${esc(C.n)}</span><h2>Fin de la crónica</h2><p class="cr-t">${esc(C.fin)} Has visitado ${CR.vis.length} de ${Object.keys(C.esc).length} escenas.</p>
+      ${P ? `<div class="grp"><span>¿Qué recuerdas? · ${Q.i + 1} / ${C.pregs.length}</span></div><h3 class="cr-q">${esc(P[0])}</h3><div class="qz-o">${Q.ops[Q.i].map((o, i) => `<button class="qz-b${Q.ans != null ? (o === P[1] ? " ok" : i === Q.ans ? " ko" : " off") : ""}" data-cq="${i}" ${Q.ans != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${Q.ans != null ? `<div class="ds-acts tir-acts"><button class="btn pri" data-cn="1">${Q.i < C.pregs.length - 1 ? "Siguiente →" : "Ver resultado"}</button></div>` : ""}`
         : `<div class="qz-end"><b>${Q.ok} / ${C.pregs.length}</b><p>${Q.ok === C.pregs.length ? "Memoria de cronista." : "Vuelve a recorrer la historia por otro camino."}</p></div>
-        <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-rei="1">RECORRER OTRO CAMINO</button><button class="btn" data-sal="1">OTRAS CRÓNICAS</button></div>`}</div>`;
+        <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-rei="1">Recorrer otro camino</button><button class="btn" data-sal="1">Otras crónicas</button></div>`}</div>`;
   } else {
     const E = C.esc[CR.e], n = CR.vis.length;
     B.innerHTML = `<div class="cr"><button class="cl" data-sal="1">← Crónicas</button>
-      <span class="lb">${esc(C.n.toUpperCase())} · ESCENA ${n}</span>
+      <span class="lb">${esc(C.n)} · escena ${n}</span>
       <p class="cr-t">${E.t}</p>
       <details class="cr-d"><summary>Lo que dice la historia</summary><p>${esc(E.dato)}</p></details>
-      ${E.go?.length ? `<div class="cr-go">${E.go.map(g => { const [k, id] = g.split(":"); const nm = k === "sec" ? SECC.find(s => s && s[0] === id)?.[1] : (IDX[k]?.[id]?.n || IDX[k]?.[id]?.k); return nm ? `<button class="cl" data-go="${g}">${esc(k === "sec" ? nm.charAt(0) + nm.slice(1).toLowerCase() : nm)}</button>` : ""; }).join("")}</div>` : ""}
+      ${E.go?.length ? `<div class="cr-go">${E.go.map(g => { const [k, id] = g.split(":"); const nm = k === "sec" ? SECC.find(s => s && s[0] === id)?.[1] : (IDX[k]?.[id]?.n || IDX[k]?.[id]?.k); return nm ? `<button class="cl" data-go="${g}">${esc(k === "sec" ? nm : nm)}</button>` : ""; }).join("")}</div>` : ""}
       <div class="cr-ch">${E.ch.map(([t, to]) => `<button data-to="${to}"><span>→</span>${esc(t)}</button>`).join("")}</div></div>`;
     if (E.fly && IDX.l[E.fly]){ if (S.view !== "mapa") setView("mapa"); flyTo(IDX.l[E.fly].lon, IDX.l[E.fly].lat, 5); }
   }
@@ -5396,7 +5404,7 @@ const PUERTAS = [
   ["Multiplicación", "multiplicacion", "La piedra se multiplica en virtud y cantidad, repitiendo el proceso.", "Compartir lo logrado.", "#c8283a", 4],
   ["Proyección", "proyeccion", "Una pizca de la piedra, proyectada sobre un metal fundido, lo transmuta en oro.", "Transformar el mundo.", "#e6b84a", 5]
 ];
-const FASES_A = [["", "Materia prima"], ["", "Preparación"], ["NIGREDO", "La obra al negro"], ["ALBEDO", "La obra al blanco"], ["CITRINITAS", "La obra al amarillo"], ["RUBEDO", "La obra al rojo"], ["RUBEDO", "La piedra filosofal"]];
+const FASES_A = [["", "Materia prima"], ["", "Preparación"], ["Nigredo", "La obra al negro"], ["Albedo", "La obra al blanco"], ["Citrinitas", "La obra al amarillo"], ["Rubedo", "La obra al rojo"], ["Rubedo", "La piedra filosofal"]];
 const LAB = {i:0, modo:"guiado", err:0, op:null};
 function labSVG(){
   const p = LAB.i ? PUERTAS[LAB.i - 1] : null, col = p ? p[4] : "#4a3d2c", fase = p ? p[5] : 0;
@@ -5419,15 +5427,15 @@ function renderLaboratorio(){
     <div class="chips"><button class="${LAB.modo === "guiado" ? "on" : ""}" data-lm="guiado">Modo guiado</button><button class="${LAB.modo === "reto" ? "on" : ""}" data-lm="reto">Modo reto: elige la puerta correcta</button></div>
     <div class="lab">
       <div class="lab-v">${labSVG()}<span class="lb">${FASES_A[fase][0] || "&nbsp;"}</span><b>${FASES_A[fase][1]}</b></div>
-      <div class="lab-p">${p ? `<span class="lb">PUERTA ${LAB.i} · ${esc(p[0].toUpperCase())}</span><p>${esc(p[2])}</p><p class="fnote">Lectura espiritual: ${esc(p[3])}</p>` : `<span class="lb">EL VASO SELLADO</span><p>En el «huevo filosófico» espera la materia prima, oscura y sin forma. El fuego del atanor está apagado.</p>`}
+      <div class="lab-p">${p ? `<span class="lb">Puerta ${LAB.i} · ${esc(p[0].toUpperCase())}</span><p>${esc(p[2])}</p><p class="fnote">Lectura espiritual: ${esc(p[3])}</p>` : `<span class="lb">El vaso sellado</span><p>En el «huevo filosófico» espera la materia prima, oscura y sin forma. El fuego del atanor está apagado.</p>`}
         ${LAB.err ? `<p class="lab-err">Esa no es la puerta que sigue. ${LAB.err} ${LAB.err === 1 ? "error" : "errores"}.</p>` : ""}</div>
     </div>
-    <div class="lab-ops">${hecho ? `<div class="nat-hero"><span class="lb">LA OBRA COMPLETA</span><h3>☉ La piedra filosofal</h3><p>Has recorrido las doce puertas${LAB.modo === "reto" ? ` con ${LAB.err} ${LAB.err === 1 ? "error" : "errores"}` : ""}. Ripley avisaba de que la mayoría fracasaba por impaciencia: el fuego debía ser lento.</p></div><button class="btn pri" data-lr="1">EMPEZAR DE NUEVO</button>`
-      : `<span class="lb">${LAB.modo === "guiado" ? "SIGUIENTE PUERTA" : "¿QUÉ OPERACIÓN SIGUE?"}</span>${ops.map(o => `<button class="btn${LAB.modo === "guiado" ? " pri" : ""}" data-op="${o[1]}">${esc(o[0])}</button>`).join("")}`}</div>
+    <div class="lab-ops">${hecho ? `<div class="nat-hero"><span class="lb">La obra completa</span><h3>☉ La piedra filosofal</h3><p>Has recorrido las doce puertas${LAB.modo === "reto" ? ` con ${LAB.err} ${LAB.err === 1 ? "error" : "errores"}` : ""}. Ripley avisaba de que la mayoría fracasaba por impaciencia: el fuego debía ser lento.</p></div><button class="btn pri" data-lr="1">Empezar de nuevo</button>`
+      : `<span class="lb">${LAB.modo === "guiado" ? "Siguiente puerta" : "¿Qué operación sigue?"}</span>${ops.map(o => `<button class="btn${LAB.modo === "guiado" ? " pri" : ""}" data-op="${o[1]}">${esc(o[0])}</button>`).join("")}`}</div>
     <div class="lab-tl">${PUERTAS.map((x, k) => `<span class="${k < LAB.i ? "on" : ""}" style="--c:${x[4]}" title="${k + 1}. ${esc(x[0])}"></span>`).join("")}</div>
-    <div class="grp"><span>LOS COLORES DE LA OBRA</span></div>
+    <div class="grp"><span>Los colores de la obra</span></div>
     <p class="hint">La secuencia de colores (negro, blanco, amarillo, rojo) viene de la alquimia griega de Zósimo de Panópolis; más tarde se redujo a tres, sin el amarillo. Las operaciones describen procesos reales de laboratorio, como la calcinación, la destilación o la sublimación, pero su orden y su número cambian de un autor a otro: Ripley da doce; otros, siete o catorce. Jung leyó todo el proceso como una imagen de la individuación psicológica.</p>
-    <div class="ds-acts tir-acts"><button class="btn" data-go="p:zosimo">ZÓSIMO</button><button class="btn" data-go="p:maier">MICHAEL MAIER</button><button class="btn" data-go="x:esmeralda">TABLA DE ESMERALDA</button><button class="btn" data-sec="musica">MÚSICA DE LAS ESFERAS</button></div>`;
+    <div class="ds-acts tir-acts"><button class="btn" data-go="p:zosimo">Zósimo</button><button class="btn" data-go="p:maier">Michael Maier</button><button class="btn" data-go="x:esmeralda">Tabla de esmeralda</button><button class="btn" data-sec="musica">Música de las esferas</button></div>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-lm],[data-op],[data-lr],[data-go],[data-sec]"); if (!b) return;
     if (b.dataset.lm){ LAB.modo = b.dataset.lm; LAB.i = 0; LAB.err = 0; }
@@ -5461,19 +5469,19 @@ let MUS = {iv:2};
 function renderMusica(){
   const [n, a, b] = INTERV[MUS.iv];
   $("#panelB").innerHTML = `<p class="hint">Desde Pitágoras, la armonía musical se pensó como un reflejo del orden del cosmos. Escucha las proporciones simples del monocordio y la «música» que Kepler calculó para cada planeta en 1619. Sube el volumen.</p>
-    <div class="grp"><span>1 · EL MONOCORDIO DE PITÁGORAS</span></div>
+    <div class="grp"><span>1 · El monocordio de Pitágoras</span></div>
     <p class="hint">Según la tradición, Pitágoras descubrió que las consonancias nacen de dividir una cuerda en proporciones de números pequeños: 2:1 da la octava, 3:2 la quinta y 4:3 la cuarta. Toca un intervalo para oír la cuerda entera y la parte pisada a la vez.</p>
     <div class="chips">${INTERV.map((x, k) => `<button class="${MUS.iv === k ? "on" : ""}" data-iv="${k}">${x[0]} · ${x[1]}:${x[2]}</button>`).join("")}</div>
     <div class="pad2">${cuerdaSVG(a, b)}</div>
-    <div class="ds-acts tir-acts"><button class="btn pri" data-play="iv">♪ ESCUCHAR ${esc(n.toUpperCase())}</button><button class="btn" data-play="escala">♪ ESCALA PITAGÓRICA</button></div>
-    <div class="grp"><span>2 · LA ARMONÍA DE LOS MUNDOS DE KEPLER</span></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" data-play="iv">♪ Escuchar ${esc(n)}</button><button class="btn" data-play="escala">♪ Escala pitagórica</button></div>
+    <div class="grp"><span>2 · La armonía de los mundos de Kepler</span></div>
     <p class="hint">Kepler midió la velocidad angular de cada planeta visto desde el Sol en su punto más lejano (afelio) y más cercano (perihelio). Las razones entre ambas le parecieron intervalos musicales: cada planeta canta una pequeña melodía que sube y baja a lo largo de su órbita. Buscando esta armonía encontró su tercera ley.</p>
     <div class="kep">${KEP.map((k, i) => { const e = KEPL[k[0]]?.[1] ?? .0167, real = ((1 - e) / (1 + e)) ** 2; return `<button data-kep="${i}"><b>${PG[k[0]] || "♁"} ${esc(k[1])}</b><span>${esc(k[3])}</span><i>razón actual de velocidades ${real.toFixed(3).replace(".", ",")} · Kepler ${k[2].toFixed(3).replace(".", ",")}</i></button>`; }).join("")}</div>
-    <div class="ds-acts tir-acts"><button class="btn pri" data-play="coro">♪ EL CORO DE LOS PLANETAS</button><button class="btn" data-play="hoy">♪ EL CIELO DE HOY</button></div>
-    <p class="fnote pad2">«El cielo de hoy» es un juego de ARCANUM: asigna a cada planeta la nota de la escala pitagórica que corresponde a su signo actual. La razón actual se calcula con la excentricidad de cada órbita (JPL); las de Kepler son las suyas.</p>
-    <div class="grp"><span>DE PITÁGORAS A HOY</span></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" data-play="coro">♪ El coro de los planetas</button><button class="btn" data-play="hoy">♪ El cielo de hoy</button></div>
+    <p class="fnote pad2">«El cielo de hoy» es un juego de Arcanum: asigna a cada planeta la nota de la escala pitagórica que corresponde a su signo actual. La razón actual se calcula con la excentricidad de cada órbita (JPL); las de Kepler son las suyas.</p>
+    <div class="grp"><span>De Pitágoras a hoy</span></div>
     <p class="hint">Platón describió en el mito de Er unas sirenas que cantan sobre las esferas celestes. Boecio llamó <i>musica mundana</i> a la armonía del cosmos, y Robert Fludd dibujó en 1617 un monocordio divino que une la tierra con el cielo. Michael Maier compuso para su <i>Atalanta fugiens</i> (1617) cincuenta fugas, una por emblema alquímico. Hoy sabemos que los planetas no suenan, pero la búsqueda de armonías matemáticas en la naturaleza fue un motor de la ciencia.</p>
-    <div class="ds-acts tir-acts"><button class="btn" data-go="p:pitagoras">PITÁGORAS</button><button class="btn" data-go="p:fludd">ROBERT FLUDD</button><button class="btn" data-go="p:maier">MICHAEL MAIER</button></div>`;
+    <div class="ds-acts tir-acts"><button class="btn" data-go="p:pitagoras">Pitágoras</button><button class="btn" data-go="p:fludd">Robert Fludd</button><button class="btn" data-go="p:maier">Michael Maier</button></div>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-iv],[data-play],[data-kep],[data-go]"); if (!b) return;
     if (b.dataset.iv){ MUS.iv = +b.dataset.iv; renderMusica(); return; }
@@ -5520,10 +5528,10 @@ function renderItinerarios(){
       ITIN.map(([id, n, d, ps]) => { const h = ps.filter((_, k) => ITS[id + ":" + k]).length; return `<button class="item it-i" data-it="${id}"><span class="mz-ring" style="--p:${h / ps.length * 100}"><b>${h}/${ps.length}</b></span><span class="tx"><b>${esc(n)}</b><span>${esc(d)}</span></span></button>`; }).join("");
   } else {
     const [id, n, d, ps] = ITIN.find(x => x[0] === ITA), h = ps.filter((_, k) => ITS[id + ":" + k]).length;
-    B.innerHTML = `<div class="it"><button class="cl" data-it="">← Itinerarios</button><span class="lb">ITINERARIO · ${h} DE ${ps.length}</span><h2>${esc(n)}</h2><p class="lec-au">${esc(d)}</p>
+    B.innerHTML = `<div class="it"><button class="cl" data-it="">← Itinerarios</button><span class="lb">Itinerario · ${h} DE ${ps.length}</span><h2>${esc(n)}</h2><p class="lec-au">${esc(d)}</p>
       <div class="pg-bar"><i style="width:${h / ps.length * 100}%"></i></div>
       <ol class="it-l">${ps.map(([t, go], k) => { const ok = ITS[id + ":" + k]; return `<li class="${ok ? "ok" : ""}"><button class="it-ck" data-ck="${k}" aria-label="${ok ? "Desmarcar" : "Marcar como hecho"}">${ok ? "✓" : k + 1}</button><button class="it-go" data-paso="${esc(go)}" data-k="${k}">${esc(t)}<i>${{sec:"sección", p:"figura", t:"teoría", x:"texto", cla:"clase", lec:"lectura", mem:"memoria", cro:"crónica"}[go.split(":")[0]] || "ficha"} →</i></button></li>`; }).join("")}</ol>
-      ${h === ps.length ? `<div class="nat-hero"><span class="lb">COMPLETADO</span><h3>✦ ${esc(n)}</h3><p>Pon a prueba lo aprendido con una ronda de preguntas o pide a la IA que te examine.</p></div><div class="ds-acts tir-acts"><button class="btn pri" data-paso="sec:prueba">PON A PRUEBA TU SABER</button></div>` : ""}</div>`;
+      ${h === ps.length ? `<div class="nat-hero"><span class="lb">Completado</span><h3>✦ ${esc(n)}</h3><p>Pon a prueba lo aprendido con una ronda de preguntas o pide a la IA que te examine.</p></div><div class="ds-acts tir-acts"><button class="btn pri" data-paso="sec:prueba">Pon a prueba tu saber</button></div>` : ""}</div>`;
   }
   B.onclick = e => {
     const b = e.target.closest("[data-it],[data-ck],[data-paso]"); if (!b) return;
@@ -5535,9 +5543,9 @@ function renderItinerarios(){
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-const NUEVAS3 = [["memoria", "TARJETAS DE MEMORIA"], ["cronicas", "CRÓNICAS INTERACTIVAS"], ["laboratorio", "LABORATORIO ALQUÍMICO"], ["musica", "MÚSICA DE LAS ESFERAS"], ["itinerarios", "ITINERARIOS DE APRENDIZAJE"]];
-Object.assign(EN, {"TARJETAS DE MEMORIA":"MEMORY CARDS", "CRÓNICAS INTERACTIVAS":"INTERACTIVE CHRONICLES", "LABORATORIO ALQUÍMICO":"ALCHEMICAL LAB", "MÚSICA DE LAS ESFERAS":"MUSIC OF THE SPHERES", "ITINERARIOS DE APRENDIZAJE":"LEARNING PATHS",
-  "MOSTRAR LA RESPUESTA":"SHOW THE ANSWER", "Otra vez":"Again", "Bien":"Good", "Fácil":"Easy", "Lo que dice la historia":"What history says", "Modo guiado":"Guided mode", "EMPEZAR DE NUEVO":"START AGAIN"});
+const NUEVAS3 = [["memoria", "Tarjetas de memoria"], ["cronicas", "Crónicas interactivas"], ["laboratorio", "Laboratorio alquímico"], ["musica", "Música de las esferas"], ["itinerarios", "Itinerarios de aprendizaje"]];
+Object.assign(EN, {"Tarjetas de memoria":"Memory cards", "Crónicas interactivas":"Interactive chronicles", "Laboratorio alquímico":"Alchemical lab", "Música de las esferas":"Music of the spheres", "Itinerarios de aprendizaje":"Learning paths",
+  "Mostrar la respuesta":"Show the answer", "Otra vez":"Again", "Bien":"Good", "Fácil":"Easy", "Lo que dice la historia":"What history says", "Modo guiado":"Guided mode", "Empezar de nuevo":"Start again"});
 SECC.push(...NUEVAS3.map(([id, t]) => [id, PREF.lang === "en" && EN[t] ? EN[t] : t]));
 Object.assign(DESC, {memoria:"Tarjetas con repetición espaciada: arcanos, símbolos, signos, runas…", cronicas:"Historias en las que eliges: Praga en 1584 y Londres en 1888",
   laboratorio:"Las doce puertas de la Gran Obra, del negro al rojo", musica:"Escucha a Pitágoras y la armonía planetaria de Kepler", itinerarios:"Recorridos de estudio paso a paso por cada tema"});
@@ -5590,7 +5598,7 @@ function lineaSVG(ps){
   for (let s = 1500; s <= 2000; s += 100) h += `<line x1="${x(s)}" y1="4" x2="${x(s)}" y2="${8 + AMBITOS.length * R}" class="ln-g"/><text x="${x(s)}" y="${26 + AMBITOS.length * R}" class="ln-t">${s}</text>`;
   fil.forEach((arr, i) => {
     const y = 14 + i * R;
-    h += `<text x="0" y="${y + 5}" class="ln-a">${AMBITOS[i].slice(0, 3).toUpperCase()}</text>`;
+    h += `<text x="0" y="${y + 5}" class="ln-a">${AMBITOS[i].slice(0, 3)}</text>`;
     arr.forEach(p => { const a = Math.max(y0, p.y0), b = Math.min(y1, p.y1 ?? 2026);
       h += `<line x1="${x(a)}" y1="${y}" x2="${x(b)}" y2="${y}" stroke="${cols[p.inf]}" class="ln-p" data-id="${p.id}"><title>${esc(p.n)} (${esc(p.a)})</title></line>`; });
   });
@@ -5606,11 +5614,11 @@ RENDER.influyentes = function(){
     <div class="pad2">${lineaSVG(all)}</div>
     <div class="chips"><button class="${!INF.amb ? "on" : ""}" data-amb="">Todos · ${all.length}</button>${AMBITOS.filter(cnt).map(a => `<button class="${INF.amb === a ? "on" : ""}" data-amb="${a}">${a} · ${cnt(a)}</button>`).join("")}</div>
     <div class="chips imp-f">${Object.entries(IMPL).filter(([k]) => cntI(k)).map(([k, [n, d, c]]) => `<button class="${INF.imp === k ? "on" : ""}" data-imp="${k}" title="${esc(d)}"><i style="background:${c}"></i>${n} · ${cntI(k)}</button>`).join("")}</div>
-    <div class="fld rsel"><input id="infQ" type="search" placeholder="Busca un nombre, una obra o una idea…" value="${esc(INF.q)}"><button class="btn" id="infO">${INF.orden === "crono" ? "CRONOLÓGICO" : "A–Z"}</button></div>
+    <div class="fld rsel"><input id="infQ" type="search" placeholder="Busca un nombre, una obra o una idea…" value="${esc(INF.q)}"><button class="btn" id="infO">${INF.orden === "crono" ? "Cronológico" : "A–Z"}</button></div>
     ${INF.imp ? `<p class="fnote pad2">${esc(IMPL[INF.imp][0])}: ${esc(IMPL[INF.imp][1])}</p>` : ""}
-    <div id="infL">${grupos.map(a => { const xs = ps.filter(p => p.inf === a).sort(ord); return xs.length ? `<div class="grp"><span>${a.toUpperCase()} · ${xs.length}</span></div>` + xs.map(p =>
+    <div id="infL">${grupos.map(a => { const xs = ps.filter(p => p.inf === a).sort(ord); return xs.length ? `<div class="grp"><span>${a} · ${xs.length}</span></div>` + xs.map(p =>
       `<button class="item" data-id="${p.id}"><span class="av">${avatar(p)}</span><span class="tx"><b>${esc(p.n)}</b><span>${esc(p.a)} · ${esc(p.rol)}</span></span>${impTag(p)}</button>`).join("") : ""; }).join("") || '<p class="hint">Nadie coincide con estos filtros.</p>'}</div>
-    <div class="ds-acts tir-acts"><button class="btn" data-sec="itinerarios">ITINERARIO: EL OCULTISMO EN LA CULTURA</button><button class="btn" data-mem="cultura">TARJETAS DE MEMORIA</button><button class="btn" data-ia="¿Qué artistas, escritores y científicos famosos se interesaron por el ocultismo y hasta dónde llegó su implicación?">PREGUNTAR A LA IA</button></div>`;
+    <div class="ds-acts tir-acts"><button class="btn" data-sec="itinerarios">Itinerario: el ocultismo en la cultura</button><button class="btn" data-mem="cultura">Tarjetas de memoria</button><button class="btn" data-ia="¿Qué artistas, escritores y científicos famosos se interesaron por el ocultismo y hasta dónde llegó su implicación?">Preguntar a la IA</button></div>`;
   const B = $("#panelB");
   $("#infQ").oninput = e => { INF.q = e.target.value; const p = e.target.selectionStart; RENDER.influyentes(); const i = $("#infQ"); i.focus(); i.setSelectionRange(p, p); };
   $("#infO").onclick = () => { INF.orden = INF.orden === "crono" ? "az" : "crono"; RENDER.influyentes(); };
@@ -5634,8 +5642,8 @@ dsPersona = function(id, B){
   const [n, d, c] = IMPL[p.imp];
   const semb = [...B.querySelectorAll(".ds-sec")].find(s => /SEMBLANZA/.test(s.querySelector("h4")?.textContent || ""));
   const otros = D.per.filter(x => x.inf && x.inf === p.inf && x.id !== id).sort(() => Math.random() - .5).slice(0, 4);
-  semb?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>SU RELACIÓN CON LO OCULTO</h4><p><span class="imp" style="--c:${c}">${n}</span> ${esc(d)}</p></div>`);
-  if (otros.length) B.querySelector(".ds-acts")?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>OTRAS FIGURAS DE ${esc(p.inf.toUpperCase())}</h4>${otros.map(o => `<button class="link" data-go="p:${o.id}"><span class="k" style="background:${IMPL[o.imp]?.[2] || "var(--au)"}"></span><b>${esc(o.n)}</b><i>${esc(o.rol)}</i></button>`).join("")}</div>`);
+  semb?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>Su relación con lo oculto</h4><p><span class="imp" style="--c:${c}">${n}</span> ${esc(d)}</p></div>`);
+  if (otros.length) B.querySelector(".ds-acts")?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>Otras figuras de ${esc(p.inf)}</h4>${otros.map(o => `<button class="link" data-go="p:${o.id}"><span class="k" style="background:${IMPL[o.imp]?.[2] || "var(--au)"}"></span><b>${esc(o.n)}</b><i>${esc(o.rol)}</i></button>`).join("")}</div>`);
 };
 
 // tarjetas de memoria: el ocultismo en la cultura
@@ -5759,7 +5767,7 @@ function renderHermes(){
       <h3>El ascenso del alma</h3>
       <p>En el Poimandres, el alma que muere atraviesa las siete esferas y devuelve a cada planeta lo que recibió al nacer. Pulsa «Ascender» o toca una esfera.</p>
       <div class="es-wrap">${esferasSVG()}<div class="es-txt" aria-live="polite">${HM.esf < 0 ? `<b>En la tierra</b><p>El alma, unida al cuerpo, lleva consigo los siete vicios que recibió al descender.</p>` : HM.esf >= ESFERAS.length ? `<b>La Ogdóada</b><p>Desnuda de todo lo recibido, el alma llega a la octava esfera, canta con las potencias y entra en Dios. «Este es el buen fin de quienes han recibido el conocimiento».</p>` : `<b>${esc(ESFERAS[HM.esf][1])}</b><p>El alma devuelve ${esc(ESFERAS[HM.esf][2])}.</p>`}
-        <div class="es-b"><button class="btn pri" data-asc="1">${HM.esf >= ESFERAS.length ? "VOLVER A EMPEZAR" : "ASCENDER"}</button></div></div></div>
+        <div class="es-b"><button class="btn pri" data-asc="1">${HM.esf >= ESFERAS.length ? "Volver a empezar" : "Ascender"}</button></div></div></div>
       <p class="fnote">La máxima «lo de arriba es como lo de abajo» no aparece en el Corpus: procede de la Tabla de Esmeralda, de origen árabe.</p>`,
     transmision:`<p class="hm-lead">De un dios egipcio a un profeta islámico, de un mago medieval a un sabio renacentista y, finalmente, a un objeto de estudio académico: casi dos mil trescientos años de historia.</p>
       <ol class="hm-tl">${HM_LINEA.map(([y, d, go]) => `<li><span class="hm-y">${esc(y)}</span><p>${esc(d)}${go ? ` <button class="cl" data-go="${go}">${go.startsWith("l:") ? "ver en el mapa" : go.startsWith("lec:") ? "leer" : "ver la ficha"}</button>` : ""}</p></li>`).join("")}</ol>`,
@@ -5911,8 +5919,8 @@ ITIN.push(["filosofia", "Filosofía y esoterismo", "De Pitágoras a Jung: las id
   ["El río de las ideas", "sec:filosofia"], ["Pitágoras y el número", "p:pitagoras"], ["Platón y el Timeo", "p:platon"], ["Plotino y la emanación", "p:plotino"],
   ["Hermes Trismegisto en profundidad", "sec:hermes"], ["Lee «Hazte igual a Dios»", "lec:hacerse-dios"], ["Nicolás de Cusa", "p:cusa"], ["Lee a Pico della Mirandola", "lec:pico"],
   ["Kant contra Swedenborg", "p:kant"], ["Clase: cómo estudia el esoterismo la universidad", "cla:academia"], ["Memoriza los conceptos", "mem:filosofia"]]]);
-const NUEVAS4 = [["hermes", "HERMES TRISMEGISTO"], ["filosofia", "FILOSOFÍA Y ESOTERISMO"]];
-Object.assign(EN, {"HERMES TRISMEGISTO":"HERMES TRISMEGISTUS", "FILOSOFÍA Y ESOTERISMO":"PHILOSOPHY AND ESOTERICISM", "Quién fue":"Who he was", "Los textos":"The texts", "Doctrinas":"Doctrines", "Transmisión":"Transmission", "Legado":"Legacy", "ASCENDER":"ASCEND", "Conceptos clave":"Key concepts"});
+const NUEVAS4 = [["hermes", "Hermes Trismegisto"], ["filosofia", "Filosofía y esoterismo"]];
+Object.assign(EN, {"Hermes Trismegisto":"Hermes Trismegistus", "Filosofía y esoterismo":"Philosophy and esotericism", "Quién fue":"Who he was", "Los textos":"The texts", "Doctrinas":"Doctrines", "Transmisión":"Transmission", "Legado":"Legacy", "Ascender":"Ascend", "Conceptos clave":"Key concepts"});
 SECC.push(...NUEVAS4.map(([id, t]) => [id, PREF.lang === "en" && EN[t] ? EN[t] : t]));
 Object.assign(DESC, {hermes:"El dios egipcio que se convirtió en padre del esoterismo: textos, doctrinas e historia", filosofia:"Las escuelas filosóficas de las que nacen las ideas esotéricas, en un río interactivo"});
 Object.assign(ICON, {
@@ -5925,7 +5933,7 @@ ANCHO.add("hermes").add("filosofia");
 const _open5 = open;
 open = function(k, id, fly){
   _open5(k, id, fly);
-  if (k === "p" && id === "hermes"){ const a = $("#dsB .ds-acts"); if (a && !a.querySelector("[data-hms]")){ a.insertAdjacentHTML("afterbegin", `<button class="btn pri" data-hms="1">HERMES EN PROFUNDIDAD</button>`); a.querySelector("[data-hms]").addEventListener("click", e => { e.stopPropagation(); togglePanel("hermes", true); }); } }
+  if (k === "p" && id === "hermes"){ const a = $("#dsB .ds-acts"); if (a && !a.querySelector("[data-hms]")){ a.insertAdjacentHTML("afterbegin", `<button class="btn pri" data-hms="1">Hermes en profundidad</button>`); a.querySelector("[data-hms]").addEventListener("click", e => { e.stopPropagation(); togglePanel("hermes", true); }); } }
 };
 
 /* ════════════════ js/porque.js ════════════════ */
@@ -6009,7 +6017,7 @@ function renderPorque(){
         <dt>¿Hay algo más allá?</dt><dd>Comunicarse con los dioses, los ángeles o los muertos, y saber qué ocurre con el alma, fue la preocupación de la teúrgia, la cábala, la magia ceremonial y el espiritismo.</dd>
         <dt>¿Quién soy y qué sentido tiene mi vida?</dt><dd>El hermetismo y la gnosis prometían un conocimiento que salva; la psicología de Jung, un camino de individuación. Es la pregunta que más ha sobrevivido.</dd>
       </dl>
-      <p>Por eso ARCANUM los presenta como historia del pensamiento: entender por qué personas inteligentes creyeron en ellos explica tanto como saber si eran ciertos.</p>`,
+      <p>Por eso Arcanum los presenta como historia del pensamiento: entender por qué personas inteligentes creyeron en ellos explica tanto como saber si eran ciertos.</p>`,
     saberes:`<p class="hm-lead">Para qué servía cada saber, por qué resultaba convincente, qué dejó y qué dice hoy la investigación. Toca uno para abrirlo.</p>
       ${SABERES.map(([id, n, sirve, cree, dejo, hoy, sec]) => `<details class="pq-s"${PQ.s === id ? " open" : ""} data-sab="${id}"><summary>${esc(n)}</summary>
         <dl class="hm-dl"><dt>Para qué servía</dt><dd>${esc(sirve)}</dd><dt>Por qué se creía</dt><dd>${esc(cree)}</dd><dt>Qué dejó</dt><dd>${esc(dejo)}</dd><dt>Qué dice hoy la investigación</dt><dd>${esc(hoy)}</dd></dl>
@@ -6035,9 +6043,9 @@ function renderPorque(){
         <dt>Para entender la ciencia</dt><dd>La química nació de la alquimia y la astronomía se financió durante siglos con la astrología. Newton dejó más de un millón de palabras sobre alquimia; Keynes, que compró sus manuscritos, lo llamó «el último de los magos».</dd>
         <dt>Para entender el arte</dt><dd>De Durero a Kandinsky, de Yeats a Borges, de Satie a Bowie, muchas obras maestras son incomprensibles sin estas ideas.</dd>
         <dt>Para entender la psique</dt><dd>Los símbolos del esoterismo muestran cómo los seres humanos han pensado el alma, el deseo y la transformación, y la psicología moderna se apoyó en ellos.</dd>
-        <dt>Para pensar con más libertad</dt><dd>Saber cómo se fabrican una antigüedad falsa, un linaje inventado o una conspiración ayuda a reconocerlos hoy. Las clases de investigación de ARCANUM practican ese método.</dd>
+        <dt>Para pensar con más libertad</dt><dd>Saber cómo se fabrican una antigüedad falsa, un linaje inventado o una conspiración ayuda a reconocerlos hoy. Las clases de investigación de Arcanum practican ese método.</dd>
       </dl>
-      <p>El criterio de ARCANUM es el del estudio académico del esoterismo: describir con precisión lo que se creía y por qué, separar la historia de la leyenda y no afirmar ni ridiculizar ninguna creencia.</p>
+      <p>El criterio de Arcanum es el del estudio académico del esoterismo: describir con precisión lo que se creía y por qué, separar la historia de la leyenda y no afirmar ni ridiculizar ninguna creencia.</p>
       <div class="hm-f" style="border:0;margin:0;padding-top:4px"><button class="btn pri" data-sec="clases">Clases de investigación</button><button class="btn" data-sec="filosofia">Filosofía y esoterismo</button></div>`
   }[PQ.c];
   $("#panelB").innerHTML = `<div class="hm">
@@ -6092,8 +6100,8 @@ RENDER.tarot = conPorque(RENDER.tarot, "tarot", "¿Para qué servía el tarot?")
 Object.assign(RENDER, {significados:renderSignificados, laboratorio:renderLaboratorio});
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-SECC.push(["porque", PREF.lang === "en" ? "WHY THESE KNOWLEDGES?" : "¿POR QUÉ ESTOS SABERES?"]);
-Object.assign(EN, {"¿POR QUÉ ESTOS SABERES?":"WHY THESE KNOWLEDGES?", "Las preguntas":"The questions", "Cada saber":"Each knowledge", "El rechazo":"The rejection", "Por qué persisten":"Why they persist", "Por qué estudiarlos":"Why study them", "Por qué surgió y qué dejó":"Why it arose and what it left"});
+SECC.push(["porque", PREF.lang === "en" ? "Why these knowledges?" : "¿Por qué estos saberes?"]);
+Object.assign(EN, {"¿Por qué estos saberes?":"Why these knowledges?", "Las preguntas":"The questions", "Cada saber":"Each knowledge", "El rechazo":"The rejection", "Por qué persisten":"Why they persist", "Por qué estudiarlos":"Why study them", "Por qué surgió y qué dejó":"Why it arose and what it left"});
 DESC.porque = "Para qué servían estos saberes, por qué se creyeron, por qué se rechazaron y por qué estudiarlos";
 ICON.porque = '<circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 3.9 2.5c-.7.3-1.2.9-1.2 1.6v.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>';
 RENDER.porque = renderPorque;
@@ -6209,25 +6217,25 @@ function renderOriente(){
 
 /* ═══════════════ MÁS TEXTOS ORIGINALES ═══════════════ */
 LECT.push(
-  {id:"fama", x:"fama", p:"andreae", n:"La Fraternidad de la Rosa Cruz (Fama Fraternitatis)", au:"Anónimo, círculo de Tubinga (Johann Valentin Andreae y sus amigos)", f:"Alemán, Kassel, 1614", src:"Traducción de ARCANUM a partir del alemán y de la versión inglesa de Thomas Vaughan (1652).",
+  {id:"fama", x:"fama", p:"andreae", n:"La Fraternidad de la Rosa Cruz (Fama Fraternitatis)", au:"Anónimo, círculo de Tubinga (Johann Valentin Andreae y sus amigos)", f:"Alemán, Kassel, 1614", src:"Traducción de Arcanum a partir del alemán y de la versión inglesa de Thomas Vaughan (1652).",
     par:["Puesto que el único, sabio y misericordioso Dios ha derramado en estos últimos tiempos tan rica y abundantemente su misericordia y su bondad sobre el género humano, de modo que llegamos cada vez más al perfecto conocimiento de su Hijo Jesucristo y de la Naturaleza, con razón podemos alegrarnos del tiempo feliz en que vivimos: no solo se nos ha descubierto la mitad del mundo hasta ahora desconocida y oculta, sino que se nos han revelado muchas obras y criaturas maravillosas de la Naturaleza, nunca vistas antes.",
       "En este propósito trabajó larga y diligentemente el muy piadoso e iluminado padre, nuestro hermano C. R., alemán, cabeza y origen de nuestra fraternidad. Por su pobreza, aunque descendía de padres nobles, fue puesto a los cinco años en un convento, donde aprendió razonablemente el griego y el latín.",
       "Siendo todavía un muchacho, se unió a un hermano, P. A. L., que había decidido peregrinar al Santo Sepulcro. Aunque este hermano murió en Chipre, nuestro hermano C. R. no regresó: siguió hasta Damcar, en Arabia.",
       "Allí los sabios lo recibieron no como a un extraño, sino como a alguien a quien esperaban desde hacía mucho tiempo; lo llamaron por su nombre y le mostraron otros secretos, de lo que él no pudo sino maravillarse. Aprendió mejor la lengua árabe, de modo que al año siguiente tradujo al latín el libro M, que se llevó consigo."],
     notas:{0:[["La alusión a «la mitad del mundo» descubierta remite a América: los manifiestos anuncian una reforma universal del saber en la era de los descubrimientos.", ""]], 1:[["Christian Rosenkreutz es casi con seguridad un personaje de ficción. Andreae calificó después Las bodas químicas de «juego» (ludibrium).", "x:bodas"]], 3:[["El viaje a Oriente en busca de una sabiduría perdida es el modelo de muchos relatos iniciáticos posteriores, de Blavatsky a Gurdjieff.", "sec:oriente"]]}},
-  {id:"correspondencias", x:"cielo", p:"swedenborg", n:"Las correspondencias (Del cielo y del infierno)", au:"Emanuel Swedenborg", f:"Latín, Londres, 1758", src:"Traducción de ARCANUM a partir del latín, §§ 87–89.",
+  {id:"correspondencias", x:"cielo", p:"swedenborg", n:"Las correspondencias (Del cielo y del infierno)", au:"Emanuel Swedenborg", f:"Latín, Londres, 1758", src:"Traducción de Arcanum a partir del latín, §§ 87–89.",
     par:["Hoy se ignora por completo qué es la correspondencia. Las razones son muchas; la principal es que el ser humano se ha apartado del cielo por el amor de sí mismo y del mundo.",
       "Todo el mundo natural corresponde al mundo espiritual, y no solo en general, sino también en cada detalle. Por eso, todo lo que en el mundo natural procede del espiritual se dice que está en correspondencia con él.",
       "Hay que saber que el mundo natural existe y subsiste a partir del mundo espiritual, como un efecto a partir de su causa eficiente."],
     notas:{1:[["Esta doctrina inspiró a Baudelaire el soneto «Correspondencias» y, por esa vía, el simbolismo literario.", "p:baudelaire"]], 2:[["Kant ridiculizó las visiones de Swedenborg en Sueños de un visionario (1766).", "p:kant"]]}},
-  {id:"veinticuatro", x:null, p:"hermes", n:"El libro de los veinticuatro filósofos", au:"Anónimo, atribuido a Hermes Trismegisto", f:"Latín, s. XII", src:"Traducción de ARCANUM a partir del texto latino (Liber viginti quattuor philosophorum). Se recogen algunas de sus veinticuatro definiciones de Dios.",
+  {id:"veinticuatro", x:null, p:"hermes", n:"El libro de los veinticuatro filósofos", au:"Anónimo, atribuido a Hermes Trismegisto", f:"Latín, s. XII", src:"Traducción de Arcanum a partir del texto latino (Liber viginti quattuor philosophorum). Se recogen algunas de sus veinticuatro definiciones de Dios.",
     par:["Veinticuatro filósofos se reunieron y se preguntaron qué es Dios. Cada uno dio su definición.",
       "Dios es una mónada que engendra una mónada y refleja en sí un único ardor.",
       "Dios es una esfera infinita cuyo centro está en todas partes y cuya circunferencia no está en ninguna.",
       "Dios está entero en cualquier parte de sí mismo.",
       "Dios es principio sin principio, proceso sin variación, fin sin fin."],
     notas:{1:[["La mónada que engendra una mónada se leyó como una imagen de la Trinidad.", ""]], 2:[["La definición más célebre: la retomaron Alano de Lille, Nicolás de Cusa, Giordano Bruno y Pascal, y Borges le dedicó el ensayo «La esfera de Pascal».", "p:cusa"]]}},
-  {id:"kardec", x:"espiritus", p:"kardec", n:"El libro de los espíritus", au:"Allan Kardec", f:"Francés, París, 1857", src:"Traducción de ARCANUM a partir del francés: preguntas 1, 4 y 134, y el lema de El Evangelio según el espiritismo (1864).",
+  {id:"kardec", x:"espiritus", p:"kardec", n:"El libro de los espíritus", au:"Allan Kardec", f:"Francés, París, 1857", src:"Traducción de Arcanum a partir del francés: preguntas 1, 4 y 134, y el lema de El Evangelio según el espiritismo (1864).",
     par:["¿Qué es Dios? —Dios es la inteligencia suprema, causa primera de todas las cosas.",
       "¿Dónde puede encontrarse la prueba de la existencia de Dios? —En un axioma que aplicáis a vuestras ciencias: no hay efecto sin causa.",
       "¿Qué es el alma? —Un espíritu encarnado.",
@@ -6236,8 +6244,8 @@ LECT.push(
 );
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-const NUEVAS5 = [["mujeres", "MUJERES DEL ESOTERISMO"], ["latam", "ESOTERISMO EN AMÉRICA LATINA"], ["oriente", "DIÁLOGOS CON ORIENTE"]];
-Object.assign(EN, {"MUJERES DEL ESOTERISMO":"WOMEN OF ESOTERICISM", "ESOTERISMO EN AMÉRICA LATINA":"ESOTERICISM IN LATIN AMERICA", "DIÁLOGOS CON ORIENTE":"DIALOGUES WITH THE EAST"});
+const NUEVAS5 = [["mujeres", "Mujeres del esoterismo"], ["latam", "Esoterismo en América Latina"], ["oriente", "Diálogos con oriente"]];
+Object.assign(EN, {"Mujeres del esoterismo":"Women of esotericism", "Esoterismo en América Latina":"Esotericism in Latin America", "Diálogos con oriente":"Dialogues with the east"});
 SECC.push(...NUEVAS5.map(([id, t]) => [id, PREF.lang === "en" && EN[t] ? EN[t] : t]));
 Object.assign(DESC, {mujeres:"Médiums, teósofas, magas, alquimistas y artistas: el papel de las mujeres", latam:"Espiritismo y política, umbanda, curanderismo, teosofía y literatura",
   oriente:"China, la India, el budismo y el islam en el esoterismo occidental"});
@@ -6313,7 +6321,7 @@ const GAL = [
   ["ripley", "Ripley Scroll (Huntington Library).png", "El rollo de Ripley", "Tradición de George Ripley", "s. XVI",
     "Un largo rollo vertical con escenas sucesivas: un alquimista con un vaso, figuras del Sol y la Luna, un dragón, un árbol y un pájaro, con versos en inglés.",
     "Se lee de arriba abajo como una narración de la obra alquímica, de la materia prima a la piedra, con sus símbolos tradicionales.",
-    "Se conservan unas veinte copias de estos rollos, atribuidos al canónigo George Ripley, cuyas doce puertas recorre el laboratorio de ARCANUM.", ["sec:laboratorio"], "Dominio público"]
+    "Se conservan unas veinte copias de estos rollos, atribuidos al canónigo George Ripley, cuyas doce puertas recorre el laboratorio de Arcanum.", ["sec:laboratorio"], "Dominio público"]
 ];
 const galURL = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, "_"))}?width=${w}`;
 const galPag = f => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}`;
@@ -6327,7 +6335,7 @@ function irGo(go){
   if (k === "c") return togglePanel("corrientes", true);
   open(k, id, true);
 }
-const goNombre = go => { const [k, id] = go.split(":"); if (k === "sec") { const s = SECC.find(x => x && x[0] === id)?.[1] || id; return s.charAt(0) + s.slice(1).toLowerCase(); } if (k === "lec") return LECT.find(l => l.id === id)?.n; if (k === "cla") return CLASES.find(c => c.id === id)?.n; if (k === "cro") return CRON[id]?.n; if (k === "c") return IDX.c[id]?.n; return IDX[k]?.[id]?.n; };
+const goNombre = go => { const [k, id] = go.split(":"); if (k === "sec") { const s = SECC.find(x => x && x[0] === id)?.[1] || id; return s; } if (k === "lec") return LECT.find(l => l.id === id)?.n; if (k === "cla") return CLASES.find(c => c.id === id)?.n; if (k === "cro") return CRON[id]?.n; if (k === "c") return IDX.c[id]?.n; return IDX[k]?.[id]?.n; };
 function renderGaleria(){
   const B = $("#panelB");
   if (GV.i == null){
@@ -6426,7 +6434,7 @@ function renderExamen(){
   } else {
     const q = EXA.q[EXA.i], an = EXA.ans != null;
     B.innerHTML = `<div class="hm"><h2 class="gal-h">Examen: ${esc(it[1])}</h2>
-      <div class="qz-top"><span>PREGUNTA ${EXA.i + 1} / ${N}</span><span>ACIERTOS ${EXA.ok}</span></div><div class="qz-bar"><i style="width:${EXA.i / N * 100}%"></i></div>
+      <div class="qz-top"><span>Pregunta ${EXA.i + 1} / ${N}</span><span>Aciertos ${EXA.ok}</span></div><div class="qz-bar"><i style="width:${EXA.i / N * 100}%"></i></div>
       <div class="qz-q"><h3>${esc(q.q)}</h3></div>
       <div class="qz-o">${q.o.map((o, i) => `<button class="qz-b${an ? (o === q.a ? " ok" : i === EXA.ans ? " ko" : " off") : ""}" data-ea="${i}" ${an ? "disabled" : ""}><kbd>${i + 1}</kbd>${esc(o)}</button>`).join("")}</div>
       ${an ? `<div class="ds-acts tir-acts"><button class="btn pri" data-en="1">${EXA.i < N - 1 ? "Siguiente →" : "Ver el resultado"}</button><button class="btn" data-go="${q.go}">Ver la ficha</button></div>` : ""}</div>`;
@@ -6450,20 +6458,20 @@ function diploma(cv, nombre, it, ok, n){
   x.beginPath(); x.moveTo(0, -46); x.lineTo(40, 26); x.lineTo(-40, 26); x.closePath(); x.stroke();
   x.beginPath(); x.arc(0, 6, 14, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.arc(0, 6, 3.5, 0, Math.PI * 2); x.fillStyle = claro; x.fill(); x.restore();
   x.textAlign = "center"; x.fillStyle = claro;
-  x.font = "600 64px 'Cormorant Garamond', Georgia, serif"; x.fillText("A R C A N U M", W / 2, 350);
-  x.fillStyle = tinta; x.font = "28px 'Cormorant Garamond', Georgia, serif"; x.fillText("Atlas de lo oculto certifica que", W / 2, 440);
-  x.fillStyle = claro; x.font = "italic 600 78px 'Cormorant Garamond', Georgia, serif"; x.fillText(nombre || "…", W / 2, 550);
+  x.font = "600 92px 'Grenze Gotisch', serif"; x.fillText("Arcanum", W / 2, 350);
+  x.fillStyle = tinta; x.font = "28px 'Alegreya', Georgia, serif"; x.fillText("Atlas de lo oculto certifica que", W / 2, 440);
+  x.fillStyle = claro; x.font = "italic 600 78px 'Alegreya', Georgia, serif"; x.fillText(nombre || "…", W / 2, 550);
   x.strokeStyle = oro; x.beginPath(); x.moveTo(W / 2 - 360, 580); x.lineTo(W / 2 + 360, 580); x.stroke();
-  x.fillStyle = tinta; x.font = "30px 'Cormorant Garamond', Georgia, serif"; x.fillText("ha completado el itinerario", W / 2, 650);
-  x.fillStyle = claro; x.font = "600 52px 'Cormorant Garamond', Georgia, serif"; x.fillText("«" + it + "»", W / 2, 730);
-  x.fillStyle = tinta; x.font = "26px 'Cormorant Garamond', Georgia, serif"; x.fillText(`y ha superado su examen con ${ok} de ${n} aciertos`, W / 2, 800);
+  x.fillStyle = tinta; x.font = "30px 'Alegreya', Georgia, serif"; x.fillText("ha completado el itinerario", W / 2, 650);
+  x.fillStyle = claro; x.font = "600 52px 'Alegreya', Georgia, serif"; x.fillText("«" + it + "»", W / 2, 730);
+  x.fillStyle = tinta; x.font = "26px 'Alegreya', Georgia, serif"; x.fillText(`y ha superado su examen con ${ok} de ${n} aciertos`, W / 2, 800);
   const f = new Date().toLocaleDateString("es", {day:"numeric", month:"long", year:"numeric"});
-  x.fillStyle = "#a99d84"; x.font = "22px 'IBM Plex Mono', monospace"; x.fillText(f.toUpperCase(), W / 2, 930); x.fillText(SITIO_CORTO.toUpperCase(), W / 2, 970);
+  x.fillStyle = "#a99d84"; x.font = "22px 'Alegreya Sans', sans-serif"; x.fillText(f, W / 2, 930); x.fillText(SITIO_CORTO, W / 2, 970);
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-SECC.push(["galeria", PREF.lang === "en" ? "GALLERY OF ENGRAVINGS" : "GALERÍA DE GRABADOS"], ["examen", PREF.lang === "en" ? "EXAM" : "EXAMEN DEL ITINERARIO"]);
-Object.assign(EN, {"GALERÍA DE GRABADOS":"GALLERY OF ENGRAVINGS", "EXAMEN DEL ITINERARIO":"EXAM", "Qué se ve":"What you see", "Qué significa":"What it means", "Contexto":"Context", "Escuchar la lectura":"Listen", "Hacer el examen":"Take the exam", "Descargar el diploma":"Download the diploma"});
+SECC.push(["galeria", PREF.lang === "en" ? "Gallery of engravings" : "Galería de grabados"], ["examen", PREF.lang === "en" ? "Exam" : "Examen del itinerario"]);
+Object.assign(EN, {"Galería de grabados":"Gallery of engravings", "Examen del itinerario":"Exam", "Qué se ve":"What you see", "Qué significa":"What it means", "Contexto":"Context", "Escuchar la lectura":"Listen", "Hacer el examen":"Take the exam", "Descargar el diploma":"Download the diploma"});
 Object.assign(DESC, {galeria:"Melencolia, Fludd, Maier, el Splendor Solis o el Bafomet, leídos en tres niveles", examen:"El examen final de cada itinerario, con diploma"});
 Object.assign(ICON, {galeria:'<rect x="3.5" y="4.5" width="17" height="15"/><path d="M3.5 16l5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="9" r="1.6"/>', examen:'<path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 11.5h6M9 15h3"/><path d="M14 16.5l1.5 1.5 3-3"/>'});
 Object.assign(RENDER, {galeria:renderGaleria, examen:renderExamen});
@@ -6485,7 +6493,7 @@ const _bindUI7 = bindUI;
 bindUI = function(){
   _bindUI7();
   const b = $("#dsS"); if (!b) return;
-  b.onclick = () => { const s = S.sel; if (!s) return; compartir(s.k === "w" ? baseURL() : urlFicha(s.k, s.id), "ARCANUM · " + ($("#dsB h2")?.textContent || "")); };
+  b.onclick = () => { const s = S.sel; if (!s) return; compartir(s.k === "w" ? baseURL() : urlFicha(s.k, s.id), "Arcanum · " + ($("#dsB h2")?.textContent || "")); };
 };
 
 /* ═══════════════ INGLÉS: WIKIPEDIA EN INGLÉS Y DESCRIPCIONES ═══════════════ */
@@ -6508,7 +6516,7 @@ Object.assign(EN_DESC, {
   iching:"Throw the coins and consult the 64 hexagrams", runas:"Draw runes of the Elder Futhark and learn their history", transitos:"Which of today's planets touch your birth chart, and until when",
   sinastria:"Two birth charts overlaid, with their aspects", lecturas:"Fragments of original texts, translated with notes", visitar:"What remains of each place and how to visit it",
   progreso:"Your grade, your badges and the eras you have explored", significados:"All 78 cards: upright, reversed, love, work and advice", psicomagia:"Jodorowsky's symbolic acts: origins, method and criticism",
-  ia:"Ask and talk about esotericism with an open model", clases:"Seven classes to research with method, with the AI as tutor", instalar:"Take ARCANUM with you as an app, offline",
+  ia:"Ask and talk about esotericism with an open model", clases:"Seven classes to research with method, with the AI as tutor", instalar:"Take Arcanum with you as an app, offline",
   memoria:"Spaced-repetition cards: arcana, symbols, signs, runes…", cronicas:"Stories where you choose: Prague 1584 and London 1888", laboratorio:"The twelve gates of the Great Work, from black to red",
   musica:"Hear Pythagoras and Kepler's planetary harmony", itinerarios:"Step-by-step study paths for every topic", hermes:"The Egyptian god who became the father of esotericism",
   filosofia:"The philosophical schools behind esoteric ideas, in an interactive river", porque:"What these knowledges were for, why they were believed and why study them",
@@ -6698,7 +6706,7 @@ open = function(k, id, fly){
   const go = k + ":" + id, gs = GAL.filter(g => g[8].includes(go)).slice(0, 3);
   if (!gs.length) return;
   const B = $("#dsB"), ancla = [...B.querySelectorAll(".ds-sec")].find(s => /WIKIPEDIA/.test(s.querySelector("h4")?.textContent || "")) || B.querySelector(".ds-acts");
-  ancla?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>EN LA GALERÍA</h4><div class="ds-gal">${gs.map(g => `<button data-grab="${g[0]}"><img src="${galURL(g[1], 240)}" alt="" loading="lazy"><span><b>${esc(g[2])}</b><i>${esc(g[3])} · ${esc(g[4])}</i></span></button>`).join("")}</div></div>`);
+  ancla?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>En la galería</h4><div class="ds-gal">${gs.map(g => `<button data-grab="${g[0]}"><img src="${galURL(g[1], 240)}" alt="" loading="lazy"><span><b>${esc(g[2])}</b><i>${esc(g[3])} · ${esc(g[4])}</i></span></button>`).join("")}</div></div>`);
   B.querySelectorAll("[data-grab]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); abrirGrabado(b.dataset.grab); }));
 };
 
@@ -6782,7 +6790,7 @@ renderGaleria = function(){
   if (JG.last) st.insertAdjacentHTML("beforeend", `<span class="jg-mk ${JG.last.ok ? "ok" : "ko"}" style="left:${JG.last.x}%;top:${JG.last.y}%"></span>${JG.last.ok ? "" : `<span class="gal-p on jg-sol" style="left:${JG.last.sx}%;top:${JG.last.sy}%">✓</span>`}`);
   $("#panelB .gal-f").insertAdjacentHTML("afterend", `<div class="jg" aria-live="polite">${fin
     ? `<b>${JG.ok} de ${JG.orden.length}</b><p>${JG.ok === JG.orden.length ? "Ojo de iniciado: los has encontrado todos." : JG.ok >= JG.orden.length / 2 ? "Buena vista. Repite para mejorar." : "Mira de nuevo la lectura guiada y vuelve a intentarlo."}</p><div class="jg-b"><button class="btn pri" data-jgr="1">Otra ronda</button><button class="btn" data-jgx="1">Ver los detalles</button></div>`
-    : `<span class="lb">ENCUENTRA ${JG.i + 1} / ${JG.orden.length} · ACIERTOS ${JG.ok}</span><b>Toca en la imagen: ${esc(d[2])}</b>${JG.res ? `<p class="${JG.res.ok ? "jg-ok" : "jg-ko"}">${JG.res.ok ? "¡Bien visto!" : "No era ahí: está marcado con ✓."} ${esc(JG.res.t)}</p>` : `<p>Pista: ${esc(d[3].split(/[.:]/)[0])}.</p>`}<div class="jg-b"><button class="btn" data-jgx="1">Salir del juego</button></div>`}</div>`);
+    : `<span class="lb">Encuentra ${JG.i + 1} / ${JG.orden.length} · aciertos ${JG.ok}</span><b>Toca en la imagen: ${esc(d[2])}</b>${JG.res ? `<p class="${JG.res.ok ? "jg-ok" : "jg-ko"}">${JG.res.ok ? "¡Bien visto!" : "No era ahí: está marcado con ✓."} ${esc(JG.res.t)}</p>` : `<p>Pista: ${esc(d[3].split(/[.:]/)[0])}.</p>`}<div class="jg-b"><button class="btn" data-jgx="1">Salir del juego</button></div>`}</div>`);
   const img = st.querySelector("img");
   st.querySelector(".gal-z").onclick = e => {
     e.preventDefault(); e.stopPropagation(); if (JG.i >= JG.orden.length) return;
@@ -6923,7 +6931,7 @@ const IL = {
   guardianes:["Dos siluetas inmóviles junto a la entrada de una cueva", `<rect width="400" height="200" fill="#0c0808"/><path fill="#d98f35" opacity=".13" d="M80 200 150 40h100l70 160z"/><path fill="#f0b95a" opacity=".12" d="M130 200 172 70h56l42 130z"/><path fill="#050305" d="M0 0h400v24C330 40 300 18 262 44c-20 14-40 6-62 8s-42 8-62-6C100 20 70 40 0 28zM0 20c30 40 44 100 40 180H0zM400 20c-30 40-46 100-42 180h42z"/><g fill="#08050a"><circle cx="142" cy="98" r="12"/><path d="M122 200c-2-50 2-88 20-88s22 38 20 88z"/></g><path fill="#cfc8bb" opacity=".75" d="M131 96c0-14 22-14 22 0 3 20 1 36-4 50-3 8-11 8-14 0-5-14-7-30-4-50z"/><ellipse cx="142" cy="98" rx="6.5" ry="8" fill="#1a1012"/><g fill="#08050a"><path d="M222 186c4-30 26-42 54-36 18 4 26 18 26 36l4 14h-90z"/><circle cx="224" cy="168" r="13"/><path d="m216 158-7-12 12 6zM230 156l5-13 3 14z"/></g><g stroke="#3a2a22" stroke-width="1.6" stroke-linecap="round"><path d="m240 160-3-9M250 155l-2-10M260 152v-10M270 151l2-10M280 154l4-9M290 160l6-8M296 169l8-5"/></g>`],
   tribunal:["Una mesa de juzgado con un expediente, un tintero y una lámpara", `<rect width="400" height="200" fill="#120e14"/><path fill="#1b151c" d="M236 18h104v92H236z"/><path fill="#1a2233" d="M243 25h43v78h-43zM291 25h43v78h-43z"/><g stroke="#8fa3c4" stroke-width=".8" opacity=".5"><path d="m250 32-4 14M266 30l-5 18M280 44l-4 15M256 62l-4 15M272 72l-5 18M299 34l-4 14M315 42l-5 18M328 30l-3 12M304 72l-4 14M322 78l-5 16"/></g><circle cx="116" cy="88" r="70" fill="#f0b95a" opacity=".08"/><circle cx="116" cy="88" r="36" fill="#f0b95a" opacity=".12"/><path fill="#c98a35" d="M100 76h32l8 22H92z"/><path fill="#6b4a22" d="M112 98h8v34h-8zM102 130h28v6h-28z"/><path fill="#33221a" d="M0 136h400v10H0z"/><path fill="#20150f" d="M0 146h400v54H0z"/><path fill="#d8c8a0" d="m170 134 62-12 26 10-60 13z"/><path fill="#efe2c0" d="m172 129 60-12 24 10-58 12z"/><g stroke="#7a6544" stroke-width=".9"><path d="m186 129 42-8M192 131l42-8M198 134l40-8"/></g><path fill="#0c0910" d="M276 122h18v14h-18z"/><path fill="none" stroke="#d8d2c4" stroke-width="2" d="M286 124c4-24 14-40 30-50"/><path fill="#d8d2c4" opacity=".8" d="M296 98c4-16 12-26 24-30-2 14-10 24-24 30z"/>`],
   sentencia:["Nueve siluetas de pie ante el estrado del juez", `<rect width="400" height="200" fill="#17131a"/><path fill="#221c24" d="M150 0h100v70H150z"/><path fill="#8fa3c4" opacity=".28" d="M156 0h41v64h-41zM203 0h41v64h-41z"/><path fill="#8fa3c4" opacity=".07" d="M156 64h88l70 136H86z"/><path fill="#33221a" d="M128 78h144v8H128z"/><path fill="#241812" d="M134 86h132v36H134z"/><g fill="#0a070c"><circle cx="200" cy="54" r="8"/><path d="M182 78c0-14 6-18 18-18s18 4 18 18z"/></g><path fill="#efe2c0" d="M212 73h18v5h-18z"/><path fill="#0f0b10" d="M0 176h400v24H0z"/><g fill="#060408">${[[28, 116, 1], [70, 110, 1], [110, 122, 1], [154, 114, 1], [198, 124, 1], [242, 112, 1], [286, 120, 1], [328, 110, 1], [370, 118, 1]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9.5"/><path d="M${x - 20} 200c0-${58 - (y - 110)} 6-${74 - (y - 110)} 20-${74 - (y - 110)}s20 16 20 ${74 - (y - 110)}z"/>`).join("")}</g>`],
-  mapa:["El archipiélago rebautizado: Santiago, Lima, Buenos Aires y las Españas", `<rect width="400" height="200" fill="#d9c79c"/><path fill="#c4ae7e" opacity=".5" d="M0 0h400v12H0zM0 188h400v12H0zM0 0h12v200H0zM388 0h12v200h-12z"/><path fill="#b79f6b" stroke="#6b5230" stroke-width="1.4" d="M96 20c26-6 54 0 66 14 8 12-4 20 4 32 10 12 22 16 18 32-4 12-18 12-14 26 4 16 14 24 4 42-8 14-34 20-54 14-16-6-14-22-20-38-8-20-20-34-20-58 0-28-8-58 16-64z"/><g fill="#b79f6b" stroke="#6b5230" stroke-width="1.1"><path d="M206 92c10-6 24-2 24 6s-14 12-22 8-8-10-2-14zM214 122c12-4 30 2 28 12s-22 10-30 4-8-12 2-16zM250 108c6-4 14 0 12 6s-12 6-14 2 0-6 2-8z"/><path d="M322 14c-10 24 8 36 0 58s-16 30-6 54 0 40 8 62h64V14z"/></g><g stroke="#8b7247" stroke-width=".7" opacity=".7"><path d="M270 40h22M276 48h14M262 160h26M270 168h12M30 80h18M26 90h22M34 150h20"/></g><g fill="#7c1f16"><circle cx="177" cy="82" r="3.4"/><circle cx="174" cy="70" r="3.4"/><circle cx="222" cy="130" r="3.4"/><circle cx="160" cy="160" r="3.4"/></g><g font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="15" fill="#3a2614"><text x="184" y="66">Lima</text><text x="186" y="86">Santiago</text><text x="232" y="152">Buenos Aires</text><text x="176" y="176">las Españas</text></g>`],
+  mapa:["El archipiélago rebautizado: Santiago, Lima, Buenos Aires y las Españas", `<rect width="400" height="200" fill="#d9c79c"/><path fill="#c4ae7e" opacity=".5" d="M0 0h400v12H0zM0 188h400v12H0zM0 0h12v200H0zM388 0h12v200h-12z"/><path fill="#b79f6b" stroke="#6b5230" stroke-width="1.4" d="M96 20c26-6 54 0 66 14 8 12-4 20 4 32 10 12 22 16 18 32-4 12-18 12-14 26 4 16 14 24 4 42-8 14-34 20-54 14-16-6-14-22-20-38-8-20-20-34-20-58 0-28-8-58 16-64z"/><g fill="#b79f6b" stroke="#6b5230" stroke-width="1.1"><path d="M206 92c10-6 24-2 24 6s-14 12-22 8-8-10-2-14zM214 122c12-4 30 2 28 12s-22 10-30 4-8-12 2-16zM250 108c6-4 14 0 12 6s-12 6-14 2 0-6 2-8z"/><path d="M322 14c-10 24 8 36 0 58s-16 30-6 54 0 40 8 62h64V14z"/></g><g stroke="#8b7247" stroke-width=".7" opacity=".7"><path d="M270 40h22M276 48h14M262 160h26M270 168h12M30 80h18M26 90h22M34 150h20"/></g><g fill="#7c1f16"><circle cx="177" cy="82" r="3.4"/><circle cx="174" cy="70" r="3.4"/><circle cx="222" cy="130" r="3.4"/><circle cx="160" cy="160" r="3.4"/></g><g font-family="Alegreya,Georgia,serif" font-weight="600" font-size="15" fill="#3a2614"><text x="184" y="66">Lima</text><text x="186" y="86">Santiago</text><text x="232" y="152">Buenos Aires</text><text x="176" y="176">las Españas</text></g>`],
   mujer:["Una mujer de espaldas ante una casa con humo, en la costa", `<rect width="400" height="200" fill="#191624"/><path fill="#2a2234" d="M0 60c80-14 130 10 200-4s140-8 200 4v60H0z" opacity=".6"/>${ilCerro(126, "#15121d", .9)}<path fill="#0d0b12" d="M0 146c90-14 300-10 400 0v54H0z"/><g transform="translate(60 96) scale(1.5)"><path fill="#1f1820" d="M0 6h40v28H0z"/><path fill="#120e14" d="M-4 7 20-10 44 7z"/><path fill="#f0b95a" d="M7 13h8v8H7z"/><path fill="#0d0a10" d="M24 14h9v20h-9z"/></g><path class="il-niebla" fill="none" stroke="#b9b4c6" stroke-width="5" stroke-linecap="round" opacity=".16" d="M104 78c-8-14 12-20 4-36s10-20 6-34"/><g><path fill="#08060b" d="M250 196c-4-50 6-78 26-78s32 28 28 78z"/><path fill="#5b2320" d="M252 178c0-36 8-58 24-58s26 22 27 58l-12-8-8 10-9-10-9 10z"/><circle cx="276" cy="104" r="12" fill="#08060b"/><path fill="#08060b" d="M272 108h9l3 44c-4 6-12 6-15 0z"/></g>`],
   alba:["Amanecer sobre el canal, con un bote que cruza", `<rect width="400" height="200" fill="#2a2338"/><path fill="#5c3a42" d="M0 62h400v50H0z" opacity=".55"/><path fill="#b56b3c" d="M0 92h400v26H0z" opacity=".5"/><circle cx="214" cy="116" r="22" fill="#f3c777"/><circle cx="214" cy="116" r="48" fill="#f3c777" opacity=".12"/>${ilCerro(126, "#1e1929", .7)}<path fill="#17131f" d="M0 126h400v74H0z"/>${ilAgua(136, "#f3c777")}<path stroke="#f3c777" stroke-width="1.4" opacity=".6" d="M196 134h36M202 144h26M198 156h34M206 168h18"/><g fill="#08060b"><path d="M96 152c18 10 58 10 76 0l-8 14h-60z"/>${ilMano(122, 130, "#08060b")}${ilMano(148, 132, "#08060b")}</g><path stroke="#08060b" stroke-width="2.4" d="m112 142-26 26"/><g fill="none" stroke="#08060b" stroke-width="1.6" stroke-linecap="round"><path d="M290 54q7-6 12 0q6-6 12 0M322 70q5-5 9 0q5-5 9 0"/></g>`]
 };
@@ -6935,7 +6943,7 @@ Object.assign(IL, {
   carta:["Una carta con sello de lacre sobre hojas cifradas", `<rect width="400" height="200" fill="#241812"/><g stroke="#1a110c" stroke-width="2"><path d="M0 48h400M0 104h400M0 158h400"/></g><g transform="rotate(-7 150 100)"><path fill="#d2c094" d="M66 34h132v142H66z"/><g fill="none" stroke="#5b4526" stroke-width="1.6" stroke-linecap="round">${[52, 70, 88, 106, 124, 142, 160].map((y, i) => `<path d="M80 ${y}l5-7 4 7M96 ${y - 7}v8h7M110 ${y}a4 4 0 1 1 7 0M126 ${y - 7}l8 7M142 ${y}v-8l7 4M158 ${y - 6}h8M${i % 2 ? 176 : 172} ${y}l5-8"/>`).join("")}</g></g><g transform="rotate(6 262 112)"><path fill="#efe4c6" d="M186 66h152v94H186z"/><path fill="none" stroke="#b9a57a" stroke-width="1.4" d="m186 66 76 54 76-54M186 160l58-52M338 160l-58-52"/><circle cx="262" cy="120" r="15" fill="#8d2019"/><circle cx="262" cy="120" r="10" fill="none" stroke="#c2564a" stroke-width="1.4"/><path fill="none" stroke="#e2a49a" stroke-width="1.4" d="M262 113v14M255 120h14"/></g>`],
   templo:["Un templo con dos columnas, una negra y otra blanca, y un altar entre ellas", `<rect width="400" height="200" fill="#120f1c"/><path fill="#c9a55a" opacity=".1" d="M200 0 96 200h208z"/><path fill="#1f1a2c" d="M0 162h400v38H0z"/><g fill="#2c263c"><path d="M40 162h40l-26 38H0v-6zM120 162h40l-10 38H92zM200 162h40l10 38h-58zM280 162h40l26 38h-56z"/></g><path fill="#050409" stroke="#6b6280" stroke-width="1.2" d="M116 44h28v122h-28z"/><path fill="#e2dccb" d="M256 44h28v122h-28z"/><path fill="#6b6280" d="M110 38h40v8h-40zM110 160h40v8h-40z"/><path fill="#b7ae97" d="M250 38h40v8h-40zM250 160h40v8h-40z"/><circle cx="200" cy="48" r="13" fill="none" stroke="#f3d58c" stroke-width="1.6"/><path fill="none" stroke="#f3d58c" stroke-width="1.6" d="m200 32 14 24h-28z"/><path fill="#2a2036" stroke="#6b6280" d="M180 126h40v40h-40z"/><path fill="#8d2019" d="M190 116h20v10h-20z"/><g class="il-luz"><path fill="#ffe2a0" d="M200 96c-8 10-3 18 0 18s8-8 0-18z"/></g><g fill="#08060d">${ilMano(66, 124, "#08060d")}${ilMano(334, 124, "#08060d")}</g>`],
   calle:["Una calle de Londres de noche, con farolas de gas y niebla", `<rect width="400" height="200" fill="#1a1a24"/><path fill="#0e0e16" d="M0 0h96v200H0zM312 0h88v200h-88z"/><path fill="#14141e" d="M96 34h54v110H96zM258 26h54v118h-54z"/><g fill="#f0b95a"><path d="M18 40h14v22H18zM56 92h14v22H56zM114 60h9v14h-9zM280 52h9v14h-9zM336 58h14v22h-14zM370 110h14v22h-14z" opacity=".8"/></g><path fill="#11111a" d="M96 144h216l88 56H0z"/><g stroke="#050509" stroke-width="3"><path d="M132 160V76M272 156V84"/></g><g><circle cx="132" cy="68" r="30" fill="#f3d58c" opacity=".14"/><circle cx="272" cy="77" r="24" fill="#f3d58c" opacity=".14"/><path fill="#f3d58c" d="M127 60h10l-2 16h-6zM268 70h8l-2 14h-4z"/></g>${ilNiebla(120)}${ilNiebla(146)}<g fill="#050509"><path d="M194 178c-3-30 0-46 10-46s14 16 11 46z"/><circle cx="204" cy="124" r="7"/><path d="M196 120h16v-3h-4v-10h-8v10h-4z"/></g>`],
-  asalto:["Una figura con máscara negra ante una puerta con el número 36", `<rect width="400" height="200" fill="#15121b"/><path fill="#211b28" d="M0 0h400v176H0z"/><g stroke="#17131d" stroke-width="1.4"><path d="M0 30h400M0 60h400M0 90h400M0 120h400M0 150h400"/></g><path fill="#0d0a11" d="M218 22h92v154h-92z"/><path fill="#3b1c1a" d="M226 30h76v146h-76z"/><g fill="none" stroke="#5e302c" stroke-width="1.6"><path d="M234 40h26v50h-26zM268 40h26v50h-26zM234 102h26v62h-26zM268 102h26v62h-26z"/></g><circle cx="293" cy="98" r="3.4" fill="#d9b25c"/><text x="264" y="19" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="16" fill="#d9b25c">36</text><path fill="#0a080d" d="M0 176h400v24H0z"/><path fill="#1d3323" d="M104 196c-6-70 6-112 34-112s42 42 36 112z"/><path fill="#c9a08a" d="M126 58h24v26h-24z"/><path fill="#050408" d="M122 56c0-22 32-22 32 0l-2 16h-28z"/><path fill="#e9dcb8" d="M129 62h7v4h-7zM141 62h7v4h-7z"/><path fill="none" stroke="#d9b25c" stroke-width="2.6" d="M138 102v26M128 111h20"/><circle cx="138" cy="111" r="3" fill="#a8352b"/><path fill="#d8d2c4" d="m176 128 26-8 2 4-26 9z"/><path fill="#5a3f22" d="m168 128 9-2 2 8-9 2z"/>`]
+  asalto:["Una figura con máscara negra ante una puerta con el número 36", `<rect width="400" height="200" fill="#15121b"/><path fill="#211b28" d="M0 0h400v176H0z"/><g stroke="#17131d" stroke-width="1.4"><path d="M0 30h400M0 60h400M0 90h400M0 120h400M0 150h400"/></g><path fill="#0d0a11" d="M218 22h92v154h-92z"/><path fill="#3b1c1a" d="M226 30h76v146h-76z"/><g fill="none" stroke="#5e302c" stroke-width="1.6"><path d="M234 40h26v50h-26zM268 40h26v50h-26zM234 102h26v62h-26zM268 102h26v62h-26z"/></g><circle cx="293" cy="98" r="3.4" fill="#d9b25c"/><text x="264" y="19" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="600" font-size="16" fill="#d9b25c">36</text><path fill="#0a080d" d="M0 176h400v24H0z"/><path fill="#1d3323" d="M104 196c-6-70 6-112 34-112s42 42 36 112z"/><path fill="#c9a08a" d="M126 58h24v26h-24z"/><path fill="#050408" d="M122 56c0-22 32-22 32 0l-2 16h-28z"/><path fill="#e9dcb8" d="M129 62h7v4h-7zM141 62h7v4h-7z"/><path fill="none" stroke="#d9b25c" stroke-width="2.6" d="M138 102v26M128 111h20"/><circle cx="138" cy="111" r="3" fill="#a8352b"/><path fill="#d8d2c4" d="m176 128 26-8 2 4-26 9z"/><path fill="#5a3f22" d="m168 128 9-2 2 8-9 2z"/>`]
 });
 // ilustraciones y ambiente de las otras crónicas; las escenas que ya muestran un grabado lo conservan
 const IL_OTRAS = {
@@ -7103,7 +7111,7 @@ function renderConsulta(){
         return `<button class="ct-c${ab ? " rev" : ""}${p[4] ? " cruz" : ""}" style="--x:${p[2]};--y:${p[3]}" data-flip="${i}" aria-label="${esc(p[0])}${ab ? ": " + esc(ctCarta(e.id).n) : ", toca para destapar"}"><span class="ct-in${e.inv ? " inv" : ""}"><span class="tir-back">${DORSO}</span><span class="tir-front${CARTA_IL.on ? " il" : ""}">${ctFrente(e.id, e.inv)}</span></span><i class="ct-pn">${i + 1}</i></button>`; }).join("")}</div></div>
       ${todas ? "" : `<p class="fnote" style="text-align:center">Toca cada carta para destaparla, en el orden que quieras.</p><div class="hm-f" style="justify-content:center"><button class="btn" data-todas="1">Destaparlas todas</button></div>`}
       <ol class="ct-lect">${L.cs.map((x, i) => CT.abiertas.has(i) ? `<li><span class="ct-n">${i + 1}</span><div><span class="lb">${esc(x.pos[0].toUpperCase())}</span><b>${esc(x.c.n)}${x.inv ? " · invertida" : ""}</b><p class="ct-pos">${esc(x.pos[1])}</p><p>${esc(x.inv ? x.s.i : (x.s[L.campo] || x.s.d))}</p><button class="cl" data-go="${IDX.a[x.id] ? "a" : "n"}:${x.id}">Ficha de la carta →</button></div></li>` : "").join("")}</ol>
-      ${todas ? `<div class="ct-sint"><h3>La lectura en conjunto</h3>${L.sint.length ? L.sint.map(s => `<p>${esc(s)}</p>`).join("") : ""}<p class="ct-cons"><span class="lb">EL CONSEJO DE LA TIRADA</span>${esc(L.consejo.s.c)} <i>(${esc(L.consejo.c.n)})</i></p></div>
+      ${todas ? `<div class="ct-sint"><h3>La lectura en conjunto</h3>${L.sint.length ? L.sint.map(s => `<p>${esc(s)}</p>`).join("") : ""}<p class="ct-cons"><span class="lb">El consejo de la tirada</span>${esc(L.consejo.s.c)} <i>(${esc(L.consejo.c.n)})</i></p></div>
         <div class="hm-f"><button class="btn pri" data-oir="1">${narrando() ? "Detener" : "Escuchar la lectura"}</button><button class="btn" data-guarda="1"${CT.guardada ? " disabled" : ""}>${CT.guardada ? "✓ En el diario" : "Guardar en el diario"}</button><button class="btn" data-ia="1">Profundizar con la IA</button><button class="btn" data-nueva="1">Nueva consulta</button></div>
         <p class="fnote">Las cartas ofrecen imágenes para pensar, no respuestas sobre el futuro. Tú decides qué te sugieren.</p>` : ""}`;
   }
@@ -7131,8 +7139,8 @@ function renderConsulta(){
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-SECC.push(["consulta", PREF.lang === "en" ? "TAROT READING" : "CONSULTA DE TAROT"]);
-Object.assign(EN, {"CONSULTA DE TAROT":"TAROT READING", "Barajar las cartas":"Shuffle the cards", "Cortar la baraja →":"Cut the deck →", "La lectura en conjunto":"The reading as a whole", "Nueva consulta":"New reading"});
+SECC.push(["consulta", PREF.lang === "en" ? "Tarot reading" : "Consulta de tarot"]);
+Object.assign(EN, {"Consulta de tarot":"Tarot reading", "Barajar las cartas":"Shuffle the cards", "Cortar la baraja →":"Cut the deck →", "La lectura en conjunto":"The reading as a whole", "Nueva consulta":"New reading"});
 DESC.consulta = "Una tirada guiada: pregunta, barajado, corte, elección de cartas y lectura completa";
 EN_DESC.consulta = "A guided reading: question, shuffle, cut, choose your cards and a full interpretation";
 ICON.consulta = '<rect x="4" y="5" width="9" height="15" rx="1" transform="rotate(-8 8.5 12.5)"/><rect x="11" y="4" width="9" height="15" rx="1" transform="rotate(8 15.5 11.5)"/><circle cx="15.5" cy="11.5" r="2"/>';
@@ -7247,18 +7255,18 @@ drawMap = function(){
   }
   ctx.stroke();
   // paradas
-  ctx.font = "600 11px 'IBM Plex Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = "700 13px 'Alegreya Sans', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   const orden = pts.map((_, i) => i).filter(i => i !== VJ.i).concat(VJ.i);
   orden.forEach(i => {
     const [x, y] = pts[i], hecha = i <= VJ.i, cur = i === VJ.i;
     if (cur){ const t = (performance.now() / 1000) % 1.4 / 1.4; ctx.beginPath(); ctx.arc(x, y, 12 + t * 20, 0, 7); ctx.strokeStyle = r.col; ctx.globalAlpha = 1 - t; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; }
-    ctx.beginPath(); ctx.arc(x, y, cur ? 11 : 9, 0, 7); ctx.fillStyle = hecha ? r.col : "#0d0b12"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, cur ? 11 : 9, 0, 7); ctx.fillStyle = hecha ? r.col : TI().nodo; ctx.fill();
     ctx.lineWidth = 1.5; ctx.strokeStyle = hecha ? "#07060a" : r.col; ctx.stroke();
     ctx.fillStyle = hecha ? "#07060a" : r.col; ctx.fillText(i + 1, x, y + .5);
   });
   const [cx, cy] = pts[VJ.i], p = r.paradas[VJ.i];
-  ctx.textAlign = "left"; ctx.font = "600 17px 'Cormorant Garamond', serif"; ctx.lineWidth = 4; ctx.strokeStyle = "rgba(7,6,10,.9)";
-  const et = `${p[1]}${p[0] ? " · " + p[0] : ""}`; ctx.strokeText(et, cx + 16, cy - 14); ctx.fillStyle = "#f3d58c"; ctx.fillText(et, cx + 16, cy - 14);
+  ctx.textAlign = "left"; ctx.font = "600 17px 'Alegreya', serif"; ctx.lineWidth = 4; ctx.strokeStyle = TI().halo;
+  const et = `${p[1]}${p[0] ? " · " + p[0] : ""}`; ctx.strokeText(et, cx + 16, cy - 14); ctx.fillStyle = TI().sel; ctx.fillText(et, cx + 16, cy - 14);
   ctx.restore();
   dirty = true;
 };
@@ -7310,21 +7318,21 @@ async function consultaImagen(){
   const x = cv.getContext("2d"), oro = "#d9b25c", claro = "#f3d58c", tinta = "#e9dfc8", gris = "#a99d84";
   x.fillStyle = "#0c0a10"; x.fillRect(0, 0, W2, H2);
   x.strokeStyle = oro; x.lineWidth = 2; x.strokeRect(30, 30, W2 - 60, H2 - 60);
-  x.textAlign = "center"; x.fillStyle = gris; x.font = "22px 'IBM Plex Mono', monospace"; x.fillText(`${T.n.toUpperCase()} · ${CT_TEMA[CT.tema][0].toUpperCase()}`, W2 / 2, 110);
-  x.fillStyle = claro; x.font = "italic 600 46px 'Cormorant Garamond', Georgia, serif"; x.fillText(CT.q ? `«${CT.q.length > 60 ? CT.q.slice(0, 58) + "…" : CT.q}»` : "Consulta de tarot", W2 / 2, 180);
+  x.textAlign = "center"; x.fillStyle = gris; x.font = "22px 'Alegreya Sans', sans-serif"; x.fillText(`${T.n} · ${CT_TEMA[CT.tema][0].toUpperCase()}`, W2 / 2, 110);
+  x.fillStyle = claro; x.font = "italic 600 46px 'Alegreya', Georgia, serif"; x.fillText(CT.q ? `«${CT.q.length > 60 ? CT.q.slice(0, 58) + "…" : CT.q}»` : "Consulta de tarot", W2 / 2, 180);
   L.cs.forEach((c, i) => {
     const fila = Math.floor(i / por), col = i % por, enFila = Math.min(por, n - fila * por), x0 = (W2 - (enFila * cw + (enFila - 1) * gap)) / 2 + col * (cw + gap), y0 = 250 + fila * (chh + 120);
     x.save(); x.translate(x0 + cw / 2, y0 + chh / 2); if (c.inv) x.rotate(Math.PI);
     if (imgs[i]) x.drawImage(imgs[i], -cw / 2, -chh / 2, cw, chh); else { x.fillStyle = "#1a1510"; x.fillRect(-cw / 2, -chh / 2, cw, chh); }
     x.restore(); x.strokeStyle = oro; x.lineWidth = 1; x.strokeRect(x0, y0, cw, chh);
-    x.fillStyle = oro; x.font = "16px 'IBM Plex Mono', monospace"; x.fillText(c.pos[0].toUpperCase(), x0 + cw / 2, y0 + chh + 30);
-    x.fillStyle = tinta; x.font = "600 24px 'Cormorant Garamond', Georgia, serif"; x.fillText(c.c.n + (c.inv ? " (inv.)" : ""), x0 + cw / 2, y0 + chh + 62);
+    x.fillStyle = oro; x.font = "16px 'Alegreya Sans', sans-serif"; x.fillText(c.pos[0].toUpperCase(), x0 + cw / 2, y0 + chh + 30);
+    x.fillStyle = tinta; x.font = "600 24px 'Alegreya', Georgia, serif"; x.fillText(c.c.n + (c.inv ? " (inv.)" : ""), x0 + cw / 2, y0 + chh + 62);
   });
   let y = 250 + filas * (chh + 120) + 40;
-  x.fillStyle = gris; x.font = "18px 'IBM Plex Mono', monospace"; x.fillText("EL CONSEJO DE LA TIRADA", W2 / 2, y);
-  x.fillStyle = claro; x.font = "italic 36px 'Cormorant Garamond', Georgia, serif"; const pal = L.consejo.s.c.split(" "), lin = [""]; pal.forEach(w => { const t = (lin[lin.length - 1] + " " + w).trim(); if (x.measureText(t).width > W2 - 200) lin.push(w); else lin[lin.length - 1] = t; });
+  x.fillStyle = gris; x.font = "18px 'Alegreya Sans', sans-serif"; x.fillText("El consejo de la tirada", W2 / 2, y);
+  x.fillStyle = claro; x.font = "italic 36px 'Alegreya', Georgia, serif"; const pal = L.consejo.s.c.split(" "), lin = [""]; pal.forEach(w => { const t = (lin[lin.length - 1] + " " + w).trim(); if (x.measureText(t).width > W2 - 200) lin.push(w); else lin[lin.length - 1] = t; });
   lin.slice(0, 3).forEach((l, k) => x.fillText(l, W2 / 2, y + 50 + k * 44));
-  x.fillStyle = gris; x.font = "18px 'IBM Plex Mono', monospace"; x.fillText("ARCANUM · " + SITIO_CORTO.toUpperCase(), W2 / 2, H2 - 70);
+  x.fillStyle = gris; x.font = "18px 'Alegreya Sans', sans-serif"; x.fillText("Arcanum · " + SITIO_CORTO, W2 / 2, H2 - 70);
   return new Promise(ok => cv.toBlob(ok, "image/png"));
 }
 const _renderConsulta = renderConsulta;
@@ -7336,7 +7344,7 @@ renderConsulta = function(){
     e.stopPropagation(); const b = e.currentTarget; b.textContent = "Preparando…"; b.disabled = true;
     try {
       const blob = await consultaImagen(), file = new File([blob], "consulta-arcanum.png", {type:"image/png"});
-      if (navigator.canShare?.({files:[file]}) && matchMedia("(pointer: coarse)").matches) await navigator.share({files:[file], title:"Mi consulta de tarot · ARCANUM"}).catch(() => {});
+      if (navigator.canShare?.({files:[file]}) && matchMedia("(pointer: coarse)").matches) await navigator.share({files:[file], title:"Mi consulta de tarot · Arcanum"}).catch(() => {});
       else descargar(blob, "consulta-arcanum.png");
     } catch { toast("No se pudo preparar la imagen; comprueba la conexión"); }
     b.textContent = "Compartir como imagen"; b.disabled = false;
@@ -7345,8 +7353,8 @@ renderConsulta = function(){
 RENDER.consulta = renderConsulta;
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-SECC.push(["viajes", PREF.lang === "en" ? "TRAVELS OF THE MAGICIANS" : "VIAJES DE LOS MAGOS"]);
-Object.assign(EN, {"VIAJES DE LOS MAGOS":"TRAVELS OF THE MAGICIANS", "Reproducir con voz":"Play with voice", "Ver la ruta completa":"See the whole route", "Compartir como imagen":"Share as image"});
+SECC.push(["viajes", PREF.lang === "en" ? "Travels of the magicians" : "Viajes de los magos"]);
+Object.assign(EN, {"Viajes de los magos":"Travels of the magicians", "Reproducir con voz":"Play with voice", "Ver la ruta completa":"See the whole route", "Compartir como imagen":"Share as image"});
 DESC.viajes = "Dee, Blavatsky, Crowley, Paracelso y Rosenkreutz, en rutas animadas sobre el mapa";
 EN_DESC.viajes = "Dee, Blavatsky, Crowley, Paracelsus and Rosenkreutz, animated on the map";
 ICON.viajes = '<path d="M4 19c3-1 3.5-5 6.5-6s4.5 2 7.5-1 2-6 2-6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="6" r="1.6"/><path d="M14 4l6 2-2 6" opacity=".6"/>';
@@ -7457,7 +7465,7 @@ function iniAtras(){
   const vis = s => { const e = $(s); return !!e && !e.hidden; };
   const CAPAS = {
     idx: {s:"#idx", cierra:() => closeIdx(), nom:() => "Índice"},
-    panel: {s:"#panel", clave:() => S.panel, cierra:() => closePanel(), abre:c => togglePanel(c, true), rueda:"#panelB", nom:() => { const t = SECC.find(x => x && x[0] === S.panel)?.[1] || "la sección"; return t[0] + t.slice(1).toLowerCase(); }},
+    panel: {s:"#panel", clave:() => S.panel, cierra:() => closePanel(), abre:c => togglePanel(c, true), rueda:"#panelB", nom:() => SECC.find(x => x && x[0] === S.panel)?.[1] || "la sección"},
     sala: {s:"#sala", cierra:() => $("#salaX").click()},
     arbolV: {s:"#arbolV", cierra:() => $("#arbolX").click()},
     cmpV: {s:"#cmpV", cierra:() => $("#cmpX").click()},
@@ -7568,8 +7576,8 @@ function iniAtras(){
 /* ═══════════════ COMPARTIR LA APP ═══════════════ */
 function iniCompartir(){
   const IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg>';
-  $("#idxX").insertAdjacentHTML("beforebegin", `<button class="x ix-comp" id="idxComp" aria-label="Compartir ARCANUM" title="Compartir ARCANUM">${IC}</button>`);
-  $("#idxComp").addEventListener("click", () => compartir(baseURL(), "ARCANUM · Atlas de lo oculto"));
+  $("#idxX").insertAdjacentHTML("beforebegin", `<button class="x ix-comp" id="idxComp" aria-label="Compartir Arcanum" title="Compartir Arcanum">${IC}</button>`);
+  $("#idxComp").addEventListener("click", () => compartir(baseURL(), "Arcanum · Atlas de lo oculto"));
 }
 // el índice y las salas se crean al arrancar: se espera a que existan
 const _initIdxM = initIdx;
@@ -7802,8 +7810,8 @@ function renderMexico(){
   };
   progReg("mexico:" + MX.c);
 }
-EN["DON JUAN Y PACHITA"] = "DON JUAN AND PACHITA"; EN_DESC.mexico = "Castaneda's teachings, the healer Pachita, and what is actually known";
-SECC.push(["mexico", PREF.lang === "en" ? EN["DON JUAN Y PACHITA"] : "DON JUAN Y PACHITA"]);
+EN["Don Juan y Pachita"] = "Don Juan and Pachita"; EN_DESC.mexico = "Castaneda's teachings, the healer Pachita, and what is actually known";
+SECC.push(["mexico", PREF.lang === "en" ? EN["Don Juan y Pachita"] : "Don Juan y Pachita"]);
 DESC.mexico = PREF.lang === "en" ? EN_DESC.mexico : "Las enseñanzas de los libros de Castaneda, la curandera Pachita y lo que se sabe de ambos";
 ICON.mexico = '<path d="M10 21V7c0-4.5 4-4.5 4 0v14M10 15H8c-2.500 0-3.500-1.500-3.500-4V9M14 13h2c2.500 0 3.500-1.500 3.500-4V7M6 21h12"/>';
 RENDER.mexico = renderMexico;
@@ -7939,7 +7947,7 @@ function pvLab(){
     <p class="prd-n">${PV_R[PV.r][1]}</p>
     <div class="prd-b">${J.a.map((a, i) => `<button class="btn pri" data-pvm="${i}">${a}</button>`).join("")}${PV.h.length ? `<button class="btn" data-pvz="1">Reiniciar</button>` : ""}</div>
     <div class="prd-m" aria-live="polite">${u ? `<p><b>Ronda ${PV.h.length}.</b> Tú: ${J.a[u[0]]}. El otro: ${J.a[u[1]]}. Resultado: ${u[2]} y ${u[3]}.</p><p><b>Total:</b> tú ${tot(2)}, el otro ${tot(3)}.</p><div class="prd-h" aria-hidden="true">${PV.h.slice(-24).map(r => `<i class="j${r[0]}${r[1]}"></i>`).join("")}</div>` : `<p>Aún no has jugado ninguna ronda.</p>`}</div>
-    <p class="fnote">Los puntos son ejemplos para aprender, no medidas de casos reales. El juego del juramento es una lectura de ARCANUM sobre las sociedades secretas, no una tesis histórica.</p>`;
+    <p class="fnote">Los puntos son ejemplos para aprender, no medidas de casos reales. El juego del juramento es una lectura de Arcanum sobre las sociedades secretas, no una tesis histórica.</p>`;
 }
 const pvClase = ([n, t, id, r, go, gn]) => `<li><span class="prd-i">${n}</span><div><a href="${PV_YT + id}" target="_blank" rel="noopener">${esc(t)} ↗</a><p>${esc(r)}</p>${go ? `<button class="cl" data-go="${go}">${esc(gn)}</button>` : ""}</div></li>`;
 const pvSerie = S => S.map(([t, l]) => `<h3>${esc(t)}</h3><ol class="prd-l">${l.map(pvClase).join("")}</ol>`).join("");
@@ -7948,7 +7956,7 @@ function renderPredictiva(){
     quien:() => `<p class="hm-lead"><b>Jiang Xueqin</b> es un educador chino-canadiense nacido en 1976. En su canal, Predictive History, se pregunta si la historia tiene patrones que permitan anticipar el futuro. La idea viene de la «psicohistoria» que Isaac Asimov inventó para sus novelas de la Fundación.</p>
       <p>Estudió literatura inglesa en Yale y trabajó como periodista y en la reforma escolar china. Desde 2022 enseña historia y filosofía en un colegio secundario de Pekín. Se presenta como «profesor Jiang», pero no es profesor universitario.</p>
       <h3>Por qué está en este atlas</h3>
-      <p>Porque habla de lo mismo que ARCANUM: cábala, gnosis, masonería, profecía y sociedades secretas. Es un caso actual de cómo esas tradiciones se convierten en un relato que explica el mundo. Aquí se cuenta lo que él sostiene y, aparte, lo que dice la investigación.</p>
+      <p>Porque habla de lo mismo que Arcanum: cábala, gnosis, masonería, profecía y sociedades secretas. Es un caso actual de cómo esas tradiciones se convierten en un relato que explica el mundo. Aquí se cuenta lo que él sostiene y, aparte, lo que dice la investigación.</p>
       <h3>Su método</h3>
       <dl class="hm-doc"><dt>Estructura</dt><dd>Busca ciclos que se repiten: auge, concentración del poder y colapso.</dd><dt>Teoría de juegos</dt><dd>Pregunta quién juega, con qué reglas y qué gana cada uno.</dd><dt>Escatología</dt><dd>Trata las profecías como guiones que la gente puede intentar cumplir.</dd></dl>
       <h3>Lo que se le critica</h3>
@@ -7975,7 +7983,7 @@ function renderPredictiva(){
       <div><h2>Historia predictiva</h2><p>El canal de Jiang Xueqin, su teoría de juegos y lo que dice la investigación</p></div></header>
     <nav class="hm-tabs" role="tablist" aria-label="Capítulos">${PV_CAP.map(([k, n]) => `<button role="tab" aria-selected="${PV.c === k}" data-cap="${k}">${n}</button>`).join("")}</nav>
     <div class="hm-b" role="tabpanel">${t}</div>
-    <p class="fnote">Los resúmenes de las clases parten de <a href="https://jianglens.com/episodes/" target="_blank" rel="noopener">Jiang Lens ↗</a>, un proyecto independiente, y no sustituyen a los videos. ARCANUM no tiene relación con el canal.</p></div>`;
+    <p class="fnote">Los resúmenes de las clases parten de <a href="https://jianglens.com/episodes/" target="_blank" rel="noopener">Jiang Lens ↗</a>, un proyecto independiente, y no sustituyen a los videos. Arcanum no tiene relación con el canal.</p></div>`;
   B.scrollTop = arr;
   const nv = B.querySelector(".hm-tabs"), ac = nv.querySelector('[aria-selected="true"]'); nv.scrollLeft = ac.offsetLeft - (nv.clientWidth - ac.offsetWidth) / 2;
   B.onclick = e => {
@@ -7997,8 +8005,8 @@ function renderPredictiva(){
   if (PV.c !== "lab" && typeof glLink === "function") glLink(B.querySelector(".hm-b"));
   progReg("predictiva:" + PV.c);
 }
-EN["HISTORIA PREDICTIVA"] = "PREDICTIVE HISTORY"; EN_DESC.predictiva = "Jiang Xueqin's channel, a playable game theory lab, and what research says";
-SECC.push(["predictiva", PREF.lang === "en" ? EN["HISTORIA PREDICTIVA"] : "HISTORIA PREDICTIVA"]);
+EN["Historia predictiva"] = "Predictive history"; EN_DESC.predictiva = "Jiang Xueqin's channel, a playable game theory lab, and what research says";
+SECC.push(["predictiva", PREF.lang === "en" ? EN["Historia predictiva"] : "Historia predictiva"]);
 DESC.predictiva = PREF.lang === "en" ? EN_DESC.predictiva : "El canal de Jiang Xueqin, un laboratorio de teoría de juegos y lo que dice la investigación";
 ICON.predictiva = '<path d="M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>';
 RENDER.predictiva = renderPredictiva;
@@ -8065,10 +8073,10 @@ function rpLeer(){
   return d;
 }
 function rpValidar(txt){
-  let j; try { j = JSON.parse(txt); } catch { throw new Error("El archivo no se puede leer. Elige una copia guardada desde ARCANUM (termina en .json)."); }
-  if (rpO(j).app !== "arcanum" || !rpO(j.datos)) throw new Error("Este archivo no es una copia de ARCANUM.");
+  let j; try { j = JSON.parse(txt); } catch { throw new Error("El archivo no se puede leer. Elige una copia guardada desde Arcanum (termina en .json)."); }
+  if (rpO(j).app !== "arcanum" || !rpO(j.datos)) throw new Error("Este archivo no es una copia de Arcanum.");
   if (!(j.v >= 1)) throw new Error("La copia no indica su versión y no se puede restaurar.");
-  if (j.v > 1) throw new Error("La copia se hizo con una versión más nueva de ARCANUM. Recarga la app para actualizarla e inténtalo de nuevo.");
+  if (j.v > 1) throw new Error("La copia se hizo con una versión más nueva de Arcanum. Recarga la app para actualizarla e inténtalo de nuevo.");
   const d = {};
   for (const k of RP_TODAS){
     if (!Object.hasOwn(rpO(j.datos), k)) continue;
@@ -8114,15 +8122,15 @@ function renderRespaldo(){
   const B = $("#panelB");
   B.innerHTML = `<p class="hint">Tu cuaderno, tu diario y tu progreso viven solo en este navegador: si borras sus datos o cambias de teléfono, se pierden. Guarda una copia en un archivo y restáurala cuando la necesites.</p>
     ${RP_ERR ? `<p class="rp-err" role="alert">${esc(RP_ERR)}</p>` : ""}
-    ${P ? `<div class="rp-p"><span class="lb">COPIA ELEGIDA</span><b>${esc(rpDia(P.fecha))}</b>
+    ${P ? `<div class="rp-p"><span class="lb">Copia elegida</span><b>${esc(rpDia(P.fecha))}</b>
         <table class="rp-t"><thead><tr><th scope="col"></th><th scope="col">Ahora</th><th scope="col">En la copia</th></tr></thead><tbody>${hoy.map(([n, v], i) => `<tr><th scope="row">${n}</th><td>${esc(v)}</td><td class="${v !== sus[i][1] ? "dif" : ""}">${esc(sus[i][1])}</td></tr>`).join("")}</tbody></table>
         <p>Restaurar sustituye lo que tienes ahora por lo que hay en la copia. Podrás deshacerlo.</p>
-        <div class="rp-a"><button class="btn pri" id="rpSi">RESTAURAR ESTA COPIA</button><button class="btn" id="rpNo">CANCELAR</button></div></div>`
-    : `<div class="grp"><span>LO QUE HAY EN ESTE NAVEGADOR</span></div>
+        <div class="rp-a"><button class="btn pri" id="rpSi">Restaurar esta copia</button><button class="btn" id="rpNo">Cancelar</button></div></div>`
+    : `<div class="grp"><span>Lo que hay en este navegador</span></div>
       <table class="rp-t pad"><tbody>${hoy.map(([n, v]) => `<tr><th scope="row">${n}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
-      <div class="rp-a pad"><button class="btn pri" id="rpG">GUARDAR COPIA</button><button class="btn" id="rpE">RESTAURAR UNA COPIA</button></div>
+      <div class="rp-a pad"><button class="btn pri" id="rpG">Guardar copia</button><button class="btn" id="rpE">Restaurar una copia</button></div>
       <p class="hint">${ult ? `Última copia: ${esc(rpDia(ult))}.` : "Todavía no has guardado ninguna copia."}</p>
-      ${localStorage.getItem(RP_PREVIA) ? `<div class="rp-p"><p>Has restaurado una copia. Si no era la que querías, puedes volver a lo que tenías antes.</p><div class="rp-a"><button class="btn" id="rpU">DESHACER LA RESTAURACIÓN</button></div></div>` : ""}
+      ${localStorage.getItem(RP_PREVIA) ? `<div class="rp-p"><p>Has restaurado una copia. Si no era la que querías, puedes volver a lo que tenías antes.</p><div class="rp-a"><button class="btn" id="rpU">Deshacer la restauración</button></div></div>` : ""}
       <p class="hint">El archivo no va cifrado e incluye tus notas y, si las guardaste, fechas de nacimiento: guárdalo en un lugar privado. No incluye las voces descargadas ni la configuración de la IA.</p>`}
     <input type="file" id="rpF" accept=".json,application/json" hidden aria-label="Archivo de la copia">`;
   const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
@@ -8132,7 +8140,7 @@ function renderRespaldo(){
   $("#rpF").onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     RP_PEND = null; RP_ERR = "";
-    try { if (f.size > 12e6) throw new Error("El archivo es demasiado grande para ser una copia de ARCANUM."); RP_PEND = rpValidar(await f.text()); }
+    try { if (f.size > 12e6) throw new Error("El archivo es demasiado grande para ser una copia de Arcanum."); RP_PEND = rpValidar(await f.text()); }
     catch (err){ RP_ERR = err.message; }
     if (S.panel === "respaldo"){ renderRespaldo(); $("#panelB").scrollTop = 0; }
   };
@@ -8154,16 +8162,16 @@ function renderRespaldo(){
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-Object.assign(EN, {"COPIA DE SEGURIDAD":"BACKUP", "GUARDAR COPIA":"SAVE A BACKUP", "RESTAURAR UNA COPIA":"RESTORE A BACKUP", "RESTAURAR ESTA COPIA":"RESTORE THIS BACKUP", "CANCELAR":"CANCEL", "DESHACER LA RESTAURACIÓN":"UNDO THE RESTORE", "LO QUE HAY EN ESTE NAVEGADOR":"WHAT IS IN THIS BROWSER"});
+Object.assign(EN, {"Copia de seguridad":"Backup", "Guardar copia":"Save a backup", "Restaurar una copia":"Restore a backup", "Restaurar esta copia":"Restore this backup", "Cancelar":"Cancel", "Deshacer la restauración":"Undo the restore", "Lo que hay en este navegador":"What is in this browser"});
 EN_DESC.respaldo = "Save your notebook, diary and progress to a file, and restore them";
-SECC.push(["respaldo", PREF.lang === "en" ? EN["COPIA DE SEGURIDAD"] : "COPIA DE SEGURIDAD"]);
+SECC.push(["respaldo", PREF.lang === "en" ? EN["Copia de seguridad"] : "Copia de seguridad"]);
 DESC.respaldo = PREF.lang === "en" ? EN_DESC.respaldo : "Guarda tu cuaderno, diario y progreso en un archivo, y restáuralos";
 ICON.respaldo = '<path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>';
 RENDER.respaldo = renderRespaldo;
 (() => { const g = GRUPOS.find(g => g[1].includes("cuaderno")); if (g) g[1].splice(g[1].indexOf("cuaderno") + 1, 0, "respaldo"); })();
 // «Por dónde empezar» (renderEmpezar, en extra.js)
-EN["POR DÓNDE EMPEZAR"] = "WHERE TO START"; EN_DESC.empezar = "Three ways in: research, learn or consult";
-SECC.push(["empezar", PREF.lang === "en" ? EN["POR DÓNDE EMPEZAR"] : "POR DÓNDE EMPEZAR"]);
+EN["Por dónde empezar"] = "Where to start"; EN_DESC.empezar = "Three ways in: research, learn or consult";
+SECC.push(["empezar", PREF.lang === "en" ? EN["Por dónde empezar"] : "Por dónde empezar"]);
 DESC.empezar = PREF.lang === "en" ? EN_DESC.empezar : "Tres puertas de entrada: investigar, aprender o consultar";
 ICON.empezar = '<path d="M5 21V4.5L14 2v20z"/><path d="M14 4.5h5V21h-5M3 21h18M11 11.5v1.5"/>';
 RENDER.empezar = renderEmpezar;
@@ -8173,7 +8181,7 @@ const rpAcceso = f => function(){
   f();
   if ($("#panelB [data-rp]")) return;
   const b = document.createElement("div"); b.className = "chips";
-  b.innerHTML = `<button data-rp="1">${PREF.lang === "en" ? EN["COPIA DE SEGURIDAD"] : "COPIA DE SEGURIDAD"}</button>`;
+  b.innerHTML = `<button data-rp="1">${PREF.lang === "en" ? EN["Copia de seguridad"] : "Copia de seguridad"}</button>`;
   b.firstChild.onclick = e => { e.stopPropagation(); togglePanel("respaldo", true); };
   $("#panelB").append(b);
 };
@@ -8185,3 +8193,74 @@ const rpAcceso = f => function(){
 })();
 // aviso tras recargar
 (() => { const m = sessionStorage.getItem("arcanum.aviso"); if (m){ sessionStorage.removeItem("arcanum.aviso"); setTimeout(() => toast(m), 900); } })();
+
+/* ════════════════ js/volvela.js ════════════════ */
+/* ARCANUM · la volvela: el índice como disco giratorio, a la manera del Astronomicum Caesareum (Apiano, 1540).
+   Cada sector es un grupo de secciones; el que queda frente al índice de bermellón muestra las suyas. */
+"use strict";
+const VLV = {i:0, a:0, svg:null};
+// un pigmento por grupo: [fondo, tinta del rótulo]
+const VLV_PIG = [["#f0b93b", "#141f55"], ["#4fae96", "#0b1a3e"], ["#c93c27", "#fff8ee"], ["#f2f1e6", "#141f55"], ["#7a4a9c", "#fff8ee"], ["#8fb65a", "#0b1a3e"], ["#e58a4e", "#141f55"], ["#7fb4e0", "#0b1a3e"]];
+const vlvIds = g => g[1].filter(id => RENDER[id] || SALAS.includes(id));
+
+function vlvSVG(){
+  const n = GRUPOS.length, paso = 360 / n, C = 200, pt = (r, g) => { const a = g * Math.PI / 180; return [(C + r * Math.cos(a)).toFixed(2), (C + r * Math.sin(a)).toFixed(2)]; };
+  const sector = (r0, r1, a, b) => { const [x0, y0] = pt(r1, a), [x1, y1] = pt(r1, b), [x2, y2] = pt(r0, b), [x3, y3] = pt(r0, a); return `M${x0} ${y0}A${r1} ${r1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`; };
+  // limbo fijo, graduado cada 5 grados
+  let limbo = "";
+  for (let g = 0; g < 360; g += 5){ const [x0, y0] = pt(199, g), [x1, y1] = pt(g % 15 ? 194 : 189, g); limbo += `M${x0} ${y0}L${x1} ${y1}`; }
+  const disco = GRUPOS.map((g, i) => {
+    const m = i * paso, [f, t] = VLV_PIG[i % VLV_PIG.length], ids = vlvIds(g);
+    // un punto por sección, en el borde interior
+    const pts = ids.map((_, j) => { const [x, y] = pt(62, m + (j - (ids.length - 1) / 2) * Math.min(5, 38 / ids.length)); return `<circle cx="${x}" cy="${y}" r="${ids.length > 11 ? 1 : 1.7}"/>`; }).join("");
+    const pal = g[0].split(" "), corte = g[0].length > 13 ? Math.ceil(pal.length / 2) : pal.length, lin = [pal.slice(0, corte).join(" "), pal.slice(corte).join(" ")].filter(Boolean);
+    return `<g class="vlv-s" data-vi="${i}" style="color:${t}"><path d="${sector(54, 186, m - paso / 2, m + paso / 2)}" fill="${f}"/><g fill="currentColor">${pts}</g>
+      <text transform="rotate(${m} ${C} ${C})" fill="currentColor">${lin.map((l, j) => `<tspan x="${C + 178}" y="${C + (j - (lin.length - 1) / 2) * 21}">${esc(l)}</tspan>`).join("")}</text></g>`;
+  }).join("");
+  return `<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="199.5" class="vlv-l"/><path d="${limbo}" class="vlv-g"/>
+    <g class="vlv-d">${disco}<circle cx="200" cy="200" r="186" class="vlv-r"/><circle cx="200" cy="200" r="54" class="vlv-r"/></g>
+    <circle cx="200" cy="200" r="54" class="vlv-c"/><g class="vlv-sol">${Array.from({length:16}, (_, i) => { const a = i * 22.5, [x, y] = pt(i % 2 ? 34 : 45, a), [x1, y1] = pt(22, a - 7), [x2, y2] = pt(22, a + 7); return `<path d="M${x1} ${y1}L${x} ${y}L${x2} ${y2}Z"/>`; }).join("")}<circle cx="200" cy="200" r="19"/></g></svg>
+    <i class="vlv-p" aria-hidden="true"></i>`;
+}
+function vlvGira(a, vivo){ VLV.a = a; const d = VLV.svg?.querySelector(".vlv-d"); if (d){ d.style.transition = vivo ? "none" : ""; d.style.transform = `rotate(${a}deg)`; } }
+function vlvElige(i, foco){
+  const n = GRUPOS.length, paso = 360 / n; i = ((i % n) + n) % n; VLV.i = i;
+  const meta = -i * paso; vlvGira(VLV.a + ((((meta - VLV.a) % 360) + 540) % 360 - 180));   // por el camino más corto
+  sessionStorage.setItem("arcanum.vlv", i);
+  document.querySelectorAll("#vlvT button").forEach((b, j) => { const on = j === i; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && foco) b.focus(); });
+  document.querySelectorAll("#idxB [data-vg]").forEach(g => { g.hidden = +g.dataset.vg !== i; });
+}
+const _initIdxV = initIdx;
+initIdx = function(){
+  _initIdxV();
+  VLV.i = Math.min(+sessionStorage.getItem("arcanum.vlv") || 0, GRUPOS.length - 1);
+  $("#idxB").insertAdjacentHTML("beforebegin", `<div class="vlv" id="vlv">${vlvSVG()}</div><div class="sr-vlv" id="vlvT" role="tablist" aria-label="Grupos de secciones">${GRUPOS.map((g, i) => `<button role="tab" data-vi="${i}" style="--p:${VLV_PIG[i % 8][0]}">${esc(g[0])}</button>`).join("")}</div>`);
+  const v = VLV.svg = $("#vlv"), t = $("#vlvT");
+  t.addEventListener("click", e => { const b = e.target.closest("button"); if (b) vlvElige(+b.dataset.vi); });
+  t.addEventListener("keydown", e => { const d = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[e.key]; if (d){ e.preventDefault(); e.stopPropagation(); vlvElige(VLV.i + d, true); } });
+  // girar con el dedo o el ratón
+  const ang = e => { const r = v.querySelector("svg").getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  let g0 = null, a0 = 0, mov = 0;
+  v.addEventListener("pointerdown", e => { g0 = ang(e); a0 = VLV.a; mov = 0; v.setPointerCapture(e.pointerId); });
+  v.addEventListener("pointermove", e => { if (g0 == null) return; const d = ((ang(e) - g0) % 360 + 540) % 360 - 180; g0 += d; a0 += d; mov += Math.abs(d); vlvGira(a0, true); });
+  const suelta = e => {
+    if (g0 == null) return; g0 = null; const paso = 360 / GRUPOS.length;
+    if (mov < 3){ const s = document.elementFromPoint(e.clientX, e.clientY)?.closest?.("[data-vi]"); if (s) vlvElige(+s.dataset.vi); else vlvElige(VLV.i); }
+    else vlvElige(Math.round(-a0 / paso));
+  };
+  v.addEventListener("pointerup", suelta); v.addEventListener("pointercancel", suelta);
+  v.addEventListener("wheel", e => { e.preventDefault(); if (Math.abs(e.deltaY) < 8 || performance.now() - (VLV.t || 0) < 220) return; VLV.t = performance.now(); vlvElige(VLV.i + Math.sign(e.deltaY)); }, {passive:false});
+};
+const _renderIdxV = renderIdx;
+renderIdx = function(){
+  _renderIdxV();
+  const q = !!IDXQ.trim(); $("#idx").classList.toggle("busca-ix", q);
+  if (q) return;
+  const nombres = GRUPOS.map(g => g[0]);
+  document.querySelectorAll("#idxB > .ix-g").forEach(g => {
+    if (g.classList.contains("ix-top")) return;
+    const i = nombres.indexOf(g.querySelector("h3")?.textContent.trim());
+    if (i < 0) g.hidden = true; else { g.dataset.vg = i; g.style.setProperty("--p", VLV_PIG[i % 8][0]); }
+  });
+  vlvElige(VLV.i);
+};

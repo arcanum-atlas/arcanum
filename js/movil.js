@@ -99,7 +99,7 @@ function iniAtras(){
   const vis = s => { const e = $(s); return !!e && !e.hidden; };
   const CAPAS = {
     idx: {s:"#idx", cierra:() => closeIdx(), nom:() => "Índice"},
-    panel: {s:"#panel", clave:() => S.panel, cierra:() => closePanel(), abre:c => togglePanel(c, true), rueda:"#panelB", nom:() => { const t = SECC.find(x => x && x[0] === S.panel)?.[1] || "la sección"; return t[0] + t.slice(1).toLowerCase(); }},
+    panel: {s:"#panel", clave:() => S.panel, cierra:() => closePanel(), abre:c => togglePanel(c, true), rueda:"#panelB", nom:() => SECC.find(x => x && x[0] === S.panel)?.[1] || "la sección"},
     sala: {s:"#sala", cierra:() => $("#salaX").click()},
     arbolV: {s:"#arbolV", cierra:() => $("#arbolX").click()},
     cmpV: {s:"#cmpV", cierra:() => $("#cmpX").click()},
@@ -210,8 +210,8 @@ function iniAtras(){
 /* ═══════════════ COMPARTIR LA APP ═══════════════ */
 function iniCompartir(){
   const IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg>';
-  $("#idxX").insertAdjacentHTML("beforebegin", `<button class="x ix-comp" id="idxComp" aria-label="Compartir ARCANUM" title="Compartir ARCANUM">${IC}</button>`);
-  $("#idxComp").addEventListener("click", () => compartir(baseURL(), "ARCANUM · Atlas de lo oculto"));
+  $("#idxX").insertAdjacentHTML("beforebegin", `<button class="x ix-comp" id="idxComp" aria-label="Compartir Arcanum" title="Compartir Arcanum">${IC}</button>`);
+  $("#idxComp").addEventListener("click", () => compartir(baseURL(), "Arcanum · Atlas de lo oculto"));
 }
 // el índice y las salas se crean al arrancar: se espera a que existan
 const _initIdxM = initIdx;

@@ -77,7 +77,7 @@ function renderConsulta(){
         return `<button class="ct-c${ab ? " rev" : ""}${p[4] ? " cruz" : ""}" style="--x:${p[2]};--y:${p[3]}" data-flip="${i}" aria-label="${esc(p[0])}${ab ? ": " + esc(ctCarta(e.id).n) : ", toca para destapar"}"><span class="ct-in${e.inv ? " inv" : ""}"><span class="tir-back">${DORSO}</span><span class="tir-front${CARTA_IL.on ? " il" : ""}">${ctFrente(e.id, e.inv)}</span></span><i class="ct-pn">${i + 1}</i></button>`; }).join("")}</div></div>
       ${todas ? "" : `<p class="fnote" style="text-align:center">Toca cada carta para destaparla, en el orden que quieras.</p><div class="hm-f" style="justify-content:center"><button class="btn" data-todas="1">Destaparlas todas</button></div>`}
       <ol class="ct-lect">${L.cs.map((x, i) => CT.abiertas.has(i) ? `<li><span class="ct-n">${i + 1}</span><div><span class="lb">${esc(x.pos[0].toUpperCase())}</span><b>${esc(x.c.n)}${x.inv ? " · invertida" : ""}</b><p class="ct-pos">${esc(x.pos[1])}</p><p>${esc(x.inv ? x.s.i : (x.s[L.campo] || x.s.d))}</p><button class="cl" data-go="${IDX.a[x.id] ? "a" : "n"}:${x.id}">Ficha de la carta →</button></div></li>` : "").join("")}</ol>
-      ${todas ? `<div class="ct-sint"><h3>La lectura en conjunto</h3>${L.sint.length ? L.sint.map(s => `<p>${esc(s)}</p>`).join("") : ""}<p class="ct-cons"><span class="lb">EL CONSEJO DE LA TIRADA</span>${esc(L.consejo.s.c)} <i>(${esc(L.consejo.c.n)})</i></p></div>
+      ${todas ? `<div class="ct-sint"><h3>La lectura en conjunto</h3>${L.sint.length ? L.sint.map(s => `<p>${esc(s)}</p>`).join("") : ""}<p class="ct-cons"><span class="lb">El consejo de la tirada</span>${esc(L.consejo.s.c)} <i>(${esc(L.consejo.c.n)})</i></p></div>
         <div class="hm-f"><button class="btn pri" data-oir="1">${narrando() ? "Detener" : "Escuchar la lectura"}</button><button class="btn" data-guarda="1"${CT.guardada ? " disabled" : ""}>${CT.guardada ? "✓ En el diario" : "Guardar en el diario"}</button><button class="btn" data-ia="1">Profundizar con la IA</button><button class="btn" data-nueva="1">Nueva consulta</button></div>
         <p class="fnote">Las cartas ofrecen imágenes para pensar, no respuestas sobre el futuro. Tú decides qué te sugieren.</p>` : ""}`;
   }
@@ -105,8 +105,8 @@ function renderConsulta(){
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-SECC.push(["consulta", PREF.lang === "en" ? "TAROT READING" : "CONSULTA DE TAROT"]);
-Object.assign(EN, {"CONSULTA DE TAROT":"TAROT READING", "Barajar las cartas":"Shuffle the cards", "Cortar la baraja →":"Cut the deck →", "La lectura en conjunto":"The reading as a whole", "Nueva consulta":"New reading"});
+SECC.push(["consulta", PREF.lang === "en" ? "Tarot reading" : "Consulta de tarot"]);
+Object.assign(EN, {"Consulta de tarot":"Tarot reading", "Barajar las cartas":"Shuffle the cards", "Cortar la baraja →":"Cut the deck →", "La lectura en conjunto":"The reading as a whole", "Nueva consulta":"New reading"});
 DESC.consulta = "Una tirada guiada: pregunta, barajado, corte, elección de cartas y lectura completa";
 EN_DESC.consulta = "A guided reading: question, shuffle, cut, choose your cards and a full interpretation";
 ICON.consulta = '<rect x="4" y="5" width="9" height="15" rx="1" transform="rotate(-8 8.5 12.5)"/><rect x="11" y="4" width="9" height="15" rx="1" transform="rotate(8 15.5 11.5)"/><circle cx="15.5" cy="11.5" r="2"/>';

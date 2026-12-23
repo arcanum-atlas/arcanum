@@ -47,7 +47,7 @@ function renderMemoria(){
     const st = Object.fromEntries(Object.keys(MAZOS).map(d => [d, memEstado(d)]));
     const totPend = Object.values(st).reduce((a, s) => a + s.pend, 0);
     B.innerHTML = `<p class="hint">Tarjetas de estudio con repetición espaciada: lo que aciertas vuelve dentro de 1, 3, 7, 16 y 35 días; lo que fallas, enseguida. Es la técnica más eficaz para memorizar a largo plazo, y la usaban ya los «palacios de la memoria» renacentistas en otra forma. Unos minutos al día bastan.</p>
-      <div class="nat-hero"><span class="lb">HOY</span><h3>${totPend ? `${totPend} tarjetas por repasar` : "Todo al día"}</h3><p>${totPend ? "Empieza por el mazo con más tarjetas pendientes." : "Puedes aprender tarjetas nuevas en cualquier mazo."}</p></div>
+      <div class="nat-hero"><span class="lb">Hoy</span><h3>${totPend ? `${totPend} tarjetas por repasar` : "Todo al día"}</h3><p>${totPend ? "Empieza por el mazo con más tarjetas pendientes." : "Puedes aprender tarjetas nuevas en cualquier mazo."}</p></div>
       ${Object.entries(MAZOS).map(([d, [n, desc]]) => { const s = st[d]; return `<button class="item mz-i" data-mz="${d}"><span class="mz-ring" style="--p:${s.dom / s.total * 100}"><b>${Math.round(s.dom / s.total * 100)}%</b></span><span class="tx"><b>${esc(n)}</b><span>${esc(desc)}</span><span class="mz-st">${s.pend ? `<em>${s.pend} por repasar</em> · ` : ""}${s.nuevas} nuevas · ${s.dom}/${s.total} dominadas</span></span></button>`; }).join("")}
       <p class="fnote pad2">«Dominada» quiere decir que ha subido a la caja 4 de 5: la has acertado varias veces seguidas, con días de separación.</p>`;
     B.onclick = e => { const b = e.target.closest("[data-mz]"); if (!b) return; memSesion(b.dataset.mz); renderMemoria(); };
@@ -56,8 +56,8 @@ function renderMemoria(){
   const [n] = MAZOS[MS.d];
   if (MS.i >= MS.cola.length){
     const s = memEstado(MS.d);
-    B.innerHTML = `<div class="qz-end"><span class="lb">${esc(n.toUpperCase())}</span><b>${MS.ok}</b><p>${MS.cola.length ? `aciertos en esta sesión${MS.fallo ? `, ${MS.fallo} repeticiones` : ""}.` : "No había tarjetas pendientes."}</p><p class="fnote">${s.dom} de ${s.total} dominadas · ${s.nuevas} nuevas por aprender</p>
-      <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-otra="1">${s.nuevas || s.pend ? "SEGUIR CON ESTE MAZO" : "REPASAR OTRA VEZ"}</button><button class="btn" data-salir="1">TODOS LOS MAZOS</button></div></div>`;
+    B.innerHTML = `<div class="qz-end"><span class="lb">${esc(n)}</span><b>${MS.ok}</b><p>${MS.cola.length ? `aciertos en esta sesión${MS.fallo ? `, ${MS.fallo} repeticiones` : ""}.` : "No había tarjetas pendientes."}</p><p class="fnote">${s.dom} de ${s.total} dominadas · ${s.nuevas} nuevas por aprender</p>
+      <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-otra="1">${s.nuevas || s.pend ? "Seguir con este mazo" : "Repasar otra vez"}</button><button class="btn" data-salir="1">Todos los mazos</button></div></div>`;
     B.onclick = e => { const b = e.target.closest("[data-otra],[data-salir]"); if (!b) return; if (b.dataset.otra){ memSesion(MS.d); if (!MS.cola.length) MS.cola = shuf(MAZOS[MS.d][2]()).slice(0, 10); } else MS.d = null; renderMemoria(); };
     return;
   }
@@ -66,7 +66,7 @@ function renderMemoria(){
     <div class="qz-bar"><i style="width:${MS.i / MS.cola.length * 100}%"></i></div>
     <div class="mf${MS.vuelta ? " vuelta" : ""}" id="mf" tabindex="0" role="button" aria-label="Dar la vuelta a la tarjeta"><div class="mf-in"><div class="mf-a">${c.f}</div><div class="mf-b">${c.b}${c.go ? `<button class="cl" data-go="${c.go}">ver la ficha →</button>` : ""}</div></div></div>
     ${MS.vuelta ? `<p class="mf-h">¿La sabías?</p><div class="mf-r"><button class="btn" data-nota="0"><kbd>1</kbd> Otra vez</button><button class="btn" data-nota="1"><kbd>2</kbd> Bien</button><button class="btn pri" data-nota="2"><kbd>3</kbd> Fácil</button></div>`
-      : `<div class="mf-r"><button class="btn pri" data-girar="1">MOSTRAR LA RESPUESTA <kbd>espacio</kbd></button></div>`}`;
+      : `<div class="mf-r"><button class="btn pri" data-girar="1">Mostrar la respuesta <kbd>espacio</kbd></button></div>`}`;
   B.onclick = e => {
     const b = e.target.closest("[data-salir],[data-nota],[data-girar],[data-go],#mf"); if (!b) return;
     if (b.dataset.go){ const [k, id] = b.dataset.go.split(":"); open(k, id); return; }
@@ -114,7 +114,7 @@ const CRON = {
       a2:{t:"Westcott cuenta que entre las hojas había una dirección: la de una adepta alemana, Anna Sprengel, de Núremberg. Le escribe, y ella responde autorizándole a fundar un templo. Más tarde, la adepta «muere» oportunamente. Nadie la verá nunca.", ch:[["Descifrar el manuscrito", "b"]],
         dato:"Casi todos los historiadores creen que las cartas de Sprengel las escribió el propio Westcott, para dar a la nueva orden un linaje que no tenía."},
       b:{t:"El texto descifrado describe rituales de iniciación en grados que siguen el Árbol de la Vida, del Neófito al Adepto. Westcott llama a dos colegas: Samuel Liddell Mathers, un erudito excéntrico obsesionado con la magia, y William Robert Woodman. Mathers convierte los esbozos en ceremonias completas.", ch:[["Asistir a la fundación", "c"]], go:["p:mathers", "f:malkuth"],
-        dato:"Los grados de la Golden Dawn corresponden a las sefirot: Celador (1=10) a Malkuth, Teórico (2=9) a Yesod, y así hacia arriba. Son los mismos grados que usa la sección «Tu progreso» de ARCANUM."},
+        dato:"Los grados de la Golden Dawn corresponden a las sefirot: Celador (1=10) a Malkuth, Teórico (2=9) a Yesod, y así hacia arriba. Son los mismos grados que usa la sección «Tu progreso» de Arcanum."},
       c:{t:"1 de marzo de 1888. Se funda el templo Isis-Urania de la Orden Hermética de la Aurora Dorada. A diferencia de la masonería, admite mujeres en igualdad. Entre las primeras iniciadas está Mina Bergson, pintora y hermana del filósofo Henri Bergson, que se casará con Mathers y tomará el nombre de Moina.", ch:[["Seguir a un poeta irlandés", "d"], ["Estudiar el sistema de la orden", "c2"]], go:["p:moina"],
         dato:"La Golden Dawn llegó a tener más de trescientos miembros en sus distintos templos en Londres, Edimburgo, Bradford, Weston-super-Mare y París."},
       c2:{t:"El sistema reúne todo lo que el ocultismo había acumulado: cábala, astrología, geomancia, tarot, alquimia, magia enoquiana de Dee y Kelley, invocaciones egipcias. Cada carta del tarot se asigna a un sendero del Árbol de la Vida, cada uno con su letra hebrea. Es una síntesis nueva presentada como antigua.", ch:[["Seguir a un poeta irlandés", "d"]], go:["sec:arbol", "sec:corresp"],
@@ -140,17 +140,17 @@ function renderCronicas(){
   if (CR.e === "fin"){
     if (!CR.q) CR.q = {i:0, ok:0, ops:C.pregs.map(p => shuf([p[1], ...p[2]])), ans:null};
     const Q = CR.q, P = C.pregs[Q.i];
-    B.innerHTML = `<div class="cr"><span class="lb">${esc(C.n.toUpperCase())}</span><h2>Fin de la crónica</h2><p class="cr-t">${esc(C.fin)} Has visitado ${CR.vis.length} de ${Object.keys(C.esc).length} escenas.</p>
-      ${P ? `<div class="grp"><span>¿QUÉ RECUERDAS? · ${Q.i + 1} / ${C.pregs.length}</span></div><h3 class="cr-q">${esc(P[0])}</h3><div class="qz-o">${Q.ops[Q.i].map((o, i) => `<button class="qz-b${Q.ans != null ? (o === P[1] ? " ok" : i === Q.ans ? " ko" : " off") : ""}" data-cq="${i}" ${Q.ans != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${Q.ans != null ? `<div class="ds-acts tir-acts"><button class="btn pri" data-cn="1">${Q.i < C.pregs.length - 1 ? "SIGUIENTE →" : "VER RESULTADO"}</button></div>` : ""}`
+    B.innerHTML = `<div class="cr"><span class="lb">${esc(C.n)}</span><h2>Fin de la crónica</h2><p class="cr-t">${esc(C.fin)} Has visitado ${CR.vis.length} de ${Object.keys(C.esc).length} escenas.</p>
+      ${P ? `<div class="grp"><span>¿Qué recuerdas? · ${Q.i + 1} / ${C.pregs.length}</span></div><h3 class="cr-q">${esc(P[0])}</h3><div class="qz-o">${Q.ops[Q.i].map((o, i) => `<button class="qz-b${Q.ans != null ? (o === P[1] ? " ok" : i === Q.ans ? " ko" : " off") : ""}" data-cq="${i}" ${Q.ans != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${Q.ans != null ? `<div class="ds-acts tir-acts"><button class="btn pri" data-cn="1">${Q.i < C.pregs.length - 1 ? "Siguiente →" : "Ver resultado"}</button></div>` : ""}`
         : `<div class="qz-end"><b>${Q.ok} / ${C.pregs.length}</b><p>${Q.ok === C.pregs.length ? "Memoria de cronista." : "Vuelve a recorrer la historia por otro camino."}</p></div>
-        <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-rei="1">RECORRER OTRO CAMINO</button><button class="btn" data-sal="1">OTRAS CRÓNICAS</button></div>`}</div>`;
+        <div class="ds-acts tir-acts" style="justify-content:center"><button class="btn pri" data-rei="1">Recorrer otro camino</button><button class="btn" data-sal="1">Otras crónicas</button></div>`}</div>`;
   } else {
     const E = C.esc[CR.e], n = CR.vis.length;
     B.innerHTML = `<div class="cr"><button class="cl" data-sal="1">← Crónicas</button>
-      <span class="lb">${esc(C.n.toUpperCase())} · ESCENA ${n}</span>
+      <span class="lb">${esc(C.n)} · escena ${n}</span>
       <p class="cr-t">${E.t}</p>
       <details class="cr-d"><summary>Lo que dice la historia</summary><p>${esc(E.dato)}</p></details>
-      ${E.go?.length ? `<div class="cr-go">${E.go.map(g => { const [k, id] = g.split(":"); const nm = k === "sec" ? SECC.find(s => s && s[0] === id)?.[1] : (IDX[k]?.[id]?.n || IDX[k]?.[id]?.k); return nm ? `<button class="cl" data-go="${g}">${esc(k === "sec" ? nm.charAt(0) + nm.slice(1).toLowerCase() : nm)}</button>` : ""; }).join("")}</div>` : ""}
+      ${E.go?.length ? `<div class="cr-go">${E.go.map(g => { const [k, id] = g.split(":"); const nm = k === "sec" ? SECC.find(s => s && s[0] === id)?.[1] : (IDX[k]?.[id]?.n || IDX[k]?.[id]?.k); return nm ? `<button class="cl" data-go="${g}">${esc(k === "sec" ? nm : nm)}</button>` : ""; }).join("")}</div>` : ""}
       <div class="cr-ch">${E.ch.map(([t, to]) => `<button data-to="${to}"><span>→</span>${esc(t)}</button>`).join("")}</div></div>`;
     if (E.fly && IDX.l[E.fly]){ if (S.view !== "mapa") setView("mapa"); flyTo(IDX.l[E.fly].lon, IDX.l[E.fly].lat, 5); }
   }
@@ -181,7 +181,7 @@ const PUERTAS = [
   ["Multiplicación", "multiplicacion", "La piedra se multiplica en virtud y cantidad, repitiendo el proceso.", "Compartir lo logrado.", "#c8283a", 4],
   ["Proyección", "proyeccion", "Una pizca de la piedra, proyectada sobre un metal fundido, lo transmuta en oro.", "Transformar el mundo.", "#e6b84a", 5]
 ];
-const FASES_A = [["", "Materia prima"], ["", "Preparación"], ["NIGREDO", "La obra al negro"], ["ALBEDO", "La obra al blanco"], ["CITRINITAS", "La obra al amarillo"], ["RUBEDO", "La obra al rojo"], ["RUBEDO", "La piedra filosofal"]];
+const FASES_A = [["", "Materia prima"], ["", "Preparación"], ["Nigredo", "La obra al negro"], ["Albedo", "La obra al blanco"], ["Citrinitas", "La obra al amarillo"], ["Rubedo", "La obra al rojo"], ["Rubedo", "La piedra filosofal"]];
 const LAB = {i:0, modo:"guiado", err:0, op:null};
 function labSVG(){
   const p = LAB.i ? PUERTAS[LAB.i - 1] : null, col = p ? p[4] : "#4a3d2c", fase = p ? p[5] : 0;
@@ -204,15 +204,15 @@ function renderLaboratorio(){
     <div class="chips"><button class="${LAB.modo === "guiado" ? "on" : ""}" data-lm="guiado">Modo guiado</button><button class="${LAB.modo === "reto" ? "on" : ""}" data-lm="reto">Modo reto: elige la puerta correcta</button></div>
     <div class="lab">
       <div class="lab-v">${labSVG()}<span class="lb">${FASES_A[fase][0] || "&nbsp;"}</span><b>${FASES_A[fase][1]}</b></div>
-      <div class="lab-p">${p ? `<span class="lb">PUERTA ${LAB.i} · ${esc(p[0].toUpperCase())}</span><p>${esc(p[2])}</p><p class="fnote">Lectura espiritual: ${esc(p[3])}</p>` : `<span class="lb">EL VASO SELLADO</span><p>En el «huevo filosófico» espera la materia prima, oscura y sin forma. El fuego del atanor está apagado.</p>`}
+      <div class="lab-p">${p ? `<span class="lb">Puerta ${LAB.i} · ${esc(p[0].toUpperCase())}</span><p>${esc(p[2])}</p><p class="fnote">Lectura espiritual: ${esc(p[3])}</p>` : `<span class="lb">El vaso sellado</span><p>En el «huevo filosófico» espera la materia prima, oscura y sin forma. El fuego del atanor está apagado.</p>`}
         ${LAB.err ? `<p class="lab-err">Esa no es la puerta que sigue. ${LAB.err} ${LAB.err === 1 ? "error" : "errores"}.</p>` : ""}</div>
     </div>
-    <div class="lab-ops">${hecho ? `<div class="nat-hero"><span class="lb">LA OBRA COMPLETA</span><h3>☉ La piedra filosofal</h3><p>Has recorrido las doce puertas${LAB.modo === "reto" ? ` con ${LAB.err} ${LAB.err === 1 ? "error" : "errores"}` : ""}. Ripley avisaba de que la mayoría fracasaba por impaciencia: el fuego debía ser lento.</p></div><button class="btn pri" data-lr="1">EMPEZAR DE NUEVO</button>`
-      : `<span class="lb">${LAB.modo === "guiado" ? "SIGUIENTE PUERTA" : "¿QUÉ OPERACIÓN SIGUE?"}</span>${ops.map(o => `<button class="btn${LAB.modo === "guiado" ? " pri" : ""}" data-op="${o[1]}">${esc(o[0])}</button>`).join("")}`}</div>
+    <div class="lab-ops">${hecho ? `<div class="nat-hero"><span class="lb">La obra completa</span><h3>☉ La piedra filosofal</h3><p>Has recorrido las doce puertas${LAB.modo === "reto" ? ` con ${LAB.err} ${LAB.err === 1 ? "error" : "errores"}` : ""}. Ripley avisaba de que la mayoría fracasaba por impaciencia: el fuego debía ser lento.</p></div><button class="btn pri" data-lr="1">Empezar de nuevo</button>`
+      : `<span class="lb">${LAB.modo === "guiado" ? "Siguiente puerta" : "¿Qué operación sigue?"}</span>${ops.map(o => `<button class="btn${LAB.modo === "guiado" ? " pri" : ""}" data-op="${o[1]}">${esc(o[0])}</button>`).join("")}`}</div>
     <div class="lab-tl">${PUERTAS.map((x, k) => `<span class="${k < LAB.i ? "on" : ""}" style="--c:${x[4]}" title="${k + 1}. ${esc(x[0])}"></span>`).join("")}</div>
-    <div class="grp"><span>LOS COLORES DE LA OBRA</span></div>
+    <div class="grp"><span>Los colores de la obra</span></div>
     <p class="hint">La secuencia de colores (negro, blanco, amarillo, rojo) viene de la alquimia griega de Zósimo de Panópolis; más tarde se redujo a tres, sin el amarillo. Las operaciones describen procesos reales de laboratorio, como la calcinación, la destilación o la sublimación, pero su orden y su número cambian de un autor a otro: Ripley da doce; otros, siete o catorce. Jung leyó todo el proceso como una imagen de la individuación psicológica.</p>
-    <div class="ds-acts tir-acts"><button class="btn" data-go="p:zosimo">ZÓSIMO</button><button class="btn" data-go="p:maier">MICHAEL MAIER</button><button class="btn" data-go="x:esmeralda">TABLA DE ESMERALDA</button><button class="btn" data-sec="musica">MÚSICA DE LAS ESFERAS</button></div>`;
+    <div class="ds-acts tir-acts"><button class="btn" data-go="p:zosimo">Zósimo</button><button class="btn" data-go="p:maier">Michael Maier</button><button class="btn" data-go="x:esmeralda">Tabla de esmeralda</button><button class="btn" data-sec="musica">Música de las esferas</button></div>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-lm],[data-op],[data-lr],[data-go],[data-sec]"); if (!b) return;
     if (b.dataset.lm){ LAB.modo = b.dataset.lm; LAB.i = 0; LAB.err = 0; }
@@ -246,19 +246,19 @@ let MUS = {iv:2};
 function renderMusica(){
   const [n, a, b] = INTERV[MUS.iv];
   $("#panelB").innerHTML = `<p class="hint">Desde Pitágoras, la armonía musical se pensó como un reflejo del orden del cosmos. Escucha las proporciones simples del monocordio y la «música» que Kepler calculó para cada planeta en 1619. Sube el volumen.</p>
-    <div class="grp"><span>1 · EL MONOCORDIO DE PITÁGORAS</span></div>
+    <div class="grp"><span>1 · El monocordio de Pitágoras</span></div>
     <p class="hint">Según la tradición, Pitágoras descubrió que las consonancias nacen de dividir una cuerda en proporciones de números pequeños: 2:1 da la octava, 3:2 la quinta y 4:3 la cuarta. Toca un intervalo para oír la cuerda entera y la parte pisada a la vez.</p>
     <div class="chips">${INTERV.map((x, k) => `<button class="${MUS.iv === k ? "on" : ""}" data-iv="${k}">${x[0]} · ${x[1]}:${x[2]}</button>`).join("")}</div>
     <div class="pad2">${cuerdaSVG(a, b)}</div>
-    <div class="ds-acts tir-acts"><button class="btn pri" data-play="iv">♪ ESCUCHAR ${esc(n.toUpperCase())}</button><button class="btn" data-play="escala">♪ ESCALA PITAGÓRICA</button></div>
-    <div class="grp"><span>2 · LA ARMONÍA DE LOS MUNDOS DE KEPLER</span></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" data-play="iv">♪ Escuchar ${esc(n)}</button><button class="btn" data-play="escala">♪ Escala pitagórica</button></div>
+    <div class="grp"><span>2 · La armonía de los mundos de Kepler</span></div>
     <p class="hint">Kepler midió la velocidad angular de cada planeta visto desde el Sol en su punto más lejano (afelio) y más cercano (perihelio). Las razones entre ambas le parecieron intervalos musicales: cada planeta canta una pequeña melodía que sube y baja a lo largo de su órbita. Buscando esta armonía encontró su tercera ley.</p>
     <div class="kep">${KEP.map((k, i) => { const e = KEPL[k[0]]?.[1] ?? .0167, real = ((1 - e) / (1 + e)) ** 2; return `<button data-kep="${i}"><b>${PG[k[0]] || "♁"} ${esc(k[1])}</b><span>${esc(k[3])}</span><i>razón actual de velocidades ${real.toFixed(3).replace(".", ",")} · Kepler ${k[2].toFixed(3).replace(".", ",")}</i></button>`; }).join("")}</div>
-    <div class="ds-acts tir-acts"><button class="btn pri" data-play="coro">♪ EL CORO DE LOS PLANETAS</button><button class="btn" data-play="hoy">♪ EL CIELO DE HOY</button></div>
-    <p class="fnote pad2">«El cielo de hoy» es un juego de ARCANUM: asigna a cada planeta la nota de la escala pitagórica que corresponde a su signo actual. La razón actual se calcula con la excentricidad de cada órbita (JPL); las de Kepler son las suyas.</p>
-    <div class="grp"><span>DE PITÁGORAS A HOY</span></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" data-play="coro">♪ El coro de los planetas</button><button class="btn" data-play="hoy">♪ El cielo de hoy</button></div>
+    <p class="fnote pad2">«El cielo de hoy» es un juego de Arcanum: asigna a cada planeta la nota de la escala pitagórica que corresponde a su signo actual. La razón actual se calcula con la excentricidad de cada órbita (JPL); las de Kepler son las suyas.</p>
+    <div class="grp"><span>De Pitágoras a hoy</span></div>
     <p class="hint">Platón describió en el mito de Er unas sirenas que cantan sobre las esferas celestes. Boecio llamó <i>musica mundana</i> a la armonía del cosmos, y Robert Fludd dibujó en 1617 un monocordio divino que une la tierra con el cielo. Michael Maier compuso para su <i>Atalanta fugiens</i> (1617) cincuenta fugas, una por emblema alquímico. Hoy sabemos que los planetas no suenan, pero la búsqueda de armonías matemáticas en la naturaleza fue un motor de la ciencia.</p>
-    <div class="ds-acts tir-acts"><button class="btn" data-go="p:pitagoras">PITÁGORAS</button><button class="btn" data-go="p:fludd">ROBERT FLUDD</button><button class="btn" data-go="p:maier">MICHAEL MAIER</button></div>`;
+    <div class="ds-acts tir-acts"><button class="btn" data-go="p:pitagoras">Pitágoras</button><button class="btn" data-go="p:fludd">Robert Fludd</button><button class="btn" data-go="p:maier">Michael Maier</button></div>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-iv],[data-play],[data-kep],[data-go]"); if (!b) return;
     if (b.dataset.iv){ MUS.iv = +b.dataset.iv; renderMusica(); return; }
@@ -305,10 +305,10 @@ function renderItinerarios(){
       ITIN.map(([id, n, d, ps]) => { const h = ps.filter((_, k) => ITS[id + ":" + k]).length; return `<button class="item it-i" data-it="${id}"><span class="mz-ring" style="--p:${h / ps.length * 100}"><b>${h}/${ps.length}</b></span><span class="tx"><b>${esc(n)}</b><span>${esc(d)}</span></span></button>`; }).join("");
   } else {
     const [id, n, d, ps] = ITIN.find(x => x[0] === ITA), h = ps.filter((_, k) => ITS[id + ":" + k]).length;
-    B.innerHTML = `<div class="it"><button class="cl" data-it="">← Itinerarios</button><span class="lb">ITINERARIO · ${h} DE ${ps.length}</span><h2>${esc(n)}</h2><p class="lec-au">${esc(d)}</p>
+    B.innerHTML = `<div class="it"><button class="cl" data-it="">← Itinerarios</button><span class="lb">Itinerario · ${h} DE ${ps.length}</span><h2>${esc(n)}</h2><p class="lec-au">${esc(d)}</p>
       <div class="pg-bar"><i style="width:${h / ps.length * 100}%"></i></div>
       <ol class="it-l">${ps.map(([t, go], k) => { const ok = ITS[id + ":" + k]; return `<li class="${ok ? "ok" : ""}"><button class="it-ck" data-ck="${k}" aria-label="${ok ? "Desmarcar" : "Marcar como hecho"}">${ok ? "✓" : k + 1}</button><button class="it-go" data-paso="${esc(go)}" data-k="${k}">${esc(t)}<i>${{sec:"sección", p:"figura", t:"teoría", x:"texto", cla:"clase", lec:"lectura", mem:"memoria", cro:"crónica"}[go.split(":")[0]] || "ficha"} →</i></button></li>`; }).join("")}</ol>
-      ${h === ps.length ? `<div class="nat-hero"><span class="lb">COMPLETADO</span><h3>✦ ${esc(n)}</h3><p>Pon a prueba lo aprendido con una ronda de preguntas o pide a la IA que te examine.</p></div><div class="ds-acts tir-acts"><button class="btn pri" data-paso="sec:prueba">PON A PRUEBA TU SABER</button></div>` : ""}</div>`;
+      ${h === ps.length ? `<div class="nat-hero"><span class="lb">Completado</span><h3>✦ ${esc(n)}</h3><p>Pon a prueba lo aprendido con una ronda de preguntas o pide a la IA que te examine.</p></div><div class="ds-acts tir-acts"><button class="btn pri" data-paso="sec:prueba">Pon a prueba tu saber</button></div>` : ""}</div>`;
   }
   B.onclick = e => {
     const b = e.target.closest("[data-it],[data-ck],[data-paso]"); if (!b) return;
@@ -320,9 +320,9 @@ function renderItinerarios(){
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-const NUEVAS3 = [["memoria", "TARJETAS DE MEMORIA"], ["cronicas", "CRÓNICAS INTERACTIVAS"], ["laboratorio", "LABORATORIO ALQUÍMICO"], ["musica", "MÚSICA DE LAS ESFERAS"], ["itinerarios", "ITINERARIOS DE APRENDIZAJE"]];
-Object.assign(EN, {"TARJETAS DE MEMORIA":"MEMORY CARDS", "CRÓNICAS INTERACTIVAS":"INTERACTIVE CHRONICLES", "LABORATORIO ALQUÍMICO":"ALCHEMICAL LAB", "MÚSICA DE LAS ESFERAS":"MUSIC OF THE SPHERES", "ITINERARIOS DE APRENDIZAJE":"LEARNING PATHS",
-  "MOSTRAR LA RESPUESTA":"SHOW THE ANSWER", "Otra vez":"Again", "Bien":"Good", "Fácil":"Easy", "Lo que dice la historia":"What history says", "Modo guiado":"Guided mode", "EMPEZAR DE NUEVO":"START AGAIN"});
+const NUEVAS3 = [["memoria", "Tarjetas de memoria"], ["cronicas", "Crónicas interactivas"], ["laboratorio", "Laboratorio alquímico"], ["musica", "Música de las esferas"], ["itinerarios", "Itinerarios de aprendizaje"]];
+Object.assign(EN, {"Tarjetas de memoria":"Memory cards", "Crónicas interactivas":"Interactive chronicles", "Laboratorio alquímico":"Alchemical lab", "Música de las esferas":"Music of the spheres", "Itinerarios de aprendizaje":"Learning paths",
+  "Mostrar la respuesta":"Show the answer", "Otra vez":"Again", "Bien":"Good", "Fácil":"Easy", "Lo que dice la historia":"What history says", "Modo guiado":"Guided mode", "Empezar de nuevo":"Start again"});
 SECC.push(...NUEVAS3.map(([id, t]) => [id, PREF.lang === "en" && EN[t] ? EN[t] : t]));
 Object.assign(DESC, {memoria:"Tarjetas con repetición espaciada: arcanos, símbolos, signos, runas…", cronicas:"Historias en las que eliges: Praga en 1584 y Londres en 1888",
   laboratorio:"Las doce puertas de la Gran Obra, del negro al rojo", musica:"Escucha a Pitágoras y la armonía planetaria de Kepler", itinerarios:"Recorridos de estudio paso a paso por cada tema"});

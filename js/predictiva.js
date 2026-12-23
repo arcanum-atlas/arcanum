@@ -126,7 +126,7 @@ function pvLab(){
     <p class="prd-n">${PV_R[PV.r][1]}</p>
     <div class="prd-b">${J.a.map((a, i) => `<button class="btn pri" data-pvm="${i}">${a}</button>`).join("")}${PV.h.length ? `<button class="btn" data-pvz="1">Reiniciar</button>` : ""}</div>
     <div class="prd-m" aria-live="polite">${u ? `<p><b>Ronda ${PV.h.length}.</b> Tú: ${J.a[u[0]]}. El otro: ${J.a[u[1]]}. Resultado: ${u[2]} y ${u[3]}.</p><p><b>Total:</b> tú ${tot(2)}, el otro ${tot(3)}.</p><div class="prd-h" aria-hidden="true">${PV.h.slice(-24).map(r => `<i class="j${r[0]}${r[1]}"></i>`).join("")}</div>` : `<p>Aún no has jugado ninguna ronda.</p>`}</div>
-    <p class="fnote">Los puntos son ejemplos para aprender, no medidas de casos reales. El juego del juramento es una lectura de ARCANUM sobre las sociedades secretas, no una tesis histórica.</p>`;
+    <p class="fnote">Los puntos son ejemplos para aprender, no medidas de casos reales. El juego del juramento es una lectura de Arcanum sobre las sociedades secretas, no una tesis histórica.</p>`;
 }
 const pvClase = ([n, t, id, r, go, gn]) => `<li><span class="prd-i">${n}</span><div><a href="${PV_YT + id}" target="_blank" rel="noopener">${esc(t)} ↗</a><p>${esc(r)}</p>${go ? `<button class="cl" data-go="${go}">${esc(gn)}</button>` : ""}</div></li>`;
 const pvSerie = S => S.map(([t, l]) => `<h3>${esc(t)}</h3><ol class="prd-l">${l.map(pvClase).join("")}</ol>`).join("");
@@ -135,7 +135,7 @@ function renderPredictiva(){
     quien:() => `<p class="hm-lead"><b>Jiang Xueqin</b> es un educador chino-canadiense nacido en 1976. En su canal, Predictive History, se pregunta si la historia tiene patrones que permitan anticipar el futuro. La idea viene de la «psicohistoria» que Isaac Asimov inventó para sus novelas de la Fundación.</p>
       <p>Estudió literatura inglesa en Yale y trabajó como periodista y en la reforma escolar china. Desde 2022 enseña historia y filosofía en un colegio secundario de Pekín. Se presenta como «profesor Jiang», pero no es profesor universitario.</p>
       <h3>Por qué está en este atlas</h3>
-      <p>Porque habla de lo mismo que ARCANUM: cábala, gnosis, masonería, profecía y sociedades secretas. Es un caso actual de cómo esas tradiciones se convierten en un relato que explica el mundo. Aquí se cuenta lo que él sostiene y, aparte, lo que dice la investigación.</p>
+      <p>Porque habla de lo mismo que Arcanum: cábala, gnosis, masonería, profecía y sociedades secretas. Es un caso actual de cómo esas tradiciones se convierten en un relato que explica el mundo. Aquí se cuenta lo que él sostiene y, aparte, lo que dice la investigación.</p>
       <h3>Su método</h3>
       <dl class="hm-doc"><dt>Estructura</dt><dd>Busca ciclos que se repiten: auge, concentración del poder y colapso.</dd><dt>Teoría de juegos</dt><dd>Pregunta quién juega, con qué reglas y qué gana cada uno.</dd><dt>Escatología</dt><dd>Trata las profecías como guiones que la gente puede intentar cumplir.</dd></dl>
       <h3>Lo que se le critica</h3>
@@ -162,7 +162,7 @@ function renderPredictiva(){
       <div><h2>Historia predictiva</h2><p>El canal de Jiang Xueqin, su teoría de juegos y lo que dice la investigación</p></div></header>
     <nav class="hm-tabs" role="tablist" aria-label="Capítulos">${PV_CAP.map(([k, n]) => `<button role="tab" aria-selected="${PV.c === k}" data-cap="${k}">${n}</button>`).join("")}</nav>
     <div class="hm-b" role="tabpanel">${t}</div>
-    <p class="fnote">Los resúmenes de las clases parten de <a href="https://jianglens.com/episodes/" target="_blank" rel="noopener">Jiang Lens ↗</a>, un proyecto independiente, y no sustituyen a los videos. ARCANUM no tiene relación con el canal.</p></div>`;
+    <p class="fnote">Los resúmenes de las clases parten de <a href="https://jianglens.com/episodes/" target="_blank" rel="noopener">Jiang Lens ↗</a>, un proyecto independiente, y no sustituyen a los videos. Arcanum no tiene relación con el canal.</p></div>`;
   B.scrollTop = arr;
   const nv = B.querySelector(".hm-tabs"), ac = nv.querySelector('[aria-selected="true"]'); nv.scrollLeft = ac.offsetLeft - (nv.clientWidth - ac.offsetWidth) / 2;
   B.onclick = e => {
@@ -184,8 +184,8 @@ function renderPredictiva(){
   if (PV.c !== "lab" && typeof glLink === "function") glLink(B.querySelector(".hm-b"));
   progReg("predictiva:" + PV.c);
 }
-EN["HISTORIA PREDICTIVA"] = "PREDICTIVE HISTORY"; EN_DESC.predictiva = "Jiang Xueqin's channel, a playable game theory lab, and what research says";
-SECC.push(["predictiva", PREF.lang === "en" ? EN["HISTORIA PREDICTIVA"] : "HISTORIA PREDICTIVA"]);
+EN["Historia predictiva"] = "Predictive history"; EN_DESC.predictiva = "Jiang Xueqin's channel, a playable game theory lab, and what research says";
+SECC.push(["predictiva", PREF.lang === "en" ? EN["Historia predictiva"] : "Historia predictiva"]);
 DESC.predictiva = PREF.lang === "en" ? EN_DESC.predictiva : "El canal de Jiang Xueqin, un laboratorio de teoría de juegos y lo que dice la investigación";
 ICON.predictiva = '<path d="M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>';
 RENDER.predictiva = renderPredictiva;

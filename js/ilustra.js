@@ -176,7 +176,7 @@ open = function(k, id, fly){
   const go = k + ":" + id, gs = GAL.filter(g => g[8].includes(go)).slice(0, 3);
   if (!gs.length) return;
   const B = $("#dsB"), ancla = [...B.querySelectorAll(".ds-sec")].find(s => /WIKIPEDIA/.test(s.querySelector("h4")?.textContent || "")) || B.querySelector(".ds-acts");
-  ancla?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>EN LA GALERÍA</h4><div class="ds-gal">${gs.map(g => `<button data-grab="${g[0]}"><img src="${galURL(g[1], 240)}" alt="" loading="lazy"><span><b>${esc(g[2])}</b><i>${esc(g[3])} · ${esc(g[4])}</i></span></button>`).join("")}</div></div>`);
+  ancla?.insertAdjacentHTML("beforebegin", `<div class="ds-sec"><h4>En la galería</h4><div class="ds-gal">${gs.map(g => `<button data-grab="${g[0]}"><img src="${galURL(g[1], 240)}" alt="" loading="lazy"><span><b>${esc(g[2])}</b><i>${esc(g[3])} · ${esc(g[4])}</i></span></button>`).join("")}</div></div>`);
   B.querySelectorAll("[data-grab]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); abrirGrabado(b.dataset.grab); }));
 };
 
@@ -260,7 +260,7 @@ renderGaleria = function(){
   if (JG.last) st.insertAdjacentHTML("beforeend", `<span class="jg-mk ${JG.last.ok ? "ok" : "ko"}" style="left:${JG.last.x}%;top:${JG.last.y}%"></span>${JG.last.ok ? "" : `<span class="gal-p on jg-sol" style="left:${JG.last.sx}%;top:${JG.last.sy}%">✓</span>`}`);
   $("#panelB .gal-f").insertAdjacentHTML("afterend", `<div class="jg" aria-live="polite">${fin
     ? `<b>${JG.ok} de ${JG.orden.length}</b><p>${JG.ok === JG.orden.length ? "Ojo de iniciado: los has encontrado todos." : JG.ok >= JG.orden.length / 2 ? "Buena vista. Repite para mejorar." : "Mira de nuevo la lectura guiada y vuelve a intentarlo."}</p><div class="jg-b"><button class="btn pri" data-jgr="1">Otra ronda</button><button class="btn" data-jgx="1">Ver los detalles</button></div>`
-    : `<span class="lb">ENCUENTRA ${JG.i + 1} / ${JG.orden.length} · ACIERTOS ${JG.ok}</span><b>Toca en la imagen: ${esc(d[2])}</b>${JG.res ? `<p class="${JG.res.ok ? "jg-ok" : "jg-ko"}">${JG.res.ok ? "¡Bien visto!" : "No era ahí: está marcado con ✓."} ${esc(JG.res.t)}</p>` : `<p>Pista: ${esc(d[3].split(/[.:]/)[0])}.</p>`}<div class="jg-b"><button class="btn" data-jgx="1">Salir del juego</button></div>`}</div>`);
+    : `<span class="lb">Encuentra ${JG.i + 1} / ${JG.orden.length} · aciertos ${JG.ok}</span><b>Toca en la imagen: ${esc(d[2])}</b>${JG.res ? `<p class="${JG.res.ok ? "jg-ok" : "jg-ko"}">${JG.res.ok ? "¡Bien visto!" : "No era ahí: está marcado con ✓."} ${esc(JG.res.t)}</p>` : `<p>Pista: ${esc(d[3].split(/[.:]/)[0])}.</p>`}<div class="jg-b"><button class="btn" data-jgx="1">Salir del juego</button></div>`}</div>`);
   const img = st.querySelector("img");
   st.querySelector(".gal-z").onclick = e => {
     e.preventDefault(); e.stopPropagation(); if (JG.i >= JG.orden.length) return;

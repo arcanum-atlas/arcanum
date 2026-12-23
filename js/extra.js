@@ -153,7 +153,7 @@ function renderCarta(){
   $("#panelB").innerHTML = `<p class="hint">Calcula las posiciones del Sol, la Luna y los planetas en el momento de un nacimiento, y el ascendente si conoces la hora y el lugar. Cálculo astronómico en tu dispositivo (precisión de alrededor de un grado); los datos no salen de él. La interpretación astrológica es un sistema simbólico sin respaldo científico.</p>
     <div class="fld cn-f"><div><label class="lb" for="cnF">Fecha</label><input id="cnF" type="date" min="1800-01-01" max="2050-12-31" value="${esc(CN.f)}"></div>
       <div><label class="lb" for="cnH">Hora local</label><input id="cnH" type="time" value="${esc(CN.h)}"${CN.hu ? "" : " disabled"}></div></div>
-    <div class="fld cn-f"><div><label class="lb" for="cnC">Lugar</label>${ciudadSel("cnC", c)}</div><div><span class="lb">&nbsp;</span><button class="btn" id="cnGeo">MI UBICACIÓN</button></div></div>
+    <div class="fld cn-f"><div><label class="lb" for="cnC">Lugar</label>${ciudadSel("cnC", c)}</div><div><span class="lb">&nbsp;</span><button class="btn" id="cnGeo">Mi ubicación</button></div></div>
     <div class="chips"><button class="${CN.hu ? "" : "on"}" id="cnNoH">No sé la hora</button></div>
     <div id="cnR"></div>`;
   const B = $("#panelB"), save = () => { localStorage.setItem("arcanum.carta", JSON.stringify(CN)); cartaOut(); };
@@ -176,14 +176,14 @@ function cartaOut(){
   const zb = lon => { const s = signOf(lon).s; return `<button class="cl" data-go="z:s-${s.id}">${s.g} ${esc(s.n)}</button>`; };
   const rows = ORDEN_P.map(k => `<tr class="vz-r"><td><button class="cl" data-go="z:p-${k}">${PG[k]} ${PN[k]}</button></td><td>${Math.floor(P[k] % 30)}° ${String(Math.floor((P[k] % 1) * 60)).padStart(2, "0")}′ ${zb(P[k])}${P.retro.includes(k) ? ' <i class="rx" title="Retrógrado">℞</i>' : ""}</td><td>${ang ? "Casa " + casa(P[k]) : ""}</td></tr>`).join("");
   const S1 = signOf(P.sol).s, L1 = signOf(P.luna).s, A1 = ang && signOf(ang.asc).s;
-  R.innerHTML = `<div class="nat-hero vz-r"><span class="lb">LA TRÍADA</span><h3>☉ ${esc(S1.n)} · ☽ ${esc(L1.n)}${A1 ? ` · ASC ${esc(A1.n)}` : ""}</h3>
+  R.innerHTML = `<div class="nat-hero vz-r"><span class="lb">La tríada</span><h3>☉ ${esc(S1.n)} · ☽ ${esc(L1.n)}${A1 ? ` · ASC ${esc(A1.n)}` : ""}</h3>
       <p>Sol en ${esc(S1.n)}, signo de ${esc(S1.el.toLowerCase())}; Luna en ${esc(L1.n)}${A1 ? `; ascendente en ${esc(A1.n)} y medio cielo en ${esc(signOf(ang.mc).s.n)}` : ""}.${CN.hu ? "" : " Sin hora, la Luna puede haber estado en el signo vecino (se mueve unos 13° al día) y no se calculan ascendente ni casas."}</p></div>
     <div class="zwrap">${cartaSVG(P, ang, asp)}</div>
     <table class="cn-t"><thead><tr><th>Astro</th><th>Posición</th><th>${ang ? "Casa" : ""}</th></tr></thead><tbody>${rows}
       ${ang ? `<tr class="vz-r"><td>Ascendente</td><td>${Math.floor(ang.asc % 30)}° ${zb(ang.asc)}</td><td></td></tr><tr class="vz-r"><td>Medio cielo</td><td>${Math.floor(ang.mc % 30)}° ${zb(ang.mc)}</td><td></td></tr>` : ""}</tbody></table>
-    <div class="grp"><span>ASPECTOS PRINCIPALES · ${asp.length}</span></div>
+    <div class="grp"><span>Aspectos principales · ${asp.length}</span></div>
     <div class="pad2">${asp.slice(0, 14).map(a => `<div class="link vz-r"><span class="k" style="background:${a.t[4]}"></span><b>${PG[a.a]} ${PN[a.a]} ${a.t[2]} ${PG[a.b]} ${PN[a.b]}</b><i>${a.t[1].toLowerCase()} · orbe ${a.orb.toFixed(1)}°</i></div>`).join("") || '<p class="hint">Sin aspectos mayores dentro del orbe.</p>'}</div>
-    <div class="ds-acts tir-acts"><button class="btn pri vzbtn" data-voz="natal">${IC_VOZ}<span>ESCUCHAR</span></button></div>
+    <div class="ds-acts tir-acts"><button class="btn pri vzbtn" data-voz="natal">${IC_VOZ}<span>Escuchar</span></button></div>
     <p class="hint">Casas por signo entero, el sistema más antiguo (astrología helenística). Zodiaco tropical. Hora convertida con la base de husos horarios de tu navegador, que incluye los cambios históricos. Elementos orbitales del JPL (Standish), válidos de 1800 a 2050. ℞ indica movimiento retrógrado aparente.</p>`;
   vozUI();
 }
@@ -215,12 +215,12 @@ function renderHoras(){
   if (!H){ $("#panelB").innerHTML = `<p class="hint">En ${esc(c.n)} hoy no hay orto u ocaso (latitud polar); las horas planetarias no se pueden calcular.</p>`; return; }
   const cur = H.hs.find(h => now >= h.a && now < h.b) || H.hs[0], P = zP(PN[cur.p]), left = Math.round((cur.b - now) / 60000);
   $("#panelB").innerHTML = `<p class="hint">Sistema de los grimorios (Clavícula de Salomón, Heptameron, Agrippa): el día, del orto al ocaso, y la noche se dividen cada uno en doce horas «desiguales», que se alargan o se acortan según la estación. Cada hora la rige un planeta en el orden caldeo, empezando por el regente del día.</p>
-    <div class="fld cn-f"><div><label class="lb" for="hrC">Lugar</label>${ciudadSel("hrC", c)}</div><div><span class="lb">&nbsp;</span><button class="btn" id="hrGeo">MI UBICACIÓN</button></div></div>
-    <div class="hr-now"><span class="hr-g">${PG[cur.p]}</span><div><span class="lb">AHORA · HORA ${cur.noche ? "NOCTURNA" : "DIURNA"} ${(cur.i % 12) + 1}</span><h3>Hora de ${esc(PN[cur.p])}</h3>
+    <div class="fld cn-f"><div><label class="lb" for="hrC">Lugar</label>${ciudadSel("hrC", c)}</div><div><span class="lb">&nbsp;</span><button class="btn" id="hrGeo">Mi ubicación</button></div></div>
+    <div class="hr-now"><span class="hr-g">${PG[cur.p]}</span><div><span class="lb">Ahora · hora ${cur.noche ? "nocturna" : "diurna"} ${(cur.i % 12) + 1}</span><h3>Hora de ${esc(PN[cur.p])}</h3>
       <p>De ${hhmm(cur.a, c.tz)} a ${hhmm(cur.b, c.tz)} · quedan ${left} min. Según la tradición, propicia para ${USOS[cur.p]}.</p>
       <p class="sub2">Día de <button class="cl" data-go="z:p-${DIA_P[H.dow]}">${PG[DIA_P[H.dow]]} ${PN[DIA_P[H.dow]]}</button> · metal: ${esc(P.metal)} · <button class="cl" data-go="z:p-${cur.p}">ficha del planeta</button></p></div></div>
     <dl class="zkv sky-k"><dt>Orto</dt><dd>${hhmm(H.oo.orto, c.tz)}</dd><dt>Ocaso</dt><dd>${hhmm(H.oo.ocaso, c.tz)}</dd><dt>Hora diurna</dt><dd>${Math.round(H.dl / 60000)} min</dd><dt>Hora nocturna</dt><dd>${Math.round(H.nl / 60000)} min</dd></dl>
-    <div class="grp"><span>LAS 24 HORAS</span></div>
+    <div class="grp"><span>Las 24 horas</span></div>
     <div class="hr-l">${H.hs.map(h => `<div class="hr-r${h === cur ? " now" : ""}${h.noche ? " n" : ""}"><b>${h.noche ? "☾" : "☼"} ${(h.i % 12) + 1}</b><span>${hhmm(h.a, c.tz)} – ${hhmm(h.b, c.tz)}</span><i>${PG[h.p]} ${PN[h.p]}</i></div>`).join("")}</div>
     <p class="hint">Horas en la zona horaria de ${esc(c.n)}. Orto y ocaso calculados para el borde superior del Sol con refracción estándar.</p>`;
   $("#hrC").onchange = e => { const v = ciudadDe(e.target.value); if (v){ localStorage.setItem(cityKey, JSON.stringify(v)); renderHoras(); } };
@@ -280,8 +280,8 @@ function renderCalendario(){
   $("#panelB").innerHTML = `<p class="hint">Fases de la Luna, cambios de signo del Sol, retrogradaciones de Mercurio, posibles eclipses y las fiestas de la «rueda del año» neopagana, calculados para la zona horaria de ${esc(c.n)}.</p>
     <div class="cal-h"><button class="btn" data-mv="-1" aria-label="Mes anterior">‹</button><h3>${esc(mes)}</h3><button class="btn" data-mv="1" aria-label="Mes siguiente">›</button></div>
     <div class="cal-g">${["L", "M", "X", "J", "V", "S", "D"].map(d => `<div class="cal-w">${d}</div>`).join("")}${cells}</div>
-    <div class="grp"><span>ACONTECIMIENTOS DEL MES</span></div><div class="pad2" id="calL">${list || '<p class="hint">Sin acontecimientos.</p>'}</div>
-    <div class="ds-acts tir-acts"><button class="btn" data-hoy="1">VOLVER A HOY</button></div>
+    <div class="grp"><span>Acontecimientos del mes</span></div><div class="pad2" id="calL">${list || '<p class="hint">Sin acontecimientos.</p>'}</div>
+    <div class="ds-acts tir-acts"><button class="btn" data-hoy="1">Volver a hoy</button></div>
     <p class="hint">Los eclipses se marcan como «posibles» cuando la luna nueva o llena cae cerca de un nodo lunar; confírmalos en un almanaque. La rueda del año (Samhain, Yule, Imbolc, Ostara, Beltane, Litha, Lughnasadh, Mabon) la fijaron Gerald Gardner y Ross Nichols a mediados del siglo XX a partir de fiestas célticas y germánicas.</p>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-mv],[data-hoy],[data-d],[data-go]"); if (!b) return;
@@ -329,7 +329,7 @@ function arbolStop(){ clearTimeout(ARB.timer); ARB.timer = null; $("#rayoL")?.re
 function arbolChips(){
   const F = $("#arbolF"); if (!F) return;
   F.querySelectorAll("[data-anim]").forEach(b => b.remove());
-  F.insertAdjacentHTML("beforeend", `<span class="ch-sep"></span><button data-anim="rayo" class="${ARB.mode === "rayo" ? "on" : ""}">${ARB.mode === "rayo" ? "■ DETENER" : "↯ EL RAYO"}</button><button data-anim="serp" class="${ARB.mode === "serp" ? "on" : ""}">${ARB.mode === "serp" ? "■ DETENER" : "∿ LA SERPIENTE"}</button>`);
+  F.insertAdjacentHTML("beforeend", `<span class="ch-sep"></span><button data-anim="rayo" class="${ARB.mode === "rayo" ? "on" : ""}">${ARB.mode === "rayo" ? "■ Detener" : "↯ El rayo"}</button><button data-anim="serp" class="${ARB.mode === "serp" ? "on" : ""}">${ARB.mode === "serp" ? "■ Detener" : "∿ La serpiente"}</button>`);
 }
 
 /* ═══════════════ GEOMANCIA ═══════════════ */
@@ -382,9 +382,9 @@ function renderGeomancia(){
       <div class="geo-r j">${cell(GS.J, "Juez", "J")}</div>
     </div>
     ${sel}
-    <div class="nat-hero"><span class="lb">EL JUEZ</span><h3>${esc(g[1])} · ${esc(g[2])}</h3><p>${esc(g[4])}. El juez resume la respuesta; los testigos muestran de dónde viene (derecho) y adónde va (izquierdo). Reconciliador (juez + primera madre): ${esc(GEOK[GS.RC][1])}.</p></div>
-    <div class="ds-acts tir-acts"><button class="btn pri" data-gre="1">TRAZAR DE NUEVO</button></div>
-    <div class="grp"><span>LAS 16 FIGURAS</span></div>
+    <div class="nat-hero"><span class="lb">El juez</span><h3>${esc(g[1])} · ${esc(g[2])}</h3><p>${esc(g[4])}. El juez resume la respuesta; los testigos muestran de dónde viene (derecho) y adónde va (izquierdo). Reconciliador (juez + primera madre): ${esc(GEOK[GS.RC][1])}.</p></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" data-gre="1">Trazar de nuevo</button></div>
+    <div class="grp"><span>Las 16 figuras</span></div>
     <div class="geo-all">${GEO.map(g => `<div class="geo-f">${geoFig(g[0])}<b>${esc(g[1])}</b><i>${esc(g[2])}${g[3] !== "nodo" ? " · " + PG[g[3]] : ""}</i></div>`).join("")}</div>
     <p class="hint">Atribuciones planetarias según Agrippa y la Golden Dawn. Como el resto de la adivinación, no tiene respaldo científico; se presenta como sistema histórico. Lectura recomendada: Stephen Skinner, Geomancy in Theory and Practice (2011).</p>`;
   $("#panelB").onclick = e => {
@@ -426,8 +426,8 @@ function renderGematria(){
     const letters = GEM.sys === "lat" ? [...norm(GEM.t).replace(/[^a-z]/g, "")].map(c => [c.toUpperCase(), c.charCodeAt(0) - 96]) : [...(GEM.sys === "grk" ? norm(GEM.t) : GEM.t)].filter(c => sist[c]).map(c => [c, sist[c]]);
     const eq = all.filter(x => x.v === v && x.w !== GEM.t);
     $("#gemR").innerHTML = `<div class="gem-v"><b>${v}</b><span>${letters.map(([c, n]) => `<i><em>${c}</em>${n}</i>`).join("+")}</span></div>
-      ${v ? `<div class="grp"><span>CON EL MISMO VALOR · ${eq.length}</span></div><div class="pad2">${eq.map(x => `<div class="link"><b dir="auto">${esc(x.w)}</b><span>${esc(x.n)}</span><i>${x.go ? `<button class="cl" data-go="${x.go}">ficha</button>` : esc(x.d || "")}</i></div>`).join("") || '<p class="hint">Ninguna palabra del atlas suma lo mismo.</p>'}</div>` : ""}
-      <div class="grp"><span>EQUIVALENCIAS CLÁSICAS</span></div><div class="pad2">${GEMS.filter(g => g[0] === GEM.sys).map(g => `<button class="link" data-w="${esc(g[1])}"><b dir="auto">${esc(g[1])} = ${gemVal(g[1], g[0])}</b><i>${esc(g[2])}</i></button>`).join("") || '<p class="hint">El sistema latino simple es moderno; sirve para jugar con palabras en español o inglés.</p>'}</div>
+      ${v ? `<div class="grp"><span>Con el mismo valor · ${eq.length}</span></div><div class="pad2">${eq.map(x => `<div class="link"><b dir="auto">${esc(x.w)}</b><span>${esc(x.n)}</span><i>${x.go ? `<button class="cl" data-go="${x.go}">ficha</button>` : esc(x.d || "")}</i></div>`).join("") || '<p class="hint">Ninguna palabra del atlas suma lo mismo.</p>'}</div>` : ""}
+      <div class="grp"><span>Equivalencias clásicas</span></div><div class="pad2">${GEMS.filter(g => g[0] === GEM.sys).map(g => `<button class="link" data-w="${esc(g[1])}"><b dir="auto">${esc(g[1])} = ${gemVal(g[1], g[0])}</b><i>${esc(g[2])}</i></button>`).join("") || '<p class="hint">El sistema latino simple es moderno; sirve para jugar con palabras en español o inglés.</p>'}</div>
       <p class="hint">Valores estándar (mispar hechrechi en hebreo, con las letras finales al mismo valor que las normales). En griego se ignoran tildes y espíritus.</p>`;
   };
   $("#gemQ").oninput = e => { GEM.t = e.target.value; out(); };
@@ -468,15 +468,15 @@ function renderDiario(){
   const pn = {Mayores:"Arcanos mayores", bastos:"Bastos", copas:"Copas", espadas:"Espadas", oros:"Oros"};
   $("#panelB").innerHTML = `<p class="hint">Guarda tus tiradas desde la sección «Tirada de tarot» con el botón «Guardar en el diario», añade notas y observa qué cartas se repiten. Se conserva solo en este navegador.</p>
     ${DIA.length ? `<div class="dia-st"><div><b>${DIA.length}</b><span>tiradas</span></div><div><b>${tot}</b><span>cartas</span></div><div><b>${tot ? Math.round(inv / tot * 100) : 0} %</b><span>invertidas</span></div></div>
-      <div class="grp"><span>LAS QUE MÁS SALEN</span></div><div class="pad2">${top.map(([id, n]) => { const c = cardOf(id); return c ? `<button class="link" data-go="${IDX.a[id] ? "a" : "n"}:${id}"><b>${esc(c.n)}</b><i>${n} ${n === 1 ? "vez" : "veces"}</i></button>` : ""; }).join("")}</div>
-      <div class="grp"><span>REPARTO</span></div><div class="dia-bars">${Object.entries(palos).map(([k, n]) => `<div><span>${pn[k]}</span><i style="width:${tot ? n / tot * 100 : 0}%"></i><b>${n}</b></div>`).join("")}</div>
+      <div class="grp"><span>Las que más salen</span></div><div class="pad2">${top.map(([id, n]) => { const c = cardOf(id); return c ? `<button class="link" data-go="${IDX.a[id] ? "a" : "n"}:${id}"><b>${esc(c.n)}</b><i>${n} ${n === 1 ? "vez" : "veces"}</i></button>` : ""; }).join("")}</div>
+      <div class="grp"><span>Reparto</span></div><div class="dia-bars">${Object.entries(palos).map(([k, n]) => `<div><span>${pn[k]}</span><i style="width:${tot ? n / tot * 100 : 0}%"></i><b>${n}</b></div>`).join("")}</div>
       <p class="hint">Con pocas tiradas, las repeticiones son puro azar: en 22 cartas, que una salga dos veces en diez tiradas es lo esperable.</p>
-      <div class="grp"><span>TUS TIRADAS</span></div>
+      <div class="grp"><span>Tus tiradas</span></div>
       ${DIA.map((e, i) => `<div class="nb dia-e"><div class="h"><i>${new Date(e.ts).toLocaleString("es", {dateStyle:"medium", timeStyle:"short"})}</i><b>${esc(TIRADAS[e.t]?.n || e.t)}</b><button class="x" data-del="${i}" aria-label="Borrar la tirada">✕</button></div>
         <div class="dia-c">${e.cards.map(c => { const k = cardOf(c.id); return k ? `<button class="cl" data-go="${IDX.a[c.id] ? "a" : "n"}:${c.id}">${esc(c.pos)}: ${esc(k.n)}${c.inv ? " (inv.)" : ""}</button>` : ""; }).join("")}</div>
         <textarea data-note="${i}" placeholder="¿Qué te sugirió?">${esc(e.note)}</textarea></div>`).join("")}
-      <div class="chips"><button id="diaExp">EXPORTAR MARKDOWN</button><button id="diaClr">VACIAR EL DIARIO</button></div>`
-    : `<div class="ds-acts tir-acts"><button class="btn pri" data-tir="1">HACER UNA TIRADA</button></div><p class="hint">Aún no hay tiradas guardadas.</p>`}`;
+      <div class="chips"><button id="diaExp">Exportar markdown</button><button id="diaClr">Vaciar el diario</button></div>`
+    : `<div class="ds-acts tir-acts"><button class="btn pri" data-tir="1">Hacer una tirada</button></div><p class="hint">Aún no hay tiradas guardadas.</p>`}`;
   const B = $("#panelB");
   B.onclick = e => {
     const b = e.target.closest("[data-go],[data-del],[data-tir],#diaExp,#diaClr"); if (!b) return;
@@ -485,7 +485,7 @@ function renderDiario(){
     if (b.dataset.del){ if (confirm("¿Borrar esta tirada del diario?")){ DIA.splice(+b.dataset.del, 1); diaSave(); renderDiario(); } return; }
     if (b.id === "diaClr"){ if (confirm("¿Vaciar el diario? Se borrarán todas las tiradas y notas.")){ DIA.length = 0; diaSave(); renderDiario(); } return; }
     if (b.id === "diaExp"){
-      const md = "# Diario de tiradas · ARCANUM\n\n" + DIA.map(e => `## ${new Date(e.ts).toLocaleString("es")} · ${TIRADAS[e.t]?.n || e.t}\n\n${e.cards.map(c => `- ${c.pos}: ${cardOf(c.id)?.n || c.id}${c.inv ? " (invertida)" : ""}`).join("\n")}\n\n${e.note || ""}\n`).join("\n");
+      const md = "# Diario de tiradas · Arcanum\n\n" + DIA.map(e => `## ${new Date(e.ts).toLocaleString("es")} · ${TIRADAS[e.t]?.n || e.t}\n\n${e.cards.map(c => `- ${c.pos}: ${cardOf(c.id)?.n || c.id}${c.inv ? " (invertida)" : ""}`).join("\n")}\n\n${e.note || ""}\n`).join("\n");
       descargar(new Blob([md], {type:"text/markdown"}), "diario-tiradas-arcanum.md");
     }
   };
@@ -511,13 +511,13 @@ function mazoImgs(id){
     return [
       {d:"Visconti-Sforza", y:"h. 1450", f:VIS_N[id] ? `Visconti-sforza-${VIS_N[id]}.jpg` : null, why:"El Diablo y la Torre del mazo Visconti-Sforza se perdieron: no se conserva ningún ejemplar."},
       {d:"Marsella · Jean Dodal", y:"h. 1701", f:id === "loco" ? "Jean Dodal Tarot trump Fool.jpg" : `Jean Dodal Tarot trump ${String(mn).padStart(2, "0")}.jpg`},
-      {d:"Rider-Waite-Smith", y:"1909", f:`RWS1909 - ${n} ${RWS_N[i]}.jpeg`}];
+      {d:"Rider-Waite-Smith", y:"1909", f:`Rws1909 - ${n} ${RWS_N[i]}.jpeg`}];
   }
   const m = IDX.n[id]; if (!m) return [];
   const vk = `${m.p}-${m.num}`, vn = m.num === 1 ? "01-ace" : m.num === 2 ? "02-deuce" : m.num <= 10 ? String(m.num).padStart(2, "0") : `${m.num}-${["knave", "knight", "queen", "king"][m.num - 11]}`;
   return [
     {d:"Visconti-Sforza", y:"h. 1450", f:VIS_MISS.has(vk) ? null : `Bembo-Visconti-tarot-${VIS_P[m.p]}-${vn}.jpg`, why:"Esta carta del mazo Visconti-Sforza no se ha conservado."},
-    {d:"Rider-Waite-Smith", y:"1909", f:`RWS1909 - ${RWS_P[m.p]} ${String(m.num).padStart(2, "0")}.jpeg`}];
+    {d:"Rider-Waite-Smith", y:"1909", f:`Rws1909 - ${RWS_P[m.p]} ${String(m.num).padStart(2, "0")}.jpeg`}];
 }
 function mazosHTML(id, small){
   return `<div class="mz${small ? " sm" : ""}">${mazoImgs(id).map(x => `<figure>${x.f ? `<a href="${cpage(x.f)}" target="_blank" rel="noopener" title="Ver en Wikimedia Commons"><img src="${cfile(x.f, small ? 240 : 360)}" alt="${esc(x.d)}" loading="lazy" onerror="this.closest('figure').classList.add('err')"></a>` : `<div class="mz-no">${esc(x.why)}</div>`}<figcaption><b>${esc(x.d)}</b><span>${esc(x.y)}</span></figcaption></figure>`).join("")}</div>`;
@@ -529,7 +529,7 @@ function renderMazos(){
     <div class="fld"><select id="mzS" class="fsel" aria-label="Carta">${D.tar.map(a => `<option value="${a.id}"${a.id === MZ ? " selected" : ""}>${esc(a.r.split(" ")[0])} · ${esc(a.n)}</option>`).join("")}${Object.keys(D.men.palos).map(p => `<optgroup label="${esc(D.men.palos[p].n)}">${D.men.cartas.filter(m => m.p === p).map(m => `<option value="${m.id}"${m.id === MZ ? " selected" : ""}>${esc(m.n)}</option>`).join("")}</optgroup>`).join("")}</select></div>
     <div class="cal-h"><button class="btn" data-mz="-1" aria-label="Carta anterior">‹</button><h3>${esc(c.n)}</h3><button class="btn" data-mz="1" aria-label="Carta siguiente">›</button></div>
     ${mazosHTML(MZ)}
-    <div class="ds-acts tir-acts"><button class="btn pri" data-go="${IDX.a[MZ] ? "a" : "n"}:${MZ}">ABRIR LA FICHA</button></div>
+    <div class="ds-acts tir-acts"><button class="btn pri" data-go="${IDX.a[MZ] ? "a" : "n"}:${MZ}">Abrir la ficha</button></div>
     <p class="hint">${IDX.a[MZ] ? "Fíjate en el orden: en Marsella la Justicia es el VIII y la Fuerza el XI; Waite los intercambió en 1909 para ajustarlos a las atribuciones astrológicas de la Golden Dawn." : "Los mazos antiguos muestran en las cartas numeradas solo los símbolos del palo; Pamela Colman Smith fue la primera en ilustrar las 56 con escenas."}</p>`;
   const ids = [...D.tar.map(a => a.id), ...D.men.cartas.map(m => m.id)];
   $("#mzS").onchange = e => { MZ = e.target.value; renderMazos(); };
@@ -604,8 +604,8 @@ const FRAG = [
 function fragHoy(){ const d = new Date().toISOString().slice(0, 10), s = [...d].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 11); return FRAG[s % FRAG.length]; }
 function fragHTML(){
   const f = fragHoy();
-  return `<figure class="frag"><span class="lb">FRAGMENTO DEL DÍA</span><blockquote>«${esc(f[0])}»</blockquote><figcaption>${f[3] ? `<button class="cl" data-fgo="${f[3]}">${esc(f[1])}</button>` : esc(f[1])} · ${esc(f[2])}</figcaption>
-    <div class="frag-a">${canVoz ? `<button class="btn" data-fvoz="1">${IC_VOZ} ESCUCHAR</button>` : ""}<span>Textos de dominio público en traducción libre.</span></div></figure>`;
+  return `<figure class="frag"><span class="lb">Fragmento del día</span><blockquote>«${esc(f[0])}»</blockquote><figcaption>${f[3] ? `<button class="cl" data-fgo="${f[3]}">${esc(f[1])}</button>` : esc(f[1])} · ${esc(f[2])}</figcaption>
+    <div class="frag-a">${canVoz ? `<button class="btn" data-fvoz="1">${IC_VOZ} escuchar</button>` : ""}<span>Textos de dominio público en traducción libre.</span></div></figure>`;
 }
 function fragBind(root){
   root.querySelector("[data-fvoz]")?.addEventListener("click", e => { e.stopPropagation(); const f = fragHoy(); vozStop(); const u = new SpeechSynthesisUtterance(f[0] + ". " + f[1] + "."); u.lang = "es-ES"; const v = vozVoices().sort((a, b) => vozRank(b) - vozRank(a))[0]; if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); });
@@ -636,12 +636,12 @@ function renderLinajes(){
   $("#panelB").innerHTML = `<p class="hint">Quién enseñó, inició o formó a quién. Elige una figura para ver sus discípulos y, hacia arriba, de quién procede. Las líneas de influencia indirecta pueden añadirse aparte.</p>
     <div class="fld"><select id="linS" class="fsel" aria-label="Figura">${ids.map(id => IDX.p[id]).sort((a, b) => a.n.localeCompare(b.n, "es")).map(p => `<option value="${p.id}"${p.id === LIN.root ? " selected" : ""}>${esc(p.n)}</option>`).join("")}</select></div>
     <div class="chips"><button class="${LIN.inf ? "" : "on"}" data-inf="0">Maestro y discípulo</button><button class="${LIN.inf ? "on" : ""}" data-inf="1">Con influencias</button></div>
-    <div class="grp"><span>GRANDES LINAJES</span></div><div class="chips">${tops.map(([id, n]) => `<button class="${id === LIN.root ? "on" : ""}" data-root="${id}">${esc(IDX.p[id].n)} · ${n}</button>`).join("")}</div>
-    ${asc.length ? `<div class="grp"><span>PROCEDE DE</span></div><div class="lin-asc">${asc.map(a => `<button class="cl" data-root="${a.id}">${esc(IDX.p[a.id].n)}</button>`).join(" → ")} → <b>${esc(IDX.p[LIN.root].n)}</b></div>` : ""}
-    <div class="grp"><span>DESCENDENCIA · ${linCount(tree)}</span></div>
+    <div class="grp"><span>Grandes linajes</span></div><div class="chips">${tops.map(([id, n]) => `<button class="${id === LIN.root ? "on" : ""}" data-root="${id}">${esc(IDX.p[id].n)} · ${n}</button>`).join("")}</div>
+    ${asc.length ? `<div class="grp"><span>Procede de</span></div><div class="lin-asc">${asc.map(a => `<button class="cl" data-root="${a.id}">${esc(IDX.p[a.id].n)}</button>`).join(" → ")} → <b>${esc(IDX.p[LIN.root].n)}</b></div>` : ""}
+    <div class="grp"><span>Descendencia · ${linCount(tree)}</span></div>
     <ul class="lin">${node(tree, 0)}</ul>
     ${tree.ch.length ? "" : '<p class="hint">No hay discípulos registrados en el atlas para esta figura. Prueba «Con influencias».</p>'}
-    <div class="ds-acts tir-acts"><button class="btn" data-red="${LIN.root}">VER EN LA RED</button></div>`;
+    <div class="ds-acts tir-acts"><button class="btn" data-red="${LIN.root}">Ver en la red</button></div>`;
   $("#linS").onchange = e => { LIN.root = e.target.value; renderLinajes(); };
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-go],[data-root],[data-inf],[data-red]"); if (!b) return;
@@ -703,22 +703,22 @@ function prefApply(){
   b.classList.toggle("perg", PREF.tema === "perg");
   b.classList.toggle("rm", PREF.mov === "on" || (PREF.mov === "auto" && matchMedia("(prefers-reduced-motion: reduce)").matches));
   document.documentElement.style.setProperty("--uiz", PREF.letra);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PREF.tema === "perg" ? "#efe6d2" : "#07060a");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PREF.tema === "perg" ? "#f4f8f6" : "#0e1844");
 }
 function renderAjustes(){
   const ch = (k, opts) => `<div class="chips">${opts.map(([v, n]) => `<button class="${String(PREF[k]) === String(v) ? "on" : ""}" data-pk="${k}" data-pv="${v}">${n}</button>`).join("")}</div>`;
   const c = ciudadActual();
   $("#panelB").innerHTML = `<p class="hint">Preferencias de lectura y de accesibilidad. Se guardan en este navegador.</p>
-    <div class="grp"><span>TEMA</span></div>${ch("tema", [["noche", "Noche"], ["perg", "Pergamino (claro)"]])}
-    <div class="grp"><span>TAMAÑO DE LETRA DE LOS PANELES</span></div>${ch("letra", [[0.92, "Pequeña"], [1, "Normal"], [1.12, "Grande"], [1.25, "Muy grande"]])}
-    <div class="grp"><span>ANIMACIONES</span></div>${ch("mov", [["auto", "Según el sistema"], ["on", "Reducir"], ["off", "Mostrar"]])}
-    <div class="grp"><span>AYUDAS</span></div>${ch("pv", [[true, "Vista previa al pasar el ratón"], [false, "Sin vista previa"]])}
+    <div class="grp"><span>Tema</span></div>${ch("tema", [["noche", "Noche"], ["perg", "Día (claro)"]])}
+    <div class="grp"><span>Tamaño de letra de los paneles</span></div>${ch("letra", [[0.92, "Pequeña"], [1, "Normal"], [1.12, "Grande"], [1.25, "Muy grande"]])}
+    <div class="grp"><span>Animaciones</span></div>${ch("mov", [["auto", "Según el sistema"], ["on", "Reducir"], ["off", "Mostrar"]])}
+    <div class="grp"><span>Ayudas</span></div>${ch("pv", [[true, "Vista previa al pasar el ratón"], [false, "Sin vista previa"]])}
     <div class="chips"><button class="${localStorage.getItem("arcanum.gl") !== "0" ? "on" : ""}" id="ajGl">Subrayar términos del glosario</button></div>
-    <div class="grp"><span>IDIOMA DE LA INTERFAZ</span></div>${ch("lang", [["es", "Español"], ["en", "English"]])}
+    <div class="grp"><span>Idioma de la interfaz</span></div>${ch("lang", [["es", "Español"], ["en", "English"]])}
     <p class="hint">En inglés se traducen los menús, los botones y los títulos. Las fichas, los textos y la voz de lectura siguen en español.</p>
-    <div class="grp"><span>LUGAR PARA LAS HORAS Y EL CALENDARIO</span></div>
-    <div class="fld cn-f"><div>${ciudadSel("ajC", c)}</div><div><button class="btn" id="ajGeo">MI UBICACIÓN</button></div></div>
-    <div class="grp"><span>TECLADO</span></div>
+    <div class="grp"><span>Lugar para las horas y el calendario</span></div>
+    <div class="fld cn-f"><div>${ciudadSel("ajC", c)}</div><div><button class="btn" id="ajGeo">Mi ubicación</button></div></div>
+    <div class="grp"><span>Teclado</span></div>
     <p class="hint"><strong>Ctrl + K</strong> índice · <strong>/</strong> buscar · <strong>1 2 3</strong> vistas · <strong>L</strong> escuchar la ficha · <strong>Esc</strong> cerrar · <strong>Tab</strong> recorre todos los controles. El mapa y la red se manejan con ratón o con el dedo; todo su contenido está también en las listas de Figuras, Lugares y Linajes.</p>`;
   $("#panelB").onclick = e => {
     const b = e.target.closest("[data-pk],#ajGl,#ajGeo"); if (!b) return;
@@ -736,19 +736,19 @@ function renderAjustes(){
 const PVT = {t:null, el:null};
 function prevData(k, id){
   try {
-    if (k === "p"){ const p = IDX.p[id]; return {c:"FIGURA", t:p.n, s:p.a + " · " + p.rol, d:s1(p.res), img:THUMB[id]}; }
-    if (k === "l"){ const l = IDX.l[id]; return {c:"LUGAR", t:l.n, s:l.pais, d:s1(l.res)}; }
-    if (k === "s"){ const s = IDX.s[id]; return {c:"SÍMBOLO", t:s.n, d:s1(s.sig), svg:svgSym(s)}; }
-    if (k === "t"){ const t = IDX.t[id]; return {c:"TEORÍA", t:t.n, d:s1(t.tesis)}; }
-    if (k === "a"){ const a = IDX.a[id], i = D.tar.indexOf(a); return {c:"ARCANO " + a.r, t:a.n, s:a.atr + " · " + a.letra, d:first(a.sig) + ".", img:cfile(`RWS1909 - ${String(i).padStart(2, "0")} ${RWS_N[i]}.jpeg`, 120)}; }
-    if (k === "n"){ const m = IDX.n[id]; return {c:"ARCANO MENOR", t:m.n, s:m.gd, d:s1(m.sig || ""), img:cfile(`RWS1909 - ${RWS_P[m.p]} ${String(m.num).padStart(2, "0")}.jpeg`, 120)}; }
-    if (k === "x"){ const x = IDX.x[id]; return {c:"TEXTO", t:x.n, s:x.f + " · " + x.au, d:s1(x.res)}; }
-    if (k === "f"){ const f = IDX.f[id]; return {c:"SEFIRÁ", t:f.k + " · " + f.n, s:f.esf, d:s1(f.res)}; }
-    if (k === "o"){ const o = IDX.o[id]; return {c:OT[o.t].n.toUpperCase(), t:o.n, s:o.y + " · " + o.au, d:s1(o.res || o.inf)}; }
+    if (k === "p"){ const p = IDX.p[id]; return {c:"Figura", t:p.n, s:p.a + " · " + p.rol, d:s1(p.res), img:THUMB[id]}; }
+    if (k === "l"){ const l = IDX.l[id]; return {c:"Lugar", t:l.n, s:l.pais, d:s1(l.res)}; }
+    if (k === "s"){ const s = IDX.s[id]; return {c:"Símbolo", t:s.n, d:s1(s.sig), svg:svgSym(s)}; }
+    if (k === "t"){ const t = IDX.t[id]; return {c:"Teoría", t:t.n, d:s1(t.tesis)}; }
+    if (k === "a"){ const a = IDX.a[id], i = D.tar.indexOf(a); return {c:"Arcano " + a.r, t:a.n, s:a.atr + " · " + a.letra, d:first(a.sig) + ".", img:cfile(`Rws1909 - ${String(i).padStart(2, "0")} ${RWS_N[i]}.jpeg`, 120)}; }
+    if (k === "n"){ const m = IDX.n[id]; return {c:"Arcano menor", t:m.n, s:m.gd, d:s1(m.sig || ""), img:cfile(`Rws1909 - ${RWS_P[m.p]} ${String(m.num).padStart(2, "0")}.jpeg`, 120)}; }
+    if (k === "x"){ const x = IDX.x[id]; return {c:"Texto", t:x.n, s:x.f + " · " + x.au, d:s1(x.res)}; }
+    if (k === "f"){ const f = IDX.f[id]; return {c:"Sefirá", t:f.k + " · " + f.n, s:f.esf, d:s1(f.res)}; }
+    if (k === "o"){ const o = IDX.o[id]; return {c:OT[o.t].n, t:o.n, s:o.y + " · " + o.au, d:s1(o.res || o.inf)}; }
     if (k === "z"){ const t = id[0], r = id.slice(2);
-      if (t === "s"){ const s = D.astro.signos.find(x => x.id === r); return {c:"SIGNO", t:s.g + " " + s.n, s:s.fechas + " · " + s.el, d:s.clave}; }
-      if (t === "p"){ const p = D.astro.planetas.find(x => x.id === r); return {c:"PLANETA", t:p.g + " " + p.n, s:p.clave, d:s1(p.desc || "")}; }
-      const h = D.astro.casas.find(x => String(x.num) === r); return {c:"CASA", t:"Casa " + roman(h.num) + " · " + h.lat, s:h.tipo, d:s1(h.sig)}; }
+      if (t === "s"){ const s = D.astro.signos.find(x => x.id === r); return {c:"Signo", t:s.g + " " + s.n, s:s.fechas + " · " + s.el, d:s.clave}; }
+      if (t === "p"){ const p = D.astro.planetas.find(x => x.id === r); return {c:"Planeta", t:p.g + " " + p.n, s:p.clave, d:s1(p.desc || "")}; }
+      const h = D.astro.casas.find(x => String(x.num) === r); return {c:"Casa", t:"Casa " + roman(h.num) + " · " + h.lat, s:h.tipo, d:s1(h.sig)}; }
   } catch { return null; }
   return null;
 }
@@ -765,7 +765,7 @@ function pvShow(el, data){
   PVT.el = el;
 }
 function pvHide(){ clearTimeout(PVT.t); const p = $("#pv"); if (p) p.hidden = true; PVT.el = null; }
-function glData(el){ const g = D.glo?.[+el.dataset.gl]; return g && {c:"GLOSARIO", t:g.t, d:g.d}; }
+function glData(el){ const g = D.glo?.[+el.dataset.gl]; return g && {c:"Glosario", t:g.t, d:g.d}; }
 function initPreview(){
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   document.addEventListener("mouseover", e => {
@@ -792,7 +792,7 @@ async function shareCard(o){
   await document.fonts?.ready;
   const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d"), perg = PREF.tema === "perg";
-  const bg = perg ? "#efe6d2" : "#0c0a10", fg = perg ? "#2a2116" : "#e9dfc8", au = perg ? "#7a5a17" : "#d9b25c", dim = perg ? "#5e5140" : "#a99d84";
+  const bg = perg ? "#f4f8f6" : "#152258", fg = perg ? "#141f55" : "#f2f1e6", au = perg ? "#a8321d" : "#f0b93b", dim = perg ? "#4c588c" : "#c5cdea";
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
   x.strokeStyle = au; x.globalAlpha = .55; x.lineWidth = 2; x.strokeRect(48, 48, W - 96, H - 96); x.globalAlpha = .25; x.strokeRect(62, 62, W - 124, H - 124); x.globalAlpha = 1;
   // emblema
@@ -804,14 +804,14 @@ async function shareCard(o){
     const out = lines.slice(0, maxL); if (lines.length > maxL) out[maxL - 1] = out[maxL - 1].replace(/\s*\S*$/, "") + "…";
     out.forEach((s, i) => x.fillText(s, align === "center" ? W / 2 : 130, y + i * lh)); return y + out.length * lh;
   };
-  x.letterSpacing = "8px"; let y = wrap((o.tag || "").toUpperCase(), "500 26px 'IBM Plex Mono', monospace", 820, 36, 320, au, 2); x.letterSpacing = "0px";
-  y = wrap(o.title, "600 92px 'Cormorant Garamond', serif", 860, 96, y + 70, fg, 3);
-  if (o.sub) y = wrap(o.sub, "italic 500 40px 'Cormorant Garamond', serif", 840, 50, y + 20, dim, 2);
+  x.letterSpacing = "8px"; let y = wrap((o.tag || ""), "500 26px 'Alegreya Sans', sans-serif", 820, 36, 320, au, 2); x.letterSpacing = "0px";
+  y = wrap(o.title, "600 92px 'Alegreya', serif", 860, 96, y + 70, fg, 3);
+  if (o.sub) y = wrap(o.sub, "italic 500 40px 'Alegreya', serif", 840, 50, y + 20, dim, 2);
   x.strokeStyle = au; x.globalAlpha = .5; x.beginPath(); x.moveTo(W / 2 - 60, y + 30); x.lineTo(W / 2 + 60, y + 30); x.stroke(); x.globalAlpha = 1;
-  if (o.lines) o.lines.forEach((l, i) => { wrap(l[0].toUpperCase(), "500 24px 'IBM Plex Mono', monospace", 820, 30, y + 100 + i * 120, au, 1); wrap(l[1], "600 46px 'Cormorant Garamond', serif", 860, 52, y + 140 + i * 120, fg, 1); });
-  else if (o.body) wrap(o.body, "500 38px 'Cormorant Garamond', serif", 820, 54, y + 100, fg, Math.max(3, Math.floor((H - 200 - y - 100) / 54)));
-  x.letterSpacing = "10px"; wrap("ARCANUM", "600 34px 'Cormorant Garamond', serif", 800, 40, H - 132, au, 1); x.letterSpacing = "4px";
-  wrap("ATLAS DE LO OCULTO", "500 18px 'IBM Plex Mono', monospace", 800, 24, H - 96, dim, 1); x.letterSpacing = "0px";
+  if (o.lines) o.lines.forEach((l, i) => { wrap(l[0].toUpperCase(), "500 24px 'Alegreya Sans', sans-serif", 820, 30, y + 100 + i * 120, au, 1); wrap(l[1], "600 46px 'Alegreya', serif", 860, 52, y + 140 + i * 120, fg, 1); });
+  else if (o.body) wrap(o.body, "500 38px 'Alegreya', serif", 820, 54, y + 100, fg, Math.max(3, Math.floor((H - 200 - y - 100) / 54)));
+  x.letterSpacing = "10px"; wrap("Arcanum", "600 34px 'Alegreya', serif", 800, 40, H - 132, au, 1); x.letterSpacing = "4px";
+  wrap("Atlas de lo oculto", "500 18px 'Alegreya Sans', sans-serif", 800, 24, H - 96, dim, 1); x.letterSpacing = "0px";
   const blob = await new Promise(r => c.toBlob(r, "image/png")), name = "arcanum-" + norm(o.title).replace(/[^a-z0-9]+/g, "-").slice(0, 40) + ".png";
   const file = new File([blob], name, {type:"image/png"});
   if (navigator.canShare?.({files:[file]}) && matchMedia("(pointer: coarse)").matches){ try { await navigator.share({files:[file], title:o.title, url:o.url}); return; } catch {} }
@@ -819,7 +819,7 @@ async function shareCard(o){
 }
 function shareDs(){
   const B = $("#dsB");
-  shareCard({tag:B.querySelector(".ds-tag")?.textContent || $("#dsT").textContent, title:B.querySelector("h2")?.textContent || "ARCANUM",
+  shareCard({tag:B.querySelector(".ds-tag")?.textContent || $("#dsT").textContent, title:B.querySelector("h2")?.textContent || "Arcanum",
     sub:B.querySelector(".ds-t .sub")?.innerText.split("\n")[0], body:B.querySelector(".ds-sec p")?.textContent || "", url:location.href});
 }
 
@@ -842,12 +842,12 @@ function exportPdf(){
     return `<section><p class="k">${esc(KN[n.k] || "")}</p><h2>${esc(n.t)}</h2><p class="u"><a href="${esc(url)}">${esc(url)}</a></p>${n.note ? `<div class="n">${esc(n.note).replace(/\n/g, "<br>")}</div>` : ""}${fs ? `<h3>Fuentes</h3><ul>${fs}</ul>` : ""}</section>`;
   }).join("");
   const dia = DIA.length ? `<h1 class="sub">Diario de tiradas</h1>` + DIA.map(e => `<section><p class="k">${esc(new Date(e.ts).toLocaleString("es"))}</p><h2>${esc(TIRADAS[e.t]?.n || e.t)}</h2><ul>${e.cards.map(c => `<li>${esc(c.pos)}: ${esc(cardOf(c.id)?.n || c.id)}${c.inv ? " (invertida)" : ""}</li>`).join("")}</ul>${e.note ? `<div class="n">${esc(e.note)}</div>` : ""}</section>`).join("") : "";
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Cuaderno ARCANUM</title><style>
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Cuaderno Arcanum</title><style>
     @page{margin:18mm} body{font:11pt/1.55 Georgia,"Times New Roman",serif;color:#222} h1{font-size:24pt;letter-spacing:.2em;margin:0 0 4pt} h1.sub{font-size:16pt;margin-top:24pt;page-break-before:always}
     .d{color:#777;font-size:9pt;margin-bottom:18pt} section{border-top:1px solid #bbb;padding:10pt 0;page-break-inside:avoid} .k{font:8pt monospace;letter-spacing:.2em;color:#8a6d2a;margin:0}
     h2{font-size:15pt;margin:2pt 0 4pt} h3{font:8pt monospace;letter-spacing:.2em;color:#777;margin:8pt 0 2pt} .u{font-size:8.5pt;margin:0;word-break:break-all} .u a{color:#555}
     .n{background:#f4efe4;padding:6pt 8pt;margin-top:6pt;white-space:pre-wrap} ul{margin:2pt 0 0 14pt;padding:0} li{font-size:9.5pt}</style></head><body>
-    <h1>ARCANUM</h1><p class="d">Cuaderno de investigación · ${esc(new Date().toLocaleString("es"))} · ${S.nb.length} fichas</p>${items || "<p>El cuaderno está vacío.</p>"}${dia}</body></html>`;
+    <h1>Arcanum</h1><p class="d">Cuaderno de investigación · ${esc(new Date().toLocaleString("es"))} · ${S.nb.length} fichas</p>${items || "<p>El cuaderno está vacío.</p>"}${dia}</body></html>`;
   const f = document.createElement("iframe"); f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0";
   document.body.appendChild(f);
   f.onload = () => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); };
@@ -856,39 +856,39 @@ function exportPdf(){
 
 /* ═══════════════ IDIOMA: INGLÉS ═══════════════ */
 const EN = {
-  "MAPA":"MAP", "RED":"NETWORK", "CRONOLOGÍA":"TIMELINE", "FIGURAS":"FIGURES", "LUGARES":"PLACES", "VÍNCULOS":"LINKS", "SÍMBOLOS":"SYMBOLS", "TEORÍAS":"THEORIES", "ATLAS DE LO OCULTO":"ATLAS OF THE OCCULT",
-  "PERSONAS INFLUYENTES":"INFLUENTIAL PEOPLE", "CONEXIONES ENTRE FIGURAS":"CONNECTIONS BETWEEN FIGURES", "COMPARAR FIGURAS":"COMPARE FIGURES", "CORRIENTES Y CREENCIAS":"CURRENTS AND BELIEFS", "ÁRBOL DE LA VIDA":"TREE OF LIFE",
-  "TAROT: ARCANOS, MAZOS Y MANUALES":"TAROT: ARCANA, DECKS AND MANUALS", "ASTROLOGÍA":"ASTROLOGY", "EL CIELO DE HOY":"TODAY'S SKY", "BIBLIOTECA DE TEXTOS CLAVE":"LIBRARY OF KEY TEXTS", "CINE, LITERATURA, ARTE Y MÚSICA":"FILM, LITERATURE, ART AND MUSIC",
-  "RECORRIDOS GUIADOS":"GUIDED TOURS", "TIRADA DE TAROT":"TAROT SPREAD", "TALLER DE SIGILOS":"SIGIL WORKSHOP", "TUS CORRESPONDENCIAS":"YOUR CORRESPONDENCES", "PON A PRUEBA TU SABER":"TEST YOUR KNOWLEDGE", "TABLA DE CORRESPONDENCIAS":"TABLE OF CORRESPONDENCES",
-  "BÚSQUEDA EN LA WEB":"WEB SEARCH", "CUADERNO DE INVESTIGACIÓN":"RESEARCH NOTEBOOK", "BIBLIOGRAFÍA Y FUENTES":"BIBLIOGRAPHY AND SOURCES", "ACERCA DE ARCANUM":"ABOUT ARCANUM", "ÍNDICE DE SECCIONES · CTRL+K":"SECTION INDEX · CTRL+K",
-  "CARTA NATAL":"BIRTH CHART", "HORAS PLANETARIAS":"PLANETARY HOURS", "CALENDARIO DEL MES":"MONTHLY CALENDAR", "COMPARAR MAZOS":"COMPARE DECKS", "GEOMANCIA":"GEOMANCY", "CALCULADORA DE GEMATRÍA":"GEMATRIA CALCULATOR", "DIARIO DE TIRADAS":"SPREAD JOURNAL",
-  "LINAJES DE MAESTROS Y DISCÍPULOS":"LINEAGES OF MASTERS AND DISCIPLES", "GLOSARIO":"GLOSSARY", "AJUSTES Y ACCESIBILIDAD":"SETTINGS AND ACCESSIBILITY",
+  "Mapa":"Map", "Red":"Network", "Cronología":"Timeline", "Figuras":"Figures", "Lugares":"Places", "Vínculos":"Links", "Símbolos":"Symbols", "Teorías":"Theories", "Atlas de lo oculto":"Atlas of the occult",
+  "Personas influyentes":"Influential people", "Conexiones entre figuras":"Connections between figures", "Comparar figuras":"Compare figures", "Corrientes y creencias":"Currents and beliefs", "Árbol de la vida":"Tree of life",
+  "Tarot: arcanos, mazos y manuales":"Tarot: arcana, decks and manuals", "Astrología":"Astrology", "El cielo de hoy":"Today's sky", "Biblioteca de textos clave":"Library of key texts", "Cine, literatura, arte y música":"Film, literature, art and music",
+  "Recorridos guiados":"Guided tours", "Tirada de tarot":"Tarot spread", "Taller de sigilos":"Sigil workshop", "Tus correspondencias":"Your correspondences", "Pon a prueba tu saber":"Test your knowledge", "Tabla de correspondencias":"Table of correspondences",
+  "Búsqueda en la web":"Web search", "Cuaderno de investigación":"Research notebook", "Bibliografía y fuentes":"Bibliography and sources", "Acerca de Arcanum":"About Arcanum", "Índice de secciones · Ctrl+K":"Section index · Ctrl+K",
+  "Carta natal":"Birth chart", "Horas planetarias":"Planetary hours", "Calendario del mes":"Monthly calendar", "Comparar mazos":"Compare decks", "Geomancia":"Geomancy", "Calculadora de gematría":"Gematria calculator", "Diario de tiradas":"Spread journal",
+  "Linajes de maestros y discípulos":"Lineages of masters and disciples", "Glosario":"Glossary", "Ajustes y accesibilidad":"Settings and accessibility",
   "Índice":"Index", "Vistas":"Views", "Explorar":"Explore", "Saberes":"Knowledge", "Cielo y tiempo":"Sky and time", "Textos y obras":"Texts and works", "Experiencias":"Experiences", "Herramientas":"Tools", "En el atlas":"In the atlas",
-  "Abiertas recientemente":"Recently opened", "En tu cuaderno":"In your notebook", "FRAGMENTO DEL DÍA":"QUOTE OF THE DAY", "Textos de dominio público en traducción libre.":"Public-domain texts, freely translated into Spanish.",
+  "Abiertas recientemente":"Recently opened", "En tu cuaderno":"In your notebook", "Fragmento del día":"Quote of the day", "Textos de dominio público en traducción libre.":"Public-domain texts, freely translated into Spanish.",
   "Todas las secciones del atlas. Escribe para filtrar o para buscar figuras, lugares, cartas y obras. Atajo: Ctrl + K.":"Every section of the atlas. Type to filter, or to search figures, places, cards and works. Shortcut: Ctrl + K.",
   "¿Qué buscas?":"What are you looking for?", "Buscar figura, lugar, símbolo… o en la web":"Search a figure, place, symbol… or the web", "Nada coincide. Pulsa Intro para buscarlo en la web.":"No match. Press Enter to search the web.",
   "El atlas geográfico de lugares y nacimientos":"The geographic atlas of places and births", "El grafo de vínculos entre figuras":"The graph of links between figures", "La historia de lo oculto, siglo a siglo":"The history of the occult, century by century",
-  "FICHA":"ENTRY", "ESCUCHAR":"LISTEN", "GUARDAR EN CUADERNO":"SAVE TO NOTEBOOK", "✓ EN EL CUADERNO":"✓ IN NOTEBOOK", "BUSCAR EN LA WEB":"SEARCH THE WEB", "VER EN EL ÁRBOL":"SHOW ON THE TREE", "ABRIR LA FICHA":"OPEN ENTRY", "IMAGEN":"IMAGE", "LINAJE":"LINEAGE",
-  "SIGNIFICADO":"MEANING", "INVERTIDA":"REVERSED", "ICONOGRAFÍA":"ICONOGRAPHY", "HISTORIA E INTERPRETACIÓN":"HISTORY AND INTERPRETATION", "RELACIONADO":"RELATED", "FUENTES":"SOURCES", "CORRESPONDENCIAS":"CORRESPONDENCES", "EN LA TRADICIÓN":"IN THE TRADITION",
-  "EN LOS MAZOS HISTÓRICOS":"IN HISTORICAL DECKS", "CREENCIAS":"BELIEFS", "OBRAS":"WORKS", "VÍNCULOS EN LA RED":"NETWORK LINKS", "LUGARES RELACIONADOS":"RELATED PLACES", "ARCANO MAYOR":"MAJOR ARCANUM", "ARCANO MENOR":"MINOR ARCANUM", "SEFIRÁ":"SEPHIRAH",
-  "FIGURA":"FIGURE", "ARCANO":"ARCANUM", "CORRIENTE":"CURRENT", "CONEXIÓN":"CONNECTION", "COMPARACIÓN":"COMPARISON", "ASTROLOGÍA ":"ASTROLOGY", "MENCIÓN":"MENTION", "LUGAR":"PLACE", "SÍMBOLO":"SYMBOL", "TEORÍA":"THEORY", "TEXTO":"TEXT", "OBRA":"WORK", "SIGNO":"SIGN", "PLANETA":"PLANET", "CASA":"HOUSE", "GLOSARIO ":"GLOSSARY",
-  "ÉPOCA":"ERA", "EJE TEMPORAL":"TIME AXIS", "▶ REPRODUCIR LA HISTORIA":"▶ PLAY HISTORY", "❚❚ PAUSA":"❚❚ PAUSE", "Nacimiento":"Birthplace", "ARRASTRA · RUEDA PARA ACERCAR · TOCA UN PUNTO":"DRAG · SCROLL TO ZOOM · TAP A POINT", "ARRASTRA LOS NODOS · → DIRECCIÓN DE LA INFLUENCIA":"DRAG THE NODES · → DIRECTION OF INFLUENCE",
-  "TEMA":"THEME", "Noche":"Night", "Pergamino (claro)":"Parchment (light)", "TAMAÑO DE LETRA DE LOS PANELES":"PANEL TEXT SIZE", "Pequeña":"Small", "Normal":"Normal", "Grande":"Large", "Muy grande":"Extra large", "ANIMACIONES":"ANIMATIONS", "Según el sistema":"Follow system", "Reducir":"Reduce", "Mostrar":"Show",
-  "AYUDAS":"AIDS", "Vista previa al pasar el ratón":"Preview on hover", "Sin vista previa":"No preview", "Subrayar términos del glosario":"Underline glossary terms", "IDIOMA DE LA INTERFAZ":"INTERFACE LANGUAGE", "LUGAR PARA LAS HORAS Y EL CALENDARIO":"LOCATION FOR HOURS AND CALENDAR", "MI UBICACIÓN":"MY LOCATION", "TECLADO":"KEYBOARD",
+  "Ficha":"Entry", "Escuchar":"Listen", "Guardar en cuaderno":"Save to notebook", "✓ En el cuaderno":"✓ In notebook", "Buscar en la web":"Search the web", "Ver en el árbol":"Show on the tree", "Abrir la ficha":"Open entry", "Imagen":"Image", "Linaje":"Lineage",
+  "Significado":"Meaning", "Invertida":"Reversed", "Iconografía":"Iconography", "Historia e interpretación":"History and interpretation", "Relacionado":"Related", "Fuentes":"Sources", "Correspondencias":"Correspondences", "En la tradición":"In the tradition",
+  "En los mazos históricos":"In historical decks", "Creencias":"Beliefs", "Obras":"Works", "Vínculos en la red":"Network links", "Lugares relacionados":"Related places", "Arcano mayor":"Major Arcanum", "Arcano menor":"Minor Arcanum", "Sefirá":"Sephirah",
+  "Figura":"Figure", "Arcano":"Arcanum", "Corriente":"Current", "Conexión":"Connection", "Comparación":"Comparison", "Astrología ":"Astrology", "Mención":"Mention", "Lugar":"Place", "Símbolo":"Symbol", "Teoría":"Theory", "Texto":"Text", "Obra":"Work", "Signo":"Sign", "Planeta":"Planet", "Casa":"House", "Glosario ":"Glossary",
+  "Época":"Era", "Eje temporal":"Time axis", "▶ Reproducir la historia":"▶ Play history", "❚❚ Pausa":"❚❚ Pause", "Nacimiento":"Birthplace", "Arrastra · rueda para acercar · toca un punto":"Drag · scroll to zoom · tap a point", "Arrastra los nodos · → dirección de la influencia":"Drag the nodes · → direction of influence",
+  "Tema":"Theme", "Noche":"Night", "Pergamino (claro)":"Parchment (light)", "Tamaño de letra de los paneles":"Panel text size", "Pequeña":"Small", "Normal":"Normal", "Grande":"Large", "Muy grande":"Extra large", "Animaciones":"Animations", "Según el sistema":"Follow system", "Reducir":"Reduce", "Mostrar":"Show",
+  "Ayudas":"Reading aids", "Vista previa al pasar el ratón":"Preview on hover", "Sin vista previa":"No preview", "Subrayar términos del glosario":"Underline glossary terms", "Idioma de la interfaz":"Interface language", "Lugar para las horas y el calendario":"Location for hours and calendar", "Mi ubicación":"My location", "Teclado":"Keyboard",
   "En inglés se traducen los menús, los botones y los títulos. Las fichas, los textos y la voz de lectura siguen en español.":"In English, menus, buttons and headings are translated. Entries, texts and the reading voice stay in Spanish.",
   "Preferencias de lectura y de accesibilidad. Se guardan en este navegador.":"Reading and accessibility preferences, stored in this browser.",
-  "LETRAS":"LETTERS", "ARCANOS":"ARCANA", "ASTROS":"PLANETS", "SENDEROS":"PATHS", "↯ EL RAYO":"↯ LIGHTNING FLASH", "∿ LA SERPIENTE":"∿ THE SERPENT", "■ DETENER":"■ STOP", "Toca una esfera o un sendero para abrir su ficha.":"Tap a sphere or a path to open its entry.",
+  "Letras":"Letters", "Arcanos":"Arcana", "Astros":"Planets", "Senderos":"Paths", "↯ El rayo":"↯ Lightning flash", "∿ La serpiente":"∿ The serpent", "■ Detener":"■ Stop", "Toca una esfera o un sendero para abrir su ficha.":"Tap a sphere or a path to open its entry.",
   "Árbol de la Vida":"Tree of Life", "Sala de símbolos":"Hall of symbols", "Comparar figuras":"Compare figures", "Saltar al índice de secciones":"Skip to the section index", "Modo lectura":"Reading mode", "Ficha anterior":"Previous entry", "Ficha siguiente":"Next entry", "Cerrar":"Close",
-  "HALLAZGO DEL DÍA · FIGURA":"FIND OF THE DAY · FIGURE", "UN RECORRIDO":"A TOUR", "EXPORTAR MARKDOWN":"EXPORT MARKDOWN", "EXPORTAR PDF":"EXPORT PDF", "VACIAR":"CLEAR", "GUARDAR EN EL DIARIO":"SAVE TO JOURNAL", "✓ EN EL DIARIO":"✓ IN JOURNAL", "DESTAPAR TODAS":"REVEAL ALL", "BARAJAR DE NUEVO":"SHUFFLE AGAIN",
-  "TRAZAR DE NUEVO":"CAST AGAIN", "EL JUEZ":"THE JUDGE", "LAS 16 FIGURAS":"THE 16 FIGURES", "LAS 24 HORAS":"THE 24 HOURS", "ACONTECIMIENTOS DEL MES":"EVENTS THIS MONTH", "VOLVER A HOY":"BACK TO TODAY", "LA TRÍADA":"THE TRIAD", "GRANDES LINAJES":"MAJOR LINEAGES", "PROCEDE DE":"DESCENDS FROM", "VER EN LA RED":"SHOW IN NETWORK",
-  "Maestro y discípulo":"Master and disciple", "Con influencias":"With influences", "No sé la hora":"Unknown time", "Fecha":"Date", "Hora local":"Local time", "Lugar":"Place", "Hebreo":"Hebrew", "Griego":"Greek", "EQUIVALENCIAS CLÁSICAS":"CLASSIC EQUIVALENCES", "HACER UNA TIRADA":"DRAW A SPREAD", "VACIAR EL DIARIO":"CLEAR JOURNAL"
+  "Hallazgo del día · figura":"Find of the day · figure", "Un recorrido":"A tour", "Exportar markdown":"Export markdown", "Exportar PDF":"Export PDF", "Vaciar":"Clear", "Guardar en el diario":"Save to journal", "✓ En el diario":"✓ In journal", "Destapar todas":"Reveal all", "Barajar de nuevo":"Shuffle again",
+  "Trazar de nuevo":"Cast again", "El juez":"The judge", "Las 16 figuras":"The 16 figures", "Las 24 horas":"The 24 hours", "Acontecimientos del mes":"Events this month", "Volver a hoy":"Back to today", "La tríada":"The triad", "Grandes linajes":"Major lineages", "Procede de":"Descends from", "Ver en la red":"Show in network",
+  "Maestro y discípulo":"Master and disciple", "Con influencias":"With influences", "No sé la hora":"Unknown time", "Fecha":"Date", "Hora local":"Local time", "Lugar":"Place", "Hebreo":"Hebrew", "Griego":"Greek", "Equivalencias clásicas":"Classic equivalences", "Hacer una tirada":"Draw a spread", "Vaciar el diario":"Clear journal"
 };
 const EN_DESC = {
   figuras:"Magicians, philosophers and occultists with biography, works and links", influyentes:"Politicians, scientists and artists who practised these ideas", lugares:"Shrines, lodges, residences and mysteries on the map", conexiones:"The shortest path between two figures",
   comparar:"Two figures side by side", corrientes:"Hermeticism, Kabbalah, alchemy, Theosophy, Thelema and more", teorias:"Hypotheses and legends with what research says", simbolos:"The hall of esoteric signs", arbol:"The sephiroth and the 22 interactive paths",
   tarot:"78 arcana, historical decks, manuals and history", astrologia:"Zodiac wheel, signs, planets, houses and aspects", cielo:"The Sun and Moon right now, with phase and signs", corresp:"Planets, metals, days, elements and arcana",
   biblioteca:"Key texts and tarot and astrology manuals", obras:"Film, literature, art, music and decks with links", biblio:"Every academic and primary reference", recorridos:"Narrated journeys across the map", tirada:"Shuffle and turn the cards",
-  sigilos:"The methods of Agrippa and Spare", natal:"What tradition associated with a date", prueba:"Ten-question rounds about the atlas", web:"Search Wikipedia and open archives", cuaderno:"Your saved entries with notes", acerca:"What ARCANUM is and how to use it",
+  sigilos:"The methods of Agrippa and Spare", natal:"What tradition associated with a date", prueba:"Ten-question rounds about the atlas", web:"Search Wikipedia and open archives", cuaderno:"Your saved entries with notes", acerca:"What Arcanum is and how to use it",
   carta:"Planets, ascendant, houses and aspects of a birth", horas:"Which planet rules the current hour", calendario:"Moon phases, ingresses, eclipses and the wheel of the year", mazos:"The same card in Visconti, Marseille and Rider-Waite",
   geomancia:"The 16 figures and the geomantic shield", gematria:"Numerical value of Hebrew, Greek and Latin words", diario:"Your saved spreads and their statistics", linajes:"Who taught or initiated whom", glosario:"Key terms with definitions", ajustes:"Theme, text size, motion and language"
 };
@@ -918,7 +918,7 @@ function initI18n(){
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-SECC.push(["carta", "CARTA NATAL"], ["horas", "HORAS PLANETARIAS"], ["calendario", "CALENDARIO DEL MES"], ["mazos", "COMPARAR MAZOS"], ["geomancia", "GEOMANCIA"], ["gematria", "CALCULADORA DE GEMATRÍA"], ["diario", "DIARIO DE TIRADAS"], ["linajes", "LINAJES DE MAESTROS Y DISCÍPULOS"], ["glosario", "GLOSARIO"], ["ajustes", "AJUSTES Y ACCESIBILIDAD"]);
+SECC.push(["carta", "Carta natal"], ["horas", "Horas planetarias"], ["calendario", "Calendario del mes"], ["mazos", "Comparar mazos"], ["geomancia", "Geomancia"], ["gematria", "Calculadora de gematría"], ["diario", "Diario de tiradas"], ["linajes", "Linajes de maestros y discípulos"], ["glosario", "Glosario"], ["ajustes", "Ajustes y accesibilidad"]);
 GRUPOS.splice(0, GRUPOS.length,
   ["Explorar", ["figuras", "influyentes", "lugares", "conexiones", "comparar", "linajes", "corrientes", "teorias"]],
   ["Saberes", ["simbolos", "arbol", "tarot", "mazos", "corresp", "glosario"]],
@@ -952,10 +952,10 @@ open = function(k, id, fly){
   pvHide();
   _open(k, id, fly);
   const B = $("#dsB"), acts = B.querySelector(".ds-acts");
-  const fuS = [...B.querySelectorAll(".ds-sec > h4")].find(h => h.textContent.startsWith("FUENTES"))?.parentElement || acts;
-  if ((k === "a" || k === "n") && fuS) fuS.insertAdjacentHTML("beforebegin", sec("EN LOS MAZOS HISTÓRICOS", mazosHTML(id, true) + `<button class="cl" data-mzgo="${id}">Comparar a tamaño grande →</button>`));
-  if (k === "p" && acts && D.vin.v.some(v => v[2] === "maestro" && (v[0] === id || v[1] === id))) acts.insertAdjacentHTML("beforeend", `<button class="btn" data-lin="${id}">LINAJE</button>`);
-  if (acts) acts.insertAdjacentHTML("beforeend", `<button class="btn" data-shr="1" title="Descargar la ficha como imagen">IMAGEN</button>`);
+  const fuS = [...B.querySelectorAll(".ds-sec > h4")].find(h => h.textContent.startsWith("Fuentes"))?.parentElement || acts;
+  if ((k === "a" || k === "n") && fuS) fuS.insertAdjacentHTML("beforebegin", sec("En los mazos históricos", mazosHTML(id, true) + `<button class="cl" data-mzgo="${id}">Comparar a tamaño grande →</button>`));
+  if (k === "p" && acts && D.vin.v.some(v => v[2] === "maestro" && (v[0] === id || v[1] === id))) acts.insertAdjacentHTML("beforeend", `<button class="btn" data-lin="${id}">Linaje</button>`);
+  if (acts) acts.insertAdjacentHTML("beforeend", `<button class="btn" data-shr="1" title="Descargar la ficha como imagen">Imagen</button>`);
   B.querySelector("[data-mzgo]")?.addEventListener("click", e => { MZ = e.currentTarget.dataset.mzgo; togglePanel("mazos", true); });
   B.querySelector("[data-lin]")?.addEventListener("click", e => { LIN.root = e.currentTarget.dataset.lin; LIN.inf = false; togglePanel("linajes", true); });
   B.querySelector("[data-shr]")?.addEventListener("click", shareDs);
@@ -976,14 +976,14 @@ renderTirada = function(){
   _renderTirada();
   const a = $("#panelB .tir-acts"); if (!a) return;
   const saved = TIR.saved === TIR.cards;
-  a.insertAdjacentHTML("beforeend", `<button class="btn${saved ? " saved" : ""}" id="tirD">${saved ? "✓ EN EL DIARIO" : "GUARDAR EN EL DIARIO"}</button>${TIR.open.size === TIR.cards.length ? `<button class="btn" id="tirI">IMAGEN</button>` : ""}`);
+  a.insertAdjacentHTML("beforeend", `<button class="btn${saved ? " saved" : ""}" id="tirD">${saved ? "✓ En el diario" : "Guardar en el diario"}</button>${TIR.open.size === TIR.cards.length ? `<button class="btn" id="tirI">Imagen</button>` : ""}`);
   $("#tirD").onclick = e => { e.stopPropagation(); if (TIR.saved !== TIR.cards){ TIR.cards.forEach((_, i) => TIR.open.add(i)); diarioGuardar(); TIR.saved = TIR.cards; } renderTirada(); };
   $("#tirI") && ($("#tirI").onclick = e => { e.stopPropagation(); shareCard({tag:"Tirada de tarot", title:TIRADAS[TIR.t].n, lines:TIR.cards.map(c => [c.pos, cardOf(c.id).n + (c.inv ? " (invertida)" : "")]), url:location.href}); });
 };
 const _renderNb = renderNb;
 renderNb = function(){
   _renderNb();
-  $("#nbExp")?.insertAdjacentHTML("afterend", `<button id="nbPdf">EXPORTAR PDF</button>`);
+  $("#nbExp")?.insertAdjacentHTML("afterend", `<button id="nbPdf">Exportar PDF</button>`);
   $("#nbPdf") && ($("#nbPdf").onclick = e => { e.stopPropagation(); exportPdf(); });
 };
 const _renderIdx = renderIdx;
@@ -1000,7 +1000,7 @@ const _legend = legend;
 legend = function(){
   _legend();
   if (S.view === "mapa" && S.year != null){
-    $("#yrV")?.insertAdjacentHTML("afterend", `<button class="lg${PLAY.on ? " on" : ""}" data-a="play">${PLAY.on ? "❚❚ PAUSA" : "▶ REPRODUCIR LA HISTORIA"}</button>`);
+    $("#yrV")?.insertAdjacentHTML("afterend", `<button class="lg${PLAY.on ? " on" : ""}" data-a="play">${PLAY.on ? "❚❚ Pausa" : "▶ Reproducir la historia"}</button>`);
   } else if (PLAY.on || PLAY.ev){ PLAY.on = false; clearInterval(PLAY.t); PLAY.ev = null; PLAY.pulse = null; playCap(null); }
   if (!PLAY.on && PLAY.ev && S.view === "mapa" && S.year != null) playCap(PLAY.ev);
 };
@@ -1114,10 +1114,10 @@ function bienvenida(){
   const C = $("#bvC"), bye = () => { localStorage.setItem("arcanum.bienv", "1"); $("#bv")?.remove(); antes?.focus?.({preventScroll:true}); };
   const pinta = id => {
     C.innerHTML = id ? `<button class="cl" data-pu="">← Volver</button><h2 id="bvT">${ENTRADAS[id].n}</h2><p>Cuatro primeros pasos. Los encontrarás siempre en el índice, en «Por dónde empezar».</p>${pasosHTML(id)}`
-      : `<h2 id="bvT">ARCANUM, atlas de lo oculto</h2>
+      : `<h2 id="bvT">Arcanum, atlas de lo oculto</h2>
         <p>Un mapa para explorar la historia del esoterismo occidental: quién creyó qué, dónde, cuándo y con quién se relacionó. Separa la historia documentada de la leyenda.</p>
         <p class="pu-q">¿Qué te trae por aquí?</p>${puertasHTML()}
-        <div class="bv-a"><button class="btn" id="bvGo">IR DIRECTO AL MAPA</button><button class="btn" id="bvIdx">VER TODAS LAS SECCIONES</button></div>`;
+        <div class="bv-a"><button class="btn" id="bvGo">Ir directo al mapa</button><button class="btn" id="bvIdx">Ver todas las secciones</button></div>`;
     C.parentElement.scrollTop = 0; C.querySelector(id ? "[data-pg]" : ".pu-g [data-pu]")?.focus({preventScroll:true});
   };
   $("#bv").addEventListener("click", e => {
@@ -1142,9 +1142,9 @@ const _findItems = findItems;
 findItems = function(q){
   const out = _findItems(q), n = norm(q);
   if (n.length < 2) return out;
-  const secs = SECC.filter(s => s && secOk(s[0]) && norm(s[1] + " " + (DESC[s[0]] || "")).includes(n)).map(s => ({k:"sec", id:s[0], t:s[1].charAt(0) + s[1].slice(1).toLowerCase(), c:"SECCIÓN", s:DESC[s[0]] || ""}));
-  const gl = (D.glo || []).filter(g => norm(g.t + " " + g.v.join(" ")).includes(n)).map(g => ({k:"gl", id:g.t, t:g.t, c:"GLOSARIO", s:s1(g.d)}));
-  const us = typeof SYMU !== "undefined" ? D.sim.filter(s => SYMU[s.id] && !out.some(o => o.k === "s" && o.id === s.id) && norm(SYMU[s.id].u + " " + SYMU[s.id].m).includes(n)).map(s => ({k:"s", id:s.id, t:s.n, c:"SÍMBOLO", s:"uso: " + s1(SYMU[s.id].u)})) : [];
+  const secs = SECC.filter(s => s && secOk(s[0]) && norm(s[1] + " " + (DESC[s[0]] || "")).includes(n)).map(s => ({k:"sec", id:s[0], t:s[1], c:"Sección", s:DESC[s[0]] || ""}));
+  const gl = (D.glo || []).filter(g => norm(g.t + " " + g.v.join(" ")).includes(n)).map(g => ({k:"gl", id:g.t, t:g.t, c:"Glosario", s:s1(g.d)}));
+  const us = typeof SYMU !== "undefined" ? D.sim.filter(s => SYMU[s.id] && !out.some(o => o.k === "s" && o.id === s.id) && norm(SYMU[s.id].u + " " + SYMU[s.id].m).includes(n)).map(s => ({k:"s", id:s.id, t:s.n, c:"Símbolo", s:"uso: " + s1(SYMU[s.id].u)})) : [];
   return [...secs.slice(0, 3), ...out, ...gl.slice(0, 3), ...us.slice(0, 4)];
 };
 function irItem(o){
@@ -1161,12 +1161,12 @@ idxGo = function(b){ if (b?.dataset.ik === "sec" || b?.dataset.ik === "gl"){ clo
 const IC_LINK = '<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
 function initShare(){
   $("#panelX").insertAdjacentHTML("beforebegin", `<button class="x shr" id="panelS" aria-label="Copiar el enlace a esta sección" title="Copiar el enlace a esta sección">${IC_LINK}</button>`);
-  $("#panelS").onclick = () => S.panel && compartir(secURL(S.panel), "ARCANUM · " + $("#panelT").textContent);
+  $("#panelS").onclick = () => S.panel && compartir(secURL(S.panel), "Arcanum · " + $("#panelT").textContent);
   $("#dsX").insertAdjacentHTML("beforebegin", `<button class="x shr" id="dsS" aria-label="Copiar el enlace a esta ficha" title="Copiar el enlace a esta ficha">${IC_LINK}</button>`);
-  $("#dsS").onclick = () => { const s = S.sel; if (!s) return; compartir(s.k === "w" ? baseURL() : baseURL() + "#" + s.k + "=" + s.id, "ARCANUM · " + ($("#dsB h2")?.textContent || "")); };
+  $("#dsS").onclick = () => { const s = S.sel; if (!s) return; compartir(s.k === "w" ? baseURL() : baseURL() + "#" + s.k + "=" + s.id, "Arcanum · " + ($("#dsB h2")?.textContent || "")); };
   for (const [x, id] of [["#salaX", "simbolos"], ["#arbolX", "arbol"]]) $(x)?.insertAdjacentHTML("beforebegin", `<button class="x shr sl-sh" data-shs="${id}" aria-label="Copiar el enlace" title="Copiar el enlace">${IC_LINK}</button>`);
-  document.querySelectorAll("[data-shs]").forEach(b => b.onclick = () => compartir(secURL(b.dataset.shs), "ARCANUM"));
+  document.querySelectorAll("[data-shs]").forEach(b => b.onclick = () => compartir(secURL(b.dataset.shs), "Arcanum"));
 }
 const _bindUI2 = bindUI;
 bindUI = function(){ _bindUI2(); initShare(); bienvenida(); };
-Object.assign(EN, {"SECCIÓN":"SECTION", "GLOSARIO":"GLOSSARY", "BIENVENIDA":"WELCOME", "EMPEZAR A EXPLORAR":"START EXPLORING", "VER TODAS LAS SECCIONES":"SEE ALL SECTIONS", "Copiar el enlace a esta sección":"Copy link to this section", "Copiar el enlace a esta ficha":"Copy link to this entry", "Copiar el enlace":"Copy link"});
+Object.assign(EN, {"Sección":"Section", "Glosario":"Glossary", "Bienvenida":"Welcome", "Empezar a explorar":"Start exploring", "Ver todas las secciones":"See all sections", "Copiar el enlace a esta sección":"Copy link to this section", "Copiar el enlace a esta ficha":"Copy link to this entry", "Copiar el enlace":"Copy link"});

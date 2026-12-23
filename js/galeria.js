@@ -56,7 +56,7 @@ const GAL = [
   ["ripley", "Ripley Scroll (Huntington Library).png", "El rollo de Ripley", "Tradición de George Ripley", "s. XVI",
     "Un largo rollo vertical con escenas sucesivas: un alquimista con un vaso, figuras del Sol y la Luna, un dragón, un árbol y un pájaro, con versos en inglés.",
     "Se lee de arriba abajo como una narración de la obra alquímica, de la materia prima a la piedra, con sus símbolos tradicionales.",
-    "Se conservan unas veinte copias de estos rollos, atribuidos al canónigo George Ripley, cuyas doce puertas recorre el laboratorio de ARCANUM.", ["sec:laboratorio"], "Dominio público"]
+    "Se conservan unas veinte copias de estos rollos, atribuidos al canónigo George Ripley, cuyas doce puertas recorre el laboratorio de Arcanum.", ["sec:laboratorio"], "Dominio público"]
 ];
 const galURL = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, "_"))}?width=${w}`;
 const galPag = f => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}`;
@@ -70,7 +70,7 @@ function irGo(go){
   if (k === "c") return togglePanel("corrientes", true);
   open(k, id, true);
 }
-const goNombre = go => { const [k, id] = go.split(":"); if (k === "sec") { const s = SECC.find(x => x && x[0] === id)?.[1] || id; return s.charAt(0) + s.slice(1).toLowerCase(); } if (k === "lec") return LECT.find(l => l.id === id)?.n; if (k === "cla") return CLASES.find(c => c.id === id)?.n; if (k === "cro") return CRON[id]?.n; if (k === "c") return IDX.c[id]?.n; return IDX[k]?.[id]?.n; };
+const goNombre = go => { const [k, id] = go.split(":"); if (k === "sec") { const s = SECC.find(x => x && x[0] === id)?.[1] || id; return s; } if (k === "lec") return LECT.find(l => l.id === id)?.n; if (k === "cla") return CLASES.find(c => c.id === id)?.n; if (k === "cro") return CRON[id]?.n; if (k === "c") return IDX.c[id]?.n; return IDX[k]?.[id]?.n; };
 function renderGaleria(){
   const B = $("#panelB");
   if (GV.i == null){
@@ -169,7 +169,7 @@ function renderExamen(){
   } else {
     const q = EXA.q[EXA.i], an = EXA.ans != null;
     B.innerHTML = `<div class="hm"><h2 class="gal-h">Examen: ${esc(it[1])}</h2>
-      <div class="qz-top"><span>PREGUNTA ${EXA.i + 1} / ${N}</span><span>ACIERTOS ${EXA.ok}</span></div><div class="qz-bar"><i style="width:${EXA.i / N * 100}%"></i></div>
+      <div class="qz-top"><span>Pregunta ${EXA.i + 1} / ${N}</span><span>Aciertos ${EXA.ok}</span></div><div class="qz-bar"><i style="width:${EXA.i / N * 100}%"></i></div>
       <div class="qz-q"><h3>${esc(q.q)}</h3></div>
       <div class="qz-o">${q.o.map((o, i) => `<button class="qz-b${an ? (o === q.a ? " ok" : i === EXA.ans ? " ko" : " off") : ""}" data-ea="${i}" ${an ? "disabled" : ""}><kbd>${i + 1}</kbd>${esc(o)}</button>`).join("")}</div>
       ${an ? `<div class="ds-acts tir-acts"><button class="btn pri" data-en="1">${EXA.i < N - 1 ? "Siguiente →" : "Ver el resultado"}</button><button class="btn" data-go="${q.go}">Ver la ficha</button></div>` : ""}</div>`;
@@ -193,20 +193,20 @@ function diploma(cv, nombre, it, ok, n){
   x.beginPath(); x.moveTo(0, -46); x.lineTo(40, 26); x.lineTo(-40, 26); x.closePath(); x.stroke();
   x.beginPath(); x.arc(0, 6, 14, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.arc(0, 6, 3.5, 0, Math.PI * 2); x.fillStyle = claro; x.fill(); x.restore();
   x.textAlign = "center"; x.fillStyle = claro;
-  x.font = "600 64px 'Cormorant Garamond', Georgia, serif"; x.fillText("A R C A N U M", W / 2, 350);
-  x.fillStyle = tinta; x.font = "28px 'Cormorant Garamond', Georgia, serif"; x.fillText("Atlas de lo oculto certifica que", W / 2, 440);
-  x.fillStyle = claro; x.font = "italic 600 78px 'Cormorant Garamond', Georgia, serif"; x.fillText(nombre || "…", W / 2, 550);
+  x.font = "600 92px 'Grenze Gotisch', serif"; x.fillText("Arcanum", W / 2, 350);
+  x.fillStyle = tinta; x.font = "28px 'Alegreya', Georgia, serif"; x.fillText("Atlas de lo oculto certifica que", W / 2, 440);
+  x.fillStyle = claro; x.font = "italic 600 78px 'Alegreya', Georgia, serif"; x.fillText(nombre || "…", W / 2, 550);
   x.strokeStyle = oro; x.beginPath(); x.moveTo(W / 2 - 360, 580); x.lineTo(W / 2 + 360, 580); x.stroke();
-  x.fillStyle = tinta; x.font = "30px 'Cormorant Garamond', Georgia, serif"; x.fillText("ha completado el itinerario", W / 2, 650);
-  x.fillStyle = claro; x.font = "600 52px 'Cormorant Garamond', Georgia, serif"; x.fillText("«" + it + "»", W / 2, 730);
-  x.fillStyle = tinta; x.font = "26px 'Cormorant Garamond', Georgia, serif"; x.fillText(`y ha superado su examen con ${ok} de ${n} aciertos`, W / 2, 800);
+  x.fillStyle = tinta; x.font = "30px 'Alegreya', Georgia, serif"; x.fillText("ha completado el itinerario", W / 2, 650);
+  x.fillStyle = claro; x.font = "600 52px 'Alegreya', Georgia, serif"; x.fillText("«" + it + "»", W / 2, 730);
+  x.fillStyle = tinta; x.font = "26px 'Alegreya', Georgia, serif"; x.fillText(`y ha superado su examen con ${ok} de ${n} aciertos`, W / 2, 800);
   const f = new Date().toLocaleDateString("es", {day:"numeric", month:"long", year:"numeric"});
-  x.fillStyle = "#a99d84"; x.font = "22px 'IBM Plex Mono', monospace"; x.fillText(f.toUpperCase(), W / 2, 930); x.fillText(SITIO_CORTO.toUpperCase(), W / 2, 970);
+  x.fillStyle = "#a99d84"; x.font = "22px 'Alegreya Sans', sans-serif"; x.fillText(f, W / 2, 930); x.fillText(SITIO_CORTO, W / 2, 970);
 }
 
 /* ═══════════════ INTEGRACIÓN ═══════════════ */
-SECC.push(["galeria", PREF.lang === "en" ? "GALLERY OF ENGRAVINGS" : "GALERÍA DE GRABADOS"], ["examen", PREF.lang === "en" ? "EXAM" : "EXAMEN DEL ITINERARIO"]);
-Object.assign(EN, {"GALERÍA DE GRABADOS":"GALLERY OF ENGRAVINGS", "EXAMEN DEL ITINERARIO":"EXAM", "Qué se ve":"What you see", "Qué significa":"What it means", "Contexto":"Context", "Escuchar la lectura":"Listen", "Hacer el examen":"Take the exam", "Descargar el diploma":"Download the diploma"});
+SECC.push(["galeria", PREF.lang === "en" ? "Gallery of engravings" : "Galería de grabados"], ["examen", PREF.lang === "en" ? "Exam" : "Examen del itinerario"]);
+Object.assign(EN, {"Galería de grabados":"Gallery of engravings", "Examen del itinerario":"Exam", "Qué se ve":"What you see", "Qué significa":"What it means", "Contexto":"Context", "Escuchar la lectura":"Listen", "Hacer el examen":"Take the exam", "Descargar el diploma":"Download the diploma"});
 Object.assign(DESC, {galeria:"Melencolia, Fludd, Maier, el Splendor Solis o el Bafomet, leídos en tres niveles", examen:"El examen final de cada itinerario, con diploma"});
 Object.assign(ICON, {galeria:'<rect x="3.5" y="4.5" width="17" height="15"/><path d="M3.5 16l5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="9" r="1.6"/>', examen:'<path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 11.5h6M9 15h3"/><path d="M14 16.5l1.5 1.5 3-3"/>'});
 Object.assign(RENDER, {galeria:renderGaleria, examen:renderExamen});
@@ -228,7 +228,7 @@ const _bindUI7 = bindUI;
 bindUI = function(){
   _bindUI7();
   const b = $("#dsS"); if (!b) return;
-  b.onclick = () => { const s = S.sel; if (!s) return; compartir(s.k === "w" ? baseURL() : urlFicha(s.k, s.id), "ARCANUM · " + ($("#dsB h2")?.textContent || "")); };
+  b.onclick = () => { const s = S.sel; if (!s) return; compartir(s.k === "w" ? baseURL() : urlFicha(s.k, s.id), "Arcanum · " + ($("#dsB h2")?.textContent || "")); };
 };
 
 /* ═══════════════ INGLÉS: WIKIPEDIA EN INGLÉS Y DESCRIPCIONES ═══════════════ */
@@ -251,7 +251,7 @@ Object.assign(EN_DESC, {
   iching:"Throw the coins and consult the 64 hexagrams", runas:"Draw runes of the Elder Futhark and learn their history", transitos:"Which of today's planets touch your birth chart, and until when",
   sinastria:"Two birth charts overlaid, with their aspects", lecturas:"Fragments of original texts, translated with notes", visitar:"What remains of each place and how to visit it",
   progreso:"Your grade, your badges and the eras you have explored", significados:"All 78 cards: upright, reversed, love, work and advice", psicomagia:"Jodorowsky's symbolic acts: origins, method and criticism",
-  ia:"Ask and talk about esotericism with an open model", clases:"Seven classes to research with method, with the AI as tutor", instalar:"Take ARCANUM with you as an app, offline",
+  ia:"Ask and talk about esotericism with an open model", clases:"Seven classes to research with method, with the AI as tutor", instalar:"Take Arcanum with you as an app, offline",
   memoria:"Spaced-repetition cards: arcana, symbols, signs, runes…", cronicas:"Stories where you choose: Prague 1584 and London 1888", laboratorio:"The twelve gates of the Great Work, from black to red",
   musica:"Hear Pythagoras and Kepler's planetary harmony", itinerarios:"Step-by-step study paths for every topic", hermes:"The Egyptian god who became the father of esotericism",
   filosofia:"The philosophical schools behind esoteric ideas, in an interactive river", porque:"What these knowledges were for, why they were believed and why study them",
