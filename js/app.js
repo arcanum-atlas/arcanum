@@ -651,7 +651,7 @@ const RENDER = {
       <h3>Fuentes</h3><p>Cada ficha termina con sus <strong>fuentes</strong>: estudios académicos de referencia, fuentes primarias cuando las hay y el artículo de Wikipedia que se consulta en vivo. El panel <strong>Bibliografía</strong> reúne todas las referencias, con enlaces a WorldCat y Google Libros y la lista de fichas que cita cada una. Los vínculos y los hitos remiten a las fichas de sus figuras.</p>
       <h3>Obras</h3><p>El panel <strong>Cine, literatura, arte y música</strong> reúne películas, novelas, poemas, cómics, pinturas, barajas de tarot, discos y óperas marcados por estas ideas. Cada ficha explica la influencia, enlaza con sus figuras y ofrece dónde verla, leerla o escucharla: enlaces directos cuando la obra es de dominio público y plataformas legales en los demás casos.</p>
       <h3>Recorridos, tirada y sigilos</h3><p>Los <strong>recorridos guiados</strong> son viajes narrados por el mapa: la voz cuenta cada parada y el mapa vuela a la siguiente. La <strong>tirada de tarot</strong> baraja los arcanos mayores para leerlos como símbolos. El <strong>taller de sigilos</strong> recrea los métodos históricos de Agrippa y de Austin Osman Spare.</p>
-      <h3>Navegar</h3><p>El primer botón de la barra lateral (en el teléfono, la pestaña <strong>Índice</strong>) abre el <strong>índice</strong> con todas las secciones agrupadas y un buscador (también con Ctrl + K). Las fichas tienen botones de <strong>atrás y adelante</strong> para recorrer lo que has ido abriendo. <strong>El cielo de hoy</strong> calcula en tu dispositivo la posición del Sol y la fase y el signo de la Luna.</p>
+      <h3>Navegar</h3><p>El primer botón de la barra lateral (en el teléfono, la pestaña <strong>Índice</strong>) abre el <strong>índice</strong> con todas las secciones agrupadas y un buscador (también con Ctrl + K). La flecha <strong>←</strong> de cada sección y ficha vuelve un paso atrás, al punto donde dejaste la lectura; el botón «Atrás» del teléfono o del navegador hace lo mismo. <strong>El cielo de hoy</strong> calcula en tu dispositivo la posición del Sol y la fase y el signo de la Luna.</p>
       <h3>Tarot y astrología</h3><p>El panel de <strong>tarot</strong> reúne los 78 arcanos (los menores con los decanatos y las figuras de la Golden Dawn), los mazos históricos, los manuales y la historia del tarot. El de <strong>astrología</strong> presenta signos, planetas, casas y aspectos en una rueda interactiva, con su historia, sus manuales y lo que dice hoy la ciencia.</p>
       <h3>Juegos y descubrimientos</h3><p><strong>Pon a prueba tu saber</strong> genera rondas de diez preguntas a partir del atlas (teclas 1–4 para responder). <strong>Tus correspondencias</strong> muestra, para una fecha de nacimiento, el signo, el planeta, los arcanos y las sefirot que le asignaba la tradición, como sistema simbólico histórico. Cada día, al abrir la app, aparece un <strong>hallazgo del día</strong>.</p>
       <h3>Escuchar</h3><p>Cada ficha y cada comparación se pueden <strong>escuchar</strong> con el botón del altavoz. Se leen con las voces en español del dispositivo, sin enviar nada fuera. El reproductor permite pausar, saltar de sección, cambiar la velocidad y la voz. El botón <strong>Aa</strong> agranda la letra de las fichas.</p>
@@ -1906,10 +1906,11 @@ function navGo(d){
   NAV.i += d; NAV.moving = true; try { open(t.k, t.id); } finally { NAV.moving = false; } navUI();
 }
 function navUI(){
-  const b = $("#dsBack"), f = $("#dsFwd"); if (!b) return;
-  b.disabled = NAV.i <= 0; f.disabled = NAV.i >= NAV.st.length - 1;
+  const b = $("#dsBack"), f = $("#dsFwd"); if (!f) return;
+  if (b) b.disabled = NAV.i <= 0;   // al arrancar lo reemplaza el botón de js/movil.js
+  f.disabled = NAV.i >= NAV.st.length - 1;
   const lab = t => t ? (KN[t.k] || "") : "";
-  b.title = NAV.i > 0 ? "Volver: " + lab(NAV.st[NAV.i - 1]).toLowerCase() : "Sin fichas anteriores";
+  if (b) b.title = NAV.i > 0 ? "Volver: " + lab(NAV.st[NAV.i - 1]).toLowerCase() : "Sin fichas anteriores";
   f.title = NAV.i < NAV.st.length - 1 ? "Avanzar: " + lab(NAV.st[NAV.i + 1]).toLowerCase() : "Sin fichas siguientes";
 }
 function initNav(){

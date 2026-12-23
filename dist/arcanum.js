@@ -793,7 +793,7 @@ const RENDER = {
       <h3>Fuentes</h3><p>Cada ficha termina con sus <strong>fuentes</strong>: estudios académicos de referencia, fuentes primarias cuando las hay y el artículo de Wikipedia que se consulta en vivo. El panel <strong>Bibliografía</strong> reúne todas las referencias, con enlaces a WorldCat y Google Libros y la lista de fichas que cita cada una. Los vínculos y los hitos remiten a las fichas de sus figuras.</p>
       <h3>Obras</h3><p>El panel <strong>Cine, literatura, arte y música</strong> reúne películas, novelas, poemas, cómics, pinturas, barajas de tarot, discos y óperas marcados por estas ideas. Cada ficha explica la influencia, enlaza con sus figuras y ofrece dónde verla, leerla o escucharla: enlaces directos cuando la obra es de dominio público y plataformas legales en los demás casos.</p>
       <h3>Recorridos, tirada y sigilos</h3><p>Los <strong>recorridos guiados</strong> son viajes narrados por el mapa: la voz cuenta cada parada y el mapa vuela a la siguiente. La <strong>tirada de tarot</strong> baraja los arcanos mayores para leerlos como símbolos. El <strong>taller de sigilos</strong> recrea los métodos históricos de Agrippa y de Austin Osman Spare.</p>
-      <h3>Navegar</h3><p>El primer botón de la barra lateral (en el teléfono, la pestaña <strong>Índice</strong>) abre el <strong>índice</strong> con todas las secciones agrupadas y un buscador (también con Ctrl + K). Las fichas tienen botones de <strong>atrás y adelante</strong> para recorrer lo que has ido abriendo. <strong>El cielo de hoy</strong> calcula en tu dispositivo la posición del Sol y la fase y el signo de la Luna.</p>
+      <h3>Navegar</h3><p>El primer botón de la barra lateral (en el teléfono, la pestaña <strong>Índice</strong>) abre el <strong>índice</strong> con todas las secciones agrupadas y un buscador (también con Ctrl + K). La flecha <strong>←</strong> de cada sección y ficha vuelve un paso atrás, al punto donde dejaste la lectura; el botón «Atrás» del teléfono o del navegador hace lo mismo. <strong>El cielo de hoy</strong> calcula en tu dispositivo la posición del Sol y la fase y el signo de la Luna.</p>
       <h3>Tarot y astrología</h3><p>El panel de <strong>tarot</strong> reúne los 78 arcanos (los menores con los decanatos y las figuras de la Golden Dawn), los mazos históricos, los manuales y la historia del tarot. El de <strong>astrología</strong> presenta signos, planetas, casas y aspectos en una rueda interactiva, con su historia, sus manuales y lo que dice hoy la ciencia.</p>
       <h3>Juegos y descubrimientos</h3><p><strong>Pon a prueba tu saber</strong> genera rondas de diez preguntas a partir del atlas (teclas 1–4 para responder). <strong>Tus correspondencias</strong> muestra, para una fecha de nacimiento, el signo, el planeta, los arcanos y las sefirot que le asignaba la tradición, como sistema simbólico histórico. Cada día, al abrir la app, aparece un <strong>hallazgo del día</strong>.</p>
       <h3>Escuchar</h3><p>Cada ficha y cada comparación se pueden <strong>escuchar</strong> con el botón del altavoz. Se leen con las voces en español del dispositivo, sin enviar nada fuera. El reproductor permite pausar, saltar de sección, cambiar la velocidad y la voz. El botón <strong>Aa</strong> agranda la letra de las fichas.</p>
@@ -2048,10 +2048,11 @@ function navGo(d){
   NAV.i += d; NAV.moving = true; try { open(t.k, t.id); } finally { NAV.moving = false; } navUI();
 }
 function navUI(){
-  const b = $("#dsBack"), f = $("#dsFwd"); if (!b) return;
-  b.disabled = NAV.i <= 0; f.disabled = NAV.i >= NAV.st.length - 1;
+  const b = $("#dsBack"), f = $("#dsFwd"); if (!f) return;
+  if (b) b.disabled = NAV.i <= 0;   // al arrancar lo reemplaza el botón de js/movil.js
+  f.disabled = NAV.i >= NAV.st.length - 1;
   const lab = t => t ? (KN[t.k] || "") : "";
-  b.title = NAV.i > 0 ? "Volver: " + lab(NAV.st[NAV.i - 1]).toLowerCase() : "Sin fichas anteriores";
+  if (b) b.title = NAV.i > 0 ? "Volver: " + lab(NAV.st[NAV.i - 1]).toLowerCase() : "Sin fichas anteriores";
   f.title = NAV.i < NAV.st.length - 1 ? "Avanzar: " + lab(NAV.st[NAV.i + 1]).toLowerCase() : "Sin fichas siguientes";
 }
 function initNav(){
@@ -7445,30 +7446,123 @@ function despejar(){
   tabSync();
 })();
 
-/* ═══════════════ BOTÓN ATRÁS ═══════════════
-   En el teléfono, «Atrás» cierra lo último que se abrió en vez de salir de la app. Cada capa abierta (sección, índice,
-   sala o ficha) suma una entrada al historial; cerrarla con la ✕ la retira. */
+/* ═══════════════ RETROCEDER ═══════════════
+   PASOS guarda, en orden, lo que se fue abriendo: secciones, fichas, índice, salas y vista. Retroceder deshace el último
+   paso: vuelve a la ficha o sección anterior, donde se dejó la lectura, y si no hay ninguna, cierra. Cerrar con la ✕ borra
+   los pasos de esa capa. El historial del navegador lleva la misma cuenta, así que el botón ‹, el «Atrás» del teléfono y
+   el del navegador hacen lo mismo. */
+const PASOS = [], PASOS_MAX = 40;
+let retro = () => {};
 function iniAtras(){
-  // de abajo arriba: la última visible es la que se cierra primero
-  const CAPAS = [["#panel", () => closePanel()], ["#idx", () => closeIdx()], ["#sala", () => $("#salaX").click()], ["#arbolV", () => $("#arbolX").click()], ["#cmpV", () => $("#cmpX").click()], ["#dossier", () => $("#dsX").click()]];
-  const abiertas = () => CAPAS.filter(([s]) => { const e = $(s); return e && !e.hidden; });
+  const vis = s => { const e = $(s); return !!e && !e.hidden; };
+  const CAPAS = {
+    idx: {s:"#idx", cierra:() => closeIdx(), nom:() => "Índice"},
+    panel: {s:"#panel", clave:() => S.panel, cierra:() => closePanel(), abre:c => togglePanel(c, true), rueda:"#panelB", nom:() => { const t = SECC.find(x => x && x[0] === S.panel)?.[1] || "la sección"; return t[0] + t.slice(1).toLowerCase(); }},
+    sala: {s:"#sala", cierra:() => $("#salaX").click()},
+    arbolV: {s:"#arbolV", cierra:() => $("#arbolX").click()},
+    cmpV: {s:"#cmpV", cierra:() => $("#cmpX").click()},
+    ds: {s:"#dossier", clave:() => S.sel && S.sel.k + ":" + S.sel.id, cierra:() => $("#dsX").click(), rueda:"#dsB", nom:() => $("#dsB h2")?.textContent.trim() || "la ficha",
+      abre:c => { const i = c.indexOf(":"), k = c.slice(0, i), id = c.slice(i + 1), v = NAV.st[NAV.i - 1];
+        if (v && v.k === k && String(v.id) === id) navGo(-1); else open(k, id); }}
+  };
+  const clave = c => vis(CAPAS[c].s) ? (CAPAS[c].clave?.() || "x") : null;
+  const ult = {}, pos = {}, nom = {};
+  Object.keys(CAPAS).forEach(c => { ult[c] = null; pos[c] = 0; if (CAPAS[c].rueda) $(CAPAS[c].rueda).addEventListener("scroll", e => { pos[c] = e.target.scrollTop; }, {passive:true}); });
+  let crudo = 0;   // altura real del panel: se conserva aunque esté oculto
+  $("#panelB").addEventListener("scroll", e => { crudo = e.target.scrollTop; }, {passive:true});
+  let vista = "mapa", desdeIdx = false, pend = false;
+
+  // ── historial del navegador ──
   const _rs = history.replaceState.bind(history), limpia = () => location.pathname + location.search;
   history.replaceState = (st, t, u) => _rs(st ?? history.state, t, u);   // el resto del código pasa null: conserva la marca
-  let n = 0;
+  let n = 0, espera = null, tPop = -1e9;
   const cuenta = () => {
-    const k = MOVIL.matches ? abiertas().length : 0;
-    if (k > n){ const url = location.href; _rs({capa:n}, "", limpia()); while (n < k) history.pushState({capa:++n}, "", n === k ? url : limpia()); }
-    else if (k < n){ const d = k - n; n = k; history.go(d); }
+    if (espera) return;   // hay un retroceso en camino: se vuelve a contar cuando llegue
+    const k = PASOS.length;
+    try {
+      if (k > n){ const url = location.href; _rs({capa:n}, "", limpia()); while (n < k){ history.pushState({capa:n + 1}, "", n + 1 === k ? url : limpia()); n++; } }
+      else if (k < n){ const d = k - n; n = k; espera = {url:location.href, t:setTimeout(() => { espera = null; cuenta(); }, 600)}; history.go(d); }
+    } catch(e){ /* el navegador limita cuántas entradas se crean por segundo: el botón ‹ sigue funcionando */ }
   };
   addEventListener("popstate", () => {
-    const d = history.state?.capa || 0;
-    if (d >= n){ if (d > n) history.go(n - d); return; }
+    const d = history.state?.capa || 0; tPop = performance.now();
+    if (espera){ clearTimeout(espera.t); _rs(history.state, "", espera.url); espera = null; if (d === n) return cuenta(); }
+    if (d > n){ history.go(n - d); return; }
+    if (d === n) return;
     n = d;
-    for (let a = abiertas(); a.length > d; a = abiertas()){ const antes = a.length; a[a.length - 1][1](); if (abiertas().length >= antes) break; }
+    while (PASOS.length > d) deshacer(PASOS.length - 1);
+    sincro();
   });
-  const obs = new MutationObserver(cuenta);
-  CAPAS.forEach(([s]) => { const e = $(s); if (e) obs.observe(e, {attributes:true, attributeFilter:["hidden"]}); });
-  cuenta();
+  // el cambio de dirección que provoca un retroceso no es un enlace que haya que abrir
+  addEventListener("hashchange", e => { if (performance.now() - tPop < 150) e.stopImmediatePropagation(); }, true);
+
+  // ── pasos ──
+  const anota = () => { Object.keys(CAPAS).forEach(c => { ult[c] = clave(c); nom[c] = ult[c] && CAPAS[c].nom?.(); }); vista = S.view; };
+  const quita = f => { for (let i = PASOS.length - 1; i >= 0; i--) if (f(PASOS[i], i)) PASOS.splice(i, 1); };
+  function sincro(){
+    pend = false;
+    const nuevos = [];
+    if (S.view !== vista){
+      quita(p => p.c === "vista"); if (S.view !== "mapa") nuevos.push({c:"vista"});
+      vista = S.view;
+    }
+    for (const c of Object.keys(CAPAS)){
+      const k = clave(c), a = ult[c];
+      if (k === a){ if (k) nom[c] = CAPAS[c].nom?.(); continue; }
+      if (!k){ if (c === "idx" && desdeIdx) PASOS.forEach(p => { if (p.c === "idx") p.dorm = true; }); else quita(p => p.c === c); }
+      else { nuevos.push({c, antes:a, pos:pos[c], nom:nom[c]}); pos[c] = 0; }
+      ult[c] = k; nom[c] = k && CAPAS[c].nom?.();
+    }
+    PASOS.push(...nuevos); desdeIdx = false;
+    // el índice desde el que se eligió algo solo cuenta mientras lo elegido siga abierto
+    quita((p, i) => p.dorm && i === PASOS.length - 1);
+    while (PASOS.length > PASOS_MAX){ const i = PASOS.findIndex(p => p.antes); PASOS.splice(i < 0 ? 0 : i, 1); }
+    botones(); cuenta();
+  }
+  const luego = () => { if (!pend){ pend = true; queueMicrotask(sincro); } };
+  function deshacer(i){
+    const [p] = PASOS.splice(i, 1), C = CAPAS[p.c];
+    if (p.c === "vista") setView("mapa");
+    else if (p.antes){
+      C.abre(p.antes);
+      const el = $(C.rueda), baja = () => { el.scrollTop = p.pos; pos[p.c] = p.pos; };
+      baja(); if (p.pos) setTimeout(() => { if (clave(p.c) === p.antes) baja(); }, 60);
+    }
+    else if (!p.dorm && vis(C.s)) C.cierra();
+    const u = PASOS[PASOS.length - 1];
+    if (u?.dorm && i === PASOS.length){ u.dorm = false; openIdx(); }
+    anota(); pos[p.c] = p.antes ? p.pos : 0;
+  }
+  // retrocede un paso; con una capa, el último paso de esa capa
+  retro = c => { let i = PASOS.length - 1; if (c) while (i >= 0 && PASOS[i].c !== c) i--; if (i >= 0) deshacer(i); else if (c && vis(CAPAS[c].s)) CAPAS[c].cierra(); sincro(); };
+
+  // ── botones ──
+  const IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg>';
+  const pon = (sel, c) => $(sel)?.insertAdjacentHTML("beforebegin", `<button class="x atras" data-atras="${c}" aria-label="Volver">${IC}</button>`);
+  $("#dsBack")?.remove();
+  pon("#panelT", "panel"); pon("#dsT", "ds"); pon("#sala h2", "sala"); pon("#arbolV h2", "arbolV"); pon("#cmpV h2", "cmpV");
+  document.querySelectorAll("[data-atras]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); retro(b.dataset.atras); }));
+  function botones(){
+    document.querySelectorAll("[data-atras]").forEach(b => {
+      const c = b.dataset.atras; let i = PASOS.length - 1; while (i >= 0 && PASOS[i].c !== c) i--;
+      const p = PASOS[i], t = p?.antes ? "Volver a " + (p.nom || "lo anterior") : PASOS[i - 1]?.dorm ? "Volver al índice" : "Volver";
+      b.title = t; b.setAttribute("aria-label", t);
+    });
+    const f = $("#dsFwd"); if (f) f.disabled = NAV.i >= NAV.st.length - 1;
+  }
+
+  // ── vigilar los cambios ──
+  const _o = open; open = function(...a){ const r = _o(...a); luego(); return r; };
+  const _t = togglePanel; togglePanel = function(...a){
+    const antes = clave("panel"), b = $("#panelB"), r = _t(...a);
+    if (clave("panel") !== antes && b.scrollTop === Math.min(crudo, b.scrollHeight - b.clientHeight)) b.scrollTop = 0;   // una sección nueva empieza desde arriba
+    luego(); return r;
+  };
+  const _v = setView; setView = function(...a){ const r = _v(...a); luego(); return r; };
+  const _g = idxGo; idxGo = function(b){ if (b) desdeIdx = true; return _g(b); };
+  const obs = new MutationObserver(luego);
+  Object.values(CAPAS).forEach(({s}) => { const e = $(s); if (e) obs.observe(e, {attributes:true, attributeFilter:["hidden"]}); });
+  sincro();
 }
 
 /* ═══════════════ COMPARTIR LA APP ═══════════════ */

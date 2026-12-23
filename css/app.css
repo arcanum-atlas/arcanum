@@ -1840,3 +1840,18 @@ body.perg .cal-d i.k-rueda{color:#225c49}
   .crono .link,.lin-n .link{padding:6px 0}
 }
 @media (max-width:350px){ .ph-a .nv[disabled]{display:none} .ph-a .x,.ph .x,.ph .shr{min-width:38px} }
+
+/* ═══════════════ RETROCEDER ═══════════════ */
+.atras{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;padding:0;color:var(--au)}
+.atras:hover{color:var(--au-hi)}
+.atras svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sala-h>.atras{position:static}
+@media (min-width:821px){ #app:not(:has(> #dossier:not([hidden]))) :is(#sala,#arbolV) .sala-h{padding-right:96px} }
+@media (max-width:820px){
+  .ph{padding-left:4px}
+  .ph .atras,.sala-h>.atras{width:44px;height:44px}
+  .ph .atras svg,.sala-h>.atras svg{width:22px;height:22px}
+  .sala-h:has(>.atras){padding-left:4px;gap:6px}
+  .sala-h>.atras~h2{flex:1 1 calc(100% - 60px)}
+  .sala-h>.atras~:not(h2):not(button){margin-left:12px}
+}
