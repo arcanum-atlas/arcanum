@@ -180,6 +180,6 @@ renderCronicas = function(){
   }
 };
 RENDER.cronicas = renderCronicas;
-DESC.cronicas = PREF.lang === "en" ? "Stories where you choose: Chiloé 1880, Prague 1584 and London 1888" : "Historias en las que eliges: Chiloé 1880, Praga 1584 y Londres 1888";
-EN_DESC.cronicas = "Stories where you choose: Chiloé 1880, Prague 1584 and London 1888";
+DESC.cronicas = PREF.lang === "en" ? "Stories where you choose: Mexico 1978, Chiloé 1880, Prague 1584 and London 1888" : "Historias en las que eliges: México 1978, Chiloé 1880, Praga 1584 y Londres 1888";
+EN_DESC.cronicas = "Stories where you choose: Mexico 1978, Chiloé 1880, Prague 1584 and London 1888";
 POR.amer = ["En los territorios indígenas de América, la medicina, la justicia y el trato con los espíritus formaban un mismo saber, que la colonia persiguió y mezcló con la magia europea.", "Curar, proteger a la comunidad, resolver conflictos y explicar la desgracia.", "Tradiciones vivas, como la del machi mapuche, y una mitología mestiza de la que Chiloé es uno de los mejores ejemplos."];

@@ -21,6 +21,19 @@
   // 1. secciones
   for (const s of SECC.filter(Boolean)){ prueba("sección " + s[0], () => { togglePanel(s[0], true); if (!RENDER[s[0]] && !SALAS.includes(s[0])) throw new Error("sin función de dibujo"); }); cuenta.secciones++; }
   // capítulos y juegos de Historia predictiva
+  togglePanel("mexico", true);
+  for (const [c] of MX_CAP) prueba("mexico " + c, () => { MX.c = c; renderMexico(); });
+  MX = {c:"castaneda", e:0};
+  // crónicas: todas las escenas se dibujan, todas las opciones llevan a algún sitio y ninguna escena queda aislada
+  for (const [id, C] of Object.entries(CRON)){
+    const vis = new Set([C.ini]);
+    for (const [e, E] of Object.entries(C.esc)){
+      for (const [, d] of E.ch || []){ vis.add(d); if (d !== "fin" && !C.esc[d]) mal("crónica " + id, `la escena ${e} lleva a ${d}, que no existe`); }
+      for (const g of E.go || []) enlace(`crónica ${id}/${e}`, g);
+      if (E.il && !IL[E.il]) mal("crónica " + id, "falta la ilustración " + E.il);
+    }
+    for (const e of Object.keys(C.esc)) if (!vis.has(e)) mal("crónica " + id, "no se llega a la escena " + e);
+  }
   togglePanel("predictiva", true);
   for (const [c] of PV_CAP) prueba("predictiva " + c, () => { PV.c = c; renderPredictiva(); });
   for (const j in PV_J) prueba("juego " + j, () => { PV.c = "lab"; PV.j = j; PV.h = []; pvJugar(0); renderPredictiva(); });

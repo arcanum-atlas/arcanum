@@ -5314,7 +5314,7 @@
 "La teoría sintérgica de la conciencia"
 ],
 "obras": [
-"Pachita (1987)",
+"Pachita (1981)",
 "La teoría sintérgica (1991)"
 ],
 "wiki": "Jacobo Grinberg",
@@ -5393,5 +5393,89 @@
 "Viaje de reconocimiento de las islas de Chiloé (1786)"
 ],
 "wiki": "José de Moraleda y Montero"
+},
+{
+"id": "castaneda",
+"n": "Carlos Castaneda",
+"a": "1925 – 1998",
+"y0": 1925,
+"y1": 1998,
+"lg": {
+"n": "Cajamarca, Perú",
+"lat": -7.1638,
+"lon": -78.5003
+},
+"corr": [
+"amer"
+],
+"rol": "Escritor y antropólogo",
+"res": "Nacido en Perú y formado en la Universidad de California en Los Ángeles, publicó en 1968 Las enseñanzas de don Juan, el relato de su aprendizaje con un brujo yaqui. Se vendieron millones de ejemplares y Viaje a Ixtlán le valió el doctorado. Desde 1976, Richard de Mille y otros investigadores mostraron contradicciones y préstamos de otros autores, y hoy sus libros se consideran en gran parte ficción. En sus últimos años dirigió un grupo cerrado de seguidoras y vendió talleres de «tensegridad». Cinco de ellas desaparecieron tras su muerte; solo se han identificado los restos de una.",
+"cree": [
+"La realidad cotidiana es solo una descripción entre otras",
+"La muerte es la mejor consejera",
+"Hay que borrar la historia personal y perder la importancia"
+],
+"obras": [
+"Las enseñanzas de don Juan (1968)",
+"Una realidad aparte (1971)",
+"Viaje a Ixtlán (1972)",
+"Relatos de poder (1974)",
+"El fuego interno (1984)",
+"El arte de ensoñar (1993)"
+],
+"wiki": "Carlos Castaneda"
+},
+{
+"id": "donjuan",
+"n": "Don Juan Matus",
+"a": "Personaje literario",
+"y0": null,
+"y1": null,
+"lg": {
+"n": "Sonora, México (según los libros)",
+"lat": 29.07,
+"lon": -110.95
+},
+"corr": [
+"amer"
+],
+"rol": "Brujo yaqui en los libros de Castaneda",
+"res": "Maestro y protagonista de los libros de Carlos Castaneda, que lo presenta como un anciano brujo yaqui al que conoció en una estación de autobuses. Nadie más pudo dar con él, y su enseñanza no coincide con lo que se sabe de la cultura yaqui, que no tiene tradición de ritos con peyote. La mayoría de los especialistas lo considera un personaje inventado.",
+"cree": [
+"Un camino vale si tiene corazón",
+"El que busca saber tiene cuatro enemigos: el miedo, la claridad, el poder y la vejez",
+"Hay que detener el diálogo interno para ver"
+],
+"obras": [
+"Aparece en los libros de Carlos Castaneda (1968–1999)"
+],
+"wiki": "Carlos Castaneda"
+},
+{
+"id": "pachita",
+"n": "Pachita",
+"a": "1900 – 1979",
+"y0": 1900,
+"y1": 1979,
+"lg": {
+"n": "Parral, Chihuahua, México",
+"lat": 26.93,
+"lon": -105.67
+},
+"corr": [
+"amer",
+"esp"
+],
+"rol": "Curandera y médium",
+"res": "Bárbara Guerrero, conocida como Pachita, atendió durante décadas en la Ciudad de México. Decía entrar en trance y prestar su cuerpo al «Hermanito», el espíritu de Cuauhtémoc, el último tlatoani mexica, que «operaba» con un cuchillo de monte. La visitaron el neurofisiólogo Jacobo Grinberg, Alejandro Jodorowsky y el dominico Maurice Cocagnac, y cada uno dejó su testimonio. Buena parte de su biografía procede de lo que ella contó. Sus operaciones nunca se comprobaron en condiciones controladas.",
+"cree": [
+"Quien cura no es ella, sino el Hermanito",
+"El cuerpo puede abrirse, repararse y cerrarse con las manos",
+"Los males pueden ser enviados y también retirados"
+],
+"obras": [
+"Pachita (1981), de Jacobo Grinberg, recoge su trabajo"
+],
+"wiki": "Jacobo Grinberg"
 }
 ]

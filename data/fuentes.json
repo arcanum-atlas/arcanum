@@ -1518,6 +1518,76 @@
 "y": "2007",
 "ed": "Oxford University Press",
 "g": "Historia predictiva"
+},
+"castaneda1968": {
+"a": "Castaneda, Carlos",
+"t": "The Teachings of Don Juan: A Yaqui Way of Knowledge (fuente primaria)",
+"y": "1968",
+"ed": "University of California Press",
+"g": "América"
+},
+"demille1976": {
+"a": "De Mille, Richard",
+"t": "Castaneda's Journey: The Power and the Allegory",
+"y": "1976",
+"ed": "Capra Press",
+"g": "América"
+},
+"fikes2021": {
+"a": "Fikes, Jay Courtney",
+"t": "Carlos Castaneda (1925–1998): Reading Between His Lines, a Summary Judgment",
+"y": "2021",
+"ed": "International Journal of Ecopsychology, 2 (1)",
+"g": "América"
+},
+"wallace2003": {
+"a": "Wallace, Amy",
+"t": "Sorcerer's Apprentice: My Life with Carlos Castaneda",
+"y": "2003",
+"ed": "Frog Books",
+"g": "América"
+},
+"paz1974": {
+"a": "Paz, Octavio",
+"t": "«La mirada anterior», prólogo a Las enseñanzas de don Juan",
+"y": "1974",
+"ed": "Fondo de Cultura Económica",
+"g": "América"
+},
+"avalos2025": {
+"a": "Ávalos Flórez, Edison Duván",
+"t": "La descolocación epistemológica de Pachita: la exhibición pública de la magia",
+"y": "2025",
+"ed": "Izquierdas, 54",
+"g": "América"
+},
+"grinberg1981": {
+"a": "Grinberg, Jacobo",
+"t": "Las manifestaciones del ser I: Pachita (fuente primaria)",
+"y": "1981",
+"ed": "Edamex",
+"g": "América"
+},
+"jodorowsky2001": {
+"a": "Jodorowsky, Alejandro",
+"t": "La danza de la realidad: psicomagia y psicochamanismo (fuente primaria)",
+"y": "2001",
+"ed": "Siruela",
+"g": "América"
+},
+"cocagnac1991": {
+"a": "Cocagnac, Maurice",
+"t": "Rencontres avec Carlos Castaneda et Pachita la guérisseuse",
+"y": "1991",
+"ed": "Albin Michel",
+"g": "América"
+},
+"acs1990": {
+"a": "American Cancer Society",
+"t": "«Psychic surgery», CA: A Cancer Journal for Clinicians, 40 (3)",
+"y": "1990",
+"ed": "American Cancer Society",
+"g": "América"
 }
 },
 "corr": {
@@ -1914,7 +1984,8 @@
 "ford1999"
 ],
 "jodorowsky": [
-"jodorowsky2004"
+"jodorowsky2004",
+"jodorowsky2001"
 ],
 "coelho": [
 "morais2008"
@@ -2234,6 +2305,30 @@
 ],
 "lovecraft": [
 "davies2009"
+],
+"castaneda": [
+"castaneda1968",
+"demille1976",
+"fikes2021",
+"wallace2003",
+"paz1974",
+"cocagnac1991"
+],
+"donjuan": [
+"castaneda1968",
+"demille1976",
+"fikes2021"
+],
+"pachita": [
+"avalos2025",
+"grinberg1981",
+"jodorowsky2001",
+"cocagnac1991",
+"acs1990"
+],
+"grinberg": [
+"avalos2025",
+"grinberg1981"
 ]
 },
 "tema": {

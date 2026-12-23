@@ -856,5 +856,56 @@
 "res": "Estudio del tarot de Marsella restaurado como lenguaje simbólico y herramienta terapéutica, con su lectura de la numerología y los colores.",
 "q": "Jodorowsky Costa La vía del tarot",
 "wiki": "Alejandro Jodorowsky"
+},
+{
+"id": "donjuanlib",
+"n": "Las enseñanzas de don Juan",
+"f": "1968",
+"y": 1968,
+"au": "Carlos Castaneda",
+"p": [
+"castaneda",
+"donjuan"
+],
+"corr": [
+"amer"
+],
+"res": "Presentado como trabajo antropológico y leído hoy como ficción, cuenta el aprendizaje del autor con un brujo yaqui. La edición mexicana de 1974 lleva un prólogo de Octavio Paz.",
+"q": "Castaneda Las enseñanzas de don Juan",
+"wiki": "Las enseñanzas de Don Juan"
+},
+{
+"id": "ixtlan",
+"n": "Viaje a Ixtlán",
+"f": "1972",
+"y": 1972,
+"au": "Carlos Castaneda",
+"p": [
+"castaneda",
+"donjuan"
+],
+"corr": [
+"amer"
+],
+"res": "Deja las plantas en segundo plano y se centra en la conducta del guerrero: perder la importancia, borrar la historia personal, parar el mundo. Fue aceptado como tesis doctoral en Los Ángeles.",
+"q": "Castaneda Viaje a Ixtlán",
+"wiki": "Viaje a Ixtlán"
+},
+{
+"id": "pachitalib",
+"n": "Pachita",
+"f": "1981",
+"y": 1981,
+"au": "Jacobo Grinberg",
+"p": [
+"pachita",
+"grinberg"
+],
+"corr": [
+"amer"
+],
+"res": "El neurofisiólogo mexicano narra los meses que pasó junto a la curandera y propone explicar lo que vio con su teoría sintérgica de la conciencia.",
+"q": "Jacobo Grinberg Pachita",
+"wiki": "Jacobo Grinberg"
 }
 ]

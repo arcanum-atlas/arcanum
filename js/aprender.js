@@ -338,7 +338,7 @@ const _insignias2 = insignias;
 insignias = function(){
   const ins = _insignias2(), u = k => PROG.usos[k] || 0;
   const dom = Object.values(MEM).filter(s => s.b >= 4).length, itc = ITIN.filter(([id, , , ps]) => ps.every((_, k) => ITS[id + ":" + k])).length;
-  ins.splice(12, 0, ["Memorioso", "Domina cincuenta tarjetas", dom >= 50, "◈"], ["Cronista", "Termina las dos crónicas", Object.keys(CRON).every(id => u("cronica:" + id)), "✒"],
+  ins.splice(12, 0, ["Memorioso", "Domina cincuenta tarjetas", dom >= 50, "◈"], ["Cronista", "Termina todas las crónicas", Object.keys(CRON).every(id => u("cronica:" + id)), "✒"],
     ["Alquimista", "Completa la Gran Obra en modo reto", u("lab:reto") > 0, "🜍"], ["Armonista", "Escucha la música de las esferas", u("musica") > 0, "♪"], ["Peregrino", "Completa un itinerario", itc >= 1, "⟡"]);
   return ins;
 };

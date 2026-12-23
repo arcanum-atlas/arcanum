@@ -1784,3 +1784,6 @@ body.perg .cal-d i.k-rueda{color:#225c49}
 .prd-e::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--e)}
 @media (max-width:820px){.prd-l li{grid-template-columns:38px 1fr}.prd-t th,.prd-t td{padding:10px 5px;font-size:13px}}
 .prd .prd-ch{padding-left:0;padding-right:0}
+.mx-e{max-width:68ch;margin:12px 0;padding:14px 16px;border:1px solid var(--line)}
+.mx-e>b{font-family:var(--serif);font-size:20px}
+.mx-e p{margin:4px 0 8px;font-family:var(--serif);font-size:16.5px;line-height:1.5}
