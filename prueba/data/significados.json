@@ -1,0 +1,626 @@
+{
+"loco": {
+"k": "comienzo, libertad, salto, inocencia",
+"d": "Un comienzo sin garantías: confiar, moverse, abrirse a lo desconocido.",
+"i": "Imprudencia, huida, decisiones sin rumbo o miedo a dar el paso.",
+"am": "Una relación espontánea o la necesidad de aire y libertad.",
+"tr": "Un proyecto nuevo y arriesgado; cambiar de camino.",
+"c": "Da el primer paso, pero mira dónde pisas."
+},
+"mago": {
+"k": "voluntad, habilidad, inicio, comunicación",
+"d": "Tienes los recursos: es momento de usarlos y empezar.",
+"i": "Manipulación, trucos, talento desperdiciado o falta de confianza.",
+"am": "Seducción y palabra; también alguien que promete más de lo que da.",
+"tr": "Iniciativa, emprender, presentar una idea.",
+"c": "Usa lo que tienes a mano; no esperes a tenerlo todo."
+},
+"sacerdotisa": {
+"k": "intuición, silencio, secreto, estudio",
+"d": "Saber interior, paciencia y lo que todavía no se revela.",
+"i": "Secretos que pesan, desconexión de la intuición, superficialidad.",
+"am": "Algo no dicho; una relación reservada o platónica.",
+"tr": "Estudiar, investigar, esperar más información.",
+"c": "Escucha antes de actuar."
+},
+"emperatriz": {
+"k": "fertilidad, creación, abundancia, cuidado",
+"d": "Crecimiento, creatividad y disfrute de los sentidos.",
+"i": "Bloqueo creativo, dependencia o descuido de uno mismo.",
+"am": "Afecto pleno, maternidad o paternidad, sensualidad.",
+"tr": "Proyectos que dan fruto, creatividad productiva.",
+"c": "Cuida lo que estás haciendo crecer."
+},
+"emperador": {
+"k": "estructura, autoridad, orden, estabilidad",
+"d": "Poner orden, asumir el mando y dar forma estable.",
+"i": "Rigidez, autoritarismo o falta de control.",
+"am": "Compromiso y seguridad; también control excesivo.",
+"tr": "Liderazgo, organización, reglas claras.",
+"c": "Construye una estructura que te sostenga."
+},
+"hierofante": {
+"k": "tradición, enseñanza, norma, guía",
+"d": "Aprender de una tradición o de un maestro; valores compartidos.",
+"i": "Dogmatismo, rebeldía contra la norma o consejo equivocado.",
+"am": "Compromiso formal, relación convencional.",
+"tr": "Instituciones, formación, mentoría.",
+"c": "Busca a quien sepa más, sin renunciar a tu criterio."
+},
+"enamorados": {
+"k": "elección, unión, valores, deseo",
+"d": "Una decisión que compromete el corazón; la unión de opuestos.",
+"i": "Indecisión, conflicto de valores o desequilibrio en la pareja.",
+"am": "Atracción, elección entre personas o caminos.",
+"tr": "Elegir entre opciones; asociaciones.",
+"c": "Elige según lo que de verdad valoras."
+},
+"carro": {
+"k": "avance, voluntad, control, victoria",
+"d": "Avanzar con determinación, dominando fuerzas opuestas.",
+"i": "Dispersión, pérdida de control o avance forzado.",
+"am": "Llevar la relación hacia adelante; también competir.",
+"tr": "Éxito por esfuerzo, viajes, ascensos.",
+"c": "Sujeta las riendas y avanza."
+},
+"fuerza": {
+"k": "coraje, paciencia, dominio, compasión",
+"d": "Fuerza interior que domina sin violencia.",
+"i": "Inseguridad, impulsos descontrolados o agotamiento.",
+"am": "Paciencia y ternura que vencen resistencias.",
+"tr": "Perseverar, manejar situaciones difíciles con calma.",
+"c": "Suavidad firme antes que fuerza bruta."
+},
+"ermitano": {
+"k": "introspección, soledad, búsqueda, prudencia",
+"d": "Retirarse para encontrar la propia luz.",
+"i": "Aislamiento, soledad no elegida o negarse a ver.",
+"am": "Tiempo a solas; una relación que madura despacio.",
+"tr": "Trabajo de investigación, pausa para reflexionar.",
+"c": "Aléjate del ruido para ver claro."
+},
+"rueda": {
+"k": "ciclo, cambio, azar, destino",
+"d": "Un giro de la situación; lo que sube y lo que baja.",
+"i": "Resistencia al cambio, mala racha o repetición de patrones.",
+"am": "Encuentros inesperados, cambios en la relación.",
+"tr": "Oportunidades súbitas, cambios de ciclo.",
+"c": "Acompaña el movimiento en vez de pelear con él."
+},
+"justicia": {
+"k": "equilibrio, verdad, decisión, consecuencias",
+"d": "Ver con claridad y asumir las consecuencias de los actos.",
+"i": "Injusticia, parcialidad o evitar responsabilidades.",
+"am": "Relaciones equilibradas, acuerdos justos.",
+"tr": "Contratos, asuntos legales, decisiones objetivas.",
+"c": "Sé honesto contigo y con los demás."
+},
+"colgado": {
+"k": "pausa, entrega, otra perspectiva, sacrificio",
+"d": "Detenerse y mirar desde otro ángulo; soltar el control.",
+"i": "Estancamiento inútil, sacrificio sin sentido o victimismo.",
+"am": "Esperar, ceder, ver la relación de otra manera.",
+"tr": "Proyectos en suspenso, cambiar el enfoque.",
+"c": "Lo que parece una pérdida de tiempo puede ser comprensión."
+},
+"muerte": {
+"k": "final, transformación, limpieza, transición",
+"d": "Un ciclo que termina para que empiece otro. Rara vez se lee literalmente.",
+"i": "Resistirse a un final necesario, estancamiento.",
+"am": "Fin de una etapa o transformación profunda del vínculo.",
+"tr": "Cierre de un proyecto, reestructuración.",
+"c": "Deja ir lo que ya terminó."
+},
+"templanza": {
+"k": "equilibrio, mezcla, paciencia, sanación",
+"d": "Combinar con medida; armonía y recuperación.",
+"i": "Exceso, impaciencia o desequilibrio.",
+"am": "Entendimiento mutuo, reconciliación.",
+"tr": "Cooperación, ritmo sostenible.",
+"c": "Ni demasiado ni demasiado poco."
+},
+"diablo": {
+"k": "apego, deseo, sombra, atadura",
+"d": "Fuerzas que atan: deseos, adicciones, dependencias; también la energía instintiva.",
+"i": "Liberarse de una atadura o tomar conciencia de ella.",
+"am": "Pasión intensa; también relaciones de dependencia.",
+"tr": "Ambición, dinero, trabajos que atrapan.",
+"c": "Mira qué te ata y por qué lo aceptas."
+},
+"torre": {
+"k": "ruptura, revelación, crisis, liberación",
+"d": "Lo construido sobre bases falsas se derrumba de golpe.",
+"i": "Evitar una crisis inevitable o miedo al cambio.",
+"am": "Ruptura o verdad que sacude la relación.",
+"tr": "Cambios bruscos, caída de un proyecto.",
+"c": "Lo que cae deja ver el cielo."
+},
+"estrella": {
+"k": "esperanza, inspiración, calma, renovación",
+"d": "Esperanza después de la tormenta; confianza y sanación.",
+"i": "Desánimo, falta de fe o expectativas irreales.",
+"am": "Amor sincero, apertura, sanar heridas.",
+"tr": "Inspiración, proyectos con propósito.",
+"c": "Confía y sigue tu orientación."
+},
+"luna": {
+"k": "ilusión, sueño, miedo, inconsciente",
+"d": "Terreno incierto: intuiciones, sueños y engaños posibles.",
+"i": "Confusión que se aclara, miedos que se disipan.",
+"am": "Inseguridades, celos o algo poco claro.",
+"tr": "Información incompleta, cuidado con los engaños.",
+"c": "No decidas en la niebla; espera a ver mejor."
+},
+"sol": {
+"k": "alegría, éxito, claridad, vitalidad",
+"d": "Claridad, éxito y alegría sencilla.",
+"i": "Optimismo excesivo o alegría que tarda en llegar.",
+"am": "Felicidad compartida, relación luminosa.",
+"tr": "Logros, reconocimiento.",
+"c": "Muéstrate como eres."
+},
+"juicio": {
+"k": "despertar, llamada, renovación, balance",
+"d": "Un despertar: escuchar una llamada y renacer.",
+"i": "Dudas, culpa o negarse a escuchar la llamada.",
+"am": "Reconciliación o decisión definitiva.",
+"tr": "Vocación, segunda oportunidad.",
+"c": "Responde a lo que te llama."
+},
+"mundo": {
+"k": "culminación, integración, viaje, plenitud",
+"d": "Un ciclo completo; logro e integración.",
+"i": "Algo queda por cerrar; falta el último paso.",
+"am": "Plenitud, relación consolidada.",
+"tr": "Proyecto culminado, éxito internacional o viajes.",
+"c": "Celebra y prepárate para el siguiente ciclo."
+},
+"bastos-1": {
+"k": "inicio, impulso, chispa",
+"d": "Una chispa creativa: empezar algo con energía.",
+"i": "Impulso que se apaga, retrasos o falta de dirección.",
+"am": "Atracción nueva y apasionada.",
+"tr": "Un proyecto que arranca.",
+"c": "Aprovecha el impulso."
+},
+"bastos-2": {
+"k": "planificación, visión, decisión",
+"d": "Mirar el horizonte y planear el siguiente paso.",
+"i": "Miedo a salir de lo conocido, planes sin acción.",
+"am": "Decidir hacia dónde va la relación.",
+"tr": "Planificar una expansión.",
+"c": "Decide y planifica."
+},
+"bastos-3": {
+"k": "expansión, espera activa, horizonte",
+"d": "Los planes empiezan a dar resultados; mirar lejos.",
+"i": "Retrasos, obstáculos o falta de previsión.",
+"am": "Relación a distancia o con proyección.",
+"tr": "Comercio, viajes, colaboración.",
+"c": "Amplía tu mirada."
+},
+"bastos-4": {
+"k": "celebración, hogar, estabilidad",
+"d": "Celebrar un logro; armonía y fundamento.",
+"i": "Inestabilidad o tensión en lo doméstico.",
+"am": "Compromiso, hogar compartido.",
+"tr": "Un hito alcanzado.",
+"c": "Celebra lo conseguido."
+},
+"bastos-5": {
+"k": "competencia, conflicto, rivalidad",
+"d": "Choque de fuerzas y opiniones; competir.",
+"i": "Evitar el conflicto o llegar a un acuerdo.",
+"am": "Discusiones, tensiones de ego.",
+"tr": "Competencia y desacuerdos en equipo.",
+"c": "Convierte el roce en estímulo."
+},
+"bastos-6": {
+"k": "victoria, reconocimiento, éxito",
+"d": "Triunfo público y reconocimiento.",
+"i": "Orgullo, dependencia del aplauso o éxito que se retrasa.",
+"am": "Sentirse valorado.",
+"tr": "Ascenso, reconocimiento.",
+"c": "Disfruta el logro sin dormirte."
+},
+"bastos-7": {
+"k": "defensa, perseverancia, posición",
+"d": "Defender tu posición frente a la presión.",
+"i": "Agotamiento, ceder o sentirse desbordado.",
+"am": "Defender lo que sientes.",
+"tr": "Mantener tu lugar frente a la competencia.",
+"c": "Mantente firme."
+},
+"bastos-8": {
+"k": "rapidez, noticias, movimiento",
+"d": "Las cosas se aceleran; mensajes y viajes.",
+"i": "Retrasos, precipitación o malentendidos.",
+"am": "Una relación que avanza deprisa.",
+"tr": "Novedades rápidas, plazos cortos.",
+"c": "Muévete con la corriente."
+},
+"bastos-9": {
+"k": "resistencia, cautela, última prueba",
+"d": "Cansado pero en pie: una última resistencia.",
+"i": "Paranoia, agotamiento o rendirse demasiado pronto.",
+"am": "Desconfianza por heridas pasadas.",
+"tr": "Perseverar al final de un proyecto.",
+"c": "Un último esfuerzo."
+},
+"bastos-10": {
+"k": "carga, responsabilidad, exceso",
+"d": "Demasiado peso sobre los hombros.",
+"i": "Soltar cargas o delegar.",
+"am": "Sentir la relación como una obligación.",
+"tr": "Exceso de trabajo.",
+"c": "Decide qué puedes soltar."
+},
+"bastos-sota": {
+"k": "curiosidad, mensaje, entusiasmo",
+"d": "Un mensaje o una idea nueva; entusiasmo juvenil.",
+"i": "Ideas que no se concretan, impaciencia.",
+"am": "Coqueteo, interés nuevo.",
+"tr": "Una propuesta creativa.",
+"c": "Explora con curiosidad."
+},
+"bastos-caballero": {
+"k": "acción, aventura, impulso",
+"d": "Actuar con pasión y rapidez.",
+"i": "Impulsividad, inconstancia o enfado.",
+"am": "Pasión intensa pero inestable.",
+"tr": "Cambios rápidos, viajes.",
+"c": "Canaliza la energía."
+},
+"bastos-reina": {
+"k": "confianza, calidez, determinación",
+"d": "Seguridad, carisma y energía creativa.",
+"i": "Celos, inseguridad o exigencia.",
+"am": "Una pareja cálida y segura.",
+"tr": "Liderar con entusiasmo.",
+"c": "Confía en tu fuego."
+},
+"bastos-rey": {
+"k": "liderazgo, visión, emprendimiento",
+"d": "Visión y liderazgo que inspiran.",
+"i": "Autoritarismo, impaciencia o expectativas desmesuradas.",
+"am": "Relación con iniciativa y generosidad.",
+"tr": "Emprender, dirigir.",
+"c": "Guía con el ejemplo."
+},
+"copas-1": {
+"k": "amor, apertura, emoción",
+"d": "Una emoción nueva que llena: amor, compasión, alegría.",
+"i": "Emociones bloqueadas o vacío afectivo.",
+"am": "Inicio de un amor.",
+"tr": "Trabajo con sentido emocional.",
+"c": "Abre el corazón."
+},
+"copas-2": {
+"k": "unión, pacto, atracción",
+"d": "Atracción mutua y unión entre dos.",
+"i": "Desequilibrio o ruptura en una relación.",
+"am": "Encuentro amoroso, pareja.",
+"tr": "Asociación, colaboración armónica.",
+"c": "Busca la reciprocidad."
+},
+"copas-3": {
+"k": "celebración, amistad, comunidad",
+"d": "Alegría compartida, amistad y fiesta.",
+"i": "Excesos o tensiones entre amigos.",
+"am": "Relaciones sociales, diversión.",
+"tr": "Buen ambiente de equipo.",
+"c": "Comparte la alegría."
+},
+"copas-4": {
+"k": "apatía, introspección, hastío",
+"d": "Desinterés: no ver lo que se ofrece.",
+"i": "Salir de la apatía, aceptar una oportunidad.",
+"am": "Insatisfacción o desgana.",
+"tr": "Desmotivación.",
+"c": "Mira lo que tienes delante."
+},
+"copas-5": {
+"k": "pérdida, duelo, arrepentimiento",
+"d": "Lamentar lo perdido sin ver lo que queda.",
+"i": "Aceptar la pérdida y seguir adelante.",
+"am": "Decepción, duelo amoroso.",
+"tr": "Un revés.",
+"c": "Mira también las copas en pie."
+},
+"copas-6": {
+"k": "nostalgia, recuerdos, inocencia",
+"d": "Volver al pasado; generosidad sencilla.",
+"i": "Quedarse anclado en el pasado.",
+"am": "Un amor del pasado, ternura.",
+"tr": "Volver a algo conocido.",
+"c": "Aprende del pasado sin vivir en él."
+},
+"copas-7": {
+"k": "fantasía, opciones, ilusión",
+"d": "Muchas opciones y algunas ilusorias.",
+"i": "Claridad para elegir; bajar a la realidad.",
+"am": "Idealizar a alguien.",
+"tr": "Demasiados planes a la vez.",
+"c": "Distingue el deseo de la realidad."
+},
+"copas-8": {
+"k": "partida, búsqueda, dejar atrás",
+"d": "Dejar lo que ya no satisface para buscar algo más profundo.",
+"i": "Miedo a irse o volver atrás.",
+"am": "Alejarse de una relación vacía.",
+"tr": "Cambiar de trabajo por sentido.",
+"c": "Atrévete a buscar más."
+},
+"copas-9": {
+"k": "satisfacción, deseo cumplido, placer",
+"d": "Un deseo que se cumple; bienestar.",
+"i": "Complacencia o insatisfacción oculta.",
+"am": "Felicidad en la relación.",
+"tr": "Metas alcanzadas.",
+"c": "Disfruta lo logrado."
+},
+"copas-10": {
+"k": "plenitud, familia, armonía",
+"d": "Felicidad emocional duradera.",
+"i": "Tensiones familiares o ideal inalcanzable.",
+"am": "Relación plena, familia.",
+"tr": "Ambiente de trabajo armonioso.",
+"c": "Valora los lazos."
+},
+"copas-sota": {
+"k": "sensibilidad, mensaje, imaginación",
+"d": "Un mensaje afectivo o una intuición nueva.",
+"i": "Inmadurez emocional o fantasías.",
+"am": "Declaración tímida, romance nuevo.",
+"tr": "Ideas creativas.",
+"c": "Escucha tu sensibilidad."
+},
+"copas-caballero": {
+"k": "romance, propuesta, idealismo",
+"d": "Seguir al corazón; una propuesta.",
+"i": "Promesas vacías o idealismo poco práctico.",
+"am": "Propuesta romántica.",
+"tr": "Una oferta atractiva que hay que comprobar.",
+"c": "Sigue tu corazón con los pies en la tierra."
+},
+"copas-reina": {
+"k": "compasión, intuición, cuidado",
+"d": "Empatía y cuidado emocional.",
+"i": "Dependencia emocional o desborde.",
+"am": "Pareja comprensiva.",
+"tr": "Trabajo de cuidado o creativo.",
+"c": "Cuida sin perderte."
+},
+"copas-rey": {
+"k": "madurez, diplomacia, calma",
+"d": "Equilibrio emocional y diplomacia.",
+"i": "Manipulación emocional o represión.",
+"am": "Pareja estable y serena.",
+"tr": "Mediar, aconsejar.",
+"c": "Mantén la calma ante las emociones."
+},
+"espadas-1": {
+"k": "claridad, verdad, decisión",
+"d": "Una idea clara que corta la confusión.",
+"i": "Confusión, palabras hirientes o mal uso de la fuerza.",
+"am": "Hablar con franqueza.",
+"tr": "Decisión lúcida.",
+"c": "Busca la verdad."
+},
+"espadas-2": {
+"k": "indecisión, bloqueo, tregua",
+"d": "No querer ver; una decisión aplazada.",
+"i": "Salir del bloqueo y decidir.",
+"am": "Evitar un conflicto.",
+"tr": "Estancamiento por indecisión.",
+"c": "Quítate la venda."
+},
+"espadas-3": {
+"k": "dolor, ruptura, tristeza",
+"d": "Una herida emocional o una verdad dolorosa.",
+"i": "Recuperación, perdonar.",
+"am": "Desamor, celos.",
+"tr": "Decepciones.",
+"c": "Permite el dolor para sanar."
+},
+"espadas-4": {
+"k": "descanso, retiro, recuperación",
+"d": "Pausa necesaria para recuperarse.",
+"i": "Inquietud o volver demasiado pronto.",
+"am": "Tomar distancia.",
+"tr": "Baja temporal, pausa.",
+"c": "Descansa."
+},
+"espadas-5": {
+"k": "conflicto, derrota, orgullo",
+"d": "Ganar a cualquier precio o salir derrotado.",
+"i": "Reconciliación o arrepentimiento.",
+"am": "Peleas, orgullo herido.",
+"tr": "Competencia desleal.",
+"c": "Pregúntate si vale la pena ganar."
+},
+"espadas-6": {
+"k": "transición, viaje, alejamiento",
+"d": "Dejar atrás aguas turbulentas.",
+"i": "Resistencia a cambiar o asuntos sin resolver.",
+"am": "Superar una etapa difícil.",
+"tr": "Traslado, cambio.",
+"c": "Avanza hacia aguas tranquilas."
+},
+"espadas-7": {
+"k": "astucia, estrategia, engaño",
+"d": "Actuar con estrategia, a veces a escondidas.",
+"i": "Confesión o ser descubierto.",
+"am": "Secretos en la relación.",
+"tr": "Política de oficina, astucia.",
+"c": "Revisa tus intenciones."
+},
+"espadas-8": {
+"k": "restricción, miedo, bloqueo",
+"d": "Sentirse atrapado por los propios pensamientos.",
+"i": "Liberarse, ver la salida.",
+"am": "Sentirse atado.",
+"tr": "Limitaciones percibidas.",
+"c": "La venda se puede quitar."
+},
+"espadas-9": {
+"k": "ansiedad, insomnio, preocupación",
+"d": "Angustia y preocupación nocturna.",
+"i": "Esperanza, pedir ayuda.",
+"am": "Culpa o miedo en el vínculo.",
+"tr": "Estrés.",
+"c": "Comparte lo que te angustia."
+},
+"espadas-10": {
+"k": "final, fondo, punto final",
+"d": "Tocar fondo: algo termina por completo.",
+"i": "Recuperación lenta, resistirse al final.",
+"am": "Fin doloroso.",
+"tr": "Cierre definitivo.",
+"c": "Después del fondo, solo se sube."
+},
+"espadas-sota": {
+"k": "curiosidad, vigilancia, ideas",
+"d": "Mente alerta, ganas de aprender.",
+"i": "Chismes, palabras precipitadas.",
+"am": "Comunicación curiosa.",
+"tr": "Investigación, aprendizaje.",
+"c": "Observa antes de hablar."
+},
+"espadas-caballero": {
+"k": "acción rápida, ambición, impulso",
+"d": "Avanzar de cabeza hacia la meta.",
+"i": "Precipitación o agresividad.",
+"am": "Discusiones, impaciencia.",
+"tr": "Ambición, rapidez.",
+"c": "Piensa antes de cargar."
+},
+"espadas-reina": {
+"k": "independencia, lucidez, franqueza",
+"d": "Mente clara e independiente.",
+"i": "Frialdad o amargura.",
+"am": "Relación honesta, sin adornos.",
+"tr": "Juicio crítico.",
+"c": "Di la verdad con tacto."
+},
+"espadas-rey": {
+"k": "autoridad intelectual, razón, justicia",
+"d": "Juicio racional y ético.",
+"i": "Abuso del poder o manipulación.",
+"am": "Relación racional, algo distante.",
+"tr": "Asesoría, decisiones técnicas.",
+"c": "Decide con la cabeza."
+},
+"oros-1": {
+"k": "oportunidad, prosperidad, cuerpo",
+"d": "Una oportunidad material concreta.",
+"i": "Oportunidad perdida o mala gestión.",
+"am": "Una relación estable que empieza.",
+"tr": "Nuevo trabajo o ingreso.",
+"c": "Planta la semilla."
+},
+"oros-2": {
+"k": "equilibrio, adaptación, malabares",
+"d": "Mantener el equilibrio entre tareas.",
+"i": "Desorden, exceso de compromisos.",
+"am": "Equilibrar relación y vida.",
+"tr": "Gestionar varias cosas.",
+"c": "Prioriza."
+},
+"oros-3": {
+"k": "trabajo en equipo, oficio, aprendizaje",
+"d": "Colaborar y perfeccionar un oficio.",
+"i": "Falta de cooperación o calidad.",
+"am": "Construir juntos.",
+"tr": "Proyecto colectivo.",
+"c": "Valora el trabajo bien hecho."
+},
+"oros-4": {
+"k": "conservación, control, seguridad",
+"d": "Aferrarse a lo que se tiene.",
+"i": "Avaricia o soltar el control.",
+"am": "Posesividad.",
+"tr": "Ahorro, estabilidad.",
+"c": "No confundas seguridad con encierro."
+},
+"oros-5": {
+"k": "carencia, exclusión, dificultad",
+"d": "Dificultad material o sentirse excluido.",
+"i": "Recuperación, pedir ayuda.",
+"am": "Sentirse dejado fuera.",
+"tr": "Problemas económicos.",
+"c": "Busca ayuda: la puerta está cerca."
+},
+"oros-6": {
+"k": "generosidad, dar y recibir, equilibrio",
+"d": "Dar y recibir con justicia.",
+"i": "Deudas, desigualdad.",
+"am": "Relación generosa o desigual.",
+"tr": "Ayuda económica.",
+"c": "Comparte con medida."
+},
+"oros-7": {
+"k": "paciencia, evaluación, cosecha lenta",
+"d": "Esperar a que el esfuerzo madure.",
+"i": "Impaciencia o inversión poco rentable.",
+"am": "Una relación que madura despacio.",
+"tr": "Evaluar resultados.",
+"c": "Ten paciencia."
+},
+"oros-8": {
+"k": "dedicación, práctica, maestría",
+"d": "Trabajo constante para dominar un oficio.",
+"i": "Perfeccionismo o trabajo sin sentido.",
+"am": "Esforzarse por la relación.",
+"tr": "Formación, dedicación.",
+"c": "Practica."
+},
+"oros-9": {
+"k": "independencia, abundancia, disfrute",
+"d": "Disfrutar de lo conseguido por uno mismo.",
+"i": "Dependencia económica o lujo vacío.",
+"am": "Autonomía en la pareja.",
+"tr": "Éxito independiente.",
+"c": "Disfruta tus frutos."
+},
+"oros-10": {
+"k": "herencia, familia, riqueza duradera",
+"d": "Estabilidad y patrimonio a largo plazo.",
+"i": "Conflictos de herencia o inestabilidad.",
+"am": "Compromiso duradero.",
+"tr": "Negocio familiar, inversiones.",
+"c": "Piensa en el largo plazo."
+},
+"oros-sota": {
+"k": "estudio, proyecto, aplicación",
+"d": "Aprender algo práctico; una oferta.",
+"i": "Falta de concentración o pereza.",
+"am": "Relación que empieza con calma.",
+"tr": "Estudios, prácticas.",
+"c": "Estudia con constancia."
+},
+"oros-caballero": {
+"k": "constancia, método, responsabilidad",
+"d": "Avanzar despacio pero seguro.",
+"i": "Estancamiento o rutina.",
+"am": "Relación fiable.",
+"tr": "Trabajo metódico.",
+"c": "Paso a paso."
+},
+"oros-reina": {
+"k": "prosperidad, cuidado práctico, generosidad",
+"d": "Cuidar con recursos y sentido práctico.",
+"i": "Descuido de uno mismo o materialismo.",
+"am": "Pareja protectora.",
+"tr": "Gestión del hogar o negocio.",
+"c": "Cuida también de ti."
+},
+"oros-rey": {
+"k": "éxito material, seguridad, liderazgo",
+"d": "Abundancia y control del mundo material.",
+"i": "Codicia o rigidez.",
+"am": "Pareja estable y proveedora.",
+"tr": "Éxito empresarial.",
+"c": "Usa tu riqueza con sabiduría."
+}
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARCANUM — Atlas de investigación del ocultismo</title>
+<meta name="description" content="Atlas interactivo para investigar el ocultismo occidental: figuras, corrientes, creencias, lugares en el mapa, red de vínculos, símbolos, teorías y búsqueda en la web en tiempo real.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arcanum prueba">
+<meta property="og:title" content="ARCANUM — Atlas de lo oculto">
+<meta property="og:description" content="Figuras, lugares, tarot, astrología y símbolos del esoterismo occidental, con sus fuentes. Mapa, red de vínculos, cronología, voz y juegos.">
+<meta name="robots" content="noindex">
+<meta property="og:url" content="https://arcanum-atlas.github.io/arcanum/prueba/">
+<meta property="og:image" content="https://arcanum-atlas.github.io/arcanum/prueba/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARCANUM, atlas de lo oculto: un hexagrama dorado sobre fondo negro">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ARCANUM — Atlas de lo oculto">
+<meta name="twitter:description" content="Figuras, lugares, tarot, astrología y símbolos del esoterismo occidental, con sus fuentes.">
+<meta name="twitter:image" content="https://arcanum-atlas.github.io/arcanum/prueba/icons/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1844">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arcanum prueba">
+<link rel="preconnect" href="https://es.wikipedia.org">
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link rel="preload" href="fonts/grenze-gotisch-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=e8b6081283">
+</head>
+<body>
+<div class="boot" id="boot"><div>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#f2f1e6"/><g stroke="#141f55" stroke-width="1.6"><path d="M50 50L33.2 9.3A44 44 0 0 1 66.8 9.3Z" fill="#f0b93b"/><path d="M50 50L66.8 9.3A44 44 0 0 1 90.7 33.2Z" fill="#4fae96"/><path d="M50 50L90.7 33.2A44 44 0 0 1 90.7 66.8Z" fill="#c93c27"/><path d="M50 50L90.7 66.8A44 44 0 0 1 66.8 90.7Z" fill="#f2f1e6"/><path d="M50 50L66.8 90.7A44 44 0 0 1 33.2 90.7Z" fill="#7a4a9c"/><path d="M50 50L33.2 90.7A44 44 0 0 1 9.3 66.8Z" fill="#8fb65a"/><path d="M50 50L9.3 66.8A44 44 0 0 1 9.3 33.2Z" fill="#e58a4e"/><path d="M50 50L9.3 33.2A44 44 0 0 1 33.2 9.3Z" fill="#7fb4e0"/><circle cx="50" cy="50" r="22" fill="#1c2c6c"/></g><path d="M60.0 50.0L67.6 57.3L57.1 57.1L57.3 67.6L50.0 60.0L42.7 67.6L42.9 57.1L32.4 57.3L40.0 50.0L32.4 42.7L42.9 42.9L42.7 32.4L50.0 40.0L57.3 32.4L57.1 42.9L67.6 42.7Z" fill="#f0b93b"/></svg>
+  <p id="bootLog">Abriendo el archivo…</p>
+</div></div>
+
+<div id="app">
+  <canvas id="stage" aria-label="Mapa y red de vínculos"></canvas>
+  <div class="fx-grain"></div>
+  <div class="fx-vignette"></div>
+
+  <header class="hud">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#f2f1e6"/><g stroke="#141f55" stroke-width="1.6"><path d="M50 50L33.2 9.3A44 44 0 0 1 66.8 9.3Z" fill="#f0b93b"/><path d="M50 50L66.8 9.3A44 44 0 0 1 90.7 33.2Z" fill="#4fae96"/><path d="M50 50L90.7 33.2A44 44 0 0 1 90.7 66.8Z" fill="#c93c27"/><path d="M50 50L90.7 66.8A44 44 0 0 1 66.8 90.7Z" fill="#f2f1e6"/><path d="M50 50L66.8 90.7A44 44 0 0 1 33.2 90.7Z" fill="#7a4a9c"/><path d="M50 50L33.2 90.7A44 44 0 0 1 9.3 66.8Z" fill="#8fb65a"/><path d="M50 50L9.3 66.8A44 44 0 0 1 9.3 33.2Z" fill="#e58a4e"/><path d="M50 50L9.3 33.2A44 44 0 0 1 33.2 9.3Z" fill="#7fb4e0"/><circle cx="50" cy="50" r="22" fill="#1c2c6c"/></g><path d="M60.0 50.0L67.6 57.3L57.1 57.1L57.3 67.6L50.0 60.0L42.7 67.6L42.9 57.1L32.4 57.3L40.0 50.0L32.4 42.7L42.9 42.9L42.7 32.4L50.0 40.0L57.3 32.4L57.1 42.9L67.6 42.7Z" fill="#f0b93b"/></svg>
+      <div><h1>Arcanum</h1><p>Atlas de lo oculto</p></div>
+    </div>
+    <nav class="views" id="views">
+      <button data-v="mapa" class="on">Mapa</button>
+      <button data-v="red">Red</button>
+      <button data-v="crono">Cronología</button>
+    </nav>
+    <div class="gsearch">
+      <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+      <input id="gq" type="search" placeholder="Buscar figura, lugar, símbolo… o en la web" autocomplete="off" aria-label="Buscar">
+      <kbd>/</kbd>
+      <div class="gres" id="gres" hidden></div>
+    </div>
+    <div class="mets">
+      <div class="met"><b id="mFig">0</b><span>Figuras</span></div>
+      <div class="met"><b id="mLug">0</b><span>Lugares</span></div>
+      <div class="met"><b id="mVin">0</b><span>Vínculos</span></div>
+      <div class="met"><b id="mSim">0</b><span>Símbolos</span></div>
+      <div class="met"><b id="mTeo">0</b><span>Teorías</span></div>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Secciones"></nav>
+
+  <section class="panel" id="panel" hidden>
+    <header class="ph"><h2 id="panelT"></h2><button class="x" id="panelX" aria-label="Cerrar">✕</button></header>
+    <div class="pb" id="panelB"></div>
+  </section>
+
+  <aside class="dossier" id="dossier" hidden>
+    <header class="ph"><h2 id="dsT">Ficha</h2><button class="x" id="dsX" aria-label="Cerrar ficha">✕</button></header>
+    <div class="pb" id="dsB"></div>
+  </aside>
+
+  <section class="crono" id="crono" hidden><div class="crono-in" id="cronoIn"></div></section>
+
+  <section class="sala" id="sala" hidden>
+    <div class="sala-h">
+      <h2>Sala de símbolos</h2>
+      <p>Signos de la tradición esotérica con su significado y su historia. Toca uno para abrir su ficha.</p>
+      <div class="chips" id="salaF"></div>
+      <button class="x" id="salaX" aria-label="Cerrar sala">✕</button>
+    </div>
+    <div class="sala-grid" id="salaG"></div>
+  </section>
+
+  <section class="sala arbol" id="arbolV" hidden>
+    <div class="sala-h">
+      <h2>Árbol de la Vida</h2>
+      <p>Las diez sefirot y los 22 senderos que las unen, con sus letras, arcanos y astros según la Golden Dawn.</p>
+      <div class="chips" id="arbolF"></div>
+      <button class="x" id="arbolX" aria-label="Cerrar el árbol">✕</button>
+    </div>
+    <div class="arbol-st" id="arbolSt">Toca una esfera o un sendero para abrir su ficha.</div>
+    <div class="arbol-c"><svg id="arbolS" aria-label="Árbol de la Vida"></svg></div>
+  </section>
+
+  <section class="sala cmp" id="cmpV" hidden>
+    <div class="sala-h">
+      <h2>Comparar figuras</h2>
+      <div class="cmp-sel" id="cmpSel"></div>
+      <button class="x" id="cmpX" aria-label="Cerrar el comparador">✕</button>
+    </div>
+    <div class="cmp-b" id="cmpB"></div>
+  </section>
+
+  <div class="tip" id="tip" hidden></div>
+
+  <footer class="status">
+    <span id="stMode"><b>Mapa</b></span>
+    <span id="stInfo"></span>
+    <span class="sp"></span>
+    <div class="legend" id="legend"></div>
+  </footer>
+</div>
+
+<!-- js -->
+<script src="dist/arcanum.js?v=e8b6081283"></script>
+<script>if (/[?&]test=1/.test(location.search)){ const t = document.createElement("script"); t.src = "tests/smoke.js?v=e8b6081283"; document.body.appendChild(t); }</script>
+<!-- /js -->
+</body>
+</html>

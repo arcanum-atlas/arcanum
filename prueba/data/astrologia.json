@@ -1,0 +1,631 @@
+{
+"signos": [
+{
+"id": "aries",
+"n": "Aries",
+"g": "♈︎",
+"fechas": "21 mar – 19 abr",
+"el": "Fuego",
+"mod": "Cardinal",
+"pol": "Masculino",
+"reg": "Marte",
+"regm": "Marte",
+"exal": "Sol",
+"det": "Venus",
+"caida": "Saturno",
+"cuerpo": "Cabeza",
+"arc": "emperador",
+"clave": "Iniciativa, valor, impulso, independencia",
+"mito": "El carnero de vellocino de oro que salvó a Frixo y Hele; su lana fue la que buscaron Jasón y los argonautas."
+},
+{
+"id": "tauro",
+"n": "Tauro",
+"g": "♉︎",
+"fechas": "20 abr – 20 may",
+"el": "Tierra",
+"mod": "Fijo",
+"pol": "Femenino",
+"reg": "Venus",
+"regm": "Venus",
+"exal": "Luna",
+"det": "Marte",
+"caida": "",
+"cuerpo": "Cuello y garganta",
+"arc": "hierofante",
+"clave": "Constancia, sensualidad, paciencia, apego",
+"mito": "Zeus, convertido en toro blanco, raptó a la princesa Europa y la llevó a Creta."
+},
+{
+"id": "geminis",
+"n": "Géminis",
+"g": "♊︎",
+"fechas": "21 may – 20 jun",
+"el": "Aire",
+"mod": "Mutable",
+"pol": "Masculino",
+"reg": "Mercurio",
+"regm": "Mercurio",
+"exal": "",
+"det": "Júpiter",
+"caida": "",
+"cuerpo": "Brazos, hombros y pulmones",
+"arc": "enamorados",
+"clave": "Comunicación, curiosidad, versatilidad, ingenio",
+"mito": "Los gemelos Cástor y Pólux, uno mortal y otro inmortal, que compartieron su inmortalidad."
+},
+{
+"id": "cancer",
+"n": "Cáncer",
+"g": "♋︎",
+"fechas": "21 jun – 22 jul",
+"el": "Agua",
+"mod": "Cardinal",
+"pol": "Femenino",
+"reg": "Luna",
+"regm": "Luna",
+"exal": "Júpiter",
+"det": "Saturno",
+"caida": "Marte",
+"cuerpo": "Pecho y estómago",
+"arc": "carro",
+"clave": "Protección, memoria, hogar, sensibilidad",
+"mito": "El cangrejo que Hera envió contra Heracles mientras luchaba con la Hidra de Lerna."
+},
+{
+"id": "leo",
+"n": "Leo",
+"g": "♌︎",
+"fechas": "23 jul – 22 ago",
+"el": "Fuego",
+"mod": "Fijo",
+"pol": "Masculino",
+"reg": "Sol",
+"regm": "Sol",
+"exal": "",
+"det": "Saturno",
+"caida": "",
+"cuerpo": "Corazón y espalda",
+"arc": "fuerza",
+"clave": "Creatividad, orgullo, generosidad, liderazgo",
+"mito": "El león de Nemea, de piel invulnerable, al que Heracles venció en su primer trabajo."
+},
+{
+"id": "virgo",
+"n": "Virgo",
+"g": "♍︎",
+"fechas": "23 ago – 22 sep",
+"el": "Tierra",
+"mod": "Mutable",
+"pol": "Femenino",
+"reg": "Mercurio",
+"regm": "Mercurio",
+"exal": "Mercurio",
+"det": "Júpiter",
+"caida": "Venus",
+"cuerpo": "Vientre e intestinos",
+"arc": "ermitano",
+"clave": "Análisis, servicio, método, discernimiento",
+"mito": "La doncella con una espiga de trigo, identificada con Astrea, Deméter o Perséfone."
+},
+{
+"id": "libra",
+"n": "Libra",
+"g": "♎︎",
+"fechas": "23 sep – 22 oct",
+"el": "Aire",
+"mod": "Cardinal",
+"pol": "Masculino",
+"reg": "Venus",
+"regm": "Venus",
+"exal": "Saturno",
+"det": "Marte",
+"caida": "Sol",
+"cuerpo": "Riñones y zona lumbar",
+"arc": "justicia",
+"clave": "Equilibrio, relaciones, armonía, justicia",
+"mito": "La balanza de Astrea, la justicia. Antes de los romanos, sus estrellas eran las pinzas del Escorpión."
+},
+{
+"id": "escorpio",
+"n": "Escorpio",
+"g": "♏︎",
+"fechas": "23 oct – 21 nov",
+"el": "Agua",
+"mod": "Fijo",
+"pol": "Femenino",
+"reg": "Marte",
+"regm": "Plutón",
+"exal": "",
+"det": "Venus",
+"caida": "Luna",
+"cuerpo": "Órganos sexuales",
+"arc": "muerte",
+"clave": "Intensidad, transformación, deseo, secreto",
+"mito": "El escorpión enviado por Gea que mató al cazador Orión; por eso nunca aparecen a la vez en el cielo."
+},
+{
+"id": "sagitario",
+"n": "Sagitario",
+"g": "♐︎",
+"fechas": "22 nov – 21 dic",
+"el": "Fuego",
+"mod": "Mutable",
+"pol": "Masculino",
+"reg": "Júpiter",
+"regm": "Júpiter",
+"exal": "",
+"det": "Mercurio",
+"caida": "",
+"cuerpo": "Muslos y caderas",
+"arc": "templanza",
+"clave": "Búsqueda, filosofía, viaje, optimismo",
+"mito": "Un centauro arquero, identificado a menudo con el sabio Quirón."
+},
+{
+"id": "capricornio",
+"n": "Capricornio",
+"g": "♑︎",
+"fechas": "22 dic – 19 ene",
+"el": "Tierra",
+"mod": "Cardinal",
+"pol": "Femenino",
+"reg": "Saturno",
+"regm": "Saturno",
+"exal": "Marte",
+"det": "Luna",
+"caida": "Júpiter",
+"cuerpo": "Rodillas y huesos",
+"arc": "diablo",
+"clave": "Ambición, disciplina, estructura, prudencia",
+"mito": "La cabra con cola de pez, que viene del dios babilonio Ea y que los griegos relacionaron con Pan o con la cabra Amaltea."
+},
+{
+"id": "acuario",
+"n": "Acuario",
+"g": "♒︎",
+"fechas": "20 ene – 18 feb",
+"el": "Aire",
+"mod": "Fijo",
+"pol": "Masculino",
+"reg": "Saturno",
+"regm": "Urano",
+"exal": "",
+"det": "Sol",
+"caida": "",
+"cuerpo": "Pantorrillas y tobillos",
+"arc": "estrella",
+"clave": "Originalidad, comunidad, ideales, libertad",
+"mito": "El aguador, identificado con Ganimedes, el joven al que Zeus hizo copero de los dioses."
+},
+{
+"id": "piscis",
+"n": "Piscis",
+"g": "♓︎",
+"fechas": "19 feb – 20 mar",
+"el": "Agua",
+"mod": "Mutable",
+"pol": "Femenino",
+"reg": "Júpiter",
+"regm": "Neptuno",
+"exal": "Venus",
+"det": "Mercurio",
+"caida": "Mercurio",
+"cuerpo": "Pies",
+"arc": "luna",
+"clave": "Compasión, imaginación, disolución, mística",
+"mito": "Afrodita y Eros, que se convirtieron en peces atados por un cordel para huir del monstruo Tifón."
+}
+],
+"planetas": [
+{
+"id": "sol",
+"n": "Sol",
+"g": "☉",
+"dom": [
+"Leo"
+],
+"exal": "Aries",
+"det": [
+"Acuario"
+],
+"caida": "Libra",
+"nat": "Luminar diurno",
+"dia": "Domingo",
+"metal": "Oro",
+"sef": "Tiphareth",
+"arc": "sol",
+"ciclo": "1 año (aparente)",
+"clave": "Identidad, vitalidad, voluntad, el centro",
+"desc": "El astro rey simboliza el yo consciente, la fuerza vital y la autoridad. En la astrología moderna es el signo solar, el más conocido."
+},
+{
+"id": "luna",
+"n": "Luna",
+"g": "☽",
+"dom": [
+"Cáncer"
+],
+"exal": "Tauro",
+"det": [
+"Capricornio"
+],
+"caida": "Escorpio",
+"nat": "Luminar nocturno",
+"dia": "Lunes",
+"metal": "Plata",
+"sef": "Yesod",
+"arc": "sacerdotisa",
+"ciclo": "27,3 días",
+"clave": "Emoción, memoria, instinto, cuerpo",
+"desc": "Rige lo cambiante, lo emocional y lo receptivo: la madre, el hogar, los hábitos y el inconsciente. Su ciclo de fases marcó los primeros calendarios."
+},
+{
+"id": "mercurio",
+"n": "Mercurio",
+"g": "☿",
+"dom": [
+"Géminis",
+"Virgo"
+],
+"exal": "Virgo",
+"det": [
+"Sagitario",
+"Piscis"
+],
+"caida": "Piscis",
+"nat": "Neutro, se adapta a lo que toca",
+"dia": "Miércoles",
+"metal": "Mercurio",
+"sef": "Hod",
+"arc": "mago",
+"ciclo": "88 días",
+"clave": "Mente, palabra, comercio, aprendizaje",
+"desc": "El mensajero de los dioses rige la inteligencia, el lenguaje, los viajes cortos y el intercambio. En alquimia da nombre a uno de los tres principios."
+},
+{
+"id": "venus",
+"n": "Venus",
+"g": "♀",
+"dom": [
+"Tauro",
+"Libra"
+],
+"exal": "Piscis",
+"det": [
+"Escorpio",
+"Aries"
+],
+"caida": "Virgo",
+"nat": "Benéfico menor, nocturno",
+"dia": "Viernes",
+"metal": "Cobre",
+"sef": "Netzach",
+"arc": "emperatriz",
+"ciclo": "225 días",
+"clave": "Amor, belleza, placer, armonía",
+"desc": "Rige el deseo, el arte, los vínculos y el valor de las cosas. Su ciclo de ocho años con la Tierra dibuja en el cielo un pentagrama casi perfecto."
+},
+{
+"id": "marte",
+"n": "Marte",
+"g": "♂",
+"dom": [
+"Aries",
+"Escorpio"
+],
+"exal": "Capricornio",
+"det": [
+"Libra",
+"Tauro"
+],
+"caida": "Cáncer",
+"nat": "Maléfico menor, nocturno",
+"dia": "Martes",
+"metal": "Hierro",
+"sef": "Geburah",
+"arc": "torre",
+"ciclo": "1,9 años",
+"clave": "Acción, deseo, conflicto, valor",
+"desc": "El dios de la guerra rige la energía, la agresividad, el coraje y el corte. Era el planeta de los soldados, los cirujanos y los herreros."
+},
+{
+"id": "jupiter",
+"n": "Júpiter",
+"g": "♃",
+"dom": [
+"Sagitario",
+"Piscis"
+],
+"exal": "Cáncer",
+"det": [
+"Géminis",
+"Virgo"
+],
+"caida": "Capricornio",
+"nat": "Benéfico mayor, diurno",
+"dia": "Jueves",
+"metal": "Estaño",
+"sef": "Chesed",
+"arc": "rueda",
+"ciclo": "11,9 años",
+"clave": "Expansión, fortuna, ley, fe",
+"desc": "El rey de los dioses rige el crecimiento, la abundancia, la religión y la sabiduría. Sus conjunciones con Saturno marcaban, según Abu Ma'shar, los grandes cambios de la historia."
+},
+{
+"id": "saturno",
+"n": "Saturno",
+"g": "♄",
+"dom": [
+"Capricornio",
+"Acuario"
+],
+"exal": "Libra",
+"det": [
+"Cáncer",
+"Leo"
+],
+"caida": "Aries",
+"nat": "Maléfico mayor, diurno",
+"dia": "Sábado",
+"metal": "Plomo",
+"sef": "Binah",
+"arc": "mundo",
+"ciclo": "29,5 años",
+"clave": "Límite, tiempo, estructura, melancolía",
+"desc": "El planeta visible más lejano marcaba la frontera del cosmos. Rige el tiempo, la vejez, la disciplina y la melancolía, que Ficino convirtió en signo del genio."
+},
+{
+"id": "urano",
+"n": "Urano",
+"g": "♅",
+"dom": [
+"Acuario"
+],
+"exal": "",
+"det": [
+"Leo"
+],
+"caida": "",
+"nat": "Planeta moderno (descubierto en 1781)",
+"dia": "",
+"metal": "",
+"sef": "Chokmah",
+"arc": "loco",
+"ciclo": "84 años",
+"clave": "Ruptura, libertad, innovación, lo súbito",
+"desc": "William Herschel lo descubrió con un telescopio en 1781. Los astrólogos del siglo XIX le asignaron la revolución y lo inesperado, y la Golden Dawn el sendero del Loco."
+},
+{
+"id": "neptuno",
+"n": "Neptuno",
+"g": "♆",
+"dom": [
+"Piscis"
+],
+"exal": "",
+"det": [
+"Virgo"
+],
+"caida": "",
+"nat": "Planeta moderno (descubierto en 1846)",
+"dia": "",
+"metal": "",
+"sef": "",
+"arc": "colgado",
+"ciclo": "165 años",
+"clave": "Disolución, ensueño, mística, ilusión",
+"desc": "Se descubrió en 1846 por cálculo matemático antes que por observación. La astrología moderna le asigna lo místico, lo difuso y lo ilusorio."
+},
+{
+"id": "pluton",
+"n": "Plutón",
+"g": "♇",
+"dom": [
+"Escorpio"
+],
+"exal": "",
+"det": [
+"Tauro"
+],
+"caida": "",
+"nat": "Planeta enano (descubierto en 1930)",
+"dia": "",
+"metal": "",
+"sef": "",
+"arc": "juicio",
+"ciclo": "248 años",
+"clave": "Transformación, poder, muerte y renacimiento",
+"desc": "Descubierto en 1930 y reclasificado como planeta enano en 2006. La astrología moderna lo asocia a las profundidades, el poder y las crisis que transforman."
+}
+],
+"casas": [
+{
+"num": 1,
+"lat": "Vita",
+"tipo": "Angular",
+"sig": "La persona, el cuerpo, el temperamento y la forma de presentarse. Su cúspide es el ascendente."
+},
+{
+"num": 2,
+"lat": "Lucrum",
+"tipo": "Sucedente",
+"sig": "Los recursos, el dinero, las posesiones y lo que uno valora."
+},
+{
+"num": 3,
+"lat": "Fratres",
+"tipo": "Cadente",
+"sig": "Los hermanos, el entorno cercano, la comunicación, los estudios básicos y los viajes cortos."
+},
+{
+"num": 4,
+"lat": "Genitor",
+"tipo": "Angular",
+"sig": "El hogar, el padre, las raíces, la tierra y el final de la vida. Su cúspide es el fondo del cielo."
+},
+{
+"num": 5,
+"lat": "Nati",
+"tipo": "Sucedente",
+"sig": "Los hijos, el placer, el juego, el amor y la creatividad."
+},
+{
+"num": 6,
+"lat": "Valetudo",
+"tipo": "Cadente",
+"sig": "La enfermedad, el trabajo cotidiano, el servicio y, antiguamente, los criados y los animales pequeños."
+},
+{
+"num": 7,
+"lat": "Uxor",
+"tipo": "Angular",
+"sig": "El matrimonio, las asociaciones, los contratos y los enemigos declarados. Su cúspide es el descendente."
+},
+{
+"num": 8,
+"lat": "Mors",
+"tipo": "Sucedente",
+"sig": "La muerte, las herencias, los bienes ajenos y, en la lectura moderna, las crisis que transforman."
+},
+{
+"num": 9,
+"lat": "Iter",
+"tipo": "Cadente",
+"sig": "Los viajes largos, la religión, la filosofía, los estudios superiores y los sueños."
+},
+{
+"num": 10,
+"lat": "Regnum",
+"tipo": "Angular",
+"sig": "La carrera, la reputación, el poder y la madre en algunas tradiciones. Su cúspide es el medio cielo."
+},
+{
+"num": 11,
+"lat": "Benefacta",
+"tipo": "Sucedente",
+"sig": "Los amigos, los protectores, los grupos y las esperanzas."
+},
+{
+"num": 12,
+"lat": "Carcer",
+"tipo": "Cadente",
+"sig": "Los enemigos ocultos, el encierro, los hospitales, el sacrificio y lo que se deshace a sí mismo."
+}
+],
+"aspectos": [
+{
+"id": "conj",
+"n": "Conjunción",
+"g": "☌",
+"ang": 0,
+"orbe": "8–10°",
+"nat": "Fusión",
+"sig": "Dos planetas en el mismo lugar del cielo unen sus fuerzas; el resultado depende de su naturaleza."
+},
+{
+"id": "sext",
+"n": "Sextil",
+"g": "⚹",
+"ang": 60,
+"orbe": "4–6°",
+"nat": "Armónico",
+"sig": "Oportunidad y colaboración fácil entre signos de elementos compatibles."
+},
+{
+"id": "cuad",
+"n": "Cuadratura",
+"g": "□",
+"ang": 90,
+"orbe": "6–8°",
+"nat": "Tenso",
+"sig": "Fricción y desafío: obliga a actuar. Une signos de la misma modalidad y elementos incompatibles."
+},
+{
+"id": "trig",
+"n": "Trígono",
+"g": "△",
+"ang": 120,
+"orbe": "6–8°",
+"nat": "Armónico",
+"sig": "El aspecto más favorable: fluidez entre signos del mismo elemento."
+},
+{
+"id": "opos",
+"n": "Oposición",
+"g": "☍",
+"ang": 180,
+"orbe": "8–10°",
+"nat": "Tenso",
+"sig": "Polaridad entre signos opuestos: tensión que pide equilibrio o conciencia del otro."
+}
+],
+"historia": [
+[
+-1000,
+"Enuma Anu Enlil",
+"Los escribas de Mesopotamia reúnen en unas setenta tablillas miles de presagios celestes para el rey."
+],
+[
+-410,
+"El primer horóscopo",
+"Una tablilla babilónica registra las posiciones de los planetas el día de un nacimiento: es el horóscopo personal más antiguo conocido."
+],
+[
+-150,
+"Astrología helenística",
+"En el Egipto ptolemaico se funden la astronomía babilonia, la filosofía griega y los decanos egipcios: nacen los signos, las casas y los aspectos tal como se usan hoy."
+],
+[
+150,
+"Tetrabiblos",
+"Claudio Ptolomeo intenta fundar la astrología en la física de Aristóteles. Su tratado será la referencia durante quince siglos."
+],
+[
+848,
+"Bagdad",
+"Abu Ma'shar sintetiza las tradiciones griega, persa e india y populariza las grandes conjunciones como reloj de la historia."
+],
+[
+1140,
+"Las traducciones",
+"En Toledo y otras ciudades se traducen al latín los tratados árabes: la astrología entra en las universidades medievales."
+],
+[
+1500,
+"Renacimiento",
+"Astrólogos en cortes y universidades; los papas y los reyes consultan horóscopos. Ficino desarrolla una magia astral para curar la melancolía."
+],
+[
+1647,
+"Christian Astrology",
+"William Lilly publica en inglés el gran manual de astrología horaria. Poco después, la astrología pierde prestigio entre los científicos."
+],
+[
+1781,
+"Nuevos planetas",
+"El descubrimiento de Urano, y después de Neptuno (1846) y Plutón (1930), rompe el sistema de siete planetas; los astrólogos los incorporan."
+],
+[
+1899,
+"Astrología teosófica",
+"Alan Leo reorienta la astrología hacia el carácter y el karma y la populariza con manuales y horóscopos por correo."
+],
+[
+1930,
+"El horóscopo de prensa",
+"El Sunday Express publica la carta de la recién nacida princesa Margarita; su éxito da origen a los horóscopos de los periódicos."
+],
+[
+1936,
+"Astrología psicológica",
+"Dane Rudhyar la une a la psicología de Jung: la carta natal como mapa del potencial, no del destino."
+],
+[
+1985,
+"La prueba científica",
+"Un experimento doble ciego de Shawn Carlson publicado en Nature no encuentra relación entre las cartas natales y la personalidad."
+]
+],
+"ciencia": "La astrología no tiene respaldo científico. Los estudios controlados, como el de Shawn Carlson en Nature (1985), no han encontrado que la carta natal prediga la personalidad o los acontecimientos, y la precesión de los equinoccios ha desplazado los signos unos 24° respecto a las constelaciones que les dieron nombre. Aun así, es un sistema simbólico de enorme importancia histórica: marcó la medicina, la política, el arte y la ciencia hasta el siglo XVII, y sigue siendo una práctica cultural muy extendida."
+}

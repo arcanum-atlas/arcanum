@@ -1,0 +1,2844 @@
+{
+"refs": {
+"hanegraaff2006": {
+"a": "Hanegraaff, Wouter J. (ed.)",
+"t": "Dictionary of Gnosis & Western Esotericism",
+"y": "2006",
+"ed": "Brill",
+"g": "general"
+},
+"goodrick2008": {
+"a": "Goodrick-Clarke, Nicholas",
+"t": "The Western Esoteric Traditions: A Historical Introduction",
+"y": "2008",
+"ed": "Oxford University Press",
+"g": "general"
+},
+"faivre1994": {
+"a": "Faivre, Antoine",
+"t": "Access to Western Esotericism",
+"y": "1994",
+"ed": "SUNY Press",
+"g": "general"
+},
+"hanegraaff2012": {
+"a": "Hanegraaff, Wouter J.",
+"t": "Esotericism and the Academy: Rejected Knowledge in Western Culture",
+"y": "2012",
+"ed": "Cambridge University Press",
+"g": "general"
+},
+"stuckrad2005": {
+"a": "Stuckrad, Kocku von",
+"t": "Western Esotericism: A Brief History of Secret Knowledge",
+"y": "2005",
+"ed": "Equinox",
+"g": "general"
+},
+"copenhaver2015": {
+"a": "Copenhaver, Brian P.",
+"t": "Magic in Western Culture: From Antiquity to the Enlightenment",
+"y": "2015",
+"ed": "Cambridge University Press",
+"g": "general"
+},
+"copenhaver1992": {
+"a": "Copenhaver, Brian P. (trad.)",
+"t": "Hermetica: The Greek Corpus Hermeticum and the Latin Asclepius",
+"y": "1992",
+"ed": "Cambridge University Press",
+"g": "Hermetismo"
+},
+"fowden1986": {
+"a": "Fowden, Garth",
+"t": "The Egyptian Hermes: A Historical Approach to the Late Pagan Mind",
+"y": "1986",
+"ed": "Cambridge University Press",
+"g": "Hermetismo"
+},
+"layton1987": {
+"a": "Layton, Bentley",
+"t": "The Gnostic Scriptures",
+"y": "1987",
+"ed": "Doubleday",
+"g": "Gnosticismo"
+},
+"king2003": {
+"a": "King, Karen L.",
+"t": "What Is Gnosticism?",
+"y": "2003",
+"ed": "Harvard University Press",
+"g": "Gnosticismo"
+},
+"robinson1977": {
+"a": "Robinson, James M. (ed.)",
+"t": "The Nag Hammadi Library in English",
+"y": "1977",
+"ed": "Harper & Row",
+"g": "Gnosticismo"
+},
+"wallis1972": {
+"a": "Wallis, Richard T.",
+"t": "Neoplatonism",
+"y": "1972",
+"ed": "Duckworth",
+"g": "Platonismo"
+},
+"shaw1995": {
+"a": "Shaw, Gregory",
+"t": "Theurgy and the Soul: The Neoplatonism of Iamblichus",
+"y": "1995",
+"ed": "Pennsylvania State University Press",
+"g": "Platonismo"
+},
+"burkert1972": {
+"a": "Burkert, Walter",
+"t": "Lore and Science in Ancient Pythagoreanism",
+"y": "1972",
+"ed": "Harvard University Press",
+"g": "Platonismo"
+},
+"dzielska1986": {
+"a": "Dzielska, Maria",
+"t": "Apollonius of Tyana in Legend and History",
+"y": "1986",
+"ed": "L'Erma di Bretschneider",
+"g": "Platonismo"
+},
+"scholem1941": {
+"a": "Scholem, Gershom",
+"t": "Major Trends in Jewish Mysticism",
+"y": "1941",
+"ed": "Schocken",
+"g": "Cábala"
+},
+"scholem1974": {
+"a": "Scholem, Gershom",
+"t": "Kabbalah",
+"y": "1974",
+"ed": "Keter",
+"g": "Cábala"
+},
+"idel1988": {
+"a": "Idel, Moshe",
+"t": "Kabbalah: New Perspectives",
+"y": "1988",
+"ed": "Yale University Press",
+"g": "Cábala"
+},
+"dan2006": {
+"a": "Dan, Joseph",
+"t": "Kabbalah: A Very Short Introduction",
+"y": "2006",
+"ed": "Oxford University Press",
+"g": "Cábala"
+},
+"scholem1949": {
+"a": "Scholem, Gershom",
+"t": "«The Curious History of the Six Pointed Star», Commentary 8",
+"y": "1949",
+"ed": "American Jewish Committee",
+"g": "Cábala"
+},
+"principe2013": {
+"a": "Principe, Lawrence M.",
+"t": "The Secrets of Alchemy",
+"y": "2013",
+"ed": "University of Chicago Press",
+"g": "Alquimia"
+},
+"dobbs1975": {
+"a": "Dobbs, Betty Jo Teeter",
+"t": "The Foundations of Newton's Alchemy",
+"y": "1975",
+"ed": "Cambridge University Press",
+"g": "Alquimia"
+},
+"jung1944": {
+"a": "Jung, Carl Gustav",
+"t": "Psychologie und Alchemie",
+"y": "1944",
+"ed": "Rascher",
+"g": "Alquimia"
+},
+"kraus1942": {
+"a": "Kraus, Paul",
+"t": "Jābir ibn Ḥayyān: contribution à l'histoire des idées scientifiques dans l'Islam",
+"y": "1942–1943",
+"ed": "Institut français d'archéologie orientale",
+"g": "Alquimia"
+},
+"maier1617": {
+"a": "Maier, Michael",
+"t": "Atalanta Fugiens (fuente primaria)",
+"y": "1617",
+"ed": "Oppenheim: De Bry",
+"g": "Alquimia"
+},
+"campion2009": {
+"a": "Campion, Nicholas",
+"t": "A History of Western Astrology (2 vols.)",
+"y": "2008–2009",
+"ed": "Continuum",
+"g": "Astrología"
+},
+"tester1987": {
+"a": "Tester, S. J.",
+"t": "A History of Western Astrology",
+"y": "1987",
+"ed": "Boydell Press",
+"g": "Astrología"
+},
+"black1992": {
+"a": "Black, Jeremy & Green, Anthony",
+"t": "Gods, Demons and Symbols of Ancient Mesopotamia",
+"y": "1992",
+"ed": "British Museum Press",
+"g": "Astrología"
+},
+"brind1993": {
+"a": "Brind'Amour, Pierre",
+"t": "Nostradamus astrophile",
+"y": "1993",
+"ed": "Presses de l'Université d'Ottawa",
+"g": "Astrología"
+},
+"yates1972": {
+"a": "Yates, Frances A.",
+"t": "The Rosicrucian Enlightenment",
+"y": "1972",
+"ed": "Routledge & Kegan Paul",
+"g": "Rosacrucismo"
+},
+"edighoffer1982": {
+"a": "Edighoffer, Roland",
+"t": "Les Rose-Croix",
+"y": "1982",
+"ed": "Presses Universitaires de France",
+"g": "Rosacrucismo"
+},
+"stevenson1988": {
+"a": "Stevenson, David",
+"t": "The Origins of Freemasonry: Scotland's Century, 1590–1710",
+"y": "1988",
+"ed": "Cambridge University Press",
+"g": "Masonería"
+},
+"bogdan2007": {
+"a": "Bogdan, Henrik",
+"t": "Western Esotericism and Rituals of Initiation",
+"y": "2007",
+"ed": "SUNY Press",
+"g": "Masonería"
+},
+"jones1950": {
+"a": "Jones, Bernard E.",
+"t": "Freemasons' Guide and Compendium",
+"y": "1950",
+"ed": "Harrap",
+"g": "Masonería"
+},
+"leforestier1928": {
+"a": "Le Forestier, René",
+"t": "La Franc-Maçonnerie occultiste au XVIIIe siècle et l'Ordre des Élus Coëns",
+"y": "1928",
+"ed": "Dorbon",
+"g": "Martinismo"
+},
+"mcintosh1972": {
+"a": "McIntosh, Christopher",
+"t": "Eliphas Lévi and the French Occult Revival",
+"y": "1972",
+"ed": "Rider",
+"g": "Martinismo"
+},
+"monroe2008": {
+"a": "Monroe, John Warne",
+"t": "Laboratories of Faith: Mesmerism, Spiritism, and Occultism in Modern France",
+"y": "2008",
+"ed": "Cornell University Press",
+"g": "Espiritismo"
+},
+"sharp2006": {
+"a": "Sharp, Lynn L.",
+"t": "Secular Spirituality: Reincarnation and Spiritism in Nineteenth-Century France",
+"y": "2006",
+"ed": "Lexington Books",
+"g": "Espiritismo"
+},
+"darnton1968": {
+"a": "Darnton, Robert",
+"t": "Mesmerism and the End of the Enlightenment in France",
+"y": "1968",
+"ed": "Harvard University Press",
+"g": "Espiritismo"
+},
+"deveney1997": {
+"a": "Deveney, John Patrick",
+"t": "Paschal Beverly Randolph: A Nineteenth-Century Black American Spiritualist, Rosicrucian, and Sex Magician",
+"y": "1997",
+"ed": "SUNY Press",
+"g": "Espiritismo"
+},
+"godwin1994": {
+"a": "Godwin, Joscelyn",
+"t": "The Theosophical Enlightenment",
+"y": "1994",
+"ed": "SUNY Press",
+"g": "Teosofía"
+},
+"washington1993": {
+"a": "Washington, Peter",
+"t": "Madame Blavatsky's Baboon",
+"y": "1993",
+"ed": "Secker & Warburg",
+"g": "Teosofía"
+},
+"lutyens1975": {
+"a": "Lutyens, Mary",
+"t": "Krishnamurti: The Years of Awakening",
+"y": "1975",
+"ed": "Farrar, Straus & Giroux",
+"g": "Teosofía"
+},
+"howe1972": {
+"a": "Howe, Ellic",
+"t": "The Magicians of the Golden Dawn",
+"y": "1972",
+"ed": "Routledge & Kegan Paul",
+"g": "Golden Dawn"
+},
+"owen2004": {
+"a": "Owen, Alex",
+"t": "The Place of Enchantment: British Occultism and the Culture of the Modern",
+"y": "2004",
+"ed": "University of Chicago Press",
+"g": "Golden Dawn"
+},
+"regardie1937": {
+"a": "Regardie, Israel",
+"t": "The Golden Dawn (fuente primaria)",
+"y": "1937–1940",
+"ed": "Aries Press",
+"g": "Golden Dawn"
+},
+"davies2009": {
+"a": "Davies, Owen",
+"t": "Grimoires: A History of Magic Books",
+"y": "2009",
+"ed": "Oxford University Press",
+"g": "Golden Dawn"
+},
+"sutin2000": {
+"a": "Sutin, Lawrence",
+"t": "Do What Thou Wilt: A Life of Aleister Crowley",
+"y": "2000",
+"ed": "St. Martin's Press",
+"g": "Thelema"
+},
+"kaczynski2010": {
+"a": "Kaczynski, Richard",
+"t": "Perdurabo: The Life of Aleister Crowley (ed. revisada)",
+"y": "2010",
+"ed": "North Atlantic Books",
+"g": "Thelema"
+},
+"bogdanstarr2012": {
+"a": "Bogdan, Henrik & Starr, Martin P. (eds.)",
+"t": "Aleister Crowley and Western Esotericism",
+"y": "2012",
+"ed": "Oxford University Press",
+"g": "Thelema"
+},
+"pendle2005": {
+"a": "Pendle, George",
+"t": "Strange Angel: The Otherworldly Life of Rocket Scientist John Whiteside Parsons",
+"y": "2005",
+"ed": "Harcourt",
+"g": "Thelema"
+},
+"urban2006": {
+"a": "Urban, Hugh B.",
+"t": "Magia Sexualis: Sex, Magic, and Liberation in Modern Western Esotericism",
+"y": "2006",
+"ed": "University of California Press",
+"g": "Thelema"
+},
+"zander2007": {
+"a": "Zander, Helmut",
+"t": "Anthroposophie in Deutschland",
+"y": "2007",
+"ed": "Vandenhoeck & Ruprecht",
+"g": "Antroposofía"
+},
+"lachman2007": {
+"a": "Lachman, Gary",
+"t": "Rudolf Steiner: An Introduction to His Life and Work",
+"y": "2007",
+"ed": "Tarcher/Penguin",
+"g": "Antroposofía"
+},
+"webb1980": {
+"a": "Webb, James",
+"t": "The Harmonious Circle: The Lives and Work of G. I. Gurdjieff, P. D. Ouspensky, and Their Followers",
+"y": "1980",
+"ed": "Thames & Hudson",
+"g": "Cuarto Camino"
+},
+"sedgwick2004": {
+"a": "Sedgwick, Mark",
+"t": "Against the Modern World: Traditionalism and the Secret Intellectual History of the Twentieth Century",
+"y": "2004",
+"ed": "Oxford University Press",
+"g": "Tradicionalismo"
+},
+"hutton1999": {
+"a": "Hutton, Ronald",
+"t": "The Triumph of the Moon: A History of Modern Pagan Witchcraft",
+"y": "1999",
+"ed": "Oxford University Press",
+"g": "Wicca"
+},
+"carroll1978": {
+"a": "Carroll, Peter J.",
+"t": "Liber Null (fuente primaria)",
+"y": "1978",
+"ed": "Sorcerer's Apprentice Press",
+"g": "Magia del caos"
+},
+"spare1913": {
+"a": "Spare, Austin Osman",
+"t": "The Book of Pleasure (Self-Love): The Psychology of Ecstasy (fuente primaria)",
+"y": "1913",
+"ed": "Edición del autor",
+"g": "Magia del caos"
+},
+"grant1975": {
+"a": "Grant, Kenneth",
+"t": "Images and Oracles of Austin Osman Spare",
+"y": "1975",
+"ed": "Frederick Muller",
+"g": "Magia del caos"
+},
+"shamdasani2003": {
+"a": "Shamdasani, Sonu",
+"t": "Jung and the Making of Modern Psychology: The Dream of a Science",
+"y": "2003",
+"ed": "Cambridge University Press",
+"g": "Psicología"
+},
+"kristeller1943": {
+"a": "Kristeller, Paul Oskar",
+"t": "The Philosophy of Marsilio Ficino",
+"y": "1943",
+"ed": "Columbia University Press",
+"g": "Renacimiento"
+},
+"yates1964": {
+"a": "Yates, Frances A.",
+"t": "Giordano Bruno and the Hermetic Tradition",
+"y": "1964",
+"ed": "Routledge & Kegan Paul",
+"g": "Renacimiento"
+},
+"walker1972": {
+"a": "Walker, D. P.",
+"t": "The Ancient Theology",
+"y": "1972",
+"ed": "Duckworth",
+"g": "Renacimiento"
+},
+"lehrich2003": {
+"a": "Lehrich, Christopher I.",
+"t": "The Language of Demons and Angels: Cornelius Agrippa's Occult Philosophy",
+"y": "2003",
+"ed": "Brill",
+"g": "Renacimiento"
+},
+"webster2008": {
+"a": "Webster, Charles",
+"t": "Paracelsus: Medicine, Magic and Mission at the End of Time",
+"y": "2008",
+"ed": "Yale University Press",
+"g": "Renacimiento"
+},
+"french1972": {
+"a": "French, Peter J.",
+"t": "John Dee: The World of an Elizabethan Magus",
+"y": "1972",
+"ed": "Routledge & Kegan Paul",
+"g": "Renacimiento"
+},
+"parry2011": {
+"a": "Parry, Glyn",
+"t": "The Arch-Conjuror of England: John Dee",
+"y": "2011",
+"ed": "Yale University Press",
+"g": "Renacimiento"
+},
+"clulee1988": {
+"a": "Clulee, Nicholas H.",
+"t": "John Dee's Natural Philosophy: Between Science and Religion",
+"y": "1988",
+"ed": "Routledge",
+"g": "Renacimiento"
+},
+"brann1999": {
+"a": "Brann, Noel L.",
+"t": "Trithemius and Magical Theology",
+"y": "1999",
+"ed": "SUNY Press",
+"g": "Renacimiento"
+},
+"bonner2007": {
+"a": "Bonner, Anthony",
+"t": "The Art and Logic of Ramon Llull",
+"y": "2007",
+"ed": "Brill",
+"g": "Renacimiento"
+},
+"weeks1991": {
+"a": "Weeks, Andrew",
+"t": "Boehme: An Intellectual Biography of the Seventeenth-Century Philosopher and Mystic",
+"y": "1991",
+"ed": "SUNY Press",
+"g": "Renacimiento"
+},
+"godwin2009": {
+"a": "Godwin, Joscelyn",
+"t": "Athanasius Kircher's Theatre of the World",
+"y": "2009",
+"ed": "Thames & Hudson",
+"g": "Renacimiento"
+},
+"josten1966": {
+"a": "Josten, C. H. (ed.)",
+"t": "Elias Ashmole (1617–1692): His Autobiographical and Historical Notes",
+"y": "1966",
+"ed": "Clarendon Press",
+"g": "Renacimiento"
+},
+"hanegraaff2007": {
+"a": "Hanegraaff, Wouter J.",
+"t": "Swedenborg, Oetinger, Kant: Three Perspectives on the Secrets of Heaven",
+"y": "2007",
+"ed": "Swedenborg Foundation",
+"g": "Ilustración"
+},
+"mccalman2003": {
+"a": "McCalman, Iain",
+"t": "The Last Alchemist: Count Cagliostro, Master of Magic in the Age of Reason",
+"y": "2003",
+"ed": "HarperCollins",
+"g": "Ilustración"
+},
+"dummett1980": {
+"a": "Dummett, Michael",
+"t": "The Game of Tarot: From Ferrara to Salt Lake City",
+"y": "1980",
+"ed": "Duckworth",
+"g": "Tarot"
+},
+"ddd1996": {
+"a": "Decker, Ronald; Depaulis, Thierry & Dummett, Michael",
+"t": "A Wicked Pack of Cards: The Origins of the Occult Tarot",
+"y": "1996",
+"ed": "Duckworth",
+"g": "Tarot"
+},
+"farley2009": {
+"a": "Farley, Helen",
+"t": "A Cultural History of Tarot: From Entertainment to Esotericism",
+"y": "2009",
+"ed": "I. B. Tauris",
+"g": "Tarot"
+},
+"waite1910": {
+"a": "Waite, Arthur Edward",
+"t": "The Pictorial Key to the Tarot (fuente primaria)",
+"y": "1910",
+"ed": "Rider",
+"g": "Tarot"
+},
+"crowley1944": {
+"a": "Crowley, Aleister",
+"t": "The Book of Thoth (fuente primaria)",
+"y": "1944",
+"ed": "Ordo Templi Orientis",
+"g": "Tarot"
+},
+"fortune1935": {
+"a": "Fortune, Dion",
+"t": "The Mystical Qabalah (fuente primaria)",
+"y": "1935",
+"ed": "Williams & Norgate",
+"g": "Cábala"
+},
+"regardie1932": {
+"a": "Regardie, Israel",
+"t": "A Garden of Pomegranates (fuente primaria)",
+"y": "1932",
+"ed": "Rider",
+"g": "Cábala"
+},
+"agrippa1533": {
+"a": "Agrippa, Heinrich Cornelius",
+"t": "De occulta philosophia libri tres (fuente primaria)",
+"y": "1533",
+"ed": "Colonia",
+"g": "Correspondencias"
+},
+"crowley1909": {
+"a": "Crowley, Aleister",
+"t": "777 (fuente primaria)",
+"y": "1909",
+"ed": "Walter Scott Publishing",
+"g": "Correspondencias"
+},
+"pinch1994": {
+"a": "Pinch, Geraldine",
+"t": "Magic in Ancient Egypt",
+"y": "1994",
+"ed": "British Museum Press",
+"g": "Egipto"
+},
+"wilkinson1992": {
+"a": "Wilkinson, Richard H.",
+"t": "Reading Egyptian Art: A Hieroglyphic Guide to Ancient Egyptian Painting and Sculpture",
+"y": "1992",
+"ed": "Thames & Hudson",
+"g": "Egipto"
+},
+"lawlor1982": {
+"a": "Lawlor, Robert",
+"t": "Sacred Geometry: Philosophy and Practice",
+"y": "1982",
+"ed": "Thames & Hudson",
+"g": "Geometría"
+},
+"sheldon2003": {
+"a": "Sheldon, Rose Mary",
+"t": "«The Sator Rebus: An Unsolved Cryptogram?», Cryptologia 27 (3)",
+"y": "2003",
+"ed": "Taylor & Francis",
+"g": "Antigüedad"
+},
+"ouspensky1949": {
+"a": "Ouspensky, P. D.",
+"t": "In Search of the Miraculous (fuente primaria)",
+"y": "1949",
+"ed": "Harcourt, Brace",
+"g": "Cuarto Camino"
+},
+"levi1856": {
+"a": "Lévi, Éliphas",
+"t": "Dogme et rituel de la haute magie (fuente primaria)",
+"y": "1854–1856",
+"ed": "Germer Baillière",
+"g": "Martinismo"
+},
+"dee1564": {
+"a": "Dee, John",
+"t": "Monas Hieroglyphica (fuente primaria)",
+"y": "1564",
+"ed": "Amberes: Willem Silvius",
+"g": "Renacimiento"
+},
+"serenus": {
+"a": "Sereno Samónico, Quinto",
+"t": "Liber medicinalis (fuente primaria)",
+"y": "s. II–III",
+"ed": "—",
+"g": "Antigüedad"
+},
+"curl1991": {
+"a": "Curl, James Stevens",
+"t": "The Art and Architecture of Freemasonry",
+"y": "1991",
+"ed": "Batsford",
+"g": "Masonería"
+},
+"lycett2007": {
+"a": "Lycett, Andrew",
+"t": "The Man Who Created Sherlock Holmes: The Life and Times of Sir Arthur Conan Doyle",
+"y": "2007",
+"ed": "Free Press",
+"g": "Influyentes"
+},
+"doyle1926": {
+"a": "Doyle, Arthur Conan",
+"t": "The History of Spiritualism (fuente primaria)",
+"y": "1926",
+"ed": "Cassell",
+"g": "Influyentes"
+},
+"oppenheim1985": {
+"a": "Oppenheim, Janet",
+"t": "The Other World: Spiritualism and Psychical Research in England, 1850–1914",
+"y": "1985",
+"ed": "Cambridge University Press",
+"g": "Espiritismo"
+},
+"wallace1875": {
+"a": "Wallace, Alfred Russel",
+"t": "On Miracles and Modern Spiritualism (fuente primaria)",
+"y": "1875",
+"ed": "James Burns",
+"g": "Influyentes"
+},
+"stacey1976": {
+"a": "Stacey, C. P.",
+"t": "A Very Double Life: The Private World of Mackenzie King",
+"y": "1976",
+"ed": "Macmillan of Canada",
+"g": "Influyentes"
+},
+"clinton2009": {
+"a": "Clinton, Catherine",
+"t": "Mrs. Lincoln: A Life",
+"y": "2009",
+"ed": "HarperCollins",
+"g": "Influyentes"
+},
+"quigley1990": {
+"a": "Quigley, Joan",
+"t": "«What Does Joan Say?»: My Seven Years as White House Astrologer to Nancy and Ronald Reagan (fuente primaria)",
+"y": "1990",
+"ed": "Birch Lane Press",
+"g": "Influyentes"
+},
+"regan1988": {
+"a": "Regan, Donald T.",
+"t": "For the Record: From Wall Street to Washington",
+"y": "1988",
+"ed": "Harcourt Brace Jovanovich",
+"g": "Influyentes"
+},
+"raine1968": {
+"a": "Raine, Kathleen",
+"t": "Blake and Tradition",
+"y": "1968",
+"ed": "Princeton University Press",
+"g": "Influyentes"
+},
+"ringbom1970": {
+"a": "Ringbom, Sixten",
+"t": "The Sounding Cosmos: A Study in the Spiritualism of Kandinsky and the Genesis of Abstract Painting",
+"y": "1970",
+"ed": "Åbo Akademi",
+"g": "Influyentes"
+},
+"tuchman1986": {
+"a": "Tuchman, Maurice (ed.)",
+"t": "The Spiritual in Art: Abstract Painting 1890–1985",
+"y": "1986",
+"ed": "Los Angeles County Museum of Art / Abbeville",
+"g": "Influyentes"
+},
+"bashkoff2018": {
+"a": "Bashkoff, Tracey (ed.)",
+"t": "Hilma af Klint: Paintings for the Future",
+"y": "2018",
+"ed": "Guggenheim Museum Publications",
+"g": "Influyentes"
+},
+"bowers1969": {
+"a": "Bowers, Faubion",
+"t": "Scriabin: A Biography of the Russian Composer",
+"y": "1969",
+"ed": "Kodansha",
+"g": "Influyentes"
+},
+"zenith2021": {
+"a": "Zenith, Richard",
+"t": "Pessoa: A Biography",
+"y": "2021",
+"ed": "Liveright",
+"g": "Influyentes"
+},
+"davis1985": {
+"a": "Davis, Stephen",
+"t": "Hammer of the Gods: The Led Zeppelin Saga",
+"y": "1985",
+"ed": "William Morrow",
+"g": "Influyentes"
+},
+"doggett2011": {
+"a": "Doggett, Peter",
+"t": "The Man Who Sold the World: David Bowie and the 1970s",
+"y": "2011",
+"ed": "The Bodley Head",
+"g": "Influyentes"
+},
+"landis1995": {
+"a": "Landis, Bill",
+"t": "Anger: The Unauthorized Biography of Kenneth Anger",
+"y": "1995",
+"ed": "HarperCollins",
+"g": "Influyentes"
+},
+"khoury2003": {
+"a": "Khoury, George",
+"t": "The Extraordinary Works of Alan Moore",
+"y": "2003",
+"ed": "TwoMorrows",
+"g": "Influyentes"
+},
+"morrison2003": {
+"a": "Morrison, Grant",
+"t": "«Pop Magic!», en R. Metzger (ed.), Book of Lies (fuente primaria)",
+"y": "2003",
+"ed": "Disinformation",
+"g": "Influyentes"
+},
+"ford1999": {
+"a": "Ford, Simon",
+"t": "Wreckers of Civilisation: The Story of COUM Transmissions & Throbbing Gristle",
+"y": "1999",
+"ed": "Black Dog",
+"g": "Influyentes"
+},
+"jodorowsky2004": {
+"a": "Jodorowsky, Alejandro & Costa, Marianne",
+"t": "La vía del tarot (fuente primaria)",
+"y": "2004",
+"ed": "Siruela",
+"g": "Influyentes"
+},
+"morais2008": {
+"a": "Morais, Fernando",
+"t": "O Mago",
+"y": "2008",
+"ed": "Planeta",
+"g": "Influyentes"
+},
+"aberth2004": {
+"a": "Aberth, Susan L.",
+"t": "Leonora Carrington: Surrealism, Alchemy and Art",
+"y": "2004",
+"ed": "Lund Humphries",
+"g": "Influyentes"
+},
+"kaplan1988": {
+"a": "Kaplan, Janet A.",
+"t": "Unexpected Journeys: The Art and Life of Remedios Varo",
+"y": "1988",
+"ed": "Abbeville Press",
+"g": "Influyentes"
+},
+"gradowczyk1994": {
+"a": "Gradowczyk, Mario H.",
+"t": "Alejandro Xul Solar",
+"y": "1994",
+"ed": "Ediciones ALBA",
+"g": "Influyentes"
+},
+"choucha1991": {
+"a": "Choucha, Nadia",
+"t": "Surrealism and the Occult",
+"y": "1991",
+"ed": "Mandrake",
+"g": "Influyentes"
+},
+"meier2001": {
+"a": "Meier, C. A. (ed.)",
+"t": "Atom and Archetype: The Pauli/Jung Letters, 1932–1958",
+"y": "2001",
+"ed": "Princeton University Press",
+"g": "Influyentes"
+},
+"decker2002": {
+"a": "Decker, Ronald & Dummett, Michael",
+"t": "A History of the Occult Tarot, 1870–1970",
+"y": "2002",
+"ed": "Duckworth",
+"g": "Tarot"
+},
+"pingree1968": {
+"a": "Pingree, David",
+"t": "The Thousands of Abū Ma'shar",
+"y": "1968",
+"ed": "Warburg Institute",
+"g": "Astrología"
+},
+"curry1989": {
+"a": "Curry, Patrick",
+"t": "Prophecy and Power: Astrology in Early Modern England",
+"y": "1989",
+"ed": "Princeton University Press",
+"g": "Astrología"
+},
+"curry1992": {
+"a": "Curry, Patrick",
+"t": "A Confusion of Prophets: Victorian and Edwardian Astrology",
+"y": "1992",
+"ed": "Collins & Brown",
+"g": "Astrología"
+},
+"carlson1985": {
+"a": "Carlson, Shawn",
+"t": "«A double-blind test of astrology», Nature 318",
+"y": "1985",
+"ed": "Nature Publishing Group",
+"g": "Astrología"
+},
+"ptolomeo1940": {
+"a": "Ptolomeo, Claudio (trad. F. E. Robbins)",
+"t": "Tetrabiblos (fuente primaria)",
+"y": "1940",
+"ed": "Harvard University Press, Loeb Classical Library",
+"g": "Astrología"
+},
+"lilly1647": {
+"a": "Lilly, William",
+"t": "Christian Astrology (fuente primaria)",
+"y": "1647",
+"ed": "Londres, John Partridge & Humphrey Blunden",
+"g": "Astrología"
+},
+"pollack1980": {
+"a": "Pollack, Rachel",
+"t": "Seventy-Eight Degrees of Wisdom (fuente primaria)",
+"y": "1980–1983",
+"ed": "Aquarian Press",
+"g": "Tarot"
+},
+"evans1973": {
+"a": "Evans, R. J. W.",
+"t": "Rudolf II and His World: A Study in Intellectual History, 1576–1612",
+"y": "1973",
+"ed": "Clarendon Press",
+"g": "Influyentes"
+},
+"principe1998": {
+"a": "Principe, Lawrence M.",
+"t": "The Aspiring Adept: Robert Boyle and His Alchemical Quest",
+"y": "1998",
+"ed": "Princeton University Press",
+"g": "Alquimia"
+},
+"caspar1959": {
+"a": "Caspar, Max",
+"t": "Kepler",
+"y": "1959",
+"ed": "Abelard-Schuman",
+"g": "Influyentes"
+},
+"thoren1990": {
+"a": "Thoren, Victor E.",
+"t": "The Lord of Uraniborg: A Biography of Tycho Brahe",
+"y": "1990",
+"ed": "Cambridge University Press",
+"g": "Influyentes"
+},
+"orledge1990": {
+"a": "Orledge, Robert",
+"t": "Satie the Composer",
+"y": "1990",
+"ed": "Cambridge University Press",
+"g": "Influyentes"
+},
+"szwed1997": {
+"a": "Szwed, John F.",
+"t": "Space Is the Place: The Lives and Times of Sun Ra",
+"y": "1997",
+"ed": "Pantheon",
+"g": "Influyentes"
+},
+"sutin1989": {
+"a": "Sutin, Lawrence",
+"t": "Divine Invasions: A Life of Philip K. Dick",
+"y": "1989",
+"ed": "Harmony Books",
+"g": "Influyentes"
+},
+"klibansky1964": {
+"a": "Klibansky, Raymond; Panofsky, Erwin; Saxl, Fritz",
+"t": "Saturn and Melancholy",
+"y": "1964",
+"ed": "Nelson",
+"g": "Renacimiento"
+},
+"culver2000": {
+"a": "Culver, John C.; Hyde, John",
+"t": "American Dreamer: The Life and Times of Henry A. Wallace",
+"y": "2000",
+"ed": "W. W. Norton",
+"g": "Influyentes"
+},
+"ripellino1973": {
+"a": "Ripellino, Angelo Maria",
+"t": "Praga magica",
+"y": "1973",
+"ed": "Einaudi",
+"g": "Influyentes"
+},
+"holst1938": {
+"a": "Holst, Imogen",
+"t": "Gustav Holst: A Biography",
+"y": "1938",
+"ed": "Oxford University Press",
+"g": "Influyentes"
+},
+"hugo1923": {
+"a": "Simon, Gustave (ed.)",
+"t": "Chez Victor Hugo: Les tables tournantes de Jersey",
+"y": "1923",
+"ed": "Louis Conard",
+"g": "Espiritismo"
+},
+"blum2006": {
+"a": "Blum, Deborah",
+"t": "Ghost Hunters: William James and the Search for Scientific Proof of Life After Death",
+"y": "2006",
+"ed": "Penguin Press",
+"g": "Espiritismo"
+},
+"decter1989": {
+"a": "Decter, Jacqueline",
+"t": "Nicholas Roerich: The Life and Art of a Russian Master",
+"y": "1989",
+"ed": "Park Street Press",
+"g": "Teosofía"
+},
+"eco1988": {
+"a": "Eco, Umberto",
+"t": "Il pendolo di Foucault",
+"y": "1988",
+"ed": "Bompiani",
+"g": "Influyentes"
+},
+"festugiere1944": {
+"a": "Festugière, André-Jean",
+"t": "La Révélation d'Hermès Trismégiste (4 vols.)",
+"y": "1944–1954",
+"ed": "Gabalda",
+"g": "Hermetismo"
+},
+"ebeling2007": {
+"a": "Ebeling, Florian",
+"t": "The Secret History of Hermes Trismegistus: Hermeticism from Ancient to Modern Times",
+"y": "2007",
+"ed": "Cornell University Press",
+"g": "Hermetismo"
+},
+"vandenbroek2000": {
+"a": "Van den Broek, Roelof; Van Heertum, Cis (eds.)",
+"t": "From Poimandres to Jacob Böhme: Gnosis, Hermetism and the Christian Tradition",
+"y": "2000",
+"ed": "In de Pelikaan",
+"g": "Hermetismo"
+},
+"hadot1995": {
+"a": "Hadot, Pierre",
+"t": "Philosophy as a Way of Life",
+"y": "1995",
+"ed": "Blackwell",
+"g": "Platonismo"
+},
+"kingsley1995": {
+"a": "Kingsley, Peter",
+"t": "Ancient Philosophy, Mystery, and Magic: Empedocles and Pythagorean Tradition",
+"y": "1995",
+"ed": "Oxford University Press",
+"g": "Platonismo"
+},
+"braude1989": {
+"a": "Braude, Ann",
+"t": "Radical Spirits: Spiritualism and Women's Rights in Nineteenth-Century America",
+"y": "1989",
+"ed": "Beacon Press",
+"g": "Espiritismo"
+},
+"dixon2001": {
+"a": "Dixon, Joy",
+"t": "Divine Feminine: Theosophy and Feminism in England",
+"y": "2001",
+"ed": "Johns Hopkins University Press",
+"g": "Teosofía"
+},
+"patai1994": {
+"a": "Patai, Raphael",
+"t": "The Jewish Alchemists: A History and Source Book",
+"y": "1994",
+"ed": "Princeton University Press",
+"g": "Alquimia"
+},
+"dzielska1995": {
+"a": "Dzielska, Maria",
+"t": "Hypatia of Alexandria",
+"y": "1995",
+"ed": "Harvard University Press",
+"g": "Platonismo"
+},
+"navarro2002": {
+"a": "Navarro-Génie, Marco Aurelio",
+"t": "Augusto «César» Sandino: Messiah of Light and Truth",
+"y": "2002",
+"ed": "Syracuse University Press",
+"g": "Espiritismo"
+},
+"kepler1610": {
+"a": "Kepler, Johannes",
+"t": "Dissertatio cum Nuncio sidereo (fuente primaria)",
+"y": "1610",
+"ed": "Praga",
+"g": "Influyentes"
+},
+"universalisnerval": {
+"a": "Encyclopædia Universalis",
+"t": "Gérard de Nerval: bohème littéraire et bohème galante",
+"y": "s. f.",
+"ed": "universalis.fr",
+"g": "Influyentes"
+},
+"nerval1828": {
+"a": "Goethe, J. W. von (trad. de Gérard de Nerval)",
+"t": "Faust (fuente primaria)",
+"y": "1828",
+"ed": "París",
+"g": "Influyentes"
+},
+"dario1912": {
+"a": "Darío, Rubén",
+"t": "Autobiografía (fuente primaria)",
+"y": "1912",
+"ed": "Buenos Aires",
+"g": "Influyentes"
+},
+"jrade1983": {
+"a": "Jrade, Cathy L.",
+"t": "Rubén Darío and the Romantic Search for Unity: The Modernist Recourse to Esoteric Tradition",
+"y": "1983",
+"ed": "University of Texas Press",
+"g": "Influyentes"
+},
+"garlitz": {
+"a": "Garlitz, Virginia M.",
+"t": "Finisecular Occultism in Valle-Inclán",
+"y": "s. f.",
+"ed": "El Pasajero (en línea)",
+"g": "Influyentes"
+},
+"krishnamurti1954": {
+"a": "Krishnamurti, Jiddu (prólogo de Aldous Huxley)",
+"t": "The First and Last Freedom (fuente primaria)",
+"y": "1954",
+"ed": "Harper / Gollancz",
+"g": "Influyentes"
+},
+"criado2022": {
+"a": "Criado Clegg, David Eduardo",
+"t": "The Martians Are Always Coming: The Influence of Valentinian Gnosticism and Jungian Individuation Theory on Philip K. Dick",
+"y": "2022",
+"ed": "Universiteit Leiden (tesis)",
+"g": "Influyentes"
+},
+"douglas2018": {
+"a": "Douglas, Stuart",
+"t": "The Apocalypse of the Reluctant Gnostics: Carl G. Jung and Philip K. Dick",
+"y": "2018",
+"ed": "Routledge",
+"g": "Influyentes"
+},
+"eco1997": {
+"a": "Eco, Umberto",
+"t": "Between La Mancha and Babel",
+"y": "1997",
+"ed": "Variaciones Borges, 4",
+"g": "Influyentes"
+},
+"breton1939": {
+"a": "Breton, André",
+"t": "Des tendances les plus récentes de la peinture surréaliste (fuente primaria)",
+"y": "1939",
+"ed": "Minotaure, 12-13",
+"g": "Influyentes"
+},
+"sarriugarte2018": {
+"a": "Sarriugarte Gómez, Iñigo",
+"t": "Interpolaciones del pensamiento teosófico en la creación pictórica de Frantisek Kupka",
+"y": "2018",
+"ed": "Cuadernos de Arte de la Universidad de Granada, 49",
+"g": "Influyentes"
+},
+"zegers1991": {
+"a": "Zegers B., Pedro Pablo",
+"t": "Gabriela Mistral y la teosofía, la logia Destellos de Antofagasta",
+"y": "1991",
+"ed": "Museos, 11",
+"g": "Influyentes"
+},
+"larraquy2019": {
+"a": "Larraquy, Marcelo",
+"t": "López Rega. El peronismo y la Triple A",
+"y": "2019",
+"ed": "Debate",
+"g": "Influyentes"
+},
+"ferrer1904": {
+"a": "Ferrer, Pedro Lautaro",
+"t": "Historia general de la medicina en Chile, tomo I",
+"y": "1904",
+"ed": "Talca",
+"g": "América"
+},
+"catepillan2019": {
+"a": "Catepillan Tessi, Tomás",
+"t": "La República de la Raza. Política indígena y brujería en el Chile del siglo XIX",
+"y": "2019",
+"ed": "Trashumante, 13",
+"g": "América"
+},
+"rojas2002": {
+"a": "Rojas Flores, Gonzalo",
+"t": "Reyes sobre la tierra. Brujería y chamanismo en una cultura insular: Chiloé entre los siglos XVIII y XX",
+"y": "2002",
+"ed": "Santiago",
+"g": "América"
+},
+"valenzuela2014": {
+"a": "Valenzuela, Fernando A.",
+"t": "Brujería y performatividad del Tribunal de la Raza Indígena en Chiloé",
+"y": "2014",
+"ed": "Universum, 29 (1)",
+"g": "América"
+},
+"hernandez2015": {
+"a": "Hernández, Joaquín",
+"t": "Imponiendo la civilización: justicia y prensa en el juicio a los brujos de Chiloé (1880-1881)",
+"y": "s. f.",
+"ed": "Universidad de Buenos Aires (ponencia)",
+"g": "América"
+},
+"dash2013": {
+"a": "Dash, Mike",
+"t": "Into the Cave of Chile’s Witches",
+"y": "2013",
+"ed": "Smithsonian Magazine",
+"g": "América"
+},
+"sagredo2008": {
+"a": "Sagredo Baeza, Rafael",
+"t": "Navegación científica en el Mar del Sur. El piloto Moraleda (1772-1810)",
+"y": "2008",
+"ed": "Revista de Historia Iberoamericana, 1 (1)",
+"g": "América"
+},
+"dubois2005": {
+"a": "Dubois, Geneviève",
+"t": "Fulcanelli and the Alchemical Revival: The Man Behind the Mystery of the Cathedrals",
+"y": "2005",
+"ed": "Destiny Books",
+"g": "Influyentes"
+},
+"fuller1988": {
+"a": "Fuller, Jean Overton",
+"t": "The Comte de Saint-Germain: Last Scion of the House of Rákóczy",
+"y": "1988",
+"ed": "East-West Publications",
+"g": "Influyentes"
+},
+"knight2000": {
+"a": "Knight, Gareth",
+"t": "Dion Fortune and the Inner Light",
+"y": "2000",
+"ed": "Thoth Publications",
+"g": "Influyentes"
+},
+"sahagun2008": {
+"a": "Sahagun, Louis",
+"t": "Master of the Mysteries: The Life of Manly Palmer Hall",
+"y": "2008",
+"ed": "Process Media",
+"g": "Influyentes"
+},
+"jones2008": {
+"a": "Jones, Marjorie G.",
+"t": "Frances Yates and the Hermetic Tradition",
+"y": "2008",
+"ed": "Ibis Press",
+"g": "Influyentes"
+},
+"biale2018": {
+"a": "Biale, David",
+"t": "Gershom Scholem: Master of the Kabbalah",
+"y": "2018",
+"ed": "Yale University Press",
+"g": "Influyentes"
+},
+"cortijo1991": {
+"a": "Cortijo Parralejo, Esteban",
+"t": "Vida y obra del Dr. Mario Roso de Luna (1872-1931), científico, abogado y escritor",
+"y": "1991",
+"ed": "Universidad Complutense de Madrid (tesis)",
+"g": "Influyentes"
+},
+"bailey1951": {
+"a": "Bailey, Alice A.",
+"t": "The Unfinished Autobiography (fuente primaria)",
+"y": "1951",
+"ed": "Lucis Publishing",
+"g": "Influyentes"
+},
+"heindel1909": {
+"a": "Heindel, Max",
+"t": "The Rosicrucian Cosmo-Conception (fuente primaria)",
+"y": "1909",
+"ed": "Rosicrucian Fellowship",
+"g": "Influyentes"
+},
+"bardon1956": {
+"a": "Bardon, Franz",
+"t": "Der Weg zum wahren Adepten (fuente primaria)",
+"y": "1956",
+"ed": "Hermann Bauer",
+"g": "Influyentes"
+},
+"lescarboura1920": {
+"a": "Lescarboura, Austin C.",
+"t": "«Edison's Views on Life and Death», Scientific American 123 (18)",
+"y": "1920",
+"ed": "Nueva York",
+"g": "Influyentes"
+},
+"wilkinson1996": {
+"a": "Wilkinson, Lynn R.",
+"t": "The Dream of an Absolute Language: Emanuel Swedenborg and French Literary Culture",
+"y": "1996",
+"ed": "State University of New York Press",
+"g": "Influyentes"
+},
+"machen1923": {
+"a": "Machen, Arthur",
+"t": "Things Near and Far (fuente primaria)",
+"y": "1923",
+"ed": "Martin Secker",
+"g": "Influyentes"
+},
+"ashley2001": {
+"a": "Ashley, Mike",
+"t": "Starlight Man: The Extraordinary Life of Algernon Blackwood",
+"y": "2001",
+"ed": "Constable",
+"g": "Influyentes"
+},
+"lindop2015": {
+"a": "Lindop, Grevel",
+"t": "Charles Williams: The Third Inkling",
+"y": "2015",
+"ed": "Oxford University Press",
+"g": "Influyentes"
+},
+"alazraki1988": {
+"a": "Alazraki, Jaime",
+"t": "Borges and the Kabbalah",
+"y": "1988",
+"ed": "Cambridge University Press",
+"g": "Influyentes"
+},
+"quereilhac2008": {
+"a": "Quereilhac, Soledad",
+"t": "El intelectual teósofo: la actuación de Leopoldo Lugones en la revista Philadelphia",
+"y": "2008",
+"ed": "Prismas, 12",
+"g": "Influyentes"
+},
+"decker2018": {
+"a": "Decker, Gunnar",
+"t": "Hesse: The Wanderer and His Shadow",
+"y": "2018",
+"ed": "Harvard University Press",
+"g": "Influyentes"
+},
+"davis2019": {
+"a": "Davis, Erik",
+"t": "High Weirdness: Drugs, Esoterica, and Visionary Experience in the Seventies",
+"y": "2019",
+"ed": "Strange Attractor / MIT Press",
+"g": "Influyentes"
+},
+"cole2015": {
+"a": "Cole, Brendan",
+"t": "Jean Delville: Art between Nature and the Absolute",
+"y": "2015",
+"ed": "Cambridge Scholars",
+"g": "Influyentes"
+},
+"harlan2004": {
+"a": "Harlan, Volker",
+"t": "What Is Art? Conversation with Joseph Beuys",
+"y": "2004",
+"ed": "Clairview Books",
+"g": "Influyentes"
+},
+"mcevilley2010": {
+"a": "McEvilley, Thomas",
+"t": "Yves the Provocateur: Yves Klein and Twentieth-Century Art",
+"y": "2010",
+"ed": "McPherson & Co.",
+"g": "Influyentes"
+},
+"hale2020": {
+"a": "Hale, Amy",
+"t": "Ithell Colquhoun: Genius of the Fern Loved Gully",
+"y": "2020",
+"ed": "Strange Attractor",
+"g": "Influyentes"
+},
+"osbourne2010": {
+"a": "Osbourne, Ozzy & Ayres, Chris",
+"t": "I Am Ozzy (fuente primaria)",
+"y": "2010",
+"ed": "Grand Central",
+"g": "Influyentes"
+},
+"dickinson2017": {
+"a": "Dickinson, Bruce",
+"t": "What Does This Button Do? (fuente primaria)",
+"y": "2017",
+"ed": "HarperCollins",
+"g": "Influyentes"
+},
+"fellini2007": {
+"a": "Fellini, Federico",
+"t": "Il libro dei sogni (fuente primaria)",
+"y": "2007",
+"ed": "Rizzoli",
+"g": "Influyentes"
+},
+"cusa1440": {
+"a": "Cusa, Nicolás de",
+"t": "De docta ignorantia (fuente primaria)",
+"y": "1440",
+"ed": "Kues",
+"g": "Influyentes"
+},
+"brown1977": {
+"a": "Brown, Robert F.",
+"t": "The Later Philosophy of Schelling: The Influence of Boehme on the Works of 1809–1815",
+"y": "1977",
+"ed": "Bucknell University Press",
+"g": "Influyentes"
+},
+"kant1766": {
+"a": "Kant, Immanuel",
+"t": "Träume eines Geistersehers (fuente primaria)",
+"y": "1766",
+"ed": "Königsberg",
+"g": "Influyentes"
+},
+"herring2024": {
+"a": "Herring, Emily",
+"t": "Herald of a Restless World: How Henri Bergson Brought Philosophy to the People",
+"y": "2024",
+"ed": "Basic Books",
+"g": "Influyentes"
+},
+"davidneel1927": {
+"a": "David-Néel, Alexandra",
+"t": "Voyage d'une Parisienne à Lhassa (fuente primaria)",
+"y": "1927",
+"ed": "Plon",
+"g": "Influyentes"
+},
+"andreyev2014": {
+"a": "Andreyev, Alexandre",
+"t": "The Myth of the Masters Revived: The Occult Lives of Nikolai and Elena Roerich",
+"y": "2014",
+"ed": "Brill",
+"g": "Influyentes"
+},
+"salomonsen2002": {
+"a": "Salomonsen, Jone",
+"t": "Enchanted Feminism: The Reclaiming Witches of San Francisco",
+"y": "2002",
+"ed": "Routledge",
+"g": "Influyentes"
+},
+"mayo2014": {
+"a": "Mayo, C. M.",
+"t": "Metaphysical Odyssey into the Mexican Revolution: Francisco I. Madero and His Secret Book, Spiritist Manual",
+"y": "2014",
+"ed": "Dancing Chiva",
+"g": "Influyentes"
+},
+"krauze1987": {
+"a": "Krauze, Enrique",
+"t": "Francisco I. Madero, místico de la libertad",
+"y": "1987",
+"ed": "Fondo de Cultura Económica",
+"g": "Influyentes"
+},
+"lewgoy2004": {
+"a": "Lewgoy, Bernardo",
+"t": "O grande mediador: Chico Xavier e a cultura brasileira",
+"y": "2004",
+"ed": "EDUSC",
+"g": "Influyentes"
+},
+"zoccatelli2013": {
+"a": "Zoccatelli, Pierluigi",
+"t": "«Sexual Magic and Gnosis in Colombia», en Bogdan & Djurdjevic (eds.), Occultism in a Global Perspective",
+"y": "2013",
+"ed": "Routledge",
+"g": "Influyentes"
+},
+"gray1952": {
+"a": "Gray, Ronald D.",
+"t": "Goethe the Alchemist: A Study of Alchemical Symbolism in Goethe's Literary and Scientific Works",
+"y": "1952",
+"ed": "Cambridge University Press",
+"g": "Influyentes"
+},
+"maciejko2011": {
+"a": "Maciejko, Paweł",
+"t": "The Mixed Multitude: Jacob Frank and the Frankist Movement, 1755–1816",
+"y": "2011",
+"ed": "University of Pennsylvania Press",
+"g": "Historia predictiva"
+},
+"leforestier1914": {
+"a": "Le Forestier, René",
+"t": "Les Illuminés de Bavière et la franc-maçonnerie allemande",
+"y": "1914",
+"ed": "Hachette",
+"g": "Historia predictiva"
+},
+"osborne2004": {
+"a": "Osborne, Martin J.",
+"t": "An Introduction to Game Theory",
+"y": "2004",
+"ed": "Oxford University Press",
+"g": "Historia predictiva"
+},
+"binmore2007": {
+"a": "Binmore, Ken",
+"t": "Game Theory: A Very Short Introduction",
+"y": "2007",
+"ed": "Oxford University Press",
+"g": "Historia predictiva"
+},
+"castaneda1968": {
+"a": "Castaneda, Carlos",
+"t": "The Teachings of Don Juan: A Yaqui Way of Knowledge (fuente primaria)",
+"y": "1968",
+"ed": "University of California Press",
+"g": "América"
+},
+"demille1976": {
+"a": "De Mille, Richard",
+"t": "Castaneda's Journey: The Power and the Allegory",
+"y": "1976",
+"ed": "Capra Press",
+"g": "América"
+},
+"fikes2021": {
+"a": "Fikes, Jay Courtney",
+"t": "Carlos Castaneda (1925–1998): Reading Between His Lines, a Summary Judgment",
+"y": "2021",
+"ed": "International Journal of Ecopsychology, 2 (1)",
+"g": "América"
+},
+"wallace2003": {
+"a": "Wallace, Amy",
+"t": "Sorcerer's Apprentice: My Life with Carlos Castaneda",
+"y": "2003",
+"ed": "Frog Books",
+"g": "América"
+},
+"paz1974": {
+"a": "Paz, Octavio",
+"t": "«La mirada anterior», prólogo a Las enseñanzas de don Juan",
+"y": "1974",
+"ed": "Fondo de Cultura Económica",
+"g": "América"
+},
+"avalos2025": {
+"a": "Ávalos Flórez, Edison Duván",
+"t": "La descolocación epistemológica de Pachita: la exhibición pública de la magia",
+"y": "2025",
+"ed": "Izquierdas, 54",
+"g": "América"
+},
+"grinberg1981": {
+"a": "Grinberg, Jacobo",
+"t": "Las manifestaciones del ser I: Pachita (fuente primaria)",
+"y": "1981",
+"ed": "Edamex",
+"g": "América"
+},
+"jodorowsky2001": {
+"a": "Jodorowsky, Alejandro",
+"t": "La danza de la realidad: psicomagia y psicochamanismo (fuente primaria)",
+"y": "2001",
+"ed": "Siruela",
+"g": "América"
+},
+"cocagnac1991": {
+"a": "Cocagnac, Maurice",
+"t": "Rencontres avec Carlos Castaneda et Pachita la guérisseuse",
+"y": "1991",
+"ed": "Albin Michel",
+"g": "América"
+},
+"acs1990": {
+"a": "American Cancer Society",
+"t": "«Psychic surgery», CA: A Cancer Journal for Clinicians, 40 (3)",
+"y": "1990",
+"ed": "American Cancer Society",
+"g": "América"
+},
+"roberts1990": {
+"a": "Roberts, Julian & Watson, Andrew G. (eds.)",
+"t": "John Dee's Library Catalogue",
+"y": "1990",
+"ed": "The Bibliographical Society",
+"g": "Vínculos"
+},
+"willard2022": {
+"a": "Willard, Thomas",
+"t": "«From Dee's “Hieroglyphic Monad” to Andreae's “Chemical Wedding”: Re-reading Frances Yates», en Fidele Signaculum",
+"y": "2022",
+"ed": "Universidad de Szeged",
+"g": "Vínculos"
+},
+"yates1979": {
+"a": "Yates, Frances A.",
+"t": "The Occult Philosophy in the Elizabethan Age",
+"y": "1979",
+"ed": "Routledge & Kegan Paul",
+"g": "Vínculos"
+},
+"meyrink1927": {
+"a": "Meyrink, Gustav",
+"t": "Der Engel vom westlichen Fenster (fuente primaria)",
+"y": "1927",
+"ed": "Grethlein",
+"g": "Vínculos"
+},
+"coleman1895": {
+"a": "Coleman, William Emmette",
+"t": "The Sources of Madame Blavatsky's Writings",
+"y": "1895",
+"ed": "Apéndice a V. Solovyoff, A Modern Priestess of Isis",
+"g": "Vínculos"
+},
+"olcott1895": {
+"a": "Olcott, Henry Steel",
+"t": "Old Diary Leaves (fuente primaria)",
+"y": "1895",
+"ed": "G. P. Putnam's Sons",
+"g": "Vínculos"
+},
+"guenon1921": {
+"a": "Guénon, René",
+"t": "Le Théosophisme, histoire d'une pseudo-religion (fuente primaria)",
+"y": "1921",
+"ed": "Nouvelle Librairie Nationale",
+"g": "Vínculos"
+},
+"kandinsky1912": {
+"a": "Kandinsky, Wassily",
+"t": "Über das Geistige in der Kunst (fuente primaria)",
+"y": "1912",
+"ed": "Piper",
+"g": "Vínculos"
+},
+"pasi2012": {
+"a": "Pasi, Marco",
+"t": "September 1930, Lisbon: Aleister Crowley's lost diary of his Portuguese trip",
+"y": "2012",
+"ed": "Pessoa Plural, 1",
+"g": "Vínculos"
+},
+"artundo2017": {
+"a": "Artundo, Patricia",
+"t": "«El encuentro entre el mago y el pintor: Aleister Crowley y Alejandro Xul Solar», en Xul Solar. Panactivista",
+"y": "2017",
+"ed": "Museo Nacional de Bellas Artes, Buenos Aires",
+"g": "Vínculos"
+},
+"cei2019": {
+"a": "Cei, Vitor",
+"t": "Novo Aeon: Raul Seixas no torvelinho do seu tempo (2.ª ed.)",
+"y": "2019",
+"ed": "Mondrongo",
+"g": "Vínculos"
+},
+"doyle2008": {
+"a": "Doyle, Julian & Dickinson, Bruce",
+"t": "Chemical Wedding (película; fuente primaria)",
+"y": "2008",
+"ed": "Focus Films",
+"g": "Vínculos"
+},
+"bowie1971": {
+"a": "Bowie, David",
+"t": "«Quicksand», en Hunky Dory (disco; fuente primaria)",
+"y": "1971",
+"ed": "RCA",
+"g": "Vínculos"
+},
+"osbourne1980": {
+"a": "Osbourne, Ozzy",
+"t": "«Mr. Crowley», en Blizzard of Ozz (disco; fuente primaria)",
+"y": "1980",
+"ed": "Jet",
+"g": "Vínculos"
+},
+"moore2005": {
+"a": "Moore, Alan & Williams III, J. H.",
+"t": "Promethea (cómic; fuente primaria)",
+"y": "1999–2005",
+"ed": "America's Best Comics",
+"g": "Vínculos"
+},
+"perrone2017": {
+"a": "Perrone Compagni, Vittoria",
+"t": "«Heinrich Cornelius Agrippa von Nettesheim», Stanford Encyclopedia of Philosophy",
+"y": "2017 (rev. 2025)",
+"ed": "Universidad de Stanford",
+"g": "Vínculos"
+},
+"debus1978": {
+"a": "Debus, Allen G.",
+"t": "Man and Nature in the Renaissance",
+"y": "1978",
+"ed": "Cambridge University Press",
+"g": "Vínculos"
+},
+"debus1993": {
+"a": "Debus, Allen G.",
+"t": "Paracelsus and the Medical Revolution of the Renaissance: A 500th Anniversary Celebration",
+"y": "1993",
+"ed": "National Library of Medicine",
+"g": "Vínculos"
+},
+"stillman1920": {
+"a": "Stillman, John Maxson",
+"t": "Paracelsus: His Personality and Influence as Physician, Chemist and Reformer",
+"y": "1920",
+"ed": "Open Court",
+"g": "Vínculos"
+},
+"newman2019": {
+"a": "Newman, William R.",
+"t": "Newton the Alchemist: Science, Enigma, and the Quest for Nature's “Secret Fire”",
+"y": "2019",
+"ed": "Princeton University Press",
+"g": "Vínculos"
+},
+"jung1967": {
+"a": "Jung, C. G.",
+"t": "Alchemical Studies (Collected Works, 13; fuente primaria)",
+"y": "1967",
+"ed": "Princeton University Press",
+"g": "Vínculos"
+},
+"jungpauli1952": {
+"a": "Jung, C. G. & Pauli, Wolfgang",
+"t": "Naturerklärung und Psyche (fuente primaria)",
+"y": "1952",
+"ed": "Rascher",
+"g": "Vínculos"
+},
+"puech1955": {
+"a": "Puech, H.-Ch.; Quispel, G. & van Unnik, W. C.",
+"t": "The Jung Codex: A Newly Recovered Gnostic Papyrus",
+"y": "1955",
+"ed": "Mowbray",
+"g": "Vínculos"
+},
+"baumann1997": {
+"a": "Baumann, Günter",
+"t": "«Hermann Hesse und die Psychologie C. G. Jungs», 9.º Coloquio Internacional Hermann Hesse",
+"y": "1997",
+"ed": "Calw",
+"g": "Vínculos"
+},
+"rudhyar1936": {
+"a": "Rudhyar, Dane",
+"t": "The Astrology of Personality (fuente primaria)",
+"y": "1936",
+"ed": "Lucis Publishing",
+"g": "Vínculos"
+},
+"waite1896": {
+"a": "Lévi, Éliphas",
+"t": "Transcendental Magic: Its Doctrine and Ritual, trad. de A. E. Waite (fuente primaria)",
+"y": "1896",
+"ed": "George Redway",
+"g": "Vínculos"
+},
+"mathers1887": {
+"a": "Mathers, S. L. MacGregor",
+"t": "The Kabbalah Unveiled (fuente primaria)",
+"y": "1887",
+"ed": "George Redway",
+"g": "Vínculos"
+},
+"regardie1938": {
+"a": "Regardie, Israel",
+"t": "The Middle Pillar (fuente primaria)",
+"y": "1938",
+"ed": "Aries Press",
+"g": "Vínculos"
+},
+"colquhoun1975": {
+"a": "Colquhoun, Ithell",
+"t": "Sword of Wisdom: MacGregor Mathers and the Golden Dawn (fuente primaria)",
+"y": "1975",
+"ed": "Neville Spearman",
+"g": "Vínculos"
+},
+"breton1944": {
+"a": "Breton, André",
+"t": "Notas manuscritas para Arcane 17 (fuente primaria)",
+"y": "1944",
+"ed": "Archivo digital André Breton, andrebreton.fr",
+"g": "Vínculos"
+}
+},
+"corr": {
+"herm": [
+"copenhaver1992",
+"fowden1986",
+"hanegraaff2006"
+],
+"gnos": [
+"layton1987",
+"king2003",
+"robinson1977"
+],
+"neop": [
+"wallis1972",
+"shaw1995",
+"burkert1972"
+],
+"cab": [
+"scholem1941",
+"idel1988",
+"dan2006"
+],
+"alq": [
+"principe2013",
+"hanegraaff2006"
+],
+"astro": [
+"campion2009",
+"tester1987"
+],
+"rosa": [
+"yates1972",
+"edighoffer1982"
+],
+"mason": [
+"stevenson1988",
+"bogdan2007"
+],
+"mart": [
+"leforestier1928",
+"mcintosh1972"
+],
+"esp": [
+"monroe2008",
+"sharp2006"
+],
+"teos": [
+"godwin1994",
+"washington1993"
+],
+"gd": [
+"howe1972",
+"owen2004",
+"davies2009"
+],
+"thel": [
+"sutin2000",
+"bogdanstarr2012"
+],
+"antro": [
+"zander2007",
+"lachman2007"
+],
+"cuarto": [
+"webb1980"
+],
+"trad": [
+"sedgwick2004"
+],
+"wicca": [
+"hutton1999"
+],
+"caos": [
+"urban2006",
+"hanegraaff2006"
+],
+"psi": [
+"shamdasani2003"
+],
+"acad": [
+"hanegraaff2012",
+"faivre1994"
+],
+"amer": [
+"rojas2002",
+"catepillan2019",
+"valenzuela2014"
+]
+},
+"per": {
+"hermes": [
+"fowden1986",
+"copenhaver1992",
+"festugiere1944",
+"ebeling2007"
+],
+"pitagoras": [
+"burkert1972"
+],
+"plotino": [
+"wallis1972"
+],
+"porfirio": [
+"wallis1972"
+],
+"jamblico": [
+"shaw1995"
+],
+"proclo": [
+"wallis1972"
+],
+"apolonio": [
+"dzielska1986"
+],
+"simonmago": [
+"king2003"
+],
+"valentin": [
+"layton1987",
+"king2003"
+],
+"zosimo": [
+"principe2013",
+"fowden1986"
+],
+"jabir": [
+"kraus1942",
+"principe2013"
+],
+"albertomagno": [
+"principe2013",
+"copenhaver2015"
+],
+"rogerbacon": [
+"principe2013"
+],
+"arnau": [
+"principe2013"
+],
+"llull": [
+"bonner2007"
+],
+"abulafia": [
+"idel1988",
+"scholem1941"
+],
+"moises": [
+"scholem1941"
+],
+"luria": [
+"scholem1941",
+"dan2006"
+],
+"flamel": [
+"principe2013"
+],
+"ficino": [
+"kristeller1943",
+"copenhaver2015"
+],
+"pico": [
+"copenhaver2015",
+"walker1972"
+],
+"agrippa": [
+"lehrich2003"
+],
+"paracelso": [
+"webster2008"
+],
+"tritemio": [
+"brann1999"
+],
+"nostradamus": [
+"brind1993"
+],
+"dee": [
+"french1972",
+"parry2011",
+"clulee1988"
+],
+"kelley": [
+"parry2011"
+],
+"bruno": [
+"yates1964"
+],
+"fludd": [
+"yates1972"
+],
+"maier": [
+"yates1972"
+],
+"andreae": [
+"yates1972",
+"edighoffer1982"
+],
+"bohme": [
+"weeks1991"
+],
+"kircher": [
+"godwin2009"
+],
+"ashmole": [
+"josten1966"
+],
+"newton": [
+"dobbs1975"
+],
+"swedenborg": [
+"hanegraaff2007"
+],
+"cagliostro": [
+"mccalman2003"
+],
+"pasqually": [
+"leforestier1928"
+],
+"saintmartin": [
+"leforestier1928"
+],
+"mesmer": [
+"darnton1968"
+],
+"courtdegebelin": [
+"ddd1996"
+],
+"etteilla": [
+"ddd1996"
+],
+"kardec": [
+"sharp2006",
+"monroe2008"
+],
+"randolph": [
+"deveney1997"
+],
+"levi": [
+"mcintosh1972"
+],
+"guaita": [
+"mcintosh1972"
+],
+"papus": [
+"mcintosh1972"
+],
+"wirth": [
+"ddd1996"
+],
+"blavatsky": [
+"godwin1994",
+"washington1993"
+],
+"olcott": [
+"godwin1994"
+],
+"besant": [
+"washington1993"
+],
+"kingsford": [
+"godwin1994"
+],
+"krishnamurti": [
+"lutyens1975"
+],
+"westcott": [
+"howe1972"
+],
+"mathers": [
+"howe1972"
+],
+"moina": [
+"howe1972"
+],
+"waite": [
+"howe1972",
+"ddd1996"
+],
+"smith": [
+"farley2009"
+],
+"yeats": [
+"howe1972",
+"owen2004"
+],
+"crowley": [
+"sutin2000",
+"kaczynski2010"
+],
+"reuss": [
+"urban2006"
+],
+"parsons": [
+"pendle2005"
+],
+"cameron": [
+"pendle2005"
+],
+"grant": [
+"bogdanstarr2012"
+],
+"spare": [
+"grant1975"
+],
+"steiner": [
+"zander2007"
+],
+"gurdjieff": [
+"webb1980"
+],
+"ouspensky": [
+"webb1980"
+],
+"guenon": [
+"sedgwick2004"
+],
+"evola": [
+"sedgwick2004"
+],
+"jung": [
+"shamdasani2003"
+],
+"gardner": [
+"hutton1999"
+],
+"valiente": [
+"hutton1999"
+],
+"regardie": [
+"owen2004"
+],
+"case": [
+"farley2009"
+],
+"doyle": [
+"lycett2007",
+"doyle1926",
+"oppenheim1985"
+],
+"wallace": [
+"oppenheim1985",
+"wallace1875"
+],
+"crookes": [
+"oppenheim1985"
+],
+"mackenzieking": [
+"stacey1976"
+],
+"marytodd": [
+"clinton2009"
+],
+"quigley": [
+"quigley1990",
+"regan1988"
+],
+"blake": [
+"raine1968"
+],
+"kandinsky": [
+"ringbom1970",
+"tuchman1986"
+],
+"mondrian": [
+"tuchman1986"
+],
+"afklint": [
+"bashkoff2018",
+"tuchman1986"
+],
+"scriabin": [
+"bowers1969"
+],
+"pessoa": [
+"zenith2021"
+],
+"page": [
+"davis1985"
+],
+"bowie": [
+"doggett2011"
+],
+"anger": [
+"landis1995"
+],
+"moore": [
+"khoury2003"
+],
+"morrison": [
+"morrison2003"
+],
+"porridge": [
+"ford1999"
+],
+"jodorowsky": [
+"jodorowsky2004",
+"jodorowsky2001"
+],
+"coelho": [
+"morais2008"
+],
+"seixas": [
+"morais2008"
+],
+"carrington": [
+"aberth2004"
+],
+"varo": [
+"kaplan1988"
+],
+"xulsolar": [
+"gradowczyk1994"
+],
+"breton": [
+"choucha1991"
+],
+"pauli": [
+"meier2001"
+],
+"hubbard": [
+"pendle2005"
+],
+"ptolomeo": [
+"ptolomeo1940",
+"tester1987"
+],
+"abumashar": [
+"pingree1968",
+"campion2009"
+],
+"lilly": [
+"lilly1647",
+"curry1989"
+],
+"alanleo": [
+"curry1992",
+"campion2009"
+],
+"rudhyar": [
+"campion2009"
+],
+"pollack": [
+"pollack1980",
+"farley2009"
+],
+"rodolfo2": [
+"evans1973",
+"ripellino1973"
+],
+"kepler": [
+"caspar1959",
+"evans1973"
+],
+"tycho": [
+"thoren1990"
+],
+"boyle": [
+"principe1998"
+],
+"satie": [
+"orledge1990"
+],
+"peladan": [
+"orledge1990"
+],
+"sunra": [
+"szwed1997"
+],
+"pkdick": [
+"sutin1989",
+"criado2022",
+"douglas2018",
+"davis2019"
+],
+"durer": [
+"klibansky1964"
+],
+"wallaceh": [
+"culver2000"
+],
+"roerich": [
+"decter1989"
+],
+"meyrink": [
+"ripellino1973"
+],
+"holst": [
+"holst1938"
+],
+"hugo": [
+"hugo1923"
+],
+"wjames": [
+"blum2006"
+],
+"pcurie": [
+"blum2006"
+],
+"eco": [
+"eco1988",
+"eco1997"
+],
+"nancyreagan": [
+"regan1988"
+],
+"empedocles": [
+"kingsley1995"
+],
+"platon": [
+"hadot1995"
+],
+"fox": [
+"braude1989"
+],
+"britten": [
+"braude1989"
+],
+"farr": [
+"dixon2001"
+],
+"mariajudia": [
+"patai1994"
+],
+"hipatia": [
+"dzielska1995"
+],
+"sandino": [
+"navarro2002"
+],
+"piper": [
+"blum2006"
+],
+"palladino": [
+"blum2006"
+],
+"galileo": [
+"kepler1610"
+],
+"nerval": [
+"nerval1828",
+"universalisnerval"
+],
+"dario": [
+"jrade1983",
+"dario1912"
+],
+"valleinclan": [
+"garlitz"
+],
+"huxley": [
+"krishnamurti1954"
+],
+"dali": [
+"breton1939"
+],
+"kupka": [
+"sarriugarte2018"
+],
+"mistral": [
+"zegers1991"
+],
+"lopezrega": [
+"larraquy2019"
+],
+"conuecar": [
+"ferrer1904",
+"catepillan2019",
+"dash2013"
+],
+"quinchen": [
+"ferrer1904",
+"catepillan2019"
+],
+"moraleda": [
+"sagredo2008",
+"ferrer1904"
+],
+"fulcanelli": [
+"dubois2005"
+],
+"saintgermain": [
+"fuller1988"
+],
+"fortune": [
+"knight2000",
+"fortune1935",
+"hutton1999"
+],
+"hall": [
+"sahagun2008"
+],
+"yates": [
+"jones2008",
+"yates1964",
+"yates1972"
+],
+"scholem": [
+"biale2018",
+"scholem1941"
+],
+"rosodeluna": [
+"cortijo1991"
+],
+"bailey": [
+"bailey1951"
+],
+"heindel": [
+"heindel1909"
+],
+"bardon": [
+"bardon1956"
+],
+"edison": [
+"lescarboura1920"
+],
+"goethe": [
+"gray1952"
+],
+"balzac": [
+"wilkinson1996"
+],
+"baudelaire": [
+"wilkinson1996"
+],
+"machen": [
+"machen1923"
+],
+"blackwood": [
+"ashley2001"
+],
+"cwilliams": [
+"lindop2015"
+],
+"borges": [
+"alazraki1988"
+],
+"lugones": [
+"quereilhac2008"
+],
+"hesse": [
+"decker2018"
+],
+"rawilson": [
+"davis2019"
+],
+"delville": [
+"cole2015"
+],
+"beuys": [
+"harlan2004"
+],
+"yklein": [
+"mcevilley2010"
+],
+"colquhoun": [
+"hale2020"
+],
+"ozzy": [
+"osbourne2010"
+],
+"dickinson": [
+"dickinson2017"
+],
+"fellini": [
+"fellini2007"
+],
+"cusa": [
+"cusa1440"
+],
+"schelling": [
+"brown1977"
+],
+"kant": [
+"kant1766",
+"hanegraaff2007"
+],
+"bergson": [
+"herring2024"
+],
+"davidneel": [
+"davidneel1927"
+],
+"hroerich": [
+"andreyev2014",
+"decter1989"
+],
+"starhawk": [
+"salomonsen2002",
+"hutton1999"
+],
+"madero": [
+"mayo2014",
+"krauze1987"
+],
+"chicoxavier": [
+"lewgoy2004"
+],
+"samael": [
+"zoccatelli2013"
+],
+"isabel1": [
+"parry2011",
+"french1972"
+],
+"catalina": [
+"brind1993"
+],
+"faivre": [
+"faivre1994",
+"hanegraaff2012"
+],
+"hanegraaff": [
+"hanegraaff2012"
+],
+"lovecraft": [
+"davies2009"
+],
+"castaneda": [
+"castaneda1968",
+"demille1976",
+"fikes2021",
+"wallace2003",
+"paz1974",
+"cocagnac1991"
+],
+"donjuan": [
+"castaneda1968",
+"demille1976",
+"fikes2021"
+],
+"pachita": [
+"avalos2025",
+"grinberg1981",
+"jodorowsky2001",
+"cocagnac1991",
+"acs1990"
+],
+"grinberg": [
+"avalos2025",
+"grinberg1981"
+]
+},
+"tema": {
+"tarot": [
+"dummett1980",
+"ddd1996",
+"decker2002",
+"farley2009",
+"waite1910",
+"crowley1944"
+],
+"sefirot": [
+"scholem1974",
+"dan2006",
+"fortune1935",
+"regardie1932"
+],
+"corresp": [
+"agrippa1533",
+"crowley1909",
+"tester1987",
+"principe2013"
+],
+"cronologia": [
+"goodrick2008",
+"stuckrad2005",
+"hanegraaff2006"
+],
+"general": [
+"hanegraaff2006",
+"goodrick2008",
+"faivre1994",
+"hanegraaff2012",
+"stuckrad2005"
+],
+"astrologia": [
+"tester1987",
+"campion2009",
+"curry1989",
+"ptolomeo1940",
+"carlson1985"
+]
+},
+"sim": {
+"pentagrama": {
+"f": [
+"agrippa1533",
+"levi1856"
+],
+"w": "Pentagrama"
+},
+"hexagrama": {
+"f": [
+"scholem1949"
+],
+"w": "Sello de Salomón"
+},
+"heptagrama": {
+"f": [
+"sutin2000",
+"dee1564"
+],
+"w": "Heptagrama"
+},
+"ojo": {
+"f": [
+"curl1991"
+],
+"w": "Ojo de la Providencia"
+},
+"ouroboros": {
+"f": [
+"principe2013",
+"jung1944"
+],
+"w": "Uróboros"
+},
+"caduceo": {
+"f": [
+"fowden1986"
+],
+"w": "Caduceo"
+},
+"ankh": {
+"f": [
+"wilkinson1992",
+"pinch1994"
+],
+"w": "Anj"
+},
+"rosacruz": {
+"f": [
+"yates1972",
+"regardie1937"
+],
+"w": "Rosacruz"
+},
+"arbol": {
+"f": [
+"scholem1974",
+"dan2006"
+],
+"w": "Árbol de la vida (cábala)"
+},
+"monada": {
+"f": [
+"dee1564",
+"clulee1988"
+],
+"w": "Monas Hieroglyphica"
+},
+"piedra": {
+"f": [
+"principe2013",
+"maier1617"
+],
+"w": "Piedra filosofal"
+},
+"fuego": {
+"f": [
+"principe2013"
+],
+"w": "Símbolos alquímicos"
+},
+"agua": {
+"f": [
+"principe2013"
+],
+"w": "Símbolos alquímicos"
+},
+"aire": {
+"f": [
+"principe2013"
+],
+"w": "Símbolos alquímicos"
+},
+"tierra": {
+"f": [
+"principe2013"
+],
+"w": "Símbolos alquímicos"
+},
+"azufre": {
+"f": [
+"principe2013",
+"kraus1942"
+],
+"w": "Símbolos alquímicos"
+},
+"sal": {
+"f": [
+"principe2013",
+"webster2008"
+],
+"w": "Tria prima"
+},
+"sol": {
+"f": [
+"tester1987",
+"principe2013"
+],
+"w": "Símbolos astronómicos"
+},
+"luna": {
+"f": [
+"tester1987",
+"principe2013"
+],
+"w": "Símbolos astronómicos"
+},
+"mercurio": {
+"f": [
+"tester1987",
+"principe2013"
+],
+"w": "Símbolos astronómicos"
+},
+"venus": {
+"f": [
+"tester1987",
+"principe2013"
+],
+"w": "Símbolos astronómicos"
+},
+"marte": {
+"f": [
+"tester1987",
+"principe2013"
+],
+"w": "Símbolos astronómicos"
+},
+"jupiter": {
+"f": [
+"tester1987",
+"principe2013"
+],
+"w": "Símbolos astronómicos"
+},
+"saturno": {
+"f": [
+"tester1987",
+"principe2013"
+],
+"w": "Símbolos astronómicos"
+},
+"escuadra": {
+"f": [
+"stevenson1988",
+"jones1950"
+],
+"w": "Escuadra y compás"
+},
+"vesica": {
+"f": [
+"lawlor1982"
+],
+"w": "Vesica piscis"
+},
+"semilla": {
+"f": [
+"lawlor1982"
+],
+"w": "Flor de la vida"
+},
+"tetractys": {
+"f": [
+"burkert1972"
+],
+"w": "Tetraktys"
+},
+"eneagrama": {
+"f": [
+"webb1980",
+"ouspensky1949"
+],
+"w": "Eneagrama de la personalidad"
+},
+"triplediosa": {
+"f": [
+"hutton1999"
+],
+"w": "Triple diosa"
+},
+"sator": {
+"f": [
+"sheldon2003"
+],
+"w": "Cuadrado Sator"
+},
+"abracadabra": {
+"f": [
+"serenus"
+],
+"w": "Abracadabra"
+},
+"sigilo": {
+"f": [
+"spare1913",
+"grant1975"
+],
+"w": "Sigilo (magia)"
+},
+"wedjat": {
+"f": [
+"wilkinson1992",
+"pinch1994"
+],
+"w": "Ojo de Horus"
+},
+"triqueta": {
+"f": [
+"hutton1999"
+],
+"w": "Triqueta"
+},
+"lemniscata": {
+"f": [
+"waite1910"
+],
+"w": "Lemniscata"
+},
+"cuadratura": {
+"f": [
+"maier1617",
+"jung1944"
+],
+"w": "Atalanta Fugiens"
+},
+"tripletau": {
+"f": [
+"jones1950",
+"bogdan2007"
+],
+"w": "Arco Real"
+},
+"ishtar": {
+"f": [
+"black1992"
+],
+"w": "Estrella de Ishtar"
+}
+}
+}
