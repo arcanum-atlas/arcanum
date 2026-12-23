@@ -703,13 +703,13 @@ function prefApply(){
   b.classList.toggle("perg", PREF.tema === "perg");
   b.classList.toggle("rm", PREF.mov === "on" || (PREF.mov === "auto" && matchMedia("(prefers-reduced-motion: reduce)").matches));
   document.documentElement.style.setProperty("--uiz", PREF.letra);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PREF.tema === "perg" ? "#f4f8f6" : "#0e1844");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PREF.tema === "perg" ? "#f3ecdc" : "#080607");
 }
 function renderAjustes(){
   const ch = (k, opts) => `<div class="chips">${opts.map(([v, n]) => `<button class="${String(PREF[k]) === String(v) ? "on" : ""}" data-pk="${k}" data-pv="${v}">${n}</button>`).join("")}</div>`;
   const c = ciudadActual();
   $("#panelB").innerHTML = `<p class="hint">Preferencias de lectura y de accesibilidad. Se guardan en este navegador.</p>
-    <div class="grp"><span>Tema</span></div>${ch("tema", [["noche", "Noche"], ["perg", "Día (claro)"]])}
+    <div class="grp"><span>Tema</span></div>${ch("tema", [["noche", "Noche"], ["perg", "Pergamino (claro)"]])}
     <div class="grp"><span>Tamaño de letra de los paneles</span></div>${ch("letra", [[0.92, "Pequeña"], [1, "Normal"], [1.12, "Grande"], [1.25, "Muy grande"]])}
     <div class="grp"><span>Animaciones</span></div>${ch("mov", [["auto", "Según el sistema"], ["on", "Reducir"], ["off", "Mostrar"]])}
     <div class="grp"><span>Ayudas</span></div>${ch("pv", [[true, "Vista previa al pasar el ratón"], [false, "Sin vista previa"]])}
@@ -792,7 +792,7 @@ async function shareCard(o){
   await document.fonts?.ready;
   const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d"), perg = PREF.tema === "perg";
-  const bg = perg ? "#f4f8f6" : "#152258", fg = perg ? "#141f55" : "#f2f1e6", au = perg ? "#a8321d" : "#f0b93b", dim = perg ? "#4c588c" : "#c5cdea";
+  const bg = perg ? "#efe6d2" : "#0c090a", fg = perg ? "#2a2116" : "#efe5cf", au = perg ? "#7a5a17" : "#d9b25c", dim = perg ? "#5e5140" : "#bfb193";
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
   x.strokeStyle = au; x.globalAlpha = .55; x.lineWidth = 2; x.strokeRect(48, 48, W - 96, H - 96); x.globalAlpha = .25; x.strokeRect(62, 62, W - 124, H - 124); x.globalAlpha = 1;
   // emblema

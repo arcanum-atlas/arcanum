@@ -193,7 +193,7 @@ function diploma(cv, nombre, it, ok, n){
   x.beginPath(); x.moveTo(0, -46); x.lineTo(40, 26); x.lineTo(-40, 26); x.closePath(); x.stroke();
   x.beginPath(); x.arc(0, 6, 14, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.arc(0, 6, 3.5, 0, Math.PI * 2); x.fillStyle = claro; x.fill(); x.restore();
   x.textAlign = "center"; x.fillStyle = claro;
-  x.font = "600 92px 'Grenze Gotisch', serif"; x.fillText("Arcanum", W / 2, 350);
+  x.font = "600 64px 'Cormorant Garamond', Georgia, serif"; x.fillText("A R C A N U M", W / 2, 350);
   x.fillStyle = tinta; x.font = "28px 'Alegreya', Georgia, serif"; x.fillText("Atlas de lo oculto certifica que", W / 2, 440);
   x.fillStyle = claro; x.font = "italic 600 78px 'Alegreya', Georgia, serif"; x.fillText(nombre || "…", W / 2, 550);
   x.strokeStyle = oro; x.beginPath(); x.moveTo(W / 2 - 360, 580); x.lineTo(W / 2 + 360, 580); x.stroke();

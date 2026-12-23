@@ -116,9 +116,17 @@ const alive = (p, y) => p.y0 != null && p.y0 <= y && (p.y1 ?? p.y0 + 70) >= y;
 function mapPeople(){ return !S.births ? [] : S.year == null ? D.per : D.per.filter(p => alive(p, S.year)); }
 /* tintas del mapa y de la red, de noche y de día */
 const TINTAS = {
-  noche:{mar0:"#22398c", mar1:"#111d54", red:"rgba(158,182,255,.10)", tierra:"#2c6070", costa:"rgba(196,232,218,.62)", lago:"#1b2d74", front:"rgba(196,232,218,.22)", hilo:"rgba(255,213,106,.75)", borde:"#0e1844", halo:"rgba(14,24,68,.88)", sel:"#ffd56a", rot:"#f2f1e6", nodo:"#152258"},
-  dia:{mar0:"#d3e4ea", mar1:"#b4ccd9", red:"rgba(44,66,150,.10)", tierra:"#f3f3e4", costa:"rgba(36,56,130,.6)", lago:"#c6dbe4", front:"rgba(36,56,130,.24)", hilo:"rgba(168,50,29,.75)", borde:"#141f55", halo:"rgba(244,248,246,.92)", sel:"#a8321d", rot:"#141f55", nodo:"#f4f8f6"}
+  noche:{mar0:"#1d1113", mar1:"#060405", red:"rgba(217,178,92,.05)", tierra:"#17100f", costa:"rgba(217,178,92,.5)", lago:"#0b0708", front:"rgba(217,178,92,.14)", hilo:"rgba(243,213,140,.6)", borde:"#080607", halo:"rgba(8,6,7,.9)", sel:"#f3d58c", rot:"#efe5cf", nodo:"#160f10", luz:1},
+  dia:{mar0:"#e6dcc4", mar1:"#d6c9aa", red:"rgba(122,90,23,.08)", tierra:"#f5eedd", costa:"rgba(122,90,23,.6)", lago:"#ddd1b5", front:"rgba(122,90,23,.24)", hilo:"rgba(122,35,24,.7)", borde:"#2a2116", halo:"rgba(243,236,220,.92)", sel:"#7a2318", rot:"#2a2116", nodo:"#f3ecdc", luz:0}
 };
+// cada figura es una lucecita: un halo desenfocado de su color, dibujado una vez y reutilizado
+const LUZ = {};
+function luz(c){
+  if (LUZ[c]) return LUZ[c];
+  const o = document.createElement("canvas"); o.width = o.height = 64; const x = o.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, "#fff2cf"); g.addColorStop(.1, c); g.addColorStop(.34, c + "55"); g.addColorStop(1, c + "00");
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return LUZ[c] = o;
+}
 const TI = () => TINTAS[document.body.classList.contains("perg") ? "dia" : "noche"];
 function drawMap(){
   const T = TI();
@@ -169,14 +177,18 @@ function drawMap(){
   const labels = [];
   // figuras (lugar de nacimiento)
   ctx.font = "500 14px 'Alegreya Sans', sans-serif";
+  const luces = new Set();
   for (const p of mapPeople()){
     const [x, y] = toS(mx(p.lg.lon), my(p.lg.lat));
     if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
     const on = (sel && sel.k === "p" && sel.id === p.id) || (S.hover && S.hover.k === "p" && S.hover.id === p.id);
     const c = IDX.c[p.corr[0]]?.c || "#aaa";
-    ctx.beginPath(); ctx.arc(x, y, on ? 7 : 4, 0, 7);
+    // donde se juntan muchas figuras se enciende una sola luz por zona, para que no se queme en blanco
+    const zona = `${Math.round(x / 9)},${Math.round(y / 9)}`, sola = on || !luces.has(zona); luces.add(zona);
+    if (T.luz && sola && c.length === 7){ const r = on ? 34 : 15; ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = on ? 1 : .62; ctx.drawImage(luz(c), x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; }
+    ctx.beginPath(); ctx.arc(x, y, on ? 6 : 2.8, 0, 7);
     ctx.fillStyle = c; ctx.fill();
-    ctx.strokeStyle = on ? T.sel : T.borde; ctx.lineWidth = on ? 2.5 : 1.2; ctx.stroke();
+    if (on || !T.luz){ ctx.strokeStyle = on ? T.sel : T.borde; ctx.lineWidth = on ? 2 : 1; ctx.stroke(); }
     if (M.z > 7 || on) labels.push({x:x + 8, y:y + 4, t:p.n, on, pr:on ? 3 : 0, f:"500 14px 'Alegreya Sans', sans-serif"});
   }
   // lugares

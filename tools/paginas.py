@@ -94,14 +94,14 @@ def pagina(f, refs):
 <meta property="og:type" content="article"><meta property="og:site_name" content="ARCANUM"><meta property="og:locale" content="es_ES">
 <meta property="og:title" content="{e(f["n"])}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(f["tipo"])}: {e(f["n"])}">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0e1844"><link rel="icon" href="../icons/icon.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#080607"><link rel="icon" href="../icons/icon.svg">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>@font-face{{font-family:"Grenze Gotisch";font-weight:100 900;font-display:swap;src:url(../fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2")}}@font-face{{font-family:"Alegreya";font-weight:400 900;font-display:swap;src:url(../fonts/alegreya-latin-wght-normal.woff2) format("woff2")}}:root{{color-scheme:dark}}body{{margin:0;background:#0e1844;color:#f2f1e6;font:19px/1.55 "Alegreya",Georgia,serif}}
-main{{max-width:66ch;margin:0 auto;padding:32px 22px 60px}}a{{color:#ffd56a;text-underline-offset:3px}}
-h1{{font-size:clamp(38px,7vw,60px);line-height:1;font-weight:600;margin:10px 0;text-wrap:balance}}h2{{font:500 28px/1.1 "Grenze Gotisch",serif;margin:34px 0 8px}}
-.m,.ruta,footer{{color:#c5cdea}}.ruta{{font-size:17px;margin-bottom:18px}}.lead{{font-size:22px}}ul{{padding-left:20px;margin:0}}li{{margin:3px 0}}li::marker{{color:#f0b93b}}
-.cta{{display:inline-block;margin:22px 0 4px;padding:12px 22px;border-radius:99px;background:#d23f28;color:#fff8ee;text-decoration:none;font-weight:600}}.cta:hover{{background:#b93320}}
-footer{{margin-top:44px;font-size:16.5px}}::selection{{background:#f0b93b;color:#141f55}}</style></head>
+<style>@font-face{{font-family:"Grenze Gotisch";font-weight:100 900;font-display:swap;src:url(../fonts/grenze-gotisch-latin-wght-normal.woff2) format("woff2")}}@font-face{{font-family:"Alegreya";font-weight:400 900;font-display:swap;src:url(../fonts/alegreya-latin-wght-normal.woff2) format("woff2")}}:root{{color-scheme:dark}}body{{margin:0;background:#080607;color:#efe5cf;font:19px/1.55 "Alegreya",Georgia,serif}}
+main{{max-width:66ch;margin:0 auto;padding:32px 22px 60px}}a{{color:#f3d58c;text-underline-offset:3px}}
+h1{{font-size:clamp(38px,7vw,60px);line-height:1;font-weight:600;margin:10px 0;text-wrap:balance}}h2{{font:500 28px/1.1 "Grenze Gotisch",serif;color:#f3d58c;margin:34px 0 8px}}
+.m,.ruta,footer{{color:#bfb193}}.ruta{{font-size:17px;margin-bottom:18px}}.lead{{font-size:22px}}ul{{padding-left:20px;margin:0}}li{{margin:3px 0}}li::marker{{color:#d9b25c}}
+.cta{{display:inline-block;margin:22px 0 4px;padding:12px 22px;border-radius:4px;background:#7c1521;color:#f7e3b4;text-decoration:none;font-weight:600}}.cta:hover{{background:#931d2b}}
+footer{{margin-top:44px;font-size:16.5px}}::selection{{background:#d9b25c;color:#1c1208}}</style></head>
 <body><main><nav class="ruta" aria-label="Ruta de navegación"><a href="../">ARCANUM</a> <span aria-hidden="true">›</span> <a href="./#{f["k"]}">{GRUPO[f["k"]]}</a></nav>
 <h1>{e(f["n"])}</h1><p class="m">{e(f["sub"])}</p>
 <p class="lead">{e(f["res"])}</p>
@@ -120,7 +120,7 @@ def indice(fs):
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ARCANUM"><meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}icons/og.png">
-<meta name="theme-color" content="#0e1844"><link rel="icon" href="../icons/icon.svg">
+<meta name="theme-color" content="#080607"><link rel="icon" href="../icons/icon.svg">
 {estilo}</head>
 <body><main><nav class="ruta" aria-label="Ruta de navegación"><a href="../">ARCANUM</a> <span aria-hidden="true">›</span> Todas las fichas</nav>
 <h1>Todas las fichas</h1><p class="lead">{desc}</p>
@@ -128,24 +128,27 @@ def indice(fs):
 <footer>ARCANUM, atlas de investigación del esoterismo occidental. <a href="../">Volver al atlas</a></footer>
 </main></body></html>'''
 
-PIG = ["#f0b93b", "#4fae96", "#c93c27", "#f2f1e6", "#7a4a9c", "#8fb65a", "#e58a4e", "#7fb4e0"]
-DISEÑO = "volvela-2"   # al cambiarlo se regeneran todas las imágenes
+DISEÑO = "luces-1"   # al cambiarlo se regeneran todas las imágenes
 _fondo = {}
 def fondo(k):
-    """La volvela asoma por la derecha, girada para que cada tipo de ficha muestre su pigmento."""
+    """Penumbra con luces desenfocadas y el emblema del atlas."""
     if k in _fondo: return _fondo[k]
-    from PIL import Image, ImageDraw
-    E = 3; im = Image.new("RGB", (1200 * E, 630 * E), "#0e1844"); d = ImageDraw.Draw(im); cx, cy = 1170 * E, 315 * E
-    c = lambda r, **q: d.ellipse([cx - r * E, cy - r * E, cx + r * E, cy + r * E], **q)
-    c(392, fill="#f2f1e6")
-    for g in range(0, 360, 5):
-        t = math.radians(g); r = 372 if g % 15 == 0 else 381
-        d.line([cx + r * E * math.cos(t), cy + r * E * math.sin(t), cx + 390 * E * math.cos(t), cy + 390 * E * math.sin(t)], fill="#141f55", width=2 * E)
-    n = "plxant".index(k) if k in "plxant" else 0
-    for i in range(8): d.pieslice([cx - 366 * E, cy - 366 * E, cx + 366 * E, cy + 366 * E], 180 + (i - n) * 45 - 22.5, 180 + (i - n) * 45 + 22.5, fill=PIG[i], outline="#141f55", width=3 * E)
-    c(116, fill="#1c2c6c", outline="#141f55", width=3 * E)
-    d.polygon([(cx + (94 if q % 2 else 46) * E * math.cos(math.radians(q * 11.25)), cy + (94 if q % 2 else 46) * E * math.sin(math.radians(q * 11.25))) for q in range(32)], fill="#f0b93b")
-    _fondo[k] = im.resize((1200, 630), Image.LANCZOS); return _fondo[k]
+    import random
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    W, H = 1200, 630; im = Image.new("RGB", (W, H), "#080607"); R = random.Random(k + "arcanum")
+    def capa(n, r0, r1, col, a, borr, xs):
+        g = Image.new("RGB", (W, H)); d = ImageDraw.Draw(g)
+        for _ in range(n):
+            r = R.randint(r0, r1); x = R.randint(*xs); y = R.randint(-20, H + 20); c = R.choice(col); d.ellipse([x - r, y - r, x + r, y + r], fill=tuple(int(v * a) for v in c))
+        return g.filter(ImageFilter.GaussianBlur(borr))
+    calido = [(236, 166, 72), (236, 166, 72), (190, 46, 40), (243, 213, 140), (96, 132, 196)]
+    for g in (capa(3, 190, 260, [(150, 30, 36)], .42, 90, (820, 1200)), capa(15, 24, 52, calido, .30, 7, (720, 1220)), capa(20, 8, 18, calido, .55, 3, (780, 1220))): im = ImageChops.add(im, g)
+    E = 3; m = Image.new("L", (460 * E, 460 * E)); d = ImageDraw.Draw(m); s = lambda v: v * 11.5 * E
+    d.ellipse([s(3), s(3), s(37), s(37)], outline=170, width=int(4 * E)); d.polygon([(s(20), s(4)), (s(34), s(28)), (s(6), s(28))], outline=255, width=int(5 * E))
+    d.ellipse([s(14.5), s(14.5), s(25.5), s(25.5)], outline=255, width=int(5 * E)); d.ellipse([s(18.4), s(18.4), s(21.6), s(21.6)], fill=255)
+    d.line([s(20), s(28), s(20), s(37)], fill=255, width=int(4 * E)); d.line([s(15), s(32), s(25), s(32)], fill=255, width=int(4 * E))
+    m = m.resize((380, 380), Image.LANCZOS); im.paste(Image.new("RGB", (380, 380), "#e3bd68"), (790, 125), m)
+    _fondo[k] = im; return im
 
 def letra(nombre, tam, peso=None):
     from PIL import ImageFont
@@ -163,7 +166,7 @@ def imagen(f, ruta):
             if d.textlength(pr, font=fn) <= ANCHO or not act: act = pr
             else: out.append(act); act = w
         return out + [act]
-    d.text((X, 64), "Arcanum", font=letra("GrenzeGotisch.ttf", 58, 600), fill="#f2f1e6")
+    d.text((X, 72), "A R C A N U M", font=letra("Alegreya.ttf", 34, 500), fill="#efe5cf")
     tam = 96
     while True:
         fn = letra("Alegreya.ttf", tam, 600); lin = partir(f["n"], fn)
@@ -171,11 +174,11 @@ def imagen(f, ruta):
         tam -= 6
     fs = letra("Alegreya.ttf", 34, 400); sub = partir(f["sub"], fs)[:3]
     y = 330 - (len(lin) * tam + len(sub) * 44 + 60) // 2 + 30
-    d.text((X, y), f["tipo"], font=letra("AlegreyaSans-Medium.ttf", 30), fill="#ffd56a"); y += 44
-    for l in lin: d.text((X, y), l, font=fn, fill="#f2f1e6"); y += tam
+    d.text((X, y), f["tipo"], font=letra("AlegreyaSans-Medium.ttf", 30), fill="#f3d58c"); y += 44
+    for l in lin: d.text((X, y), l, font=fn, fill="#efe5cf"); y += tam
     y += 30
-    for l in sub: d.text((X, y), l, font=fs, fill="#c5cdea"); y += 44
-    if f.get("kw") and y < 510: d.text((X, y + 8), partir(f["kw"], fs)[0], font=letra("Alegreya-Italic.ttf", 32, 400), fill="#c5cdea")
+    for l in sub: d.text((X, y), l, font=fs, fill="#bfb193"); y += 44
+    if f.get("kw") and y < 510: d.text((X, y + 8), partir(f["kw"], fs)[0], font=letra("Alegreya-Italic.ttf", 32, 400), fill="#bfb193")
     im.save(ruta, "JPEG", quality=84, optimize=True, progressive=True)
 
 def main():

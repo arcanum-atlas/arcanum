@@ -258,9 +258,17 @@ const alive = (p, y) => p.y0 != null && p.y0 <= y && (p.y1 ?? p.y0 + 70) >= y;
 function mapPeople(){ return !S.births ? [] : S.year == null ? D.per : D.per.filter(p => alive(p, S.year)); }
 /* tintas del mapa y de la red, de noche y de día */
 const TINTAS = {
-  noche:{mar0:"#22398c", mar1:"#111d54", red:"rgba(158,182,255,.10)", tierra:"#2c6070", costa:"rgba(196,232,218,.62)", lago:"#1b2d74", front:"rgba(196,232,218,.22)", hilo:"rgba(255,213,106,.75)", borde:"#0e1844", halo:"rgba(14,24,68,.88)", sel:"#ffd56a", rot:"#f2f1e6", nodo:"#152258"},
-  dia:{mar0:"#d3e4ea", mar1:"#b4ccd9", red:"rgba(44,66,150,.10)", tierra:"#f3f3e4", costa:"rgba(36,56,130,.6)", lago:"#c6dbe4", front:"rgba(36,56,130,.24)", hilo:"rgba(168,50,29,.75)", borde:"#141f55", halo:"rgba(244,248,246,.92)", sel:"#a8321d", rot:"#141f55", nodo:"#f4f8f6"}
+  noche:{mar0:"#1d1113", mar1:"#060405", red:"rgba(217,178,92,.05)", tierra:"#17100f", costa:"rgba(217,178,92,.5)", lago:"#0b0708", front:"rgba(217,178,92,.14)", hilo:"rgba(243,213,140,.6)", borde:"#080607", halo:"rgba(8,6,7,.9)", sel:"#f3d58c", rot:"#efe5cf", nodo:"#160f10", luz:1},
+  dia:{mar0:"#e6dcc4", mar1:"#d6c9aa", red:"rgba(122,90,23,.08)", tierra:"#f5eedd", costa:"rgba(122,90,23,.6)", lago:"#ddd1b5", front:"rgba(122,90,23,.24)", hilo:"rgba(122,35,24,.7)", borde:"#2a2116", halo:"rgba(243,236,220,.92)", sel:"#7a2318", rot:"#2a2116", nodo:"#f3ecdc", luz:0}
 };
+// cada figura es una lucecita: un halo desenfocado de su color, dibujado una vez y reutilizado
+const LUZ = {};
+function luz(c){
+  if (LUZ[c]) return LUZ[c];
+  const o = document.createElement("canvas"); o.width = o.height = 64; const x = o.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, "#fff2cf"); g.addColorStop(.1, c); g.addColorStop(.34, c + "55"); g.addColorStop(1, c + "00");
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return LUZ[c] = o;
+}
 const TI = () => TINTAS[document.body.classList.contains("perg") ? "dia" : "noche"];
 function drawMap(){
   const T = TI();
@@ -311,14 +319,18 @@ function drawMap(){
   const labels = [];
   // figuras (lugar de nacimiento)
   ctx.font = "500 14px 'Alegreya Sans', sans-serif";
+  const luces = new Set();
   for (const p of mapPeople()){
     const [x, y] = toS(mx(p.lg.lon), my(p.lg.lat));
     if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
     const on = (sel && sel.k === "p" && sel.id === p.id) || (S.hover && S.hover.k === "p" && S.hover.id === p.id);
     const c = IDX.c[p.corr[0]]?.c || "#aaa";
-    ctx.beginPath(); ctx.arc(x, y, on ? 7 : 4, 0, 7);
+    // donde se juntan muchas figuras se enciende una sola luz por zona, para que no se queme en blanco
+    const zona = `${Math.round(x / 9)},${Math.round(y / 9)}`, sola = on || !luces.has(zona); luces.add(zona);
+    if (T.luz && sola && c.length === 7){ const r = on ? 34 : 15; ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = on ? 1 : .62; ctx.drawImage(luz(c), x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; }
+    ctx.beginPath(); ctx.arc(x, y, on ? 6 : 2.8, 0, 7);
     ctx.fillStyle = c; ctx.fill();
-    ctx.strokeStyle = on ? T.sel : T.borde; ctx.lineWidth = on ? 2.5 : 1.2; ctx.stroke();
+    if (on || !T.luz){ ctx.strokeStyle = on ? T.sel : T.borde; ctx.lineWidth = on ? 2 : 1; ctx.stroke(); }
     if (M.z > 7 || on) labels.push({x:x + 8, y:y + 4, t:p.n, on, pr:on ? 3 : 0, f:"500 14px 'Alegreya Sans', sans-serif"});
   }
   // lugares
@@ -3198,13 +3210,13 @@ function prefApply(){
   b.classList.toggle("perg", PREF.tema === "perg");
   b.classList.toggle("rm", PREF.mov === "on" || (PREF.mov === "auto" && matchMedia("(prefers-reduced-motion: reduce)").matches));
   document.documentElement.style.setProperty("--uiz", PREF.letra);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PREF.tema === "perg" ? "#f4f8f6" : "#0e1844");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PREF.tema === "perg" ? "#f3ecdc" : "#080607");
 }
 function renderAjustes(){
   const ch = (k, opts) => `<div class="chips">${opts.map(([v, n]) => `<button class="${String(PREF[k]) === String(v) ? "on" : ""}" data-pk="${k}" data-pv="${v}">${n}</button>`).join("")}</div>`;
   const c = ciudadActual();
   $("#panelB").innerHTML = `<p class="hint">Preferencias de lectura y de accesibilidad. Se guardan en este navegador.</p>
-    <div class="grp"><span>Tema</span></div>${ch("tema", [["noche", "Noche"], ["perg", "Día (claro)"]])}
+    <div class="grp"><span>Tema</span></div>${ch("tema", [["noche", "Noche"], ["perg", "Pergamino (claro)"]])}
     <div class="grp"><span>Tamaño de letra de los paneles</span></div>${ch("letra", [[0.92, "Pequeña"], [1, "Normal"], [1.12, "Grande"], [1.25, "Muy grande"]])}
     <div class="grp"><span>Animaciones</span></div>${ch("mov", [["auto", "Según el sistema"], ["on", "Reducir"], ["off", "Mostrar"]])}
     <div class="grp"><span>Ayudas</span></div>${ch("pv", [[true, "Vista previa al pasar el ratón"], [false, "Sin vista previa"]])}
@@ -3287,7 +3299,7 @@ async function shareCard(o){
   await document.fonts?.ready;
   const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d"), perg = PREF.tema === "perg";
-  const bg = perg ? "#f4f8f6" : "#152258", fg = perg ? "#141f55" : "#f2f1e6", au = perg ? "#a8321d" : "#f0b93b", dim = perg ? "#4c588c" : "#c5cdea";
+  const bg = perg ? "#efe6d2" : "#0c090a", fg = perg ? "#2a2116" : "#efe5cf", au = perg ? "#7a5a17" : "#d9b25c", dim = perg ? "#5e5140" : "#bfb193";
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
   x.strokeStyle = au; x.globalAlpha = .55; x.lineWidth = 2; x.strokeRect(48, 48, W - 96, H - 96); x.globalAlpha = .25; x.strokeRect(62, 62, W - 124, H - 124); x.globalAlpha = 1;
   // emblema
@@ -6458,7 +6470,7 @@ function diploma(cv, nombre, it, ok, n){
   x.beginPath(); x.moveTo(0, -46); x.lineTo(40, 26); x.lineTo(-40, 26); x.closePath(); x.stroke();
   x.beginPath(); x.arc(0, 6, 14, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.arc(0, 6, 3.5, 0, Math.PI * 2); x.fillStyle = claro; x.fill(); x.restore();
   x.textAlign = "center"; x.fillStyle = claro;
-  x.font = "600 92px 'Grenze Gotisch', serif"; x.fillText("Arcanum", W / 2, 350);
+  x.font = "600 64px 'Cormorant Garamond', Georgia, serif"; x.fillText("A R C A N U M", W / 2, 350);
   x.fillStyle = tinta; x.font = "28px 'Alegreya', Georgia, serif"; x.fillText("Atlas de lo oculto certifica que", W / 2, 440);
   x.fillStyle = claro; x.font = "italic 600 78px 'Alegreya', Georgia, serif"; x.fillText(nombre || "…", W / 2, 550);
   x.strokeStyle = oro; x.beginPath(); x.moveTo(W / 2 - 360, 580); x.lineTo(W / 2 + 360, 580); x.stroke();
@@ -8194,73 +8206,22 @@ const rpAcceso = f => function(){
 // aviso tras recargar
 (() => { const m = sessionStorage.getItem("arcanum.aviso"); if (m){ sessionStorage.removeItem("arcanum.aviso"); setTimeout(() => toast(m), 900); } })();
 
-/* ════════════════ js/volvela.js ════════════════ */
-/* ARCANUM · la volvela: el índice como disco giratorio, a la manera del Astronomicum Caesareum (Apiano, 1540).
-   Cada sector es un grupo de secciones; el que queda frente al índice de bermellón muestra las suyas. */
+/* ════════════════ js/indice.js ════════════════ */
+/* ARCANUM · índice: una fila con los grupos para saltar a cada uno. */
 "use strict";
-const VLV = {i:0, a:0, svg:null};
-// un pigmento por grupo: [fondo, tinta del rótulo]
-const VLV_PIG = [["#f0b93b", "#141f55"], ["#4fae96", "#0b1a3e"], ["#c93c27", "#fff8ee"], ["#f2f1e6", "#141f55"], ["#7a4a9c", "#fff8ee"], ["#8fb65a", "#0b1a3e"], ["#e58a4e", "#141f55"], ["#7fb4e0", "#0b1a3e"]];
-const vlvIds = g => g[1].filter(id => RENDER[id] || SALAS.includes(id));
-
-function vlvSVG(){
-  const n = GRUPOS.length, paso = 360 / n, C = 200, pt = (r, g) => { const a = g * Math.PI / 180; return [(C + r * Math.cos(a)).toFixed(2), (C + r * Math.sin(a)).toFixed(2)]; };
-  const sector = (r0, r1, a, b) => { const [x0, y0] = pt(r1, a), [x1, y1] = pt(r1, b), [x2, y2] = pt(r0, b), [x3, y3] = pt(r0, a); return `M${x0} ${y0}A${r1} ${r1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`; };
-  // limbo fijo, graduado cada 5 grados
-  let limbo = "";
-  for (let g = 0; g < 360; g += 5){ const [x0, y0] = pt(199, g), [x1, y1] = pt(g % 15 ? 194 : 189, g); limbo += `M${x0} ${y0}L${x1} ${y1}`; }
-  const disco = GRUPOS.map((g, i) => {
-    const m = i * paso, [f, t] = VLV_PIG[i % VLV_PIG.length], ids = vlvIds(g);
-    // un punto por sección, en el borde interior
-    const pts = ids.map((_, j) => { const [x, y] = pt(62, m + (j - (ids.length - 1) / 2) * Math.min(5, 38 / ids.length)); return `<circle cx="${x}" cy="${y}" r="${ids.length > 11 ? 1 : 1.7}"/>`; }).join("");
-    const pal = g[0].split(" "), corte = g[0].length > 13 ? Math.ceil(pal.length / 2) : pal.length, lin = [pal.slice(0, corte).join(" "), pal.slice(corte).join(" ")].filter(Boolean);
-    return `<g class="vlv-s" data-vi="${i}" style="color:${t}"><path d="${sector(54, 186, m - paso / 2, m + paso / 2)}" fill="${f}"/><g fill="currentColor">${pts}</g>
-      <text transform="rotate(${m} ${C} ${C})" fill="currentColor">${lin.map((l, j) => `<tspan x="${C + 178}" y="${C + (j - (lin.length - 1) / 2) * 21}">${esc(l)}</tspan>`).join("")}</text></g>`;
-  }).join("");
-  return `<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="199.5" class="vlv-l"/><path d="${limbo}" class="vlv-g"/>
-    <g class="vlv-d">${disco}<circle cx="200" cy="200" r="186" class="vlv-r"/><circle cx="200" cy="200" r="54" class="vlv-r"/></g>
-    <circle cx="200" cy="200" r="54" class="vlv-c"/><g class="vlv-sol">${Array.from({length:16}, (_, i) => { const a = i * 22.5, [x, y] = pt(i % 2 ? 34 : 45, a), [x1, y1] = pt(22, a - 7), [x2, y2] = pt(22, a + 7); return `<path d="M${x1} ${y1}L${x} ${y}L${x2} ${y2}Z"/>`; }).join("")}<circle cx="200" cy="200" r="19"/></g></svg>
-    <i class="vlv-p" aria-hidden="true"></i>`;
+const ixGrupos = () => [...document.querySelectorAll("#idxB > .ix-g")].filter(g => !g.classList.contains("ix-top") && g.querySelector("[data-ip]"));
+function ixMarca(){
+  const b = $("#idxB"), gs = ixGrupos(), tope = b.getBoundingClientRect().top + 60; let i = 0;
+  gs.forEach((g, j) => { if (g.getBoundingClientRect().top <= tope) i = j; });
+  if (b.scrollTop && b.scrollTop + b.clientHeight >= b.scrollHeight - 4) i = Math.max(i, +(b.dataset.ir ?? i));
+  document.querySelectorAll("#ixNav button").forEach((x, j) => { if (x.classList.toggle("on", j === i)) x.parentElement.scrollTo({left:x.offsetLeft - 60, behavior:"auto"}); });
 }
-function vlvGira(a, vivo){ VLV.a = a; const d = VLV.svg?.querySelector(".vlv-d"); if (d){ d.style.transition = vivo ? "none" : ""; d.style.transform = `rotate(${a}deg)`; } }
-function vlvElige(i, foco){
-  const n = GRUPOS.length, paso = 360 / n; i = ((i % n) + n) % n; VLV.i = i;
-  const meta = -i * paso; vlvGira(VLV.a + ((((meta - VLV.a) % 360) + 540) % 360 - 180));   // por el camino más corto
-  sessionStorage.setItem("arcanum.vlv", i);
-  document.querySelectorAll("#vlvT button").forEach((b, j) => { const on = j === i; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && foco) b.focus(); });
-  document.querySelectorAll("#idxB [data-vg]").forEach(g => { g.hidden = +g.dataset.vg !== i; });
-}
-const _initIdxV = initIdx;
+const _initIdxN = initIdx;
 initIdx = function(){
-  _initIdxV();
-  VLV.i = Math.min(+sessionStorage.getItem("arcanum.vlv") || 0, GRUPOS.length - 1);
-  $("#idxB").insertAdjacentHTML("beforebegin", `<div class="vlv" id="vlv">${vlvSVG()}</div><div class="sr-vlv" id="vlvT" role="tablist" aria-label="Grupos de secciones">${GRUPOS.map((g, i) => `<button role="tab" data-vi="${i}" style="--p:${VLV_PIG[i % 8][0]}">${esc(g[0])}</button>`).join("")}</div>`);
-  const v = VLV.svg = $("#vlv"), t = $("#vlvT");
-  t.addEventListener("click", e => { const b = e.target.closest("button"); if (b) vlvElige(+b.dataset.vi); });
-  t.addEventListener("keydown", e => { const d = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[e.key]; if (d){ e.preventDefault(); e.stopPropagation(); vlvElige(VLV.i + d, true); } });
-  // girar con el dedo o el ratón
-  const ang = e => { const r = v.querySelector("svg").getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
-  let g0 = null, a0 = 0, mov = 0;
-  v.addEventListener("pointerdown", e => { g0 = ang(e); a0 = VLV.a; mov = 0; v.setPointerCapture(e.pointerId); });
-  v.addEventListener("pointermove", e => { if (g0 == null) return; const d = ((ang(e) - g0) % 360 + 540) % 360 - 180; g0 += d; a0 += d; mov += Math.abs(d); vlvGira(a0, true); });
-  const suelta = e => {
-    if (g0 == null) return; g0 = null; const paso = 360 / GRUPOS.length;
-    if (mov < 3){ const s = document.elementFromPoint(e.clientX, e.clientY)?.closest?.("[data-vi]"); if (s) vlvElige(+s.dataset.vi); else vlvElige(VLV.i); }
-    else vlvElige(Math.round(-a0 / paso));
-  };
-  v.addEventListener("pointerup", suelta); v.addEventListener("pointercancel", suelta);
-  v.addEventListener("wheel", e => { e.preventDefault(); if (Math.abs(e.deltaY) < 8 || performance.now() - (VLV.t || 0) < 220) return; VLV.t = performance.now(); vlvElige(VLV.i + Math.sign(e.deltaY)); }, {passive:false});
+  _initIdxN();
+  $("#idxB").insertAdjacentHTML("beforebegin", `<nav class="ix-nav" id="ixNav" aria-label="Grupos de secciones">${GRUPOS.map((g, i) => `<button data-xg="${i}">${esc(g[0])}</button>`).join("")}</nav>`);
+  $("#ixNav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("#idxB").dataset.ir = b.dataset.xg; ixGrupos()[+b.dataset.xg]?.scrollIntoView({block:"start"}); ixMarca(); });
+  $("#idxB").addEventListener("scroll", ixMarca, {passive:true});
 };
-const _renderIdxV = renderIdx;
-renderIdx = function(){
-  _renderIdxV();
-  const q = !!IDXQ.trim(); $("#idx").classList.toggle("busca-ix", q);
-  if (q) return;
-  const nombres = GRUPOS.map(g => g[0]);
-  document.querySelectorAll("#idxB > .ix-g").forEach(g => {
-    if (g.classList.contains("ix-top")) return;
-    const i = nombres.indexOf(g.querySelector("h3")?.textContent.trim());
-    if (i < 0) g.hidden = true; else { g.dataset.vg = i; g.style.setProperty("--p", VLV_PIG[i % 8][0]); }
-  });
-  vlvElige(VLV.i);
-};
+const _renderIdxN = renderIdx;
+renderIdx = function(){ _renderIdxN(); const q = !!IDXQ.trim(); $("#idx").classList.toggle("busca-ix", q); if (!q){ $("#idxB").scrollTop = 0; delete $("#idxB").dataset.ir; ixMarca(); } };
