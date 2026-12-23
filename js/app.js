@@ -531,7 +531,7 @@ const RENDER = {
     const B = $("#panelB");
     B.innerHTML = `<div class="fld"><input id="pq" type="search" placeholder="Filtrar figuras…" value="${esc(S.pq)}"></div>
       <div class="grp"><span>CORRIENTE</span><button class="btn" id="psort" style="padding:2px 7px">${S.psort === "crono" ? "ORDEN: CRONOLÓGICO" : "ORDEN: A–Z"}</button></div>
-      <div class="chips" id="pchips">${D.cor.map(c => corrChip(c.id, S.pfilter.has(c.id))).join("")}</div>
+      <div class="chips tira" id="pchips">${D.cor.map(c => corrChip(c.id, S.pfilter.has(c.id))).join("")}</div>
       <div id="plist"></div>`;
     const list = () => {
       const q = norm(S.pq);
@@ -1876,7 +1876,7 @@ function idxGo(b){
 }
 function initIdx(){
   document.getElementById("app").insertAdjacentHTML("beforeend", `<section class="sala idx" id="idx" hidden aria-label="Índice de ARCANUM">
-    <div class="sala-h"><h2>Índice</h2><p>Todas las secciones del atlas. Escribe para filtrar o para buscar figuras, lugares, cartas y obras. Atajo: Ctrl + K.</p>
+    <div class="sala-h"><h2>Índice</h2><p>Todas las secciones del atlas. Escribe para filtrar o para buscar figuras, lugares, cartas y obras.<span class="solo-pc"> Atajo: Ctrl + K.</span></p>
       <div class="fld idx-f"><input id="idxQ" type="search" placeholder="¿Qué buscas?" autocomplete="off" aria-label="Buscar en el índice"></div>
       <button class="x" id="idxX" aria-label="Cerrar el índice">✕</button></div>
     <div class="idx-b" id="idxB"></div></section>`);

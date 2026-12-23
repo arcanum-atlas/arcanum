@@ -87,3 +87,39 @@ function despejar(){
   };
   tabSync();
 })();
+
+/* ═══════════════ BOTÓN ATRÁS ═══════════════
+   En el teléfono, «Atrás» cierra lo último que se abrió en vez de salir de la app. Cada capa abierta (sección, índice,
+   sala o ficha) suma una entrada al historial; cerrarla con la ✕ la retira. */
+function iniAtras(){
+  // de abajo arriba: la última visible es la que se cierra primero
+  const CAPAS = [["#panel", () => closePanel()], ["#idx", () => closeIdx()], ["#sala", () => $("#salaX").click()], ["#arbolV", () => $("#arbolX").click()], ["#cmpV", () => $("#cmpX").click()], ["#dossier", () => $("#dsX").click()]];
+  const abiertas = () => CAPAS.filter(([s]) => { const e = $(s); return e && !e.hidden; });
+  const _rs = history.replaceState.bind(history), limpia = () => location.pathname + location.search;
+  history.replaceState = (st, t, u) => _rs(st ?? history.state, t, u);   // el resto del código pasa null: conserva la marca
+  let n = 0;
+  const cuenta = () => {
+    const k = MOVIL.matches ? abiertas().length : 0;
+    if (k > n){ const url = location.href; _rs({capa:n}, "", limpia()); while (n < k) history.pushState({capa:++n}, "", n === k ? url : limpia()); }
+    else if (k < n){ const d = k - n; n = k; history.go(d); }
+  };
+  addEventListener("popstate", () => {
+    const d = history.state?.capa || 0;
+    if (d >= n){ if (d > n) history.go(n - d); return; }
+    n = d;
+    for (let a = abiertas(); a.length > d; a = abiertas()){ const antes = a.length; a[a.length - 1][1](); if (abiertas().length >= antes) break; }
+  });
+  const obs = new MutationObserver(cuenta);
+  CAPAS.forEach(([s]) => { const e = $(s); if (e) obs.observe(e, {attributes:true, attributeFilter:["hidden"]}); });
+  cuenta();
+}
+
+/* ═══════════════ COMPARTIR LA APP ═══════════════ */
+function iniCompartir(){
+  const IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg>';
+  $("#idxX").insertAdjacentHTML("beforebegin", `<button class="x ix-comp" id="idxComp" aria-label="Compartir ARCANUM" title="Compartir ARCANUM">${IC}</button>`);
+  $("#idxComp").addEventListener("click", () => compartir(baseURL(), "ARCANUM · Atlas de lo oculto"));
+}
+// el índice y las salas se crean al arrancar: se espera a que existan
+const _initIdxM = initIdx;
+initIdx = function(){ _initIdxM(); iniCompartir(); setTimeout(iniAtras); };
