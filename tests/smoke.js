@@ -20,6 +20,13 @@
   const enlace = (donde, go) => { cuenta.enlaces++; if (!existe(go)) mal(donde, "enlace roto " + go); };
   // 1. secciones
   for (const s of SECC.filter(Boolean)){ prueba("sección " + s[0], () => { togglePanel(s[0], true); if (!RENDER[s[0]] && !SALAS.includes(s[0])) throw new Error("sin función de dibujo"); }); cuenta.secciones++; }
+  // capítulos y juegos de Historia predictiva
+  togglePanel("predictiva", true);
+  for (const [c] of PV_CAP) prueba("predictiva " + c, () => { PV.c = c; renderPredictiva(); });
+  for (const j in PV_J) prueba("juego " + j, () => { PV.c = "lab"; PV.j = j; PV.h = []; pvJugar(0); renderPredictiva(); });
+  for (const x of [...PV_SH, ...PV_GT].flatMap(s => s[1])) if (x[4]) enlace("predictiva " + x[1], x[4]);
+  for (const x of PV_CON) if (x[3]) enlace("predictiva " + x[1], x[3]);
+  PV = {c:"quien", j:"dilema", r:"eco", pena:0, h:[]};
   closePanel(); closeSala?.(); closeArbol?.(); closeCmp?.();
   // 2. fichas
   const tipos = {p:D.per, l:D.lug.l, s:D.sim, t:D.teo.t, a:D.tar, x:D.tex, o:D.obr, n:D.men.cartas, f:D.sef};

@@ -15,7 +15,7 @@
 - **Cartas ilustradas**: la tirada y el significado de las cartas muestran las ilustraciones del Rider-Waite de 1909 (dominio público), con un botón para volver a las cartas dibujadas.
 - **Encuentra el detalle**: en los grabados con puntos de detalle, un juego pide localizar seis símbolos tocando la imagen.
 - **Audioguías y examen**: cada itinerario se puede escuchar y termina con un examen de ocho preguntas y un diploma descargable.
-- **Una página por ficha**: 411 páginas estáticas (`f/`), enlazadas entre sí y reunidas en un índice (`f/index.html`), con su imagen para compartir (`og/`), datos estructurados, `sitemap.xml` y `robots.txt`, para que los buscadores y las redes muestren cada figura, lugar, carta o texto.
+- **Una página por ficha**: 413 páginas estáticas (`f/`), enlazadas entre sí y reunidas en un índice (`f/index.html`), con su imagen para compartir (`og/`), datos estructurados, `sitemap.xml` y `robots.txt`, para que los buscadores y las redes muestren cada figura, lugar, carta o texto.
 - **Inglés**: con la interfaz en inglés, las fichas cargan el resumen de la Wikipedia inglesa y todas las secciones tienen su descripción traducida.
 - **Mujeres del esoterismo**: 30 figuras, de María la Judía e Hipatia a las hermanas Fox, Blavatsky, Moina Mathers, Florence Farr, Alexandra David-Néel o Starhawk, y por qué el espiritismo y la teosofía les dieron autoridad.
 - **Esoterismo en América Latina**: el espiritismo de Madero y Sandino, Chico Xavier, la umbanda, la teosofía modernista, el curanderismo de Pachita, Samael Aun Weor y el surrealismo mexicano.
@@ -29,7 +29,8 @@
 - **Mapa de lugares de interés**: 72 lugares entre santuarios antiguos, sedes de órdenes, residencias, rituales, bibliotecas y enigmas, desde Alejandría y Eleusis hasta Boleskine, Cefalù, Adyar, Pasadena o el Valle de Elqui. También muestra el lugar de nacimiento de cada figura.
 - **21 corrientes** (hermetismo, gnosticismo, cábala, alquimia, rosacrucismo, teosofía, Golden Dawn, Thelema, Wicca, magia del caos…) con sus creencias centrales y textos fundamentales.
 - **Sala de símbolos**: 39 signos dibujados en SVG (pentagrama, Árbol de la Vida, Mónada de Dee, eneagrama, ouroboros, signos planetarios y alquímicos…). Cada uno explica qué significaba, **para qué se usaba** y cómo y dónde se usaba (amuletos, talismanes planetarios, rituales, laboratorio, logias), y qué es hoy. Se filtran por uso y por tradición, se buscan por texto, se trazan con animación al pasar el ratón, y el juego «Adivina el símbolo» pregunta por su nombre o por su uso.
-- **16 teorías y debates**, cada uno con su estado según la investigación actual (consenso, debatido, refutado o sin resolver): prisca theologia, tesis de Yates, Mahatmas, Priorato de Sión, manuscrito Voynich, origen del tarot…
+- **19 teorías y debates**, cada uno con su estado según la investigación actual (consenso, debatido, refutado o sin resolver): prisca theologia, tesis de Yates, Mahatmas, Priorato de Sión, manuscrito Voynich, origen del tarot…
+- **Historia predictiva**: las series *Secret History* y *Game Theory* del canal de Jiang Xueqin, clase por clase y con enlace a cada video; un laboratorio jugable de teoría de juegos, y el contraste de sus afirmaciones con la investigación.
 - **Cronología** de 84 hitos desde el siglo VI a.C.
 - **Comparar figuras**: dos figuras lado a lado con sus años en común, la distancia entre sus lugares de nacimiento, las corrientes compartidas, su relación o la cadena que las une, las figuras, lugares, teorías y textos comunes, y sus creencias y obras enfrentadas.
 - **Conexiones entre figuras**: elige dos figuras y ARCANUM encuentra la cadena más corta de vínculos que las une, la explica paso a paso y la resalta en la red.
