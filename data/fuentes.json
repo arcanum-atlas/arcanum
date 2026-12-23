@@ -1248,7 +1248,7 @@
 },
 "sahagun2008": {
 "a": "Sahagun, Louis",
-"t": "Master of the Mysteries: New Revelations on the Life of Manly Palmer Hall",
+"t": "Master of the Mysteries: The Life of Manly Palmer Hall",
 "y": "2008",
 "ed": "Process Media",
 "g": "Influyentes"
@@ -1300,13 +1300,6 @@
 "t": "«Edison's Views on Life and Death», Scientific American 123 (18)",
 "y": "1920",
 "ed": "Nueva York",
-"g": "Influyentes"
-},
-"goethe1811": {
-"a": "Goethe, J. W. von",
-"t": "Aus meinem Leben. Dichtung und Wahrheit (fuente primaria)",
-"y": "1811–1833",
-"ed": "Cotta",
 "g": "Influyentes"
 },
 "wilkinson1996": {
@@ -1489,6 +1482,13 @@
 "t": "«Sexual Magic and Gnosis in Colombia», en Bogdan & Djurdjevic (eds.), Occultism in a Global Perspective",
 "y": "2013",
 "ed": "Routledge",
+"g": "Influyentes"
+},
+"gray1952": {
+"a": "Gray, Ronald D.",
+"t": "Goethe the Alchemist: A Study of Alchemical Symbolism in Goethe's Literary and Scientific Works",
+"y": "1952",
+"ed": "Cambridge University Press",
 "g": "Influyentes"
 }
 },
@@ -2106,7 +2106,7 @@
 "lescarboura1920"
 ],
 "goethe": [
-"goethe1811"
+"gray1952"
 ],
 "balzac": [
 "wilkinson1996"
