@@ -2502,6 +2502,8 @@ function fromHash(){
 }
 
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+// retira la copia sin conexión de la antigua versión de prueba (/prueba/), si el teléfono la guardó
+if ("serviceWorker" in navigator && location.protocol === "https:"){ navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => new URL(r.scope).pathname === new URL("prueba/", location.href).pathname && r.unregister())).catch(() => {}); if (self.caches) caches.keys().then(ks => ks.forEach(k => k.startsWith("prueba-") && caches.delete(k))).catch(() => {}); }
 boot().then(() => requestAnimationFrame(loop));
 
 /* ════════════════ js/extra.js ════════════════ */

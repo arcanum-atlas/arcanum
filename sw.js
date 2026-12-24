@@ -1,6 +1,6 @@
 /* ARCANUM · service worker
    Red primero para lo propio; sin conexión sirve la última copia. Lo externo (APIs, Wikipedia) no se toca. */
-const CACHE = "arcanum-208cba660a";
+const CACHE = "arcanum-fe5c747997";
 const BASE = ["./", "index.html", "css/app.css", "dist/arcanum.js", "manifest.webmanifest",
   "data/world.json", "data/personas.json", "data/vinculos.json", "data/lugares.json",
   "data/corrientes.json", "data/teorias.json", "data/cronologia.json", "data/tarot.json", "data/textos.json", "data/sefirot.json", "data/fuentes.json", "data/obras.json", "data/recorridos.json", "data/menores.json", "data/astrologia.json", "data/glosario.json", "data/significados.json", "fonts/alegreya-latin-ext-wght-italic.woff2", "fonts/alegreya-latin-ext-wght-normal.woff2", "fonts/alegreya-latin-wght-italic.woff2", "fonts/alegreya-latin-wght-normal.woff2", "fonts/alegreya-sans-latin-400-normal.woff2", "fonts/alegreya-sans-latin-500-normal.woff2", "fonts/alegreya-sans-latin-700-normal.woff2", "fonts/alegreya-sans-latin-ext-400-normal.woff2", "fonts/alegreya-sans-latin-ext-500-normal.woff2", "fonts/alegreya-sans-latin-ext-700-normal.woff2", "fonts/arcanum-signos.woff2", "fonts/cormorant-garamond-latin-600-normal.woff2", "fonts/grenze-gotisch-latin-ext-wght-normal.woff2", "fonts/grenze-gotisch-latin-wght-normal.woff2", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-192.png", "icons/icon-maskable-512.png"];
