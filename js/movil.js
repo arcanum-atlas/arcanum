@@ -2,7 +2,7 @@
    Se carga al final. Todo lo visual está en css/app.css, bajo «interfaz de teléfono». */
 "use strict";
 
-const MOVIL = matchMedia("(max-width: 820px)");
+const MOVIL = matchMedia("(max-width: 820px), (max-height: 520px)");
 // secciones que acompañan al mapa: se abren a media altura para que el mapa siga a la vista
 const MEDIA_SECC = new Set(["viajes", "lugares", "visita", "recorridos"]);
 
